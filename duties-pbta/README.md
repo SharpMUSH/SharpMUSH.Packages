@@ -15,5 +15,5 @@ A Duties roll provider called `pbta`, over [`sheet-pbta`](../sheet-pbta/). Pick 
 | `` ON`DUTIES`GRANT `` | gives an `xp` reward's amount (1 when none) through the sheet's `` API`AWARD `` and tells the player |
 
 No `FN`DUTIES`TRAINED`: PbtA has no training. Invokes in `%<mods>` are ignored. The provider is
-**Duties PbtA Provider**, inside the PbtA Sheet, WIZARD so it may call the sheet's API; it writes only
+**Duties PbtA Provider**, inside the PbtA Sheet, admin so it may call the sheet's API; it writes only
 through that API (`` API`SPEND `` and `` API`AWARD ``).

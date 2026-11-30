@@ -14,5 +14,5 @@ A Duties roll provider called `fitd`, over [`sheet-fitd`](../sheet-fitd/). Pick 
 | `` ON`DUTIES`GRANT `` | gives the coin or clears the stress, and tells the player |
 
 No `FN`DUTIES`TRAINED`: every action rolls. The provider is **Duties FitD Provider**, inside the
-FitD Sheet, WIZARD so it may call the sheet's API; its writes are stress and coin, through the
+FitD Sheet, admin so it may call the sheet's API; its writes are stress and coin, through the
 sheet's `` API`STRESS `` and `` API`AWARD ``.

@@ -14,6 +14,6 @@ A Duties roll provider called `d20`, over [`sheet-d20`](../sheet-d20/). Pick it 
 | `` ON`DUTIES`GRANT `` | puts the coin or the item on the sheet, through `` API`COIN `` and `` API`GEAR ``, and tells the player |
 | `` FN`DUTIES`CHECK `` | 1d20 plus the trait against the DC; any helper in `%<mods>` (`{"helpers":[...]}`) gives advantage, two dice with the higher kept. `system` holds `dc`, `total`, `natural` and `helpers` |
 
-The provider is **Duties D20 Provider**, inside the D20 Sheet, WIZARD so it may call the sheet's
+The provider is **Duties D20 Provider**, inside the D20 Sheet, admin so it may call the sheet's
 API. Its only writes are rewards, through the sheet's API. Duties reads `` PROVIDER`D20 `` on the Duties object with `u()`, since the
 package manager writes it as a reference.

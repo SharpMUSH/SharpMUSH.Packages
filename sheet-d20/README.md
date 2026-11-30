@@ -175,7 +175,7 @@ label, with `AC`, `HP`, `INIT`, `ATTACK`, `DAMAGE`, `LEVEL` and `NOTES` beneath.
 
 Every sheet package (`sheet-d20`, `sheet-fate`, and the ones that follow) has the same `API` tree on
 its sheet object, so a bridge such as a Duties provider is written the same way for each. The
-attributes are VISUAL on a WIZARD object, so only code at least that privileged calls them
+attributes are VISUAL on an admin object, so only code at least that privileged calls them
 (`safer_ufun`). They read the sheet itself, never an encounter's copy, and roll; only `API`COIN` and `API`GEAR` write.
 
 | Attribute | Arguments | Returns |

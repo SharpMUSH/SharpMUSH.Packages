@@ -1,15 +1,15 @@
-format: "1.20"
+format: "1.25"
 package: duties
 title: "Duties"
-version: 1.4.0
+version: 1.4.2
 authors: [SharpMUSH]
 description: "Duties: short adventures a party plays through with +duty, from challenge to challenge. Everyone rolls at each challenge, the outcome picks the way on, and the steps nobody in the party has seen are favoured. Players write duties and submit them, a duty reviewer approves them, and staff choose which approved duties are on the active roster and when. The rolls come from a sheet system's bridge, such as duties-d20 or duties-fate."
 license: MIT
 homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
 keywords: [duties, adventures, quests, challenges, rolls]
 category: Roleplay
-requires_server: ">=1.0"
-verified_server: "1.0"
+requires_server: ">=1.1.2"
+verified_server: "1.1.2"
 
 # http-handler owns the GET/POST verb routers the portal routes hang off; the duties-app package shows them
 # at /apps/duties.
@@ -44,7 +44,7 @@ roles:
       softcode.duties.review: allow
 
 objects:
-  # The command object, in the master room. WIZARD because it triggers the sheet system's grant on the
+  # The command object, in the master room. Admin because it triggers the sheet system's grant on the
   # system's own object and tells party members wherever they are.
   #
   # +duty is added with @command/add and hooked to CMD`DUTY, so what a player types is evaluated once, as
@@ -70,7 +70,7 @@ objects:
     type: thing
     name: Duties
     location: "{{$master_room}}"
-    flags: [WIZARD]
+    privilege: admin
     attributes:
       # ---- Settings: +config duties ------------------------------------------------
       DATA`CONFIG:
@@ -790,7 +790,7 @@ objects:
 
       # ---- Portal ---------------------------------------------------------------------------
       # The duties-app package shows these at /apps/duties. The routes on the HTTP handler (at the end of the
-      # package) read WEB`SCHEMA and WEB`DATA through u(), and run WEB`ACT here with @force, so writes run as
+      # package) read WEB`SCHEMA and WEB`DATA through u(), and run WEB`ACT here with @trigger, so writes run as
       # this object and their "Set." lines never reach the response. %<viewer> is the character the portal
       # signed in as. Pages, by the address after /apps/duties/: nothing, the viewer's duties, the ones
       # waiting for review and the approved ones (for a reviewer) and a form to start one; a duty's id, its
@@ -1071,7 +1071,7 @@ objects:
       WEB`ISSUES`LINES: |-
         iter(trim(squish(%1,~),b,~),if(strlen(trim(%i0)),u(%!/WEB`JSON`PUT,json_fill(v(DATA`TEMPLATE`WEB`ISSUES`LINES),/message,trim(%i0)),node,json(string,%0),strlen(%0))),~,%r)
 
-      # actions: POST /http/duties/act, /check and /note, run with @force so the writes are this object's.
+      # actions: POST /http/duties/act, /check and /note, run with @trigger so the writes are this object's.
       # %q<body> is the posted JSON: op (create, save, submit, withdraw, discard, approve, return, rosteron,
       # rosteroff, window, retire, restore or end; the
       # route's own %<op> for check and note), duty and the fields. Each op leaves the answer in
@@ -1237,9 +1237,9 @@ objects:
   # Routes on the HTTP handler, as children of http-handler's GET and POST verbs. The duties-app package
   # reads /http/duties/schema and /http/duties/data with ?at= set to the address after /apps/duties/, and
   # posts to /http/duties/act, /check and /note. %<viewer> is the character the portal signed in as. The
-  # handler must be WIZARD (the seeded one is) to @force the Duties object, which does the work so its
-  # "Set." lines never land in the response. Each POST puts %<body> in %q<body>: a forced command's
-  # arguments lose a value's outer braces.
+  # handler must hold the top staff role (the seeded one does) to @trigger the Duties object's WEB`ACT, which runs as that
+  # object so its "Set." lines never land in the response; /inline hands %q<web_response> back and /quiet
+  # leaves out "Triggered.". Each POST puts %<body> in %q<body>, which the triggered routine shares.
   - ref: routes
     target: "{{$http_handler}}"
     attributes:
@@ -1248,11 +1248,11 @@ objects:
       GET`DUTIES`DATA: |-
         @respond/type application/json; think uargs({{duties}}/WEB`DATA,viewer,%<viewer>,at,%q<form.at>)
       POST`DUTIES`ACT: |-
-        think setq(body,%<body>); @force {{duties}}=@include/args/nobreak {{duties}}/WEB`ACT=viewer,%<viewer>; @respond/type application/json; think %q<web_response>
+        think setq(body,%<body>); @trigger/inline/quiet/nobreak/args {{duties}}/WEB`ACT=viewer,%<viewer>; @respond/type application/json; think %q<web_response>
       POST`DUTIES`CHECK: |-
-        think setq(body,%<body>); @force {{duties}}=@include/args/nobreak {{duties}}/WEB`ACT=viewer,%<viewer>,op,check; @respond/type application/json; think %q<web_response>
+        think setq(body,%<body>); @trigger/inline/quiet/nobreak/args {{duties}}/WEB`ACT=viewer,%<viewer>,op,check; @respond/type application/json; think %q<web_response>
       POST`DUTIES`NOTE: |-
-        think setq(body,%<body>); @force {{duties}}=@include/args/nobreak {{duties}}/WEB`ACT=viewer,%<viewer>,op,note; @respond/type application/json; think %q<web_response>
+        think setq(body,%<body>); @trigger/inline/quiet/nobreak/args {{duties}}/WEB`ACT=viewer,%<viewer>,op,note; @respond/type application/json; think %q<web_response>
 
   # The +help topics, on a plain thing: the librarian cannot u() a privileged object's attributes. Bodies
   # are evaluated, so brackets, parentheses and percent signs are escaped.

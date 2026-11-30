@@ -14,5 +14,5 @@ A Duties roll provider called `brp`, over [`sheet-brp`](../sheet-brp/). Pick it 
 | `` FN`DUTIES`REWARDS `` | `skill` (`skill`, `amount` in percent), `heal` (`amount` hit points) |
 | `` ON`DUTIES`GRANT `` | raises the skill or gives back hit points, and tells the player |
 
-The provider is **Duties BRP Provider**, inside the BRP Sheet, WIZARD so it may call the sheet's
+The provider is **Duties BRP Provider**, inside the BRP Sheet, admin so it may call the sheet's
 API; its writes are rewards, through the sheet's `` API`RAISE `` and `` API`HEAL ``.

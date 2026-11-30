@@ -14,5 +14,5 @@ A Duties roll provider called `fate`, over [`sheet-fate`](../sheet-fate/). Pick 
 | `` ON`DUTIES`GRANT `` | `{"kind":"fate-point","amount":<n>}` gives the fate points and tells the player |
 
 No `FN`DUTIES`TRAINED`: Fate has no training. The provider is **Duties Fate Provider**, inside the
-Fate Sheet, WIZARD so it may call the sheet's API; its only writes are fate points, through the
+Fate Sheet, admin so it may call the sheet's API; its only writes are fate points, through the
 sheet's `` API`AWARD ``.

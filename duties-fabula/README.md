@@ -14,7 +14,7 @@ A Duties roll provider called `fabula`, over [`sheet-fabula`](../sheet-fabula/).
 | `` ON`DUTIES`GRANT `` | gives the experience, zenit or Fabula Points and tells the player; experience and zenit go on the sheet's ledger with `Duty <id>` as their source |
 
 No `FN`DUTIES`TRAINED`: every character can roll every pair. The provider is **Duties JRPG
-Provider**, inside the JRPG Sheet, WIZARD so it may call the sheet's API; its only writes are Fabula
+Provider**, inside the JRPG Sheet, admin so it may call the sheet's API; its only writes are Fabula
 Points, experience and zenit, through the sheet's `` API`ADJUST ``.
 
 Requires the Fabula Ultima Core Rulebook; see [the sheet's NOTICE](../sheet-fabula/NOTICE.md).

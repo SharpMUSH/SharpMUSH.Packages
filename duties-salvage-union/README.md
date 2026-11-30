@@ -15,4 +15,4 @@ with `+config duties/system=salvage`. A bridge between `duties` and `sheet-salva
 | `` ON`DUTIES`GRANT `` | gives the Training Points, or puts the scrap in the Union Crawler's hold, and tells the player |
 
 No `FN`DUTIES`TRAINED`: owning the ability or the part is what `CAN` asks. The provider is **Duties
-Salvage Union Provider**, inside the Salvage Union Sheet, WIZARD so it may call the sheet's API.
+Salvage Union Provider**, inside the Salvage Union Sheet, admin so it may call the sheet's API.
