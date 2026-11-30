@@ -14,5 +14,5 @@ with `+config duties/system=ironsworn`. A bridge between `duties` and `sheet-iro
 | `` ON`DUTIES`GRANT `` | marks the experience or gains the momentum, and tells the player |
 
 No `FN`DUTIES`TRAINED`: Ironsworn has no training. The provider is **Duties Ironsworn Provider**,
-inside the Ironsworn Sheet, WIZARD so it may call the sheet's API; its only writes are rewards,
+inside the Ironsworn Sheet, admin so it may call the sheet's API; its only writes are rewards,
 through the sheet's `` API`ADJUST ``.

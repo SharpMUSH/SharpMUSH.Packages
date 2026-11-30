@@ -17,5 +17,5 @@ A Duties roll provider called `pf2e`, over [`pf2e`](../pf2e/). Pick it with
 Difficulty words use the level DC for the roller's level, adjusted as Pathfinder adjusts DCs: trivial
 -10 (incredibly easy), easy -2, standard +0, hard +2, extreme +5.
 
-The provider is **Duties PF2e Provider**, inside PF2e Rules, WIZARD so it may read each character's
+The provider is **Duties PF2e Provider**, inside PF2e Rules, admin so it may read each character's
 ledger. Its only writes are rewards. Duties reads `` PROVIDER`PF2E `` on the Duties object with `u()`.

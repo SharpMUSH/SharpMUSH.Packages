@@ -1,7 +1,7 @@
-format: "1.20"
+format: "1.25"
 package: pf2e
 title: Pathfinder 2e rules
-version: "0.12.1"
+version: "0.12.2"
 authors: [SharpMUSH]
 description: "Pathfinder Second Edition rules in softcode, read the way Foundry VTT's pf2e system reads them, with character sheets kept as a ledger: +build, +sheet, +check, spellcasting (+spells, +prepare, +cast, +rest), a deity table the game fills (+deity), alchemy (+alchemy), encounters with effects and battle forms that keep their own copy of each character, built from the bestiary with elite and weak creatures and hazards (+enc), exploration, skill challenges, Recall Knowledge, downtime (+downtime: Earn Income, Crafting, Learn a Spell, Retraining), loot, stashes and shops with unidentified magic items (+loot, +identify), and audited awards with levels and runes (+pf2e/award)."
 license: MIT
@@ -9,8 +9,8 @@ homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
 keywords: [pf2e, pathfinder, rules, dice]
 category: Game System
 subcategory: Pathfinder 2e
-requires_server: ">=1.0"
-verified_server: "1.0"
+requires_server: ">1.1.1"
+verified_server: "1.1.2"
 
 # One permission, for staff: see and change any character's sheet. Wizards and royalty hold it. A game
 # that takes it back with @role/clear wizard=softcode.pf2e.staff keeps it that way through updates.
@@ -114,7 +114,7 @@ objects:
       # ledger read again costs a few hundred function calls. The key is the ledger with the package's
       # version, the books and CACHE`STAMP, which the updater and the deity table change. CACHE lists
       # the keys oldest first; past DATA`CACHE`KEEP the oldest goes.
-      DATA`CACHE`VERSION: "0.12.1"
+      DATA`CACHE`VERSION: "0.12.2"
       DATA`CACHE`KEEP: 200
       DATA`CACHE`REGISTERS: check_actor check_actortraits check_adjstrike check_adjust check_ancestry check_armor check_background check_class check_conditions check_craftgrants check_crafting check_deity check_deity_spells check_deity_weapons check_domopts check_dynamic check_entries check_favored check_favoredrules check_flats check_form check_forms check_formulas check_gear check_grants check_heritage check_index check_itemalts check_level check_martial check_names check_options check_rankdyn check_resgrants check_resources check_rollopts check_rollrules check_shield check_shieldrules check_bulkrules check_bulk check_bulk_enc check_bulk_max check_attrs check_static check_stats check_strikes check_synthetics check_toggles check_traits check_unapplied check_upgrades
       # The ItemAlteration properties the core applies, by the kind of item they reach.
@@ -3813,7 +3813,7 @@ objects:
           @@(%0 a selection: a selected item's slug, from its link; any other value as it is)[
           if(strmatch(%0,Compendium.*.Item.*),u(FUN`ITEM`SLUGGIFY,after(%0,.Item.)),%0)]
         flags: [funsyntax]
-  # Reads the PF2e feed into the data objects. WIZARD for @http and for writing the data objects.
+  # Reads the PF2e feed into the data objects. Admin for @http and for writing the data objects.
   # It reads the feed's index, then each file in turn; an item whose hash is unchanged is left alone.
   # Trees: INC`UPDATE` the run, ON` the @http replies, INC`IMPORT` one item, FUN`FEED` the parsing.
   # FEED` holds the run's state: RUN who started it, BASE the feed folder at the commit being read, NEXT the index being read, QUEUE the files still
@@ -3824,7 +3824,7 @@ objects:
     type: thing
     name: PF2e Updater
     location: "{{core}}"
-    flags: [WIZARD]
+    privilege: admin
     attributes:
       INC: Command lists, one tree per step of a run.
       INC`UPDATE`START:
@@ -3926,7 +3926,7 @@ objects:
           ucstr(edit(before(if(strmatch(%0,items/*),after(%0,items/),%0),.txt),/,-))]
         flags: [funsyntax]
 
-  # The commands. WIZARD so that it reads and writes the ledger on any character. Each ledger entry is
+  # The commands. Admin so that it reads and writes the ledger on any character. Each ledger entry is
   # PF2E`LEDGER`<n> on the character, set with the wizard attribute flag so that only this object or a
   # wizard writes one; an entry without the flag is not read. It sits in the master room.
   #
@@ -3939,7 +3939,7 @@ objects:
     name: PF2e Commands
     location: "{{$master_room}}"
     function_invocation_limit: 300000
-    flags: [WIZARD]
+    privilege: admin
     attributes:
       CMD`SHEET:
         value: |-
@@ -7311,7 +7311,7 @@ objects:
           Grant [u(%!/FUN`SHOW`ITEM,json_query(%1,extract,$.pack),json_query(%1,extract,$.id),json_query(%1,extract,$.badge))][switch(json_query(%1,extract,$.pack),actions,%b%(action%),feats,%b%(feat%),spells,%b%(spell%),equipment,%b%(item%),)][if(t(json_query(%1,extract,$.level)),%b%(level [json_query(%1,extract,$.level)]%))]
         flags: [funsyntax]
 
-  # The table: encounters, exploration, skill challenges and Recall Knowledge. WIZARD to keep each
+  # The table: encounters, exploration, skill challenges and Recall Knowledge. Admin to keep each
   # room's encounter on itself and to read sheets. An encounter never writes a sheet: a character
   # joins as their ledger at that moment, and what happens to them (hit points, conditions) stays in
   # the encounter. A creature joins as its Monster Core statistics. Conditions on either go through
@@ -7332,7 +7332,7 @@ objects:
     name: PF2e Table
     location: "{{$master_room}}"
     function_invocation_limit: 300000
-    flags: [WIZARD]
+    privilege: admin
     attributes:
       CMD`ENC:
         value: |-
