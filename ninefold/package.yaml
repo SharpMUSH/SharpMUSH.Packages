@@ -1,7 +1,7 @@
 format: "1.20"
 package: ninefold
 title: Ninefold
-version: 1.0.0
+version: 1.0.1
 authors: [SharpMUSH]
 description: "Ninefold, a card game for two on a three-by-three board, in the spirit of the card games tucked inside classic JRPGs: every player starts with a set of cards, builds a hand of five and takes the board edge by edge. Rule sets change by room, by zone or for a game-wide event, staff hand out and take back cards, and a winner can take cards from the loser."
 license: MIT
@@ -775,7 +775,7 @@ objects:
 
       # ---- portal -------------------------------------------------------------------------------
       # The ninefold-app package shows these at /apps/ninefold. The routes on the HTTP handler (at the end of
-      # the package) read WEB`SCHEMA and WEB`DATA, and run WEB`ACT here with @force, so writes run as this
+      # the package) read WEB`SCHEMA and WEB`DATA, and run WEB`ACT here with @trigger, so writes run as this
       # object. %<viewer> is the character the portal signed in as. Pages, by the address after
       # /apps/ninefold/: nothing, the viewer's cards and hand; card/<n>, one card (its editor for a card
       # keeper); cards, every card; rules, the rule sets and where they apply; rules/<key>, one rule set.
@@ -942,7 +942,7 @@ objects:
       WEB`DATA`RULESET: |-
         if(u(FN`SET`EXISTS,%0),u(WEB`JSON`OBJECT,u(WEB`STRING,set,lcstr(%0))%r[u(WEB`STRING,title,get({{store}}/RULESET`%0))]%r[u(WEB`STRING,stakes,firstof(get({{store}}/RULESET`%0`STAKES),friendly))]%r[u(WEB`STRING,mode,firstof(get({{store}}/RULESET`%0`MODE),replace))]%r[u(WEB`JSON`MEMBER,rules,u(WEB`JSON`ARRAY,iter(get({{store}}/RULESET`%0`RULES),json(string,%i0),%b,%r)))]),json(object))
 
-      # actions: POST /http/ninefold/act, run with @force so the writes are this object's. %q<body> is the
+      # actions: POST /http/ninefold/act, run with @trigger so the writes are this object's. %q<body> is the
       # posted JSON: op and the page's fields; %<at> is the page. Each op leaves its answer in web_response.
       # Everything posted goes into registers, never into a command's text.
       WEB`ACT: |-
@@ -1429,8 +1429,9 @@ objects:
   # Routes on the HTTP handler, as children of http-handler's GET and POST verbs. The ninefold-app package reads
   # /http/ninefold/schema and /http/ninefold/data with ?at= set to the address after /apps/ninefold/, and posts
   # to /http/ninefold/act. %<viewer> is the character the portal signed in as. The handler must be WIZARD (the
-  # seeded one is) to @force the Ninefold object, which does the work so its "Set." lines never reach the
-  # response. Each POST puts %<body> in %q<body>: a forced command's arguments lose a value's outer braces.
+  # seeded one is) to @trigger the Ninefold object's WEB`ACT, which runs as that object so its "Set." lines
+  # never reach the response; /inline hands %q<web_response> back and /quiet leaves out "Triggered.". Each
+  # POST puts %<body> in %q<body>, which the triggered routine shares.
   - ref: routes
     target: "{{$http_handler}}"
     attributes:
@@ -1439,7 +1440,7 @@ objects:
       GET`NINEFOLD`DATA: |-
         @respond/type application/json; think uargs({{ninefold}}/WEB`DATA,viewer,%<viewer>,at,%q<form.at>)
       POST`NINEFOLD`ACT: |-
-        think setq(body,%<body>,act_at,%q<form.at>); @force {{ninefold}}=@include/args/nobreak {{ninefold}}/WEB`ACT=viewer,%<viewer>; @respond/type application/json; think %q<web_response>
+        think setq(body,%<body>,act_at,%q<form.at>); @trigger/inline/quiet/nobreak/args {{ninefold}}/WEB`ACT=viewer,%<viewer>; @respond/type application/json; think %q<web_response>
 
   # The +help topics, on a plain thing: the librarian cannot u() a privileged object's attributes. Bodies are
   # evaluated, so brackets and percent signs are escaped.
