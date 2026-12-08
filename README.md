@@ -42,14 +42,14 @@ The table is generated from [`index.yaml`](index.yaml); edit that file, then run
 <!-- packages-table:begin (generated from index.yaml by tools/readme-packages-table.py) -->
 | Package | Version | Description |
 |---|---|---|
-| [`roll-tables/`](roll-tables/) | 1.2.1 | Random tables as softcode data, rolled in the room with +table/roll and publishable to the wiki |
+| [`roll-tables/`](roll-tables/) | 1.3.0 | Random tables as softcode data, rolled in the room with +table/roll and publishable to the wiki |
 | [`roll-tables-help/`](roll-tables-help/) | 1.0.0 | Puts the roll table topics into +help |
 | [`pf2e-remaster/`](pf2e-remaster/) | 1.6.4 | Pathfinder Second Edition (Remaster) core rules as wiki pages (classes, ancestries, feats, spells, equipment, skills, conditions, DC tables; ORC License) |
-| [`sheet-d20/`](sheet-d20/) | 2.3.1 | d20 character sheet built from a ledger (abilities, skills, training, level, hit points, coin, gear), guided character creation, +check against a DC or a foe, and encounters with their own sheet copies, foes from a bestiary, initiative and conditions |
+| [`sheet-d20/`](sheet-d20/) | 2.4.0 | d20 character sheet built from a ledger (abilities, skills, training, level, hit points, coin, gear), guided character creation, +check against a DC or a foe, and encounters with their own sheet copies, foes from a bestiary, initiative and conditions |
 | [`sheet-d20-help/`](sheet-d20-help/) | 1.0.3 | Puts the D20 sheet topics into +help |
 | [`sheet-d20-config/`](sheet-d20-config/) | 1.0.4 | Puts the D20 sheet settings, trait table and bestiary into +config |
 | [`sheet-d20-chargen/`](sheet-d20-chargen/) | 1.1.3 | Joins the D20 sheet to +app character applications |
-| [`sheet-fate/`](sheet-fate/) | 1.7.1 | Fate character sheet (skills or approaches, aspects, stunts, stress, consequences, fate points) with +check on four Fate dice, a grant ledger, guided +chargen, encounters with their own sheet copies, NPC opposition from +npc and the commands to run a conflict, and audited milestones and breakthroughs that players spend with +sheet/advance; Fate SRD text under CC BY 3.0 |
+| [`sheet-fate/`](sheet-fate/) | 1.8.0 | Fate character sheet (skills or approaches, aspects, stunts, stress, consequences, fate points) with +check on four Fate dice, a grant ledger, guided +chargen, encounters with their own sheet copies, NPC opposition from +npc and the commands to run a conflict, and audited milestones and breakthroughs that players spend with +sheet/advance; Fate SRD text under CC BY 3.0 |
 | [`sheet-fate-help/`](sheet-fate-help/) | 1.0.2 | Puts the Fate sheet topics into +help |
 | [`sheet-fate-config/`](sheet-fate-config/) | 1.0.2 | Puts the Fate sheet settings and its skill, approach, stress and consequence tables into +config |
 | [`sheet-fate-chargen/`](sheet-fate-chargen/) | 1.1.3 | Joins the Fate sheet to +app character applications |
@@ -74,7 +74,7 @@ The table is generated from [`index.yaml`](index.yaml); edit that file, then run
 | [`duties-d20/`](duties-d20/) | 1.0.5 | Duties roll provider "d20" on the D20 sheet |
 | [`duties-pf2e/`](duties-pf2e/) | 1.0.4 | Duties roll provider "pf2e" on the Pathfinder 2e sheet |
 | [`duties-fate/`](duties-fate/) | 1.0.4 | Duties roll provider "fate" on the Fate sheet |
-| [`sheet-pbta/`](sheet-pbta/) | 2.4.1 | Powered by the Apocalypse character sheet built from a ledger (playbooks, stats, moves, guided character creation, advances, forward, ongoing, hold, harm, XP), +check on 2d6 and encounters on sheet copies with foes and GM moves; Dungeon World moves under CC BY 3.0 |
+| [`sheet-pbta/`](sheet-pbta/) | 2.5.0 | Powered by the Apocalypse character sheet built from a ledger (playbooks, stats, moves, guided character creation, advances, forward, ongoing, hold, harm, XP), +check on 2d6 and encounters on sheet copies with foes and GM moves; Dungeon World moves under CC BY 3.0 |
 | [`sheet-pbta-help/`](sheet-pbta-help/) | 1.0.3 | Puts the PbtA sheet topics into +help |
 | [`sheet-pbta-config/`](sheet-pbta-config/) | 1.0.4 | Puts the PbtA sheet settings and its stats, moves, playbooks, foes and GM moves tables into +config |
 | [`sheet-pbta-chargen/`](sheet-pbta-chargen/) | 1.1.3 | Joins the PbtA sheet to +app character applications |
@@ -93,7 +93,7 @@ The table is generated from [`index.yaml`](index.yaml); edit that file, then run
 | [`sheet-fitd-help/`](sheet-fitd-help/) | 1.0.3 | Puts the FitD sheet topics into +help |
 | [`sheet-fitd-config/`](sheet-fitd-config/) | 1.0.4 | Puts the FitD sheet settings and action, attribute and threat tables into +config |
 | [`sheet-fitd-chargen/`](sheet-fitd-chargen/) | 1.1.3 | Joins the FitD sheet to +app character applications |
-| [`sheet-brp/`](sheet-brp/) | 2.4.1 | Percentile character sheet on Basic Roleplaying (ledger-built characteristics and skills, point-buy chargen, experience checks, hit points, power points, coin, audited log, encounters with creatures, hit locations and strike ranks) with +check on 1d100; ORC Licensed Material |
+| [`sheet-brp/`](sheet-brp/) | 2.5.0 | Percentile character sheet on Basic Roleplaying (ledger-built characteristics and skills, point-buy chargen, experience checks, hit points, power points, coin, audited log, encounters with creatures, hit locations and strike ranks) with +check on 1d100; ORC Licensed Material |
 | [`sheet-brp-help/`](sheet-brp-help/) | 1.0.3 | Puts the BRP sheet topics into +help |
 | [`sheet-brp-config/`](sheet-brp-config/) | 1.0.4 | Puts the BRP sheet settings, skill table and bestiary into +config |
 | [`sheet-brp-chargen/`](sheet-brp-chargen/) | 1.1.3 | Joins the BRP sheet to +app character applications |
@@ -110,7 +110,7 @@ The table is generated from [`index.yaml`](index.yaml); edit that file, then run
 | [`sheet-fabula-chargen/`](sheet-fabula-chargen/) | 1.0.3 | Joins the JRPG sheet to +app character applications |
 | [`duties-fabula/`](duties-fabula/) | 1.0.4 | Duties roll provider "fabula" on the JRPG sheet |
 | [`fabula-wiki/`](fabula-wiki/) | 1.2.2 | JRPG sheet rules as wiki pages (checks, Fabula Points, bonds, resources, statuses, conflicts, classes); requires the Fabula Ultima Core Rulebook |
-| [`sheet-salvage-union/`](sheet-salvage-union/) | 1.4.1 | Salvage Union pilots, mechs and the Union Crawler (class ability trees, chassis, systems, modules, scrap, heat) with d20 +check on the Core Mechanic table; Salvage Union Open Game Licence 1.0b, unofficial |
+| [`sheet-salvage-union/`](sheet-salvage-union/) | 1.5.0 | Salvage Union pilots, mechs and the Union Crawler (class ability trees, chassis, systems, modules, scrap, heat) with d20 +check on the Core Mechanic table; Salvage Union Open Game Licence 1.0b, unofficial |
 | [`sheet-salvage-union-help/`](sheet-salvage-union-help/) | 1.0.2 | Puts the Salvage Union sheet topics into +help |
 | [`sheet-salvage-union-config/`](sheet-salvage-union-config/) | 1.0.2 | Puts the Salvage Union sheet settings into +config |
 | [`sheet-salvage-union-chargen/`](sheet-salvage-union-chargen/) | 1.0.3 | Joins the Salvage Union sheet to +app character applications |
