@@ -133,6 +133,8 @@ The table is generated from [`index.yaml`](index.yaml); edit that file, then run
 | [`ninefold-app/`](ninefold-app/) | 1.0.0 | Registers Ninefold as a portal page at /apps/ninefold, with the card and rule set editors |
 | [`theme-harbor-lights/`](theme-harbor-lights/) | 1.0.0 | Two portal themes for a seaside game, Harbor Night (dark) and Harbor Morning (light), with their own harbour pictures |
 | [`theme-sierra-nostalgia/`](theme-sierra-nostalgia/) | 1.0.2 | A dark portal theme inspired by classic adventure games: pixel lettering, EGA colors, and optional two-color checkerboard dithering. |
+| [`theme-code-rain/`](theme-code-rain/) | 1.0.0 | A green phosphor portal theme with falling glyphs, scanlines, and optional portrait tint. |
+| [`theme-night-metropolis/`](theme-night-metropolis/) | 1.0.0 | A dark portal theme with neon signage, angular navigation, and a quiet nighttime skyline. |
 <!-- packages-table:end -->
 
 Packages bundled with SharpMUSH (`+who`/`+where`, the HTTP handler, the
