@@ -1,7 +1,7 @@
-format: "1.25"
+format: "1.28"
 package: sheet-pbta
 title: "PbtA sheet"
-version: 2.5.0
+version: 2.6.0
 authors: [SharpMUSH]
 description: "A Powered by the Apocalypse character sheet built from a ledger: playbooks, stats and moves the game edits, guided character creation, advances, forward, ongoing, hold, harm, and XP with its own audited ledger. +sheet shows and builds it, +check rolls 2d6 plus a stat for a move, and +encounter plays a scene from copies of the sheets, with foes from a bestiary the game edits, and GM moves. Ships the Dungeon World basic and special moves (CC BY 3.0) as its example set."
 license: MIT
@@ -9,8 +9,8 @@ homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
 keywords: [sheet, pbta, dice, moves, playbooks]
 category: Game System
 subcategory: PbtA
-requires_server: ">=1.1.6"
-verified_server: "1.1.6"
+requires_server: ">=1.2.0"
+verified_server: "1.2.0"
 
 # One permission, for the people who keep sheets: change any character's sheet at any time, read every sheet,
 # and give XP. A player fills in their own stats, playbook and moves until they are approved, and keeps their
@@ -39,6 +39,26 @@ roles:
 attributes:
   PBTA:
     flags: [wizard, no_command]
+
+slots:
+  - name: hints
+    kind: list
+    since: 2.6.0
+    object: sheet
+    attribute: SLOT`HINTS
+    description: "A line added to one of this package's messages. The contribution is HINT`<MESSAGE>: <MESSAGE> names the message, and the attribute's value is the line, given %1 and on."
+  - name: gates
+    kind: list
+    since: 2.6.0
+    object: sheet
+    attribute: SLOT`GATES
+    description: "A reason a player may not change their own sheet now. The contribution is GATE`<NAME> (EDIT), given %0 the player; the first reason any gate gives stops the change."
+  - name: view-allows
+    kind: list
+    since: 2.6.0
+    object: sheet
+    attribute: SLOT`ALLOW`VIEW
+    description: "Who else may read a sheet. The contribution is ALLOW`VIEW`<NAME>, given %0 who asks and %1 whose sheet; any one that is true lets them read it."
 
 objects:
   # The command object, in the master room. Admin because it adds the commands (@command/add, @hook),
@@ -657,7 +677,7 @@ objects:
       # sheet-pbta-help. %1 on are passed to it. Nothing when no bridge set one, so the message stands without it.
       FUN`HINT:
         value: |-
-          if(hasattr(%!,HINT`%0),%b[u(%!/HINT`%0,%1,%2)])
+          iter(setunion(v(SLOT`HINTS),iter(lattr(%!/HINT`*),%!/%i0),,keep),iter(if(words(lattr(%i0`*)),iter(lattr(%i0`*),before(%i1,/)/%i0),%i0),if(strmatch(last(%i0,`),%0),%b[u(%i0,%1,%2)]),%b,),%b,)
         flags: [funsyntax]
       INC`COMMAND`RUN:
         value: |-
@@ -1361,15 +1381,26 @@ objects:
       # more people read it.
       FUN`PERM`VIEW:
         value: |-
-          cor(not(comp(objid(%0),%1)),u(%!/FUN`PERM`KEEPER,%0),get(%!/DATA`CONFIG`PUBLIC),words(filterbool(%!/FUN`PERM`ALLOWS,lattr(%!/ALLOW`VIEW`*),,,%0,%1)))
+          cor(not(comp(objid(%0),%1)),u(%!/FUN`PERM`KEEPER,%0),get(%!/DATA`CONFIG`PUBLIC),words(filterbool(%!/FUN`PERM`ALLOWS,setunion(v(SLOT`ALLOW`VIEW),iter(lattr(%!/ALLOW`VIEW`*),%!/%i0),,keep),,,%0,%1)))
         flags: [funsyntax]
       FUN`PERM`ALLOWS:
         value: |-
-          u(%!/%0,%1,%2)
+          u(%0,%1,%2)
+        flags: [funsyntax]
+      # The gates filling this package's gates slot, or set here by hand, whose name is %0: GATE`<NAME>, or a
+      # leaf of a branch GATE`<package>. Each is object/attribute.
+      FUN`GATE`FOR:
+        value: |-
+          iter(setunion(v(SLOT`GATES),iter(lattr(%!/GATE`*),%!/%i0),,keep),iter(if(words(lattr(%i0`*)),iter(lattr(%i0`*),before(%i1,/)/%i0),%i0),if(strmatch(last(%i0,`),%0),%i0),%b,),%b,)
+        flags: [funsyntax]
+      # The first reason a gate named %0 gives for player %1, or nothing.
+      FUN`GATE:
+        value: |-
+          setq(gate_out,)[null(iter(u(%!/FUN`GATE`FOR,%0),if(not(strlen(%q<gate_out>)),setq(gate_out,u(%i0,%1)))))]%q<gate_out>
         flags: [funsyntax]
       FUN`GATE`EDIT:
         value: |-
-          if(hasattr(%!,GATE`EDIT),u(%!/GATE`EDIT,%0))
+          u(%!/FUN`GATE,EDIT,%0)
         flags: [funsyntax]
       FUN`PLAYER`MATCH:
         value: |-

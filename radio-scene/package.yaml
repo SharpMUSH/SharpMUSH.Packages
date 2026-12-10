@@ -1,7 +1,7 @@
-format: "1.25"
+format: "1.28"
 package: radio-scene
 title: "Radio in scenes"
-version: 1.4.4
+version: 1.5.0
 authors: [SharpMUSH]
 description: "Radio in scenes: +radio/log puts what a player hears on a frequency into the scene they are in. Joins the radio and scene packages through a tap on the radio feed kind."
 license: MIT
@@ -9,8 +9,8 @@ homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
 keywords: [radio, scene, logging, feed]
 category: Scenes
 bridge: true
-requires_server: ">=1.1.2"
-verified_server: "1.1.2"
+requires_server: ">=1.2.0"
+verified_server: "1.2.0"
 
 # +radio/log writes poses through the Scene plugin, so it installs only while the plugin runs.
 plugins: [scene]
@@ -19,17 +19,28 @@ plugins: [scene]
 # package keeps scenes and their poses. This one listens to the radio's feed and writes into scenes.
 depends:
   - package: radio
-    version: ">=1.3"
+    version: ">=1.10"
     source:
       repo: https://github.com/SharpMUSH/SharpMUSH.Packages
       path: radio/
       branch: main
   - package: scene
-    version: ">=1.5"
+    version: ">=1.31"
     source:
       repo: https://github.com/SharpMUSH/SharpMUSH
       path: examples/packages/scene/
       branch: main
+
+contributes:
+  - slot: radio/topics
+    object: radio_help_log
+    attribute: TOPICS
+  - slot: scene/topics
+    object: scene_help_radio
+    attribute: TOPICS
+  - slot: radio/switches
+    object: radio_switches
+    attribute: EXT`RADIO-SCENE
 
 objects:
   # The logger: a tap on the radio feed kind, and the /log and /stoplog switches of +radio. Admin because
@@ -95,17 +106,24 @@ objects:
   - ref: radio_switches
     target: "{{radio/radio}}"
     attributes:
-      EXT`LOG: |-
+      EXT`RADIO-SCENE: |-
+        radio-scene's entries for radio/switches, one leaf each.
+      EXT`RADIO-SCENE`LOG: |-
         {{radiolog}}
-      EXT`STOPLOG: |-
+      EXT`RADIO-SCENE`STOPLOG: |-
         {{radiolog}}
 
   # The +help topics go into the radio's and the scene package's own help, so +help radio and +help scene
   # list them as subtopics. Attached, so uninstalling this package takes them away again. Bodies are
   # evaluated, so brackets, parentheses and percent signs are escaped.
   - ref: radio_help_log
-    target: "{{radio/radio_help}}"
+    type: thing
+    name: "Radio Scene help for radio"
     attributes:
+      HELP: |-
+        The +help topics radio-scene adds to radio's.
+      TOPICS: |-
+        {{radio_help_log}}
       SEE`RADIO`LOG: |-
         scene radio
       HELP`RADIO`LOG: |-
@@ -117,8 +135,13 @@ objects:
         You must be tuned in to the frequency and in a scene. While your scene is paused nothing is logged into it, radio included, until `+scene/start` resumes it. A line goes into a scene once, however many people in it are logging, and it reads the way the first of them heard it. Logging lasts until you stop it: when you move to another scene, what you hear goes there instead.
 
   - ref: scene_help_radio
-    target: "{{scene/scene_help}}"
+    type: thing
+    name: "Radio Scene help for scene"
     attributes:
+      HELP: |-
+        The +help topics radio-scene adds to scene's.
+      TOPICS: |-
+        {{scene_help_radio}}
       SEE`SCENE`RADIO: |-
         radio log|radio
       HELP`SCENE`RADIO: |-
