@@ -1,15 +1,15 @@
-format: "1.25"
+format: "1.28"
 package: duties
 title: "Duties"
-version: 1.4.2
+version: 1.5.0
 authors: [SharpMUSH]
 description: "Duties: short adventures a party plays through with +duty, from challenge to challenge. Everyone rolls at each challenge, the outcome picks the way on, and the steps nobody in the party has seen are favoured. Players write duties and submit them, a duty reviewer approves them, and staff choose which approved duties are on the active roster and when. The rolls come from a sheet system's bridge, such as duties-d20 or duties-fate."
 license: MIT
 homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
 keywords: [duties, adventures, quests, challenges, rolls]
 category: Roleplay
-requires_server: ">=1.1.2"
-verified_server: "1.1.2"
+requires_server: ">=1.2.0"
+verified_server: "1.2.0"
 
 # http-handler owns the GET/POST verb routers the portal routes hang off; the duties-app package shows them
 # at /apps/duties.
@@ -43,6 +43,26 @@ roles:
     permissions:
       softcode.duties.review: allow
 
+slots:
+  - name: topics
+    kind: list
+    since: 1.5.0
+    object: duties_help
+    attribute: SLOT`TOPICS
+    description: "+help topics another package adds to duties's. The contribution is an attribute whose value is an object carrying a HELP tree, with SEE and LOCK beside it, as duties's own help object does."
+  - name: providers
+    kind: list
+    since: 1.5.0
+    object: duties
+    attribute: SLOT`PROVIDERS
+    description: "The sheet systems duties rolls with. The contribution is PROVIDER`<NAME>, whose value is the system's object; +config duties/system picks one by name when there are several."
+  - name: extensions
+    kind: list
+    since: 1.5.0
+    object: duties
+    attribute: SLOT`EXTENSIONS
+    description: "Packages that add switches, options and party events to +duty. The contribution is EXTENSION`<NAME>, whose value is the package's own object (+help duty extensions)."
+
 objects:
   # The command object, in the master room. Admin because it triggers the sheet system's grant on the
   # system's own object and tells party members wherever they are.
@@ -51,10 +71,10 @@ objects:
   # that player, as a built-in command's argument is; after that player text is only ever read with get().
   # The hook runs with /localize/clearregs, so a register the argument sets never reaches the code.
   #
-  # A sheet system's bridge attaches PROVIDER`<NAME> here, holding its object. +config duties/system picks
+  # A sheet system's bridge fills the duties/providers slot with PROVIDER`<NAME>, holding its object. +config duties/system picks
   # one when several are installed. Without one, duties can be written but not checked or played.
   #
-  # Any other bridge attaches EXTENSION`<NAME> here, holding its object, to add to +duty without duties
+  # Any other bridge fills the duties/extensions slot with EXTENSION`<NAME>, holding its object, to add to +duty without duties
   # knowing it (duties-scene is one). The extension object may hold:
   #   DO`<SWITCH>          a switch duties does not have, triggered with player, arg and run (the player's
   #                        party, or nothing)
@@ -632,12 +652,12 @@ objects:
       # The chosen system's object, or nothing: +config duties/system, else the only one installed.
       # The objects the extensions attached, as objids.
       FUN`EXTENSIONS: |-
-        squish(iter(lattr(%!/EXTENSION`*),if(isdbref(setr(ex_o,u(%!/%i0))),objid(%q<ex_o>))))
+        squish(iter(setunion(v(SLOT`EXTENSIONS),iter(lattr(%!/EXTENSION`*),%!/%i0),,keep),if(isdbref(setr(ex_o,u(%i0))),objid(%q<ex_o>))))
       # %0 an attribute: the first extension object that holds it, or nothing.
       FUN`EXTENSION: |-
         first(squish(iter(u(%!/FUN`EXTENSIONS),if(hasattr(%i0,%0),%i0))))
       FUN`PROVIDER: |-
-        setq(pv_name,v(DATA`CONFIG`SYSTEM))[setq(pv_attr,if(strlen(%q<pv_name>),if(hasattr(%!,PROVIDER`%q<pv_name>),PROVIDER`%q<pv_name>),if(eq(words(lattr(%!/PROVIDER`*)),1),lattr(%!/PROVIDER`*))))][if(strlen(%q<pv_attr>),if(isdbref(setr(pv_obj,u(%!/%q<pv_attr>))),objid(%q<pv_obj>)))]
+        setq(pv_name,v(DATA`CONFIG`SYSTEM))[setq(pv_items,setunion(v(SLOT`PROVIDERS),iter(lattr(%!/PROVIDER`*),%!/%i0),,keep))][setq(pv_attr,if(strlen(%q<pv_name>),first(iter(%q<pv_items>,if(strmatch(last(%i0,`),%q<pv_name>),%i0))),if(eq(words(%q<pv_items>),1),%q<pv_items>)))][if(strlen(%q<pv_attr>),if(isdbref(setr(pv_obj,u(%q<pv_attr>))),objid(%q<pv_obj>)))]
       FUN`TRAITS: |-
         if(strlen(setr(tr_p,u(%!/FUN`PROVIDER))),u(%q<tr_p>/FN`DUTIES`TRAITS))
       FUN`TRAITKEYS: |-
@@ -1425,7 +1445,7 @@ objects:
         `duties-fate`. Without one, duties can be written but not checked or played. With several,
         `+config duties/system` picks one by name.
 
-        A bridge attaches `` PROVIDER`<NAME> `` to the Duties object, holding its system's object. That object
+        A bridge fills the `duties/providers` slot with `` PROVIDER`<NAME> ``, holding its system's object. That object
         answers:
 
         - `` FN`DUTIES`TRAITS ``: a JSON array of `{"key","label","group","always"}`. `always` marks traits
@@ -1439,10 +1459,10 @@ objects:
         - Optional: `` FN`DUTIES`TRAINED `` and `` FN`DUTIES`CAN `` \(1 or 0 for `%%<roller>` and `%%<trait>`\),
           and `` FN`DUTIES`FALLBACK `` \(the trait Improvise rolls\).
 
-        Other bridges add to `+duty` through `` EXTENSION`<NAME> `` on the same object; see
+        Other bridges add to `+duty` through `` EXTENSION`<NAME> ``, filling the `duties/extensions` slot; see
         `+help duty extensions`.
       HELP`DUTY`EXTENSIONS: |-
-        A bridge package adds to `+duty` by attaching `` EXTENSION`<NAME> `` to the Duties object, holding its
+        A bridge package adds to `+duty` by filling the `duties/extensions` slot with `` EXTENSION`<NAME> ``, holding its
         own object. Duties triggers these on it, each given its values by name:
 
         - `` DO`<SWITCH> ``: a switch Duties does not have, with `%%<player>`, `%%<arg>` and `%%<run>` \(the

@@ -1,7 +1,7 @@
-format: "1.25"
+format: "1.28"
 package: sheet-fabula
 title: "JRPG sheet"
-version: 1.3.1
+version: 1.4.0
 authors: [SharpMUSH]
 description: "A JRPG character sheet compatible with Fabula Ultima: four attributes as die sizes, classes and their skill levels, HP, MP, IP, Fabula Points, status effects and bonds. +check rolls two attribute dice against a Difficulty Level, with rerolls and bond invokes paid in Fabula Points. Requires the Fabula Ultima Core Rulebook; see NOTICE.md."
 license: MIT
@@ -9,8 +9,8 @@ homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
 keywords: [sheet, fabula, classes, bonds, dice]
 category: Game System
 subcategory: JRPG
-requires_server: ">=1.1.2"
-verified_server: "1.1.2"
+requires_server: ">=1.2.0"
+verified_server: "1.2.0"
 
 # One permission, for the people who keep sheets: change any character's sheet at any time and read every sheet.
 # A player fills in their own sheet until they are approved, and keeps their own resources, status effects,
@@ -40,6 +40,26 @@ roles:
 attributes:
   FABULA:
     flags: [wizard, no_command]
+
+slots:
+  - name: hints
+    kind: list
+    since: 1.4.0
+    object: sheet
+    attribute: SLOT`HINTS
+    description: "A line added to one of this package's messages. The contribution is HINT`<MESSAGE>: <MESSAGE> names the message, and the attribute's value is the line, given %1 and on."
+  - name: gates
+    kind: list
+    since: 1.4.0
+    object: sheet
+    attribute: SLOT`GATES
+    description: "A reason a player may not change their own sheet now. The contribution is GATE`<NAME> (EDIT), given %0 the player; the first reason any gate gives stops the change."
+  - name: view-allows
+    kind: list
+    since: 1.4.0
+    object: sheet
+    attribute: SLOT`ALLOW`VIEW
+    description: "Who else may read a sheet. The contribution is ALLOW`VIEW`<NAME>, given %0 who asks and %1 whose sheet; any one that is true lets them read it."
 
 objects:
   # The command object, in the master room. Admin because it adds the commands (@command/add, @hook), writes the
@@ -848,7 +868,7 @@ objects:
       # sheet-fabula-help. %1 on are passed to it. Nothing when no bridge set one, so the message stands without it.
       FUN`HINT:
         value: |-
-          if(hasattr(%!,HINT`%0),%b[u(%!/HINT`%0,%1,%2)])
+          iter(setunion(v(SLOT`HINTS),iter(lattr(%!/HINT`*),%!/%i0),,keep),iter(if(words(lattr(%i0`*)),iter(lattr(%i0`*),before(%i1,/)/%i0),%i0),if(strmatch(last(%i0,`),%0),%b[u(%i0,%1,%2)]),%b,),%b,)
         flags: [funsyntax]
       INC`COMMAND`RUN:
         value: |-
@@ -2260,15 +2280,26 @@ objects:
       # people read it.
       FUN`PERM`VIEW:
         value: |-
-          cor(not(comp(objid(%0),%1)),u(%!/FUN`PERM`KEEPER,%0),get(%!/DATA`CONFIG`PUBLIC),words(filterbool(%!/FUN`PERM`ALLOWS,lattr(%!/ALLOW`VIEW`*),,,%0,%1)))
+          cor(not(comp(objid(%0),%1)),u(%!/FUN`PERM`KEEPER,%0),get(%!/DATA`CONFIG`PUBLIC),words(filterbool(%!/FUN`PERM`ALLOWS,setunion(v(SLOT`ALLOW`VIEW),iter(lattr(%!/ALLOW`VIEW`*),%!/%i0),,keep),,,%0,%1)))
         flags: [funsyntax]
       FUN`PERM`ALLOWS:
         value: |-
-          u(%!/%0,%1,%2)
+          u(%0,%1,%2)
+        flags: [funsyntax]
+      # The gates filling this package's gates slot, or set here by hand, whose name is %0: GATE`<NAME>, or a
+      # leaf of a branch GATE`<package>. Each is object/attribute.
+      FUN`GATE`FOR:
+        value: |-
+          iter(setunion(v(SLOT`GATES),iter(lattr(%!/GATE`*),%!/%i0),,keep),iter(if(words(lattr(%i0`*)),iter(lattr(%i0`*),before(%i1,/)/%i0),%i0),if(strmatch(last(%i0,`),%0),%i0),%b,),%b,)
+        flags: [funsyntax]
+      # The first reason a gate named %0 gives for player %1, or nothing.
+      FUN`GATE:
+        value: |-
+          setq(gate_out,)[null(iter(u(%!/FUN`GATE`FOR,%0),if(not(strlen(%q<gate_out>)),setq(gate_out,u(%i0,%1)))))]%q<gate_out>
         flags: [funsyntax]
       FUN`GATE`EDIT:
         value: |-
-          if(hasattr(%!,GATE`EDIT),u(%!/GATE`EDIT,%0))
+          u(%!/FUN`GATE,EDIT,%0)
         flags: [funsyntax]
       FUN`PLAYER`MATCH:
         value: |-

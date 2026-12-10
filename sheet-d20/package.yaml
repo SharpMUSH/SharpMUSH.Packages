@@ -1,7 +1,7 @@
-format: "1.25"
+format: "1.28"
 package: sheet-d20
 title: "D20 sheet"
-version: 2.4.0
+version: 2.5.0
 authors: [SharpMUSH]
 description: "A d20 character sheet built from a ledger: six ability scores, a skill list the game edits, training, level, hit points, coin and gear, with separate audited ledgers for XP, coin and gear. Guided character creation, XP advances, +check rolls 1d20 plus a trait against a DC, and encounters that keep their own copy of each sheet, with foes from a bestiary the game edits, initiative, turns and conditions."
 license: MIT
@@ -9,8 +9,8 @@ homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
 keywords: [sheet, d20, dice, checks, encounters]
 category: Game System
 subcategory: D20
-requires_server: ">=1.1.6"
-verified_server: "1.1.6"
+requires_server: ">=1.2.0"
+verified_server: "1.2.0"
 
 # One permission, for the people who keep sheets: change any character's sheet at any time and read every
 # sheet. A player fills in their own sheet until they are approved. Changing the traits and settings is
@@ -39,6 +39,26 @@ roles:
 attributes:
   D20:
     flags: [wizard, no_command]
+
+slots:
+  - name: hints
+    kind: list
+    since: 2.5.0
+    object: sheet
+    attribute: SLOT`HINTS
+    description: "A line added to one of this package's messages. The contribution is HINT`<MESSAGE>: <MESSAGE> names the message, and the attribute's value is the line, given %1 and on."
+  - name: gates
+    kind: list
+    since: 2.5.0
+    object: sheet
+    attribute: SLOT`GATES
+    description: "A reason a player may not change their own sheet now. The contribution is GATE`<NAME> (EDIT), given %0 the player; the first reason any gate gives stops the change."
+  - name: view-allows
+    kind: list
+    since: 2.5.0
+    object: sheet
+    attribute: SLOT`ALLOW`VIEW
+    description: "Who else may read a sheet. The contribution is ALLOW`VIEW`<NAME>, given %0 who asks and %1 whose sheet; any one that is true lets them read it."
 
 objects:
   # The command object, in the master room. Admin because it adds the commands (@command/add, @hook),
@@ -615,7 +635,7 @@ objects:
       # sheet-d20-help. %1 on are passed to it. Nothing when no bridge set one, so the message stands without it.
       FUN`HINT:
         value: |-
-          if(hasattr(%!,HINT`%0),%b[u(%!/HINT`%0,%1,%2)])
+          iter(setunion(v(SLOT`HINTS),iter(lattr(%!/HINT`*),%!/%i0),,keep),iter(if(words(lattr(%i0`*)),iter(lattr(%i0`*),before(%i1,/)/%i0),%i0),if(strmatch(last(%i0,`),%0),%b[u(%i0,%1,%2)]),%b,),%b,)
         flags: [funsyntax]
       # Parses the command, checks the switch, and runs its routine. +check takes several switches at once
       # (/private, /advantage, /disadvantage); +sheet and +encounter one.
@@ -1510,11 +1530,11 @@ objects:
       # more people read it.
       FUN`PERM`VIEW:
         value: |-
-          cor(not(comp(objid(%0),%1)),u(%!/FUN`PERM`KEEPER,%0),get(%!/DATA`CONFIG`PUBLIC),words(filterbool(%!/FUN`PERM`ALLOWS,lattr(%!/ALLOW`VIEW`*),,,%0,%1)))
+          cor(not(comp(objid(%0),%1)),u(%!/FUN`PERM`KEEPER,%0),get(%!/DATA`CONFIG`PUBLIC),words(filterbool(%!/FUN`PERM`ALLOWS,setunion(v(SLOT`ALLOW`VIEW),iter(lattr(%!/ALLOW`VIEW`*),%!/%i0),,keep),,,%0,%1)))
         flags: [funsyntax]
       FUN`PERM`ALLOWS:
         value: |-
-          u(%!/%0,%1,%2)
+          u(%0,%1,%2)
         flags: [funsyntax]
       # %0 who asks, %1 a character: 1 when %0 runs the encounter whose copy %1 plays from, and is not %1.
       FUN`PERM`RUNS:
@@ -1528,9 +1548,20 @@ objects:
           cond(cor(u(%!/FUN`PERM`KEEPER,%0),u(%!/FUN`PERM`RUNS,%0,%1)),,isapproved(%0),Your character is approved%, so staff change that now.,u(%!/FUN`GATE`EDIT,%0))
         flags: [funsyntax]
       # %0 a player: why they may not change their own sheet now, from GATE`EDIT when a bridge adds one.
+      # The gates filling this package's gates slot, or set here by hand, whose name is %0: GATE`<NAME>, or a
+      # leaf of a branch GATE`<package>. Each is object/attribute.
+      FUN`GATE`FOR:
+        value: |-
+          iter(setunion(v(SLOT`GATES),iter(lattr(%!/GATE`*),%!/%i0),,keep),iter(if(words(lattr(%i0`*)),iter(lattr(%i0`*),before(%i1,/)/%i0),%i0),if(strmatch(last(%i0,`),%0),%i0),%b,),%b,)
+        flags: [funsyntax]
+      # The first reason a gate named %0 gives for player %1, or nothing.
+      FUN`GATE:
+        value: |-
+          setq(gate_out,)[null(iter(u(%!/FUN`GATE`FOR,%0),if(not(strlen(%q<gate_out>)),setq(gate_out,u(%i0,%1)))))]%q<gate_out>
+        flags: [funsyntax]
       FUN`GATE`EDIT:
         value: |-
-          if(hasattr(%!,GATE`EDIT),u(%!/GATE`EDIT,%0))
+          u(%!/FUN`GATE,EDIT,%0)
         flags: [funsyntax]
       FUN`PLAYER`MATCH:
         value: |-

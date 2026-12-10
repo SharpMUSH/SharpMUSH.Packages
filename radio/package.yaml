@@ -1,15 +1,15 @@
-format: "1.25"
+format: "1.28"
 package: radio
 title: "Radio"
-version: 1.9.1
+version: 1.10.0
 authors: [SharpMUSH]
 description: "Radio: +radio frequencies players tune in to, speak on and recall, with moderators, admins and their own locks. Built on @feed: the engine keeps each frequency's lines and listeners; this package keeps the names, lists and rules."
 license: MIT
 homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
 keywords: [radio, channels, comms, feed]
 category: Community
-requires_server: ">=1.1.2"
-verified_server: "1.1.2"
+requires_server: ">=1.2.0"
+verified_server: "1.2.0"
 
 
 # Who may create frequencies, and who moderates and runs every one of them, is a permission, so it
@@ -42,6 +42,26 @@ roles:
     priority: 5
     permissions:
       softcode.radio.moderate: allow
+
+slots:
+  - name: hints
+    kind: list
+    since: 1.10.0
+    object: radio
+    attribute: SLOT`HINTS
+    description: "A line added to one of this package's messages. The contribution is HINT`<MESSAGE>: <MESSAGE> names the message, and the attribute's value is the line, given %1 and on."
+  - name: topics
+    kind: list
+    since: 1.10.0
+    object: radio_help
+    attribute: SLOT`TOPICS
+    description: "+help topics another package adds to radio's. The contribution is an attribute whose value is an object carrying a HELP tree, with SEE and LOCK beside it, as radio's own help object does."
+  - name: switches
+    kind: list
+    since: 1.10.0
+    object: radio
+    attribute: SLOT`SWITCHES
+    description: "A +radio switch another package adds. The contribution is EXT`<SWITCH>, whose value is the package's own object; +radio includes that object's INC`<SWITCH>."
 
 objects:
   # The radio: the @feed kind's owner, so its attributes are the kind's tie-ins, and the command object. Admin
@@ -187,7 +207,7 @@ objects:
       DATA`LOCK`ADMIN: |-
         role^wizard|perm^softcode.radio.admin
       # The switches +radio takes; each is INC`<SWITCH>. A package that adds one (radio-scene adds /log)
-      # sets EXT`<SWITCH> here to its own object (a ref the package manager fills in, so it is read with u()).
+      # fills the radio/switches slot with EXT`<SWITCH>, holding its own object (a ref the package manager fills in, so it is read with u()).
       # +radio includes that object's INC`<SWITCH> with the same registers, %q<extension_object> that object, and
       # cmd_left, cmd_right and viewer_key as INC`COMMAND`PARSE sets them; INC`NEED`JOINED and INC`NEED`ANY set
       # frequency_id. The radio is still the executor, so the included code names the radio %! and its own object
@@ -238,12 +258,16 @@ objects:
         viewer_key,u({{radio}}/FUN`KEY,%#))
       # A line a bridge adds to one of this object's messages: HINT`<message>, set here by a bridge such as
       # radio-help. %1 on are passed to it. Nothing when no bridge set one, so the message stands without it.
+      # The attribute that holds switch %0's object, as object/attribute, or nothing: an EXT`<SWITCH> filling the
+      # radio/switches slot (or a branch EXT`<package> with one EXT`<package>`<SWITCH> leaf each), or set here by hand.
+      FUN`EXT: |-
+        first(iter(setunion(v(SLOT`SWITCHES),iter(lattr(%!/EXT`*),%!/%i0),,keep),iter(if(words(lattr(%i0`*)),iter(lattr(%i0`*),before(%i1,/)/%i0),%i0),if(strmatch(last(%i0,`),%0),%i0))))
       FUN`HINT: |-
-        if(hasattr(%!,HINT`%0),%b[u(%!/HINT`%0,%1,%2)])
+        iter(setunion(v(SLOT`HINTS),iter(lattr(%!/HINT`*),%!/%i0),,keep),iter(if(words(lattr(%i0`*)),iter(lattr(%i0`*),before(%i1,/)/%i0),%i0),if(strmatch(last(%i0,`),%0),%b[u(%i0,%1,%2)]),%b,),%b,)
       # The switch is one the radio or another package takes, a page goes only with a paged route, and a page of 0
       # answers with the usage line. Sets extension_object, the object whose INC`<route> runs.
       INC`COMMAND`CHECK: |-
-        @assert cor(not(strlen(%q<cmd_switch>)),member(get({{radio}}/DATA`SWITCHES),%q<cmd_switch>),hasattr({{radio}},EXT`%q<cmd_switch>))=@pemit %#=notice(RADIO,+radio has no /%q<cmd_switch> switch.[u({{radio}}/FUN`HINT,SWITCHES)],warn); @assert cor(not(strlen(%q<cmd_page>)),match(LIST RECALL,%q<cmd_route>))=@pemit %#=notice(RADIO,+radio/%q<cmd_switch> takes no page number.,warn); @assert cor(not(strlen(%q<cmd_page>)),%q<cmd_page>)=@pemit %#=notice(RADIO,get({{radio}}/DATA`USAGE`%q<cmd_route>),warn); think setq(extension_object,if(cand(strlen(%q<cmd_switch>),hasattr({{radio}},EXT`%q<cmd_switch>)),u({{radio}}/EXT`%q<cmd_switch>),{{radio}}))
+        @assert cor(not(strlen(%q<cmd_switch>)),member(get({{radio}}/DATA`SWITCHES),%q<cmd_switch>),strlen(u({{radio}}/FUN`EXT,%q<cmd_switch>)))=@pemit %#=notice(RADIO,+radio has no /%q<cmd_switch> switch.[u({{radio}}/FUN`HINT,SWITCHES)],warn); @assert cor(not(strlen(%q<cmd_page>)),match(LIST RECALL,%q<cmd_route>))=@pemit %#=notice(RADIO,+radio/%q<cmd_switch> takes no page number.,warn); @assert cor(not(strlen(%q<cmd_page>)),%q<cmd_page>)=@pemit %#=notice(RADIO,get({{radio}}/DATA`USAGE`%q<cmd_route>),warn); think setq(extension_object,if(cand(strlen(%q<cmd_switch>),strlen(u({{radio}}/FUN`EXT,%q<cmd_switch>))),u(u({{radio}}/FUN`EXT,%q<cmd_switch>)),{{radio}}))
 
       # ---- reads ----------------------------------------------------------------
       # %0 a player: the key their settings are filed under.
