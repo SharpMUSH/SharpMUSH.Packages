@@ -135,6 +135,7 @@ The table is generated from [`index.yaml`](index.yaml); edit that file, then run
 | [`theme-sierra-nostalgia/`](theme-sierra-nostalgia/) | 1.0.2 | A dark portal theme inspired by classic adventure games: pixel lettering, EGA colors, and optional two-color checkerboard dithering. |
 | [`theme-code-rain/`](theme-code-rain/) | 1.0.0 | A green phosphor portal theme with falling glyphs, scanlines, and optional portrait tint. |
 | [`theme-night-metropolis/`](theme-night-metropolis/) | 1.0.0 | A dark portal theme with neon signage, angular navigation, and a quiet nighttime skyline. |
+| [`theme-materia-epic/`](theme-materia-epic/) | 1.0.0 | A dark portal theme after late-1990s console role-playing menus: corner-lit blue windows in a silver rim, a pointing-hand cursor and orb meters. |
 <!-- packages-table:end -->
 
 Packages bundled with SharpMUSH (`+who`/`+where`, the HTTP handler, the
