@@ -9,8 +9,8 @@ A theme package: one dark portal theme after late-1990s console role-playing gam
 The theme uses the portal's own style choices for the window fill (`material: gradient`), the rim (`frame: bevel`),
 the cursor (`selection: hand`), its nudge (`motion: nudge`) and the meters (`meters: orbs`); any other theme can take those
 too. Its stylesheet (`materia-epic.css`) adds the background: the night (`images/reactor-night.svg`), orbs that drift
-up and down (`images/orbs.svg`), a steady stream of light rising from the current's source and wiggling as it
-climbs (`images/stream.svg`, still as `images/stream-still.svg`), passing behind the towers (`images/skyline-cut.svg`),
+up and down (`images/orbs.svg`), three steady streams of light rising from the current's source and wiggling as
+they climb (`images/stream.svg`, still as `images/stream-still.svg`), passing behind the towers (`images/skyline-cut.svg`),
 wisps rising off it and a glow that slowly breathes at its foot. The background stands still under reduced motion and the portal's Reduce motion
 setting. The stylesheet also turns the sidebars, page titles and filled buttons into windows, puts a hard drop shadow under menu text, sets card titles in label cyan and draws
 separators as a silver bar.
