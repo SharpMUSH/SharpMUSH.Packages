@@ -1,6 +1,6 @@
 /* Materia Epic: blue menu windows lit from their four corners and framed in a turned silver rim, over a night sky
-   where a green current rises between dark towers and glowing orbs drift. The window fill, the rim and the menu cursor
-   come from the portal's own style choices (material gradient, frame bevel, selection hand, meters orbs); this sheet
+   where a green current of light streams up between dark towers and glowing orbs drift. The window fill, the rim and the menu cursor
+   come from the portal's own style choices (material gradient, frame bevel, selection hand, meters orbs, motion nudge); this sheet
    adds the background, the sidebars and page titles as windows, the drop shadow under menu text, and the silver
    separators. The window rim, separator and label colours follow materia-ui (MIT, Bruce Blay). */
 
@@ -34,10 +34,115 @@
 	--button-plain-edge: var(--materia-rim-mid);
 }
 
-/* The night behind the page. */
+/* The night behind the page, and what lives in it. Over the still night sit a green glow that slowly breathes at the
+   foot of the current and orbs drifting up and down; above them light streams up from the current's source, wiggling
+   as it climbs, and wisps rise off it. Every loop moves an element by whole tiles or back and forth, or
+   closes on itself, so it never jumps, and each stops where the theme or the player asks for stillness (--ambient-play: reduced
+   motion, the portal's Reduce motion toggle, Still motion). The stream passes behind the towers and pipes, whose
+   outline cuts them (images/skyline-cut.svg). */
 .theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still {
 	background: url(images/reactor-night.svg) 70% bottom / cover no-repeat;
 	opacity: 0.9;
+}
+
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::before,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::after,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-lit::before,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-lit::after {
+	content: '';
+	position: absolute;
+	will-change: transform, opacity;
+}
+
+/* The glow at the foot of the current, breathing in and out. */
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::before {
+	inset: 0;
+	background: radial-gradient(ellipse 46% 52% at 68% 104%, rgba(61, 255, 154, 0.28), rgba(20, 168, 104, 0.08) 55%, transparent 80%);
+	animation: materia-breathe 9s ease-in-out infinite alternate;
+}
+
+/* The orbs, rising and settling a few pixels. */
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::after {
+	inset: -12px 0;
+	background: url(images/orbs.svg) 70% calc(100% - 12px) / cover no-repeat;
+	animation: materia-hover 11s ease-in-out infinite alternate;
+}
+
+/* The current: three streams rise from somewhere below the skyline without pause, each wiggling as a wave that
+   travels up it. Each stream is a few dotted paths (images/stream.svg): the dots ride up their path by CSS
+   stroke-dashoffset while the path's shape steps through the wave, a few dozen elements in all. The drawing sits in
+   a box only as large as the streams, so little is redrawn. Where nothing may move, it stands still
+   (images/stream-still.svg). --materia-u is one unit of the night as drawn by cover: the night is 1600 x 1000 units. */
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-deep {
+	container-type: size;
+	background: none;
+	mask: url(images/skyline-cut.svg) 70% bottom / cover no-repeat;
+}
+
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-deep::before {
+	--materia-u: calc(max(62.5cqw, 100cqh) / 1000);
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: calc((100cqw - 1600 * var(--materia-u)) * 0.7 + 640 * var(--materia-u));
+	width: calc(840 * var(--materia-u));
+	height: calc(940 * var(--materia-u));
+	background: var(--ambient-flow, url(images/stream.svg) 0 0 / 100% 100% no-repeat),
+		var(--ambient-rest, url(images/stream-still.svg) 0 0 / 100% 100% no-repeat);
+	/* Its own layer, so the skyline cut is applied when layers are put together instead of redrawn with every frame. */
+	will-change: transform;
+}
+
+/* Wisps rising off the current and fading as they climb, in two depths. */
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-lit {
+	mask: radial-gradient(ellipse 38% 70% at 68% 100%, #000 30%, transparent 100%),
+		url(images/skyline-cut.svg) 70% bottom / cover no-repeat;
+	mask-composite: intersect;
+}
+
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-lit::before {
+	inset: 0 0 -360px;
+	background: radial-gradient(circle at 18% 30%, rgba(220, 255, 236, 0.9) 0 1.5px, rgba(76, 240, 160, 0.35) 2.5px, transparent 6px),
+		radial-gradient(circle at 62% 72%, rgba(220, 255, 236, 0.8) 0 1px, rgba(76, 240, 160, 0.3) 2px, transparent 5px),
+		radial-gradient(circle at 84% 12%, rgba(124, 244, 255, 0.8) 0 1px, transparent 4px);
+	background-size: 240px 360px;
+	animation: materia-rise 26s linear infinite;
+}
+
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-lit::after {
+	inset: 0 0 -220px;
+	background: radial-gradient(circle at 40% 40%, rgba(76, 240, 160, 0.6) 0 1px, transparent 3px),
+		radial-gradient(circle at 76% 84%, rgba(220, 255, 236, 0.5) 0 0.8px, transparent 2.5px);
+	background-size: 150px 220px;
+	animation: materia-rise-far 34s linear infinite;
+}
+
+/* After the loops above, whose shorthand would otherwise set it back to running. */
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::before,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-still::after,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-lit::before,
+.theme-atmosphere:not(.theme-atmosphere--contained) .theme-atmosphere-lit::after {
+	animation-play-state: var(--ambient-play, running);
+}
+
+@keyframes materia-breathe {
+	from { opacity: 0.45; }
+	to { opacity: 1; }
+}
+
+@keyframes materia-hover {
+	from { transform: translateY(6px); }
+	to { transform: translateY(-6px); }
+}
+
+@keyframes materia-rise {
+	from { transform: translateY(0); }
+	to { transform: translateY(-360px); }
+}
+
+@keyframes materia-rise-far {
+	from { transform: translateY(0); }
+	to { transform: translateY(-220px); }
 }
 
 /* Windows: cards keep the rim the frame draws; the rail, sidebars and the phone's tab bar become windows too. */
