@@ -1,7 +1,9 @@
 # SharpMUSH Notification Sounds
 
-A sound pack package: ten notification sounds made for SharpMUSH from code, for the notification sounds in Play and
-the client, in one section of the sound picker, **SharpMUSH Notifications**.
+A sound pack package: notification sounds made for SharpMUSH from code, for the notification sounds in Play and the
+client, in two sections of the sound picker, **SharpMUSH Notifications** and **Sharpie**.
+
+**SharpMUSH Notifications**
 
 | Sound | Length | What it is |
 |---|---|---|
@@ -16,9 +18,23 @@ the client, in one section of the sound picker, **SharpMUSH Notifications**.
 | Bubble | 0.2 s | A sine falling fast, like a bubble |
 | Pluck | 0.4 s | A plucked string, D6 then G6 |
 
-They follow what popular notification sounds have in common: notes between about 700 Hz and 2.7 kHz, an instant
+**Sharpie**, the SharpMUSH cat
+
+| Sound | Length | What it is |
+|---|---|---|
+| Chirp meow | 0.5 s | A rolled "mrr" rising into a bright meow |
+| Meow | 0.7 s | A plain meow, "mi-a-ow" |
+| Chatter | 0.6 s | "eck eck eck", chattering at birds through a window |
+| Mew | 0.3 s | A kitten's small, high mew |
+| Trill | 0.4 s | A rolled "brrp?" that rises at the end |
+| Mrrow | 0.6 s | A low, grumpy "mrrow" |
+| Purr | 0.9 s | A short, soft purr |
+
+The tones follow what popular notification sounds have in common: notes between about 700 Hz and 2.7 kHz, an instant
 attack, a decay to a tenth of the peak within 150 to 400 ms, rising intervals for something arriving and falling ones
-for something leaving, all under a second and a half. A small, short room reverb puts them in a space.
+for something leaving, all under a second and a half. Sharpie's sounds come from a small voice synthesizer: a pitch
+contour drives a buzz, and resonators that move like a mouth opening and closing shape it into "i", "a" and "u". A
+small, short room reverb puts every sound in a space.
 
 ## Making the sounds
 
@@ -32,7 +48,7 @@ python3 tools/sounds/make-sharpmush-sounds.py
 ## Installing
 
 Admin → Packages, find **SharpMUSH Notification Sounds**, review and apply. Each player then finds the sounds under
-**SharpMUSH Notifications** in Game preferences › Play › Notification sounds, for pages, channel messages or
+**SharpMUSH Notifications** and **Sharpie** in Game preferences › Play › Notification sounds, for pages, channel messages or
 everything else.
 
 A new version of the package replaces the sounds. Uninstalling removes them, and a player who chose one hears the

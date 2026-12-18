@@ -4,7 +4,8 @@
 Needs numpy and ffmpeg (with libvorbis). Every sound is synthesized here, so the output is ours to release (CC0).
 The shapes follow what popular notification sounds share: notes between 700 Hz and 2.7 kHz, an instant attack, a
 decay to -20 dB within 150 to 400 ms, rising intervals (a fourth, a major third, a fifth) for something arriving,
-falling ones for something leaving, and a total length under 1.5 s.
+falling ones for something leaving, and a total length under 1.5 s. Sharpie the cat (CAT_SOUNDS) comes from a small
+source-filter voice further down.
 """
 import os, subprocess, sys, tempfile, wave
 import numpy as np
@@ -148,6 +149,91 @@ SOUNDS = {
 }
 
 
+# Sharpie, the SharpMUSH cat. A small source-filter voice: a pitch contour drives a glottal buzz (harmonics falling
+# off with frequency, plus a little breath), and three resonators that move like a mouth opening and closing shape it
+# into vowels. A meow is "i" opening to "a" and closing to "u" while the pitch rises and falls.
+
+def curve(points, n):
+	"""A value that moves through (position 0..1, value) points over n samples."""
+	pos, val = zip(*points)
+	return np.interp(np.linspace(0, 1, n), pos, val)
+
+
+def resonate(x, freq, bw):
+	"""A two-pole resonator whose centre (freq, per sample) moves: one formant of the mouth."""
+	r = np.exp(-np.pi * bw / SR)
+	c = 2 * r * np.cos(2 * np.pi * freq / SR)
+	r2 = r * r
+	y = np.zeros_like(x)
+	y1 = y2 = 0.0
+	for i in range(len(x)):
+		v = x[i] + c[i] * y1 - r2 * y2
+		y[i] = v
+		y2, y1 = y1, v
+	return y * (1 - r)
+
+
+def lowpass(y, hz):
+	"""Two one-pole low-passes in a row (12 dB an octave): a cat's voice has little above 5 kHz."""
+	a = np.exp(-2 * np.pi * hz / SR)
+	for _ in range(2):
+		out = np.zeros_like(y)
+		prev = 0.0
+		for i, v in enumerate(y):
+			prev = (1 - a) * v + a * prev
+			out[i] = prev
+		y = out
+	return y
+
+
+def voice(length, pitch, f1, f2, amp, breath=0.06, trill=None, vibrato=5.5, seed=3, bright=4500):
+	n = int(SR * length)
+	f0 = curve(pitch, n) * (1 + 0.012 * np.sin(2 * np.pi * vibrato * np.arange(n) / SR))
+	phase = 2 * np.pi * np.cumsum(f0) / SR
+	src = np.zeros(n)
+	for k in range(1, int(16000 / f0.max()) + 1):
+		src += np.sin(k * phase) / k ** 1.6
+	src += breath * np.random.default_rng(seed).standard_normal(n) * 4
+	y = (resonate(src, curve(f1, n), 120) * 1.0 + resonate(src, curve(f2, n), 180) * 0.7
+		 + resonate(src, np.full(n, 3300.0), 300) * 0.25)
+	env = curve(amp, n)
+	if trill is not None:
+		# the rolled "rr" of a trill: the voice opens and closes trill[0] times a second while trill[1] (0..1) is set
+		depth = curve(trill[1], n)
+		env = env * (1 - depth * 0.5 * (1 + np.cos(2 * np.pi * trill[0] * np.arange(n) / SR)))
+	return highpass(lowpass(y * env, bright), 60 if f0.max() < 100 else 120)
+
+
+CAT_SOUNDS = {
+	# A meow that starts with a chirp: a short rolled "mrr" rising into a bright "iaow".
+	"sharpie-chirp-meow": lambda: voice(0.55, [(0, 480), (0.25, 620), (0.5, 820), (0.75, 700), (1, 520)],
+		[(0, 380), (0.25, 420), (0.5, 900), (0.8, 750), (1, 450)], [(0, 1100), (0.25, 1300), (0.5, 1700), (0.8, 1200), (1, 900)],
+		[(0, 0), (0.05, 0.7), (0.25, 0.8), (0.5, 1), (0.8, 0.7), (1, 0)], trill=(30, [(0, 1), (0.28, 1), (0.35, 0), (1, 0)])),
+	# A plain meow: "mi-a-ow", the pitch up and down.
+	"sharpie-meow": lambda: voice(0.7, [(0, 520), (0.35, 760), (0.7, 640), (1, 460)],
+		[(0, 350), (0.15, 400), (0.45, 950), (0.8, 700), (1, 420)], [(0, 1200), (0.15, 2200), (0.45, 1600), (0.8, 1100), (1, 850)],
+		[(0, 0), (0.08, 0.6), (0.4, 1), (0.85, 0.6), (1, 0)]),
+	# The "eck eck eck" chatter at birds through a window: quick, clipped, breathy bursts with the jaw snapping shut.
+	"sharpie-chatter": lambda: place([(i * 0.1, voice(0.055, [(0, 720 + 25 * (i % 2)), (1, 640)],
+		[(0, 850), (1, 700)], [(0, 1900), (1, 1700)], [(0, 0), (0.12, 1), (0.6, 0.8), (1, 0)], breath=0.35, seed=10 + i),
+		1 - 0.06 * i) for i in range(6)], 0.7),
+	# A kitten's mew: small, high and short.
+	"sharpie-mew": lambda: voice(0.3, [(0, 880), (0.4, 1100), (1, 820)],
+		[(0, 500), (0.4, 900), (1, 600)], [(0, 2200), (0.4, 1900), (1, 1500)], [(0, 0), (0.1, 0.8), (0.4, 1), (1, 0)]),
+	# A trill that asks: "brrp?", rolled all the way and rising at the end.
+	"sharpie-trill": lambda: voice(0.42, [(0, 430), (0.6, 470), (1, 760)],
+		[(0, 400), (0.6, 450), (1, 650)], [(0, 1000), (0.6, 1100), (1, 1500)], [(0, 0), (0.08, 0.9), (0.8, 1), (1, 0)],
+		trill=(27, [(0, 1), (0.75, 1), (0.9, 0.3), (1, 0.3)])),
+	# A grumpy, low "mrrow".
+	"sharpie-mrrow": lambda: voice(0.6, [(0, 360), (0.4, 470), (1, 330)],
+		[(0, 350), (0.2, 380), (0.5, 800), (1, 450)], [(0, 1000), (0.2, 1100), (0.5, 1400), (1, 900)],
+		[(0, 0), (0.08, 0.7), (0.5, 1), (1, 0)], trill=(26, [(0, 1), (0.22, 1), (0.3, 0), (1, 0)])),
+	# A purr, three breaths long: the low rumble cats make, here short and soft.
+	"sharpie-purr": lambda: place([(i * 0.32, voice(0.3, [(0, 26 if i % 2 == 0 else 24), (1, 26)], [(0, 350), (1, 320)],
+		[(0, 900), (1, 850)], [(0, 0), (0.2, 1), (0.8, 0.8), (1, 0)], breath=0.15, vibrato=0.1, seed=20 + i, bright=700), 1) for i in range(3)], 0.95),
+}
+
+
 def write(name, y):
 	os.makedirs(OUT, exist_ok=True)
 	with tempfile.TemporaryDirectory() as tmp:
@@ -162,7 +248,8 @@ def write(name, y):
 
 
 if __name__ == "__main__":
-	for name, make in SOUNDS.items():
-		y = finish(make())
+	for name, make in {**SOUNDS, **CAT_SOUNDS}.items():
+		# a voice holds its level where a struck bar decays at once, so at the same peak it sounds louder: 4 dB down
+		y = finish(make()) * (10 ** (-4 / 20) if name in CAT_SOUNDS else 1)
 		write(name, y)
 		print(f"{name}: {len(y) / SR:.2f} s")
