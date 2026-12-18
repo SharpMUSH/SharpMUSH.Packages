@@ -212,10 +212,20 @@ def click(hz, length=0.012):
 
 
 def ek(i):
-	"""One "ek" of a chatter: a bright, high "e" 50 ms long, a click as it opens and a softer one as it shuts."""
-	syllable = voice(0.05, [(0, 1150 + 40 * (i % 3)), (1, 950)], [(0, 650), (1, 560)], [(0, 2400), (1, 2250)],
-		[(0, 0), (0.06, 1), (0.7, 0.9), (1, 0)], breath=0.04, vibrato=0.1, seed=10 + i)
-	return place([(0, click(3600), 0.12), (0.002, syllable, 1), (0.05, click(2600), 0.07)], 0.065)
+	"""One "ek" of a chatter, after recordings of cats chattering at birds: about 100 ms of breathy squeak, mostly
+	breath with a faint high voice (1.1 to 1.3 kHz) under it, its energy in two bands near 1.5 and 2.8 kHz, opened by
+	the small click of the jaw."""
+	n = int(SR * 0.1)
+	x = np.arange(n) / SR
+	f0 = 1300 - 150 * x / x[-1] + 30 * (i % 2)
+	phase = 2 * np.pi * np.cumsum(f0) / SR
+	buzz = sum(np.sin(k * phase) / k ** 1.3 for k in range(1, 8))
+	breath = np.random.default_rng(40 + i).standard_normal(n)
+	src = 0.3 * buzz + 0.7 * breath * 1.6
+	y = (resonate(src, np.full(n, 1500.0), 300) * 0.6 + resonate(src, np.full(n, 2800.0 + 60 * (i % 3)), 350)
+		 + resonate(src, np.full(n, 3700.0), 500) * 0.35)
+	env = curve([(0, 0), (0.08, 1), (0.45, 0.85), (1, 0)], n)
+	return place([(0, click(3200), 0.08), (0.001, lowpass(highpass(y * env, 600), 6000), 1)], 0.11)
 
 
 CAT_SOUNDS = {
@@ -227,10 +237,9 @@ CAT_SOUNDS = {
 	"sharpie-meow": lambda: voice(0.7, [(0, 520), (0.35, 760), (0.7, 640), (1, 460)],
 		[(0, 350), (0.15, 400), (0.45, 950), (0.8, 700), (1, 420)], [(0, 1200), (0.15, 2200), (0.45, 1600), (0.8, 1100), (1, 850)],
 		[(0, 0), (0.08, 0.6), (0.4, 1), (0.85, 0.6), (1, 0)]),
-	# The "eck eck eck" chatter at birds through a window: quick, high, clipped "ek" syllables, each opened and shut by
-	# a small click of the jaw, nine a second, swelling and fading as a phrase.
-	"sharpie-chatter": lambda: place([(i * 0.085 + 0.004 * ((i * 7) % 3), ek(i), [0.6, 0.85, 1, 1, 0.95, 0.85, 0.7][i])
-		for i in range(7)], 0.7),
+	# The "ek ek ek" chatter at birds through a window: four breathy squeaks, about four a second.
+	"sharpie-chatter": lambda: place([(start, ek(i), gain) for i, (start, gain) in
+		enumerate([(0, 0.85), (0.24, 1), (0.5, 0.95), (0.72, 0.8)])], 0.85),
 	# A kitten's mew: small, high and short.
 	"sharpie-mew": lambda: voice(0.3, [(0, 880), (0.4, 1100), (1, 820)],
 		[(0, 500), (0.4, 900), (1, 600)], [(0, 2200), (0.4, 1900), (1, 1500)], [(0, 0), (0.1, 0.8), (0.4, 1), (1, 0)]),
@@ -264,6 +273,7 @@ def write(name, y):
 if __name__ == "__main__":
 	for name, make in {**SOUNDS, **CAT_SOUNDS}.items():
 		# a voice holds its level where a struck bar decays at once, so at the same peak it sounds louder: 4 dB down
-		y = finish(make()) * (10 ** (-4 / 20) if name in CAT_SOUNDS else 1)
+		# (the chatter is short bursts with gaps, so it keeps its level)
+		y = finish(make()) * (10 ** (-4 / 20) if name in CAT_SOUNDS and name != "sharpie-chatter" else 1)
 		write(name, y)
 		print(f"{name}: {len(y) / SR:.2f} s")
