@@ -22,18 +22,21 @@ client, in two sections of the sound picker, **SharpMUSH Notifications** and **S
 
 | Sound | Length | What it is |
 |---|---|---|
-| Chirp meow | 0.5 s | A rolled "mrr" rising into a bright meow |
-| Meow | 0.7 s | A plain meow, "mi-a-ow" |
-| Chatter | 0.8 s | "Ek ek ek ek": four breathy squeaks, shaped after recordings of cats chattering at birds |
-| Mew | 0.3 s | A kitten's small, high mew |
+| Chirp meow | 0.6 s | A rolled "mrr" opening into a meow |
+| Meow | 0.8 s | A plain meow: up a little, open, then closing slowly |
+| Chatter | 0.8 s | "Ek ek ek": five quick, high chirps, like chattering at birds through a window |
+| Mew | 0.4 s | A kitten's small, high mew |
 | Trill | 0.4 s | A rolled "brrp?" that rises at the end |
-| Mrrow | 0.6 s | A low, grumpy "mrrow" |
+| Trill, clean | 0.5 s | The same trill, built harmonic by harmonic |
+| Mrrow | 0.7 s | A low, grumpy "mrrow" |
 | Purr | 0.9 s | A short, soft purr |
 
 The tones follow what popular notification sounds have in common: notes between about 700 Hz and 2.7 kHz, an instant
 attack, a decay to a tenth of the peak within 150 to 400 ms, rising intervals for something arriving and falling ones
-for something leaving, all under a second and a half. Sharpie's sounds come from a small voice synthesizer: a pitch
-contour drives a buzz, and resonators that move like a mouth opening and closing shape it into "i", "a" and "u". A
+for something leaving, all under a second and a half. Sharpie's meows are built harmonic by harmonic after
+measurements of well-rated CC0 cat recordings on Freesound: a voice around 600 Hz (a kitten's near 1 kHz) with nearly
+all its sound in the first three or four harmonics, the second leading while the mouth opens and the fundamental as it
+closes. The Trill and the Purr come from a small buzz-and-mouth voice instead. A
 small, short room reverb puts every sound in a space.
 
 ## Making the sounds

@@ -211,46 +211,76 @@ def click(hz, length=0.012):
 	return resonate(x, np.full(len(x), float(hz)), 900) * 40
 
 
-def ek(i):
-	"""One "ek" of a chatter, after recordings of cats chattering at birds: about 100 ms of breathy squeak, mostly
-	breath with a faint high voice (1.1 to 1.3 kHz) under it, its energy in two bands near 1.5 and 2.8 kHz, opened by
-	the small click of the jaw."""
-	n = int(SR * 0.1)
-	x = np.arange(n) / SR
-	f0 = 1300 - 150 * x / x[-1] + 30 * (i % 2)
+# What real meows look like, measured from six well-rated CC0 recordings on Freesound (110011, 333916, 362652,
+# 412017, 436541, 448084): a fundamental around 600 to 650 Hz (a kitten 900 to 1100) that rises a little and falls,
+# and nearly all the sound in the first three or four harmonics. While the mouth opens the second harmonic leads (the
+# "a"); as it closes the fundamental takes over (the "ow"). A voice with many strong harmonics reads as a person
+# saying "meow", so a meow here is built harmonic by harmonic instead of filtered from a buzz.
+MEOW_START = (-6, -2, -5, -12, -20, -28)
+MEOW_OPEN = (-7, 0, -6, -14, -25, -35)
+MEOW_CLOSE = (0, -9, -15, -28, -35, -45)
+
+
+def drift(n, seed, cents=12, rate=9):
+	"""The small, slow wander of a living voice's pitch, as a factor around 1."""
+	rng = np.random.default_rng(seed)
+	points = rng.standard_normal(int(n / SR * rate) + 2)
+	return 2 ** (np.interp(np.linspace(0, len(points) - 1, n), np.arange(len(points)), points) * cents / 1200)
+
+
+def meow(length, pitch, shapes, amp, trill=None, breath=0.02, seed=5):
+	"""Additive meow: a pitch contour, harmonic levels (dB) that move through shapes [(position, levels)], a loudness
+	contour, an optional rolled trill (rate, depth contour), and a breath of noise kept 30 dB down."""
+	n = int(SR * length)
+	f0 = curve(pitch, n) * drift(n, seed) * (1 + 0.006 * np.sin(2 * np.pi * 5.5 * np.arange(n) / SR))
 	phase = 2 * np.pi * np.cumsum(f0) / SR
-	buzz = sum(np.sin(k * phase) / k ** 1.3 for k in range(1, 8))
-	breath = np.random.default_rng(40 + i).standard_normal(n)
-	src = 0.3 * buzz + 0.7 * breath * 1.6
-	y = (resonate(src, np.full(n, 1500.0), 300) * 0.6 + resonate(src, np.full(n, 2800.0 + 60 * (i % 3)), 350)
-		 + resonate(src, np.full(n, 3700.0), 500) * 0.35)
-	env = curve([(0, 0), (0.08, 1), (0.45, 0.85), (1, 0)], n)
-	return place([(0, click(3200), 0.08), (0.001, lowpass(highpass(y * env, 600), 6000), 1)], 0.11)
+	y = np.zeros(n)
+	for k in range(len(shapes[0][1])):
+		level = curve([(pos, levels[k]) for pos, levels in shapes], n)
+		y += 10 ** (level / 20) * np.sin((k + 1) * phase)
+	env = curve(amp, n)
+	if trill is not None:
+		depth = curve(trill[1], n)
+		env = env * (1 - depth * 0.5 * (1 + np.cos(2 * np.pi * trill[0] * np.arange(n) / SR)))
+	noise = resonate(np.random.default_rng(seed + 100).standard_normal(n), 2.2 * f0, 400)
+	y = y + breath * noise / (np.abs(noise).max() + 1e-9)
+	return y * env
+
+
+def ek(i):
+	"""One "ek" of a chatter: a high, quick downward chirp of about 70 ms with a breath under it, opened by the small
+	click of the jaw. Measured from CC0 recordings of cats chattering on Freesound (850103, 850108, 850110)."""
+	chirp = meow(0.07, [(0, 1450 + 40 * (i % 3)), (1, 1150)], [(0, (0, -5, -14, -24)), (1, (0, -8, -18, -28))],
+		[(0, 0), (0.1, 1), (0.55, 0.8), (1, 0)], breath=0.12, seed=40 + i)
+	return place([(0, click(3200), 0.015), (0.001, chirp, 1)], 0.08)
 
 
 CAT_SOUNDS = {
-	# A meow that starts with a chirp: a short rolled "mrr" rising into a bright "iaow".
-	"sharpie-chirp-meow": lambda: voice(0.55, [(0, 480), (0.25, 620), (0.5, 820), (0.75, 700), (1, 520)],
-		[(0, 380), (0.25, 420), (0.5, 900), (0.8, 750), (1, 450)], [(0, 1100), (0.25, 1300), (0.5, 1700), (0.8, 1200), (1, 900)],
-		[(0, 0), (0.05, 0.7), (0.25, 0.8), (0.5, 1), (0.8, 0.7), (1, 0)], trill=(30, [(0, 1), (0.28, 1), (0.35, 0), (1, 0)])),
-	# A plain meow: "mi-a-ow", the pitch up and down.
-	"sharpie-meow": lambda: voice(0.7, [(0, 520), (0.35, 760), (0.7, 640), (1, 460)],
-		[(0, 350), (0.15, 400), (0.45, 950), (0.8, 700), (1, 420)], [(0, 1200), (0.15, 2200), (0.45, 1600), (0.8, 1100), (1, 850)],
-		[(0, 0), (0.08, 0.6), (0.4, 1), (0.85, 0.6), (1, 0)]),
-	# The "ek ek ek" chatter at birds through a window: four breathy squeaks, about four a second.
+	# A meow that starts with a chirp: a short rolled "mrr" opening into the meow.
+	"sharpie-chirp-meow": lambda: meow(0.62, [(0, 540), (0.3, 620), (0.55, 660), (1, 560)],
+		[(0, (0, -8, -14, -24, -30, -40)), (0.3, MEOW_START), (0.55, MEOW_OPEN), (1, MEOW_CLOSE)],
+		[(0, 0), (0.05, 0.6), (0.3, 0.75), (0.5, 1), (0.8, 0.5), (1, 0)], trill=(28, [(0, 1), (0.25, 1), (0.33, 0), (1, 0)])),
+	# A plain meow, the shape of the recordings: up a little, open, then closing slowly.
+	"sharpie-meow": lambda: meow(0.8, [(0, 560), (0.3, 640), (0.6, 630), (1, 580)],
+		[(0, MEOW_START), (0.45, MEOW_OPEN), (1, MEOW_CLOSE)], [(0, 0), (0.12, 0.6), (0.4, 1), (0.7, 0.55), (1, 0)]),
+	# The "ek ek ek" chatter at birds through a window: five quick, high chirps, five a second.
 	"sharpie-chatter": lambda: place([(start, ek(i), gain) for i, (start, gain) in
-		enumerate([(0, 0.85), (0.24, 1), (0.5, 0.95), (0.72, 0.8)])], 0.85),
-	# A kitten's mew: small, high and short.
-	"sharpie-mew": lambda: voice(0.3, [(0, 880), (0.4, 1100), (1, 820)],
-		[(0, 500), (0.4, 900), (1, 600)], [(0, 2200), (0.4, 1900), (1, 1500)], [(0, 0), (0.1, 0.8), (0.4, 1), (1, 0)]),
-	# A trill that asks: "brrp?", rolled all the way and rising at the end.
+		enumerate([(0, 0.8), (0.19, 1), (0.37, 0.95), (0.56, 0.9), (0.74, 0.75)])], 0.85),
+	# A kitten's mew: high and short.
+	"sharpie-mew": lambda: meow(0.4, [(0, 950), (0.35, 1150), (1, 880)],
+		[(0, MEOW_START), (0.4, MEOW_OPEN), (1, MEOW_CLOSE)], [(0, 0), (0.1, 0.8), (0.4, 1), (1, 0)], seed=7),
+	# A trill that asks: "brrp?", rolled all the way and rising at the end, through the buzz-and-mouth voice above.
 	"sharpie-trill": lambda: voice(0.42, [(0, 430), (0.6, 470), (1, 760)],
 		[(0, 400), (0.6, 450), (1, 650)], [(0, 1000), (0.6, 1100), (1, 1500)], [(0, 0), (0.08, 0.9), (0.8, 1), (1, 0)],
 		trill=(27, [(0, 1), (0.75, 1), (0.9, 0.3), (1, 0.3)])),
+	# The same trill built harmonic by harmonic: cleaner, rolled most of the way and rising at the end.
+	"sharpie-trill-clean": lambda: meow(0.45, [(0, 480), (0.6, 520), (1, 760)],
+		[(0, (0, -6, -14, -24, -32, -40)), (1, (0, -4, -10, -20, -30, -40))], [(0, 0), (0.08, 0.9), (0.8, 1), (1, 0)],
+		trill=(27, [(0, 1), (0.72, 1), (0.88, 0.2), (1, 0.2)]), seed=9),
 	# A grumpy, low "mrrow".
-	"sharpie-mrrow": lambda: voice(0.6, [(0, 360), (0.4, 470), (1, 330)],
-		[(0, 350), (0.2, 380), (0.5, 800), (1, 450)], [(0, 1000), (0.2, 1100), (0.5, 1400), (1, 900)],
-		[(0, 0), (0.08, 0.7), (0.5, 1), (1, 0)], trill=(26, [(0, 1), (0.22, 1), (0.3, 0), (1, 0)])),
+	"sharpie-mrrow": lambda: meow(0.7, [(0, 380), (0.4, 470), (1, 350)],
+		[(0, (0, -6, -10, -18, -26, -34)), (0.45, (-6, 0, -4, -12, -20, -30)), (1, MEOW_CLOSE)],
+		[(0, 0), (0.08, 0.7), (0.5, 1), (1, 0)], trill=(25, [(0, 1), (0.25, 1), (0.32, 0), (1, 0)]), seed=11),
 	# A purr, three breaths long: the low rumble cats make, here short and soft.
 	"sharpie-purr": lambda: place([(i * 0.32, voice(0.3, [(0, 26 if i % 2 == 0 else 24), (1, 26)], [(0, 350), (1, 320)],
 		[(0, 900), (1, 850)], [(0, 0), (0.2, 1), (0.8, 0.8), (1, 0)], breath=0.15, vibrato=0.1, seed=20 + i, bright=700), 1) for i in range(3)], 0.95),
@@ -273,7 +303,6 @@ def write(name, y):
 if __name__ == "__main__":
 	for name, make in {**SOUNDS, **CAT_SOUNDS}.items():
 		# a voice holds its level where a struck bar decays at once, so at the same peak it sounds louder: 4 dB down
-		# (the chatter is short bursts with gaps, so it keeps its level)
-		y = finish(make()) * (10 ** (-4 / 20) if name in CAT_SOUNDS and name != "sharpie-chatter" else 1)
+		y = finish(make()) * (10 ** (-4 / 20) if name in CAT_SOUNDS else 1)
 		write(name, y)
 		print(f"{name}: {len(y) / SR:.2f} s")
