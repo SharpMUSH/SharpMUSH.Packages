@@ -1,18 +1,18 @@
 # Rule elements and licence filter
 
-Foundry pf2e commit `69cfbdb2fe11fe1a08ff899872b478967db25b21`.
+Foundry pf2e commit `312d70f4b2800b9ecf99e4fafab164eb904ca72b`.
 
 Every rule element kind in the feed, with how often it appears and on how many items. The pf2e package
 applies the kinds it has a handler for and shows the others as unsupported on the sheet.
 
 | Kind | Rule elements | Items |
 | --- | --- | --- |
-| FlatModifier | 1181 | 917 |
+| FlatModifier | 1182 | 918 |
 | RollOption | 691 | 563 |
-| ItemAlteration | 532 | 332 |
+| ItemAlteration | 533 | 333 |
 | ActiveEffectLike | 504 | 356 |
 | GrantItem | 400 | 326 |
-| Note | 354 | 268 |
+| Note | 360 | 268 |
 | ChoiceSet | 327 | 279 |
 | DamageDice | 229 | 195 |
 | AdjustModifier | 169 | 114 |
@@ -54,7 +54,7 @@ applies the kinds it has a handler for and shows the others as unsupported on th
 | ORC | Pathfinder Guns & Gears | 773 |
 | ORC | Pathfinder Battlecry! | 757 |
 | ORC | Pathfinder War of Immortals | 638 |
-| OGL | Pathfinder Rage of Elements | 589 |
+| OGL | Pathfinder Rage of Elements | 590 |
 | ORC | Pathfinder Howl of the Wild | 543 |
 | ORC | Pathfinder Dark Archive (Remastered) | 511 |
 | ORC | Pathfinder Lost Omens Tian Xia Character Guide | 508 |
@@ -68,7 +68,7 @@ applies the kinds it has a handler for and shows the others as unsupported on th
 | ORC | Pathfinder Lost Omens Rival Academies | 241 |
 | OGL | Pathfinder Secrets of Magic | 230 |
 | OGL | Pathfinder Lost Omens Character Guide | 222 |
-| OGL | Pathfinder Advanced Player's Guide | 199 |
+| OGL | Pathfinder Advanced Player's Guide | 200 |
 | ORC | Pathfinder Lost Omens Hellfire Dispatches | 196 |
 | OGL | Pathfinder Book of the Dead | 179 |
 | ORC | Pathfinder Lost Omens Shining Kingdoms | 166 |
