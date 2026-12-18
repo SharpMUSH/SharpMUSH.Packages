@@ -4,7 +4,7 @@ A theme package: two portal themes in the manner of an illuminated chronicle.
 
 | Theme | Mode | Look |
 |---|---|---|
-| Chronicle | light | Parchment pages in a crimson ruled frame; crimson banner, gold enamel card heads, uncial titles |
+| Chronicle | light | Parchment pages in a crimson ruled frame; crimson banner, torn parchment card heads, uncial titles |
 | Chronicle by Candlelight | dark | The same book by candlelight: dark leather pages, gold frames and titles, the crimson banner kept |
 
 Each carries its colours and style choices, a stylesheet (`chronicle.css`, `chronicle-candlelight.css`), a
