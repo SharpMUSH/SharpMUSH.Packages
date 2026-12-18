@@ -284,9 +284,9 @@ CAT_SOUNDS = {
 	"sharpie-meow": lambda: meow(0.8, [(0, 560), (0.3, 640), (0.6, 630), (1, 580)],
 		[(0, MEOW_START), (0.45, MEOW_OPEN), (1, MEOW_CLOSE)], [(0, 0), (0.12, 0.6), (0.4, 1), (0.7, 0.55), (1, 0)]),
 	# The chatter at birds through a window: each "ek" a rattle of tiny clicks from the jaw (about 110 a second,
-	# uneven), with a faint squeak under it, four of them in a little over half a second.
-	"sharpie-chatter": lambda: place([(start, rattle(i), gain) for i, (start, gain) in
-		enumerate([(0, 0.85), (0.17, 1), (0.36, 0.95), (0.52, 0.8)])], 0.7),
+	# uneven), with a faint squeak under it, six of them in half a second.
+	"sharpie-chatter": lambda: place([(i * 0.085 + 0.006 * (i % 2), rattle(i, 0.06), gain) for i, gain in
+		enumerate([0.8, 0.95, 1, 0.95, 0.9, 0.8])], 0.6),
 	# Five quick, high squeaks, five a second.
 	"sharpie-squeaker": lambda: place([(start, ek(i), gain) for i, (start, gain) in
 		enumerate([(0, 0.8), (0.19, 1), (0.37, 0.95), (0.56, 0.9), (0.74, 0.75)])], 0.85),
