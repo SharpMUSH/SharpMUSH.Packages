@@ -5,6 +5,8 @@ sections of the sound picker.
 
 **Kenney Interface** (soft sounds)
 
+![The Kenney Interface section of the sound picker](shots/interface.webp)
+
 | Sound | Length |
 |---|---|
 | Confirm 1, 2, 3, 4 | 0.3 to 0.5 s |
@@ -17,6 +19,8 @@ sections of the sound picker.
 
 **Kenney Alarms**
 
+![The Kenney Alarms section of the sound picker](shots/alarms.webp)
+
 | Sound | Length |
 |---|---|
 | Error 1 to 8 | 0.1 to 0.5 s |
@@ -24,6 +28,8 @@ sections of the sound picker.
 | Scratch 1 to 5 | 0.1 to 0.3 s |
 
 **Kenney Clicks**
+
+![The Kenney Clicks section of the sound picker](shots/clicks.webp)
 
 | Sound | Length |
 |---|---|

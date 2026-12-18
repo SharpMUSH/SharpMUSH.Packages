@@ -3,6 +3,8 @@
 A sound pack package: nine sounds of Sharpie, the SharpMUSH cat, made from code, for the notification sounds in Play
 and the client, in one section of the sound picker, **Sharpie**.
 
+![The Sharpie section of the sound picker: Chirp meow, Meow, Chatter, Squeaker, Mew, Trill, Trill clean, Mrrow and Purr](shots/picker.webp)
+
 | Sound | Length | What it is |
 |---|---|---|
 | Chirp meow | 0.6 s | A rolled "mrr" opening into a meow |

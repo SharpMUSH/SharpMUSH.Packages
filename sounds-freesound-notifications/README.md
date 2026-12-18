@@ -3,6 +3,8 @@
 A sound pack package: thirty popular notification sounds from [Freesound](https://freesound.org/) for the
 notification sounds in Play and the client, in one section of the sound picker, **Freesound Notifications**.
 
+![The Freesound Notifications section of the sound picker, thirty sounds each with an emoji](shots/picker.webp)
+
 They were chosen from Freesound's most downloaded results for notification, chime, ping, ding, message and pop,
 among sounds released under CC0 and rated 4.3 stars or higher. Each sound was trimmed of the silence around it and
 levelled to the loudness of the other sound packs, so lengths here can be shorter than on Freesound.

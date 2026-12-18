@@ -4,6 +4,8 @@ A sound pack package: ten notification sounds made for SharpMUSH from code, for 
 the client, in one section of the sound picker, **SharpMUSH Notifications**. Sharpie the cat's sounds are a package of
 their own, `sounds-sharpie`.
 
+![The SharpMUSH Notifications section of the sound picker: Arrive, Glass ping, Triad, Knock, Droplet, Chirp, Sent, Bell, Bubble and Pluck](shots/picker.webp)
+
 | Sound | Length | What it is |
 |---|---|---|
 | Arrive | 1.1 s | G5 then C6, a fourth up, on a struck bar |
