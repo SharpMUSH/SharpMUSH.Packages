@@ -24,7 +24,7 @@ client, in two sections of the sound picker, **SharpMUSH Notifications** and **S
 |---|---|---|
 | Chirp meow | 0.6 s | A rolled "mrr" opening into a meow |
 | Meow | 0.8 s | A plain meow: up a little, open, then closing slowly |
-| Chatter | 0.5 s | Six quick "ek"s, each a fast rattle of tiny jaw clicks with a faint squeak, like chattering at birds through a window |
+| Chatter | 0.5 s | Six quick "ek"s, each a tiny meow rattled by the jaw's clicks, like chattering at birds through a window |
 | Squeaker | 0.8 s | Five quick, high squeaks |
 | Mew | 0.4 s | A kitten's small, high mew |
 | Trill | 0.4 s | A rolled "brrp?" that rises at the end |
