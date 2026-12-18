@@ -186,22 +186,36 @@ def lowpass(y, hz):
 	return y
 
 
-def voice(length, pitch, f1, f2, amp, breath=0.06, trill=None, vibrato=5.5, seed=3, bright=4500):
+def voice(length, pitch, f1, f2, amp, breath=0.06, trill=None, vibrato=5.5, seed=3, bright=9000):
 	n = int(SR * length)
 	f0 = curve(pitch, n) * (1 + 0.012 * np.sin(2 * np.pi * vibrato * np.arange(n) / SR))
 	phase = 2 * np.pi * np.cumsum(f0) / SR
 	src = np.zeros(n)
 	for k in range(1, int(16000 / f0.max()) + 1):
-		src += np.sin(k * phase) / k ** 1.6
+		src += np.sin(k * phase) / k ** 1.2
 	src += breath * np.random.default_rng(seed).standard_normal(n) * 4
-	y = (resonate(src, curve(f1, n), 120) * 1.0 + resonate(src, curve(f2, n), 180) * 0.7
-		 + resonate(src, np.full(n, 3300.0), 300) * 0.25)
+	y = (resonate(src, curve(f1, n), 90) * 1.0 + resonate(src, curve(f2, n), 130) * 0.9
+		 + resonate(src, np.full(n, 3400.0), 260) * 0.55 + resonate(src, np.full(n, 4800.0), 400) * 0.3)
 	env = curve(amp, n)
 	if trill is not None:
 		# the rolled "rr" of a trill: the voice opens and closes trill[0] times a second while trill[1] (0..1) is set
 		depth = curve(trill[1], n)
 		env = env * (1 - depth * 0.5 * (1 + np.cos(2 * np.pi * trill[0] * np.arange(n) / SR)))
 	return highpass(lowpass(y * env, bright), 60 if f0.max() < 100 else 120)
+
+
+def click(hz, length=0.012):
+	"""The tick of teeth or a jaw: a single impulse ringing briefly through a wide resonator."""
+	x = np.zeros(int(SR * length))
+	x[0] = 1.0
+	return resonate(x, np.full(len(x), float(hz)), 900) * 40
+
+
+def ek(i):
+	"""One "ek" of a chatter: a bright, high "e" 50 ms long, a click as it opens and a softer one as it shuts."""
+	syllable = voice(0.05, [(0, 1150 + 40 * (i % 3)), (1, 950)], [(0, 650), (1, 560)], [(0, 2400), (1, 2250)],
+		[(0, 0), (0.06, 1), (0.7, 0.9), (1, 0)], breath=0.04, vibrato=0.1, seed=10 + i)
+	return place([(0, click(3600), 0.12), (0.002, syllable, 1), (0.05, click(2600), 0.07)], 0.065)
 
 
 CAT_SOUNDS = {
@@ -213,10 +227,10 @@ CAT_SOUNDS = {
 	"sharpie-meow": lambda: voice(0.7, [(0, 520), (0.35, 760), (0.7, 640), (1, 460)],
 		[(0, 350), (0.15, 400), (0.45, 950), (0.8, 700), (1, 420)], [(0, 1200), (0.15, 2200), (0.45, 1600), (0.8, 1100), (1, 850)],
 		[(0, 0), (0.08, 0.6), (0.4, 1), (0.85, 0.6), (1, 0)]),
-	# The "eck eck eck" chatter at birds through a window: quick, clipped, breathy bursts with the jaw snapping shut.
-	"sharpie-chatter": lambda: place([(i * 0.1, voice(0.055, [(0, 720 + 25 * (i % 2)), (1, 640)],
-		[(0, 850), (1, 700)], [(0, 1900), (1, 1700)], [(0, 0), (0.12, 1), (0.6, 0.8), (1, 0)], breath=0.35, seed=10 + i),
-		1 - 0.06 * i) for i in range(6)], 0.7),
+	# The "eck eck eck" chatter at birds through a window: quick, high, clipped "ek" syllables, each opened and shut by
+	# a small click of the jaw, nine a second, swelling and fading as a phrase.
+	"sharpie-chatter": lambda: place([(i * 0.085 + 0.004 * ((i * 7) % 3), ek(i), [0.6, 0.85, 1, 1, 0.95, 0.85, 0.7][i])
+		for i in range(7)], 0.7),
 	# A kitten's mew: small, high and short.
 	"sharpie-mew": lambda: voice(0.3, [(0, 880), (0.4, 1100), (1, 820)],
 		[(0, 500), (0.4, 900), (1, 600)], [(0, 2200), (0.4, 1900), (1, 1500)], [(0, 0), (0.1, 0.8), (0.4, 1), (1, 0)]),
