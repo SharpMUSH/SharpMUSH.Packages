@@ -136,6 +136,7 @@ The table is generated from [`index.yaml`](index.yaml); edit that file, then run
 | [`theme-code-rain/`](theme-code-rain/) | 1.0.0 | A green phosphor portal theme with falling glyphs, scanlines, and optional portrait tint. |
 | [`theme-night-metropolis/`](theme-night-metropolis/) | 1.0.0 | A dark portal theme with neon signage, angular navigation, and a quiet nighttime skyline. |
 | [`theme-materia-epic/`](theme-materia-epic/) | 1.0.0 | A dark portal theme after late-1990s console role-playing menus: corner-lit blue windows in a silver rim, a pointing-hand cursor and orb meters. |
+| [`sounds-kenney-interface/`](sounds-kenney-interface/) | 1.0.0 | Twelve short, soft interface sounds for Play's notification sounds: confirmations, glass, plucks, drops, a bong and a question (CC0, by Kenney). |
 <!-- packages-table:end -->
 
 Packages bundled with SharpMUSH (`+who`/`+where`, the HTTP handler, the
