@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the sounds of sounds-sharpmush-notifications from code: python3 tools/sounds/make-sharpmush-sounds.py
+"""Builds the sounds of sounds-sharpmush-notifications and sounds-sharpie from code:
+python3 tools/sounds/make-sharpmush-sounds.py
 
 Needs numpy and ffmpeg (with libvorbis). Every sound is synthesized here, so the output is ours to release (CC0).
 The shapes follow what popular notification sounds share: notes between 700 Hz and 2.7 kHz, an instant attack, a
@@ -11,7 +12,7 @@ import os, subprocess, sys, tempfile, wave
 import numpy as np
 
 SR = 44100
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "sounds-sharpmush-notifications", "sounds")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 
 
 def t(seconds):
@@ -311,8 +312,8 @@ CAT_SOUNDS = {
 }
 
 
-def write(name, y):
-	os.makedirs(OUT, exist_ok=True)
+def write(out, name, y):
+	os.makedirs(out, exist_ok=True)
 	with tempfile.TemporaryDirectory() as tmp:
 		path = os.path.join(tmp, name + ".wav")
 		with wave.open(path, "wb") as w:
@@ -321,12 +322,15 @@ def write(name, y):
 			w.setframerate(SR)
 			w.writeframes((y * 32767).astype("<i2").tobytes())
 		subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", path, "-c:a", "libvorbis", "-q:a", "6",
-						"-map_metadata", "-1", "-fflags", "+bitexact", os.path.join(OUT, name + ".ogg")], check=True)
+						"-map_metadata", "-1", "-fflags", "+bitexact", os.path.join(out, name + ".ogg")], check=True)
 
 
 if __name__ == "__main__":
 	for name, make in {**SOUNDS, **CAT_SOUNDS}.items():
 		# a voice holds its level where a struck bar decays at once, so at the same peak it sounds louder: 4 dB down
 		y = finish(make()) * (10 ** (-4 / 20) if name in CAT_SOUNDS else 1)
-		write(name, y)
+		if name in CAT_SOUNDS:
+			write(os.path.join(ROOT, "sounds-sharpie", "sounds"), name.removeprefix("sharpie-"), y)
+		else:
+			write(os.path.join(ROOT, "sounds-sharpmush-notifications", "sounds"), name, y)
 		print(f"{name}: {len(y) / SR:.2f} s")
