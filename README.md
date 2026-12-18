@@ -138,6 +138,7 @@ The table is generated from [`index.yaml`](index.yaml); edit that file, then run
 | [`theme-materia-epic/`](theme-materia-epic/) | 1.0.0 | A dark portal theme after late-1990s console role-playing menus: corner-lit blue windows in a silver rim, a pointing-hand cursor and orb meters. |
 | [`sounds-kenney-interface/`](sounds-kenney-interface/) | 1.0.0 | Kenney's interface sounds for Play's notification sounds, in three sections: soft sounds, alarms and clicks (CC0, by Kenney). |
 | [`sounds-freesound-notifications/`](sounds-freesound-notifications/) | 1.0.0 | Thirty popular, well-rated notification sounds from Freesound for Play's notification sounds: chimes, pings, bells, pops and message tones (CC0). |
+| [`sounds-sharpmush-notifications/`](sounds-sharpmush-notifications/) | 1.0.0 | Ten notification sounds made for SharpMUSH from code: two-note marimba, glass, a triad, knocks, a droplet, bird chirps, a bell, a bubble and a pluck (CC0). |
 <!-- packages-table:end -->
 
 Packages bundled with SharpMUSH (`+who`/`+where`, the HTTP handler, the
