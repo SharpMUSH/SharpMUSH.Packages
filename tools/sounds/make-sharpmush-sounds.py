@@ -247,6 +247,26 @@ def meow(length, pitch, shapes, amp, trill=None, breath=0.02, seed=5):
 	return y * env
 
 
+def rattle(i, length=0.095):
+	"""One "ek" of a chatter, after CC0 recordings of cats chattering at birds on Freesound (568242, 850108, 850110):
+	not a tone but a fast, uneven train of clicks (the jaw, about 110 a second), each ringing a few milliseconds in bands near 1.8 and
+	3 kHz, rising and falling over about 100 ms, with a faint high squeak under it."""
+	rng = np.random.default_rng(60 + i)
+	n = int(SR * length)
+	pulses = np.zeros(n)
+	pos = 0.0
+	while pos < length:
+		pulses[int(pos * SR)] = rng.uniform(0.5, 1.0)
+		pos += 1 / (110 * rng.uniform(0.75, 1.3))
+	pulses = lowpass(pulses, 3500)
+	y = resonate(pulses, np.full(n, 1800.0 + 80 * (i % 3)), 300) + resonate(pulses, np.full(n, 3000.0), 450) * 0.6
+	y = y / (np.abs(y).max() + 1e-9)
+	squeak = meow(length, [(0, 1350), (1, 1150)], [(0, (0, -10, -20)), (1, (0, -12, -22))], [(0, 1), (1, 1)], breath=0,
+		seed=70 + i)
+	env = curve([(0, 0), (0.15, 1), (0.6, 0.9), (1, 0)], n)
+	return highpass((y + 0.18 * squeak) * env, 400)
+
+
 def ek(i):
 	"""One "ek" of a chatter: a high, quick downward chirp of about 70 ms with a breath under it, opened by the small
 	click of the jaw. Measured from CC0 recordings of cats chattering on Freesound (850103, 850108, 850110)."""
@@ -263,8 +283,12 @@ CAT_SOUNDS = {
 	# A plain meow, the shape of the recordings: up a little, open, then closing slowly.
 	"sharpie-meow": lambda: meow(0.8, [(0, 560), (0.3, 640), (0.6, 630), (1, 580)],
 		[(0, MEOW_START), (0.45, MEOW_OPEN), (1, MEOW_CLOSE)], [(0, 0), (0.12, 0.6), (0.4, 1), (0.7, 0.55), (1, 0)]),
-	# The "ek ek ek" chatter at birds through a window: five quick, high chirps, five a second.
-	"sharpie-chatter": lambda: place([(start, ek(i), gain) for i, (start, gain) in
+	# The chatter at birds through a window: each "ek" a rattle of tiny clicks from the jaw (about 110 a second,
+	# uneven), with a faint squeak under it, four of them in a little over half a second.
+	"sharpie-chatter": lambda: place([(start, rattle(i), gain) for i, (start, gain) in
+		enumerate([(0, 0.85), (0.17, 1), (0.36, 0.95), (0.52, 0.8)])], 0.7),
+	# Five quick, high squeaks, five a second.
+	"sharpie-squeaker": lambda: place([(start, ek(i), gain) for i, (start, gain) in
 		enumerate([(0, 0.8), (0.19, 1), (0.37, 0.95), (0.56, 0.9), (0.74, 0.75)])], 0.85),
 	# A kitten's mew: high and short.
 	"sharpie-mew": lambda: meow(0.4, [(0, 950), (0.35, 1150), (1, 880)],
@@ -303,6 +327,7 @@ def write(name, y):
 if __name__ == "__main__":
 	for name, make in {**SOUNDS, **CAT_SOUNDS}.items():
 		# a voice holds its level where a struck bar decays at once, so at the same peak it sounds louder: 4 dB down
-		y = finish(make()) * (10 ** (-4 / 20) if name in CAT_SOUNDS else 1)
+		# (not the chatter, whose sharp clicks set its peak)
+		y = finish(make()) * (10 ** (-4 / 20) if name in CAT_SOUNDS and name != "sharpie-chatter" else 1)
 		write(name, y)
 		print(f"{name}: {len(y) / SR:.2f} s")
