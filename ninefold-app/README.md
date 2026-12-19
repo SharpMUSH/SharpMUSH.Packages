@@ -1,4 +1,4 @@
-![Ninefold in the portal logo](logo.svg)
+![Ninefold in the portal logo](logo.webp)
 
 # Ninefold in the portal
 

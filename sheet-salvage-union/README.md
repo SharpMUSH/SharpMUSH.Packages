@@ -1,4 +1,4 @@
-![Salvage Union sheet (unofficial) logo](logo.svg)
+![Salvage Union sheet (unofficial) logo](logo.webp)
 
 # Salvage Union sheet (unofficial)
 

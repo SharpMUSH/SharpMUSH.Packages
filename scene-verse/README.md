@@ -1,4 +1,4 @@
-![Scene verse and canon logo](logo.svg)
+![Scene verse and canon logo](logo.webp)
 
 # Scene verse and canon
 

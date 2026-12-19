@@ -1,4 +1,4 @@
-![Charge sheet logo](logo.svg)
+![Charge sheet logo](logo.webp)
 
 # Charge sheet
 

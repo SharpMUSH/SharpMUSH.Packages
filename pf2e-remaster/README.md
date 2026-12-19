@@ -1,4 +1,4 @@
-![Pathfinder 2e logo](logo.svg)
+![Pathfinder 2e logo](logo.webp)
 
 # Pathfinder 2e
 

@@ -1,4 +1,4 @@
-![Forged in the Dark rules logo](logo.svg)
+![Forged in the Dark rules logo](logo.webp)
 
 # Forged in the Dark rules
 

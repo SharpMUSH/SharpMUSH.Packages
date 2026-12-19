@@ -1,4 +1,4 @@
-![Percentile rules (BRP) logo](logo.svg)
+![Percentile rules (BRP) logo](logo.webp)
 
 # Percentile rules (BRP)
 

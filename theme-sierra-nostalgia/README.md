@@ -1,4 +1,4 @@
-![Sierra Nostalgia logo](logo.svg)
+![Sierra Nostalgia logo](logo.webp)
 
 # Sierra Nostalgia
 

@@ -1,4 +1,4 @@
-![Salvage Union rules logo](logo.svg)
+![Salvage Union rules logo](logo.webp)
 
 # Salvage Union rules
 

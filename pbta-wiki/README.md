@@ -1,4 +1,4 @@
-![PbtA rules logo](logo.svg)
+![PbtA rules logo](logo.webp)
 
 # PbtA rules
 

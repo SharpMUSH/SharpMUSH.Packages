@@ -1,4 +1,4 @@
-![Duties in the portal logo](logo.svg)
+![Duties in the portal logo](logo.webp)
 
 # Duties in the portal
 

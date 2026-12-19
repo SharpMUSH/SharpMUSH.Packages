@@ -1,4 +1,4 @@
-![Pathfinder 2e rules logo](logo.svg)
+![Pathfinder 2e rules logo](logo.webp)
 
 # Pathfinder 2e rules
 
@@ -11,7 +11,7 @@ character sheet is a ledger: each choice is an entry, and nothing is overwritten
 
 *A level 1 dwarf fighter made with `+build`, shown with `+sheet`.*
 
-![Ashe strikes two goblin warriors, and the encounter with its threat and initiative](shots/encounter.webp)
+![Ashe strikes a goblin warrior twice, then the encounter with its threat and initiative](shots/encounter.webp)
 
 *`+enc/strike` in an encounter built with `+enc/add Goblin Warrior=2`.*
 

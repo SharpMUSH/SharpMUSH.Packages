@@ -1,4 +1,4 @@
-![PbtA sheet logo](logo.svg)
+![PbtA sheet logo](logo.webp)
 
 # PbtA sheet
 

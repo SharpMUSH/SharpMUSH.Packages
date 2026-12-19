@@ -1,4 +1,4 @@
-![Harbor Lights logo](logo.svg)
+![Harbor Lights logo](logo.webp)
 
 # Harbor Lights
 

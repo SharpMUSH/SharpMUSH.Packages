@@ -1,4 +1,4 @@
-![Code Rain logo](logo.svg)
+![Code Rain logo](logo.webp)
 
 # Code Rain
 

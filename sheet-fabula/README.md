@@ -1,4 +1,4 @@
-![JRPG sheet logo](logo.svg)
+![JRPG sheet logo](logo.webp)
 
 # JRPG sheet
 

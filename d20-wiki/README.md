@@ -1,4 +1,4 @@
-![D20 rules logo](logo.svg)
+![D20 rules logo](logo.webp)
 
 # D20 rules
 

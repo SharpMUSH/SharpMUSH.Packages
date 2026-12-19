@@ -1,4 +1,4 @@
-![Materia Epic logo](logo.svg)
+![Materia Epic logo](logo.webp)
 
 # Materia Epic
 

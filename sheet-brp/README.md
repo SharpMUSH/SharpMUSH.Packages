@@ -1,4 +1,4 @@
-![Percentile sheet (BRP) logo](logo.svg)
+![Percentile sheet (BRP) logo](logo.webp)
 
 # Percentile sheet (BRP)
 

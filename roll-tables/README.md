@@ -1,4 +1,4 @@
-![Roll Tables logo](logo.svg)
+![Roll Tables logo](logo.webp)
 
 # Roll Tables
 

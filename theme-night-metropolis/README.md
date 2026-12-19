@@ -1,4 +1,4 @@
-![Night Metropolis logo](logo.svg)
+![Night Metropolis logo](logo.webp)
 
 # Night Metropolis
 

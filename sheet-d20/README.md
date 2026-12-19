@@ -1,4 +1,4 @@
-![D20 sheet logo](logo.svg)
+![D20 sheet logo](logo.webp)
 
 # D20 sheet
 

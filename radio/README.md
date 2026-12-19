@@ -1,4 +1,4 @@
-![Radio logo](logo.svg)
+![Radio logo](logo.webp)
 
 # Radio
 

@@ -1,4 +1,4 @@
-![Ironsworn rules logo](logo.svg)
+![Ironsworn rules logo](logo.webp)
 
 # Ironsworn rules
 

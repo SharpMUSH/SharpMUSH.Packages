@@ -1,4 +1,4 @@
-![JRPG rules logo](logo.svg)
+![JRPG rules logo](logo.webp)
 
 # JRPG rules
 

@@ -1,4 +1,4 @@
-![Ninefold logo](logo.svg)
+![Ninefold logo](logo.webp)
 
 # Ninefold
 

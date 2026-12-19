@@ -1,4 +1,4 @@
-![Chronicle logo](logo.svg)
+![Chronicle logo](logo.webp)
 
 # Chronicle
 

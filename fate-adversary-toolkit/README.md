@@ -1,4 +1,4 @@
-![Fate Adversary Toolkit (unofficial) logo](logo.svg)
+![Fate Adversary Toolkit (unofficial) logo](logo.webp)
 
 # Fate Adversary Toolkit (unofficial)
 

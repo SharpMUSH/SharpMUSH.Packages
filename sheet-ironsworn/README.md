@@ -1,4 +1,4 @@
-![Ironsworn sheet logo](logo.svg)
+![Ironsworn sheet logo](logo.webp)
 
 # Ironsworn sheet
 

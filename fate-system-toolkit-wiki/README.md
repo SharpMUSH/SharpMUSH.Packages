@@ -1,4 +1,4 @@
-![Fate System Toolkit rules (unofficial) logo](logo.svg)
+![Fate System Toolkit rules (unofficial) logo](logo.webp)
 
 # Fate System Toolkit rules (unofficial)
 

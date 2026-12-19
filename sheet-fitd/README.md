@@ -1,4 +1,4 @@
-![Forged in the Dark sheet logo](logo.svg)
+![Forged in the Dark sheet logo](logo.webp)
 
 # Forged in the Dark sheet
 

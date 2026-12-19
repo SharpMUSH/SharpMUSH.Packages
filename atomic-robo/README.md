@@ -1,4 +1,4 @@
-![Atomic Robo (unofficial) logo](logo.svg)
+![Atomic Robo (unofficial) logo](logo.webp)
 
 # Atomic Robo (unofficial)
 

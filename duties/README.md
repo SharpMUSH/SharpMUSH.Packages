@@ -1,4 +1,4 @@
-![Duties logo](logo.svg)
+![Duties logo](logo.webp)
 
 # Duties
 

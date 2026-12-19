@@ -1,4 +1,4 @@
-![Fate sheet logo](logo.svg)
+![Fate sheet logo](logo.webp)
 
 # Fate sheet
 

@@ -1,4 +1,4 @@
-![Charge rules logo](logo.svg)
+![Charge rules logo](logo.webp)
 
 # Charge rules
 

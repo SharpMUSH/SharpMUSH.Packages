@@ -1,4 +1,4 @@
-![Pathfinder 2e sheets in the portal logo](logo.svg)
+![Pathfinder 2e sheets in the portal logo](logo.webp)
 
 # Pathfinder 2e sheets in the portal
 
@@ -6,7 +6,7 @@ An **application package** (`kind: application`): it registers the Pathfinder 2e
 **Pathfinder Sheet**, under Play. It owns no objects. [`pf2e-portal`](../pf2e-portal/) serves the routes the page
 reads, and [`pf2e`](../pf2e/) decides what each viewer sees.
 
-![The Pathfinder sheet page in the portal, under the Chronicle Candlelight theme](shots/portal.webp)
+![The Pathfinder sheet page in the portal](shots/portal.webp)
 
 *The sheet at `/apps/pf2e`.*
 
