@@ -1,7 +1,8 @@
 # Radio: +config settings
 
 A bridge between [`radio`](../radio/) and `plus-config`: staff see and change the Radio settings with
-`+config radio`. Without it, `radio` keeps its defaults.
+`+config radio`. The values live on `radio`: without this package, settings nobody changed keep their
+defaults, and removing it leaves changed values as they are.
 
 | Setting | Default | What it does |
 |---|---|---|

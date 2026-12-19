@@ -16,6 +16,7 @@ lines and listeners, and this package keeps the names, lists and rules.
   tune in and out.
 - `+radio <frequency>=<message>` speaks, and `.<frequency> <message>` is the short form. Start the message with
   `:` or `;` to pose. A frequency's name only needs enough letters to tell it from the others you are on.
+  In the short form, leave out the spaces in its name: `.HarborWatch hello`.
 - `+radio/recall <frequency>[=<lines>]` shows what was said last, 50 lines unless you ask for another number.
 - `+radio/gag`, `+radio/title`, `+radio/alterego` and `+radio/color` set how a frequency looks and sounds to you,
   and the name you speak under there.

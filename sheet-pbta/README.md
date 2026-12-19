@@ -14,7 +14,7 @@ sheets, so nothing that happens in one reaches the sheet or another scene unless
 
 ![Defy Danger and Hack and Slash rolled against three wolves](shots/move.webp)
 
-*Moves rolled with `+move`, and foes in an encounter.*
+*Moves rolled with `+check`, and foes in an encounter.*
 
 The rules engine is written for this package. Its example set is the Dungeon World basic and special
 moves, under CC BY 3.0: see [NOTICE.md](NOTICE.md). The in-game `+help sheet credits` topic carries the

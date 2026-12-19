@@ -321,8 +321,9 @@ mode: warnings fail).
    screenshots under `shots/` (WebP, PNG, JPEG, GIF or AVIF), and name them
    from the README with relative paths: `![The sheet](shots/sheet.webp)`.
    The admin panel reads those pictures from the package and shows them
-   with the README (at most 32, 4 MB each and 8 MB in all). The first
-   screenshot is the package's picture in the gallery above.
+   with the README (at most 32, 4 MB each and 8 MB in all). A
+   `shots/cover.webp` (or `.png`, `.jpg`) is the package's picture in the
+   gallery above; without one, the first screenshot is.
 4. Add the directory to `index.yaml` (path, id, version, description), then
    run `python3 tools/readme-packages-table.py`.
 5. Open a pull request. Keep attribute namespaces behind a
