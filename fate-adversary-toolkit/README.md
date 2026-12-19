@@ -1,9 +1,19 @@
-# fate-adversary-toolkit
+![Fate Adversary Toolkit (unofficial) logo](logo.webp)
+
+# Fate Adversary Toolkit (unofficial)
 
 An unofficial Fate Adversary Toolkit pack: opposition for the [Fate sheet](../sheet-fate/). A library
 of ready adversaries copied into `+npc` at the game's power level, adversaries built by type from the
 toolkit's recipes, filler mobs that thin as they take stress, hazards, blocks and distractions in an
 encounter, countdowns, and resistances and limitations on any NPC.
+
+![The Grey Countess adversary: type, aspects, skills, stunts, limitation and countdown](shots/adversary.webp)
+
+*An adversary written with `+adversary`, ready to copy into an encounter.*
+
+![A mob of palace guards brought in, and a countdown with three boxes marked](shots/countdown.webp)
+
+*A mob joins the fight, and the Bridge Collapses countdown ticks with `+countdown/tick`.*
 
 Based on the Fate Adversary Toolkit SRD under CC BY 3.0: see [NOTICE.md](NOTICE.md). The library's
 Forward Scout, Baron von Darkness, obstacles and resistance examples are the SRD's; the other

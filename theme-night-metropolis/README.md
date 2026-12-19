@@ -1,6 +1,16 @@
+![Night Metropolis logo](logo.webp)
+
 # Night Metropolis
 
 A dark portal theme with a nighttime city skyline, neon cyan and red accents, slanted page titles and angular navigation rows.
+
+![Night Metropolis on the portal home page](shots/home.webp)
+
+*Home.*
+
+![Night Metropolis on Play](shots/play.webp)
+
+*Play.*
 
 ## Installing
 

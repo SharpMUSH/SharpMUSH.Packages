@@ -1,4 +1,6 @@
-# sheet-d20
+![D20 sheet logo](logo.webp)
+
+# D20 sheet
 
 A d20 character sheet built from a ledger: six ability scores, a level, hit points, coin, gear, and a
 skill list the game edits, each skill untrained, trained or expert. Players make their character in two
@@ -7,6 +9,14 @@ hit points, coin and gear in play, and roll against the sheet with `+check`, whi
 the game keeps as a recorded roll. Encounters play a scene from copies of the sheets, so nothing that
 happens in one reaches the sheet or another scene unless its GM keeps it, with foes from a bestiary,
 initiative, turns and conditions.
+
+![Ashe's d20 sheet: level, training bonus, hit points, abilities, skills and gear](shots/sheet.webp)
+
+*A finished sheet with `+sheet`.*
+
+![An Athletics check, and the initiative order in an encounter with goblins and an orc](shots/encounter.webp)
+
+*`+check athletics` against DC 15, and the encounter's turn order.*
 
 The rules are generic d20 mechanics written for this package; no rulebook text is used.
 

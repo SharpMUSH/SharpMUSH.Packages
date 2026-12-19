@@ -1,10 +1,20 @@
-# sheet-pbta
+![PbtA sheet logo](logo.webp)
+
+# PbtA sheet
 
 A Powered by the Apocalypse character sheet built from a ledger. Players make their character in three
 guided steps (playbook, stats, moves) until they are approved, then spend XP on advances. They keep their
 own forward, ongoing, hold and harm in play, and make moves with `+check`: two six-sided dice plus a stat, which
 the whole room sees and the game keeps as a recorded roll. Encounters play a scene from copies of the
 sheets, so nothing that happens in one reaches the sheet or another scene unless its GM keeps it.
+
+![Ashe's Warden playbook: stats, harm, forward and moves](shots/sheet.webp)
+
+*A finished sheet with `+sheet`.*
+
+![Defy Danger and Hack and Slash rolled against three wolves](shots/move.webp)
+
+*Moves rolled with `+check`, and foes in an encounter.*
 
 The rules engine is written for this package. Its example set is the Dungeon World basic and special
 moves, under CC BY 3.0: see [NOTICE.md](NOTICE.md). The in-game `+help sheet credits` topic carries the

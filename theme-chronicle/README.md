@@ -1,6 +1,24 @@
+![Chronicle logo](logo.webp)
+
 # Chronicle
 
 A theme package: two portal themes in the manner of an illuminated chronicle.
+
+![Chronicle on the portal home page](shots/home.webp)
+
+*Chronicle: home.*
+
+![Chronicle on Play](shots/play.webp)
+
+*Chronicle: Play.*
+
+![Chronicle Candlelight on the portal home page](shots/candlelight-home.webp)
+
+*Chronicle Candlelight: home.*
+
+![Chronicle Candlelight on Play](shots/candlelight-play.webp)
+
+*Chronicle Candlelight: Play.*
 
 | Theme | Mode | Look |
 |---|---|---|

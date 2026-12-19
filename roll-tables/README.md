@@ -1,10 +1,20 @@
-# roll-tables
+![Roll Tables logo](logo.webp)
+
+# Roll Tables
 
 Random tables kept as softcode data: the weather on the road, who is at the inn, what the storm
 brings. Players read them with `+table` and roll them in the room with `+table/roll`; table keepers
 make and change them with commands, so nobody has to set attributes by hand (though they can).
 A table can be written to a wiki page for the portal; the page is output, and the package never
 reads it back.
+
+![The Weather on the coast road table, and two rolls on tables](shots/roll.webp)
+
+*`+table` and `+table/roll`.*
+
+![The same table published as a wiki page](shots/wiki.webp)
+
+*The table published to the wiki.*
 
 Its `+help tables` topics reach `+help` through the [`roll-tables-help`](../roll-tables-help/) bridge,
 for a game that also has `plus-help`.

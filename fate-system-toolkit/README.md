@@ -1,8 +1,18 @@
-# fate-system-toolkit
+![Fate System Toolkit (unofficial) logo](logo.webp)
+
+# Fate System Toolkit (unofficial)
 
 An unofficial Fate System Toolkit pack: six of the toolkit's rules for the [Fate sheet](../sheet-fate/).
 Conditions that soak stress, a Wealth track for money, Stormcallers, magic drawn from five great
 storms, super skills with fate-point bids between powers, gadgets and magic items, and cyberware.
+
+![The conditions table, and Ashe's conditions in an encounter](shots/conditions.webp)
+
+*`+condition` with the game's conditions, and Ashe's boxes in an encounter.*
+
+![The Inferno storm: aspect, passive, invoke, compel and its four actions](shots/storm.webp)
+
+*A storm from the elemental magic system, shown with `+storm`.*
 
 Based on the Fate System Toolkit SRD under CC BY 3.0: see [NOTICE.md](NOTICE.md). The in-game
 `+help toolkit credits` topic carries the attribution. It is an unofficial fan package, not affiliated

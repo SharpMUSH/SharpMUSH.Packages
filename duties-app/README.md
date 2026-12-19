@@ -1,8 +1,18 @@
-# duties-app
+![Duties in the portal logo](logo.webp)
+
+# Duties in the portal
 
 An **application package** (`kind: application`): it registers the [`duties`](../duties/) package as a
 portal page at `/apps/duties`. It owns no objects. `duties` serves the routes the page reads, and decides
 what each viewer sees and may do:
+
+![The Duties page: duties to start, the duties you wrote, and a form to write one](shots/list.webp)
+
+*`/apps/duties` for a player.*
+
+![A duty's steps on a map, with one challenge open in the side panel](shots/map.webp)
+
+*Editing a duty: its steps on a map.*
 
 | Address | Who | What it shows |
 |---|---|---|

@@ -1,4 +1,6 @@
-# sheet-brp
+![Percentile sheet (BRP) logo](logo.webp)
+
+# Percentile sheet (BRP)
 
 A percentile character sheet on the Basic Roleplaying rules: seven characteristics (STR, CON, SIZ,
 INT, POW, DEX, CHA), hit points, power points and coin, the six characteristic rolls, and a skill list
@@ -7,6 +9,14 @@ characteristic and skill points until they are approved, then raise skills with 
 keep their own hit points, power points and coin in play. Coin has an audited ledger of its own, every skill gain is
 an entry on the sheet's ledger, and encounters play from copies of the sheets. `+check` rolls 1d100 under a skill or characteristic roll,
 which the whole room sees and the game keeps as a recorded roll.
+
+![Ashe's percentile sheet: characteristics, hit points, power points and skills](shots/sheet.webp)
+
+*A sheet during character creation, with skill points left to spend.*
+
+![Brawl and a halved Listen roll, then an encounter in the cellar of the Silent Lodge](shots/encounter.webp)
+
+*`+check brawl` and `+check listen` marking experience, and an encounter's order.*
 
 The characteristics, characteristic rolls, skill list, base chances and categories are ORC Licensed
 Material from Basic Roleplaying: Universal Game Engine: see [NOTICE.md](NOTICE.md) for the ORC
