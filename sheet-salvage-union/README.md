@@ -1,9 +1,19 @@
-# sheet-salvage-union
+![Salvage Union sheet (unofficial) logo](logo.svg)
+
+# Salvage Union sheet (unofficial)
 
 A Salvage Union sheet: a pilot with a class, ability trees, HP, AP, Training Points, equipment and
 details; their mech with its chassis, systems, modules, SP, EP, heat and cargo; and the Union
 Crawler the pilots share. `+check` rolls the one d20 on the Core Mechanic table, where the room sees
 it, and nothing is ever added to the die.
+
+![Ashe's pilot sheet: class, abilities, equipment, pilot details and mech](shots/sheet.webp)
+
+*The pilot with `+sheet`.*
+
+![Ashe's mech: systems, modules and chassis, after a Chainsaw Arm roll](shots/mech.webp)
+
+*The mech with `+mech`, after rolling its Chainsaw Arm.*
 
 The abilities, classes, chassis, systems, modules, equipment, crawler bays and tables are the Core
 Book's, generated from the Salvage Union (Unofficial) Foundry VTT system by

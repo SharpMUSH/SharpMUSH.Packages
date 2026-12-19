@@ -1,4 +1,6 @@
-# sheet-fate
+![Fate sheet logo](logo.svg)
+
+# Fate sheet
 
 A Fate character sheet: skills on the ladder (or the six approaches), aspects, stunts, stress tracks,
 consequences, fate points and refresh. Players fill in their skills and aspects until they are
@@ -10,6 +12,18 @@ its own copy of each player's fate points, stress and consequences until the GM 
 encounter. The GM brings in opposition built with `+npc`, from mooks to villains, and runs the
 conflict with exchanges, harm, concessions, aspects on the scene and a pool of fate points. Keepers give milestones, breakthroughs and power-ups, which stay on the character as a log
 of who gave what and why, and players spend them with `+sheet/advance`.
+
+![Ashe's Fate sheet: fate points, aspects, skills, stunts, stress and consequences](shots/sheet.webp)
+
+*Ashe's sheet with `+sheet`, played from a copy in an encounter.*
+
+![An encounter on the Bridge of Ash with aspects on the scene, players and opposition](shots/check.webp)
+
+*An encounter: Ashe rolls Fight with `+check`, then invokes an aspect on the scene for +2.*
+
+![Character creation with +chargen: the skill list, the ladder and the next step](shots/traits.webp)
+
+*`+chargen` walks a new character through aspects, ratings and stunts.*
 
 Based on the Fate Core, Fate Accelerated and Fate Condensed SRDs under CC BY 3.0: see
 [NOTICE.md](NOTICE.md). The help and messages are this package's own wording, and the in-game

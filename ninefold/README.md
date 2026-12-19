@@ -1,10 +1,16 @@
-# ninefold
+![Ninefold logo](logo.svg)
+
+# Ninefold
 
 **Ninefold** is a card game for two, in the spirit of the card games tucked inside classic JRPGs. Each player
 brings a hand of five cards and takes turns putting one on an empty square of a three-by-three board. A card has
 four edges, 1 to 10 (10 shows as A). A card takes each touching card of the other player's colour whose facing
 edge is lower. When the board is full, each player scores the cards of their colour on the board and the one left
 in hand.
+
+![A game of Ninefold between Ashe and Corin: the board, the score and both hands](shots/board.webp)
+
+*A game in progress with `+nf`.*
 
 Every player starts with the starter set. Card keepers give out more cards, take them back, and make and change
 cards: name, edges, tier, affinity, picture and text art. The rules of a game come from where it is played: the

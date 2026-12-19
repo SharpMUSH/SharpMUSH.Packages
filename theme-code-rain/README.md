@@ -1,6 +1,16 @@
+![Code Rain logo](logo.svg)
+
 # Code Rain
 
 A dark portal theme with green phosphor colours, falling glyphs behind the page, scanlines and an optional green tint on portraits and banners.
+
+![Code Rain on the portal home page](shots/home.webp)
+
+*Home.*
+
+![Code Rain on Play](shots/play.webp)
+
+*Play.*
 
 ## Installing
 

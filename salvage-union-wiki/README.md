@@ -1,7 +1,13 @@
-# salvage-union-wiki
+![Salvage Union rules logo](logo.svg)
+
+# Salvage Union rules
 
 The Salvage Union rules as wiki pages, collected as **Salvage Union** with its landing page at
 `category:salvage_union_start_here`:
+
+![The Salvage Union rules collection in the portal wiki](shots/wiki.webp)
+
+*The collection in the portal wiki.*
 
 - a page for each page of the rules journals, in a category for its chapter: Core Rules, Pilot Bay,
   Mech Workshop, Union Crawler, Salvaging, Denizens of the Wasteland, and Keywords and Traits;

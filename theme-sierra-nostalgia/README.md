@@ -1,6 +1,16 @@
+![Sierra Nostalgia logo](logo.svg)
+
 # Sierra Nostalgia
 
 A dark portal theme inspired by late-1980s PC adventure games: a black and deep-blue interface, cyan borders, yellow accents, pixel lettering and an optional EGA picture treatment.
+
+![Sierra Nostalgia on the portal home page](shots/home.webp)
+
+*Home.*
+
+![Sierra Nostalgia on Play](shots/play.webp)
+
+*Play.*
 
 ## Installing
 

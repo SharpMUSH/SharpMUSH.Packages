@@ -1,9 +1,15 @@
-# charge-wiki
+![Charge rules logo](logo.svg)
+
+# Charge rules
 
 The Charge rules as wiki pages, for players to read in the portal's wiki and with `+wiki`: the
 game, character creation, action rolls, momentum, teamwork, consequences and the determination roll,
 stress and recovery, clocks, progression, and fortune rolls and flashbacks, with a page on the
 commands that play them on this game.
+
+![The Charge rules collection in the portal wiki](shots/wiki.webp)
+
+*The collection in the portal wiki.*
 
 This is a **content pack**: wiki pages only, with no objects or softcode. Softcode never reads these
 pages. The sheet that plays the rules is [`sheet-charge`](../sheet-charge/); neither package needs the

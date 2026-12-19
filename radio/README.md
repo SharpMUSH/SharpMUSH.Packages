@@ -1,0 +1,43 @@
+![Radio logo](logo.svg)
+
+# Radio
+
+Frequencies players tune in to and speak on from anywhere on the grid, with recall of what was said, titles and
+alter egos, moderators and admins, and locks of their own. Built on `@feed`: the engine keeps each frequency's
+lines and listeners, and this package keeps the names, lists and rules.
+
+![Lines on Harbor Watch, the frequency list, and a recall of Harbor Watch](shots/radio.webp)
+
+*Talking on a frequency, `+radio` listing the frequencies, and `+radio/recall`.*
+
+## For players
+
+- `+radio` lists the frequencies you can tune in to; `+radio/join <frequency>` and `+radio/leave <frequency>`
+  tune in and out.
+- `+radio <frequency>=<message>` speaks, and `.<frequency> <message>` is the short form. Start the message with
+  `:` or `;` to pose. A frequency's name only needs enough letters to tell it from the others you are on.
+- `+radio/recall <frequency>[=<lines>]` shows what was said last, 50 lines unless you ask for another number.
+- `+radio/gag`, `+radio/title`, `+radio/alterego` and `+radio/color` set how a frequency looks and sounds to you,
+  and the name you speak under there.
+
+## For the people who run it
+
+- A frequency's admins run it: `+radio/create`, `/rename`, `/category`, `/desc`, `/delete`, and who moderates and
+  runs it with `/modadd`, `/modrem`, `/admadd` and `/admrem`.
+- Moderators keep order: `+radio/restrict <frequency>=<player>/<duration>` stops someone speaking, and
+  `/memadd` puts a player on a frequency's members list.
+- `+radio/lock <frequency>/talk=<lock>` decides who else may tune in and speak; members always may. `/moderate`
+  and `/admin` locks decide who else moderates and runs it.
+- `+radio/options <frequency>/keep=<lines>` sets how many lines it keeps for recall (500 unless set), `/age` drops
+  older lines, and `/length` refuses longer messages.
+
+Two roles come with it: **Radio Admin** (`radio-admin`) creates frequencies and runs every one, and **Radio
+Moderator** (`radio-moderator`) moderates every one. The wizard role passes the default locks too.
+
+## Add-ons
+
+| Package | Adds |
+|---|---|
+| [`radio-help`](../radio-help/) | the `+help radio` topics |
+| [`radio-config`](../radio-config/) | the settings in `+config radio` |
+| [`radio-scene`](../radio-scene/) | `+radio/log`, which puts what a player hears on a frequency into the scene they are in |

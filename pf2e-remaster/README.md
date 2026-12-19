@@ -1,3 +1,5 @@
+![Pathfinder 2e logo](logo.svg)
+
 # Pathfinder 2e
 
 A rules reference for Pathfinder Second Edition (Remaster), installed as wiki pages: the classes,
@@ -6,10 +8,13 @@ Player Core, Player Core 2 and GM Core, a page for every skill, a character shee
 condition, the difficulty class tables and rules overviews. Players read them in the portal's wiki
 and with `+wiki`.
 
+![The Learn PF2e page in the portal wiki](shots/wiki.webp)
+
+*The landing page of the collection in the portal wiki.*
+
 This is a **content pack**: documentation only, with no objects or softcode. Softcode never reads
-these pages. The rules themselves, with the DC tables as game data, belong in a separate
-implementation package that depends on the dice package; that package may write its tables to the
-wiki, but never the other way round.
+these pages. The softcode that plays the rules is [`pf2e`](../pf2e/); neither package needs the
+other.
 
 Not published, endorsed or approved by Paizo. Pathfinder is a trademark of Paizo Inc.
 

@@ -1,4 +1,6 @@
-# sheet-ironsworn
+![Ironsworn sheet logo](logo.svg)
+
+# Ironsworn sheet
 
 An Ironsworn character sheet: five stats (Edge, Heart, Iron, Shadow, Wits) and assets built from a
 ledger, health, spirit, supply and momentum, experience spent on new assets and their abilities with
@@ -7,6 +9,14 @@ copies of the sheets. Players give out their starting stats and take their start
 are approved, then spend experience, and keep their own meters and vows in play. `+check` makes an
 action roll, a six-sided die plus a stat against two ten-sided challenge dice, which the whole room
 sees and the game keeps as a recorded roll; `+vow/fulfil` makes a vow's progress roll.
+
+![Ashe's sheet: stats, meters, assets and vows](shots/sheet.webp)
+
+*A finished sheet with `+sheet`.*
+
+![An Iron roll, Ashe's vows with their progress, and foes at the ford](shots/move.webp)
+
+*A move roll, vows with `+vow`, and foes tracked by progress.*
 
 Based on the Ironsworn SRD under CC BY 4.0: see [NOTICE.md](NOTICE.md). The help, the messages and
 the starting assets are this package's own wording, and the in-game `+help sheet credits` topic

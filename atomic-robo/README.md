@@ -1,8 +1,18 @@
-# atomic-robo
+![Atomic Robo (unofficial) logo](logo.svg)
+
+# Atomic Robo (unofficial)
 
 An unofficial Atomic Robo pack: pulp action science and giant robots on the [Fate sheet](../sheet-fate/). Characters pick three
 modes that rate their skills, take mega-stunts, invent gadgets with catches and flaws, brainstorm a
 hypothesis together, and pilot machines whose scale counts in a fight.
+
+![Ashe's modes: Science, Action and Banter with their skills](shots/modes.webp)
+
+*`+mode` rates a character's skills by the three modes they picked.*
+
+![A brainstorm: the question, the stage, the facts found so far](shots/brainstorm.webp)
+
+*A brainstorm in progress: one fact found, the next roll to come.*
 
 Based on the Atomic Robo RPG SRD and the Fate System Toolkit, both under CC BY 3.0: see
 [NOTICE.md](NOTICE.md). The help and messages are this package's own wording, and the in-game

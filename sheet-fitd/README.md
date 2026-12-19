@@ -1,4 +1,6 @@
-# sheet-fitd
+![Forged in the Dark sheet logo](logo.svg)
+
+# Forged in the Dark sheet
 
 A Forged in the Dark character sheet: twelve actions rated 0 to 4 under Insight, Prowess and
 Resolve, built from a ledger, with XP for each attribute, stress, trauma, harm and coin, separate
@@ -7,6 +9,14 @@ Players share out their starting dots until they are approved, then spend XP on 
 their own stress, trauma, harm and coin in play. `+check` rolls one six-sided die per point of an
 action and reads the highest against a position, which the whole room sees and the game keeps as a
 recorded roll.
+
+![Ashe's sheet: stress, trauma, harm and action ratings](shots/sheet.webp)
+
+*A finished sheet with `+sheet`.*
+
+![A risky Prowl roll, foes with their clocks, and a clock](shots/action.webp)
+
+*An action roll with `+check`, threats with clocks, and `+clock`.*
 
 Based on the Blades in the Dark SRD under CC BY 3.0: see [NOTICE.md](NOTICE.md). The help and
 messages are this package's own wording, and the in-game `+help sheet credits` topic carries the

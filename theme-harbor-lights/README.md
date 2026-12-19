@@ -1,6 +1,24 @@
+![Harbor Lights logo](logo.svg)
+
 # Harbor Lights
 
 A theme package: two portal themes for a seaside game.
+
+![Harbor Night on the portal home page](shots/night-home.webp)
+
+*Harbor Night: home.*
+
+![Harbor Night on Play](shots/night-play.webp)
+
+*Harbor Night: Play.*
+
+![Harbor Morning on the portal home page](shots/morning-home.webp)
+
+*Harbor Morning: home.*
+
+![Harbor Morning on Play](shots/morning-play.webp)
+
+*Harbor Morning: Play.*
 
 | Theme | Mode | Look |
 |---|---|---|

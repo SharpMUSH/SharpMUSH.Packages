@@ -1,8 +1,14 @@
-# ninefold-app
+![Ninefold in the portal logo](logo.svg)
+
+# Ninefold in the portal
 
 An **application package** (`kind: application`): it registers [`ninefold`](../ninefold/) as a portal page at
 `/apps/ninefold`. It owns no objects. `ninefold` serves the routes the page reads, and decides what each viewer
 sees and may do:
+
+![The Ninefold page: the game in progress and the player's cards](shots/app.webp)
+
+*`/apps/ninefold` during a game.*
 
 | Address | Who | What it shows |
 |---|---|---|

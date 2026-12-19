@@ -1,8 +1,14 @@
-# fabula-wiki
+![JRPG rules logo](logo.svg)
+
+# JRPG rules
 
 The rules of the JRPG sheet as wiki pages, for players to read in the portal's wiki and with `+wiki`:
 character creation, checks, Fabula Points and bonds, resources, defences and levels, status effects,
 the Core Rulebook's fifteen classes, and a page on the commands that play them on this game.
+
+![The JRPG rules collection in the portal wiki](shots/wiki.webp)
+
+*The collection in the portal wiki.*
 
 This is a **content pack**: wiki pages only, with no objects or softcode. Softcode never reads these
 pages. The sheet that plays the rules is [`sheet-fabula`](../sheet-fabula/); neither package needs the

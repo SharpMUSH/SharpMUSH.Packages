@@ -1,7 +1,17 @@
-# duties
+![Duties logo](logo.svg)
+
+# Duties
 
 `+duty`: short adventures a party plays through together. The party goes from challenge to challenge;
 at each one everyone rolls, and how the party did picks the way on. Rewards come on the way and at the end.
+
+![A party at the Night Docks and the Bonded Warehouse, choosing a way past and rolling](shots/play.webp)
+
+*A duty in play: each challenge offers ways past, and the roll picks the way on.*
+
+![A duty's steps on a map in the portal editor](shots/map.webp)
+
+*The duty's steps on a map, in the portal's editor.*
 
 Players write duties and submit them. A duty reviewer approves them or returns them with notes, and
 staff choose which approved duties are on the active roster, and when.

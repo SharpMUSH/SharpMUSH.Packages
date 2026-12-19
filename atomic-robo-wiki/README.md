@@ -1,8 +1,14 @@
-# atomic-robo-wiki
+![Atomic Robo rules (unofficial) logo](logo.svg)
+
+# Atomic Robo rules (unofficial)
 
 A rules reference for the [`atomic-robo`](../atomic-robo/) pack, installed as wiki pages: modes, making
 a character with `+chargen`, mega-stunts, invention, brainstorms, scale and machines, and advancement. Players read
 them in the portal's wiki and with `+wiki`.
+
+![The Atomic Robo rules collection in the portal wiki](shots/wiki.webp)
+
+*The collection in the portal wiki.*
 
 The collection is named **Atomic Robo (unofficial)** and opens on **Start here — Atomic Robo**, pinned to
 the wiki home. The **Atomic Robo License Notice** page carries the attribution; only wiki admins edit or

@@ -1,10 +1,20 @@
-# sheet-charge
+![Charge sheet logo](logo.svg)
+
+# Charge sheet
 
 A Charge character sheet: details, twelve actions rated in dots, momentum, a stress clock with a
 condition, and milestones spent on dots and situational talents, plus the game's clocks. Players give
 out their starting dots until they are approved and keep their own details, momentum, stress and
 condition in play. `+check` rolls one six-sided die per dot and reads the highest against a risk,
 which the whole room sees and the game keeps as a recorded roll, and the roll gains momentum.
+
+![Ashe's Charge sheet: momentum, stress, details and action dots](shots/sheet.webp)
+
+*A sheet during character creation, played from a copy in an encounter.*
+
+![A Tinker roll against an engine fire, with the encounter's threats and their clocks](shots/check.webp)
+
+*`+check tinker` against a threat in an encounter.*
 
 The sheet keeps two ledgers. The build ledger holds every change to dots, advances and talents. The
 milestones ledger holds every milestone given or taken, with the reason. The sheet adds the two up and

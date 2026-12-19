@@ -1,6 +1,16 @@
+![Materia Epic logo](logo.svg)
+
 # Materia Epic
 
 A theme package: one dark portal theme after late-1990s console role-playing game menus.
+
+![Materia Epic on the portal home page](shots/home.webp)
+
+*Home.*
+
+![Materia Epic on Play](shots/play.webp)
+
+*Play.*
 
 | Theme | Mode | Look |
 |---|---|---|

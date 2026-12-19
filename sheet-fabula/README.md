@@ -1,4 +1,6 @@
-# sheet-fabula
+![JRPG sheet logo](logo.svg)
+
+# JRPG sheet
 
 A JRPG character sheet, compatible with Fabula Ultima: four attributes (Dexterity, Insight, Might,
 Willpower), each a die from d6 to d12; classes and the skill levels spent in them; identity, theme and
@@ -10,6 +12,14 @@ conflict in turns against foes from a bestiary of the package's own creatures, d
 a battlefield of pictures, with text for clients that cannot show them, the foes' and the party's windows
 with HP and MP bars, and the commands of whoever can act. The class list holds the classes of the Core
 Rulebook, the High, Techno and Natural Fantasy Atlases and the two bonus classes.
+
+![Ashe's JRPG sheet: identity, theme, attributes, resources, classes and bonds](shots/sheet.webp)
+
+*A level 5 sheet with `+sheet`.*
+
+![The Thornwood Ambush encounter: foes, the party, and hit, mind and inventory points](shots/battle.webp)
+
+*An encounter with `+encounter`: the foes' turn, the party's gauges.*
 
 Requires the Fabula Ultima Core Rulebook. See [NOTICE.md](NOTICE.md) for the licence notice; the
 in-game `+help sheet credits` topic carries it too. The help and messages are this package's own
