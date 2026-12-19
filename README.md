@@ -135,7 +135,8 @@ The table is generated from [`index.yaml`](index.yaml); edit that file, then run
 | [`theme-sierra-nostalgia/`](theme-sierra-nostalgia/) | 1.0.2 | A dark portal theme inspired by classic adventure games: pixel lettering, EGA colors, and optional two-color checkerboard dithering. |
 | [`theme-code-rain/`](theme-code-rain/) | 1.0.0 | A green phosphor portal theme with falling glyphs, scanlines, and optional portrait tint. |
 | [`theme-night-metropolis/`](theme-night-metropolis/) | 1.0.0 | A dark portal theme with neon signage, angular navigation, and a quiet nighttime skyline. |
-| [`theme-materia-epic/`](theme-materia-epic/) | 1.0.0 | A dark portal theme after late-1990s console role-playing menus: corner-lit blue windows in a silver rim, a pointing-hand cursor and orb meters. |
+| [`theme-materia-epic/`](theme-materia-epic/) | 1.1.0 | A dark portal theme after late-1990s console role-playing menus: corner-lit blue windows in a silver rim, a nudging pointing-hand cursor, orb meters and a living background. |
+| [`theme-chronicle/`](theme-chronicle/) | 1.0.1 | Two portal themes in the manner of an illuminated chronicle, Chronicle (light parchment) and Chronicle by Candlelight (dark), with crimson banners, torn parchment headings and framed pages. |
 | [`sounds-kenney-interface/`](sounds-kenney-interface/) | 1.0.0 | Kenney's interface sounds for Play's notification sounds, in three sections: soft sounds, alarms and clicks (CC0, by Kenney). |
 | [`sounds-freesound-notifications/`](sounds-freesound-notifications/) | 1.0.0 | Thirty popular, well-rated notification sounds from Freesound for Play's notification sounds: chimes, pings, bells, pops and message tones (CC0). |
 | [`sounds-sharpmush-notifications/`](sounds-sharpmush-notifications/) | 1.0.0 | Ten notification sounds made for SharpMUSH from code: two-note marimba, glass, a triad, knocks, a droplet, bird chirps, a bell, a bubble and a pluck (CC0). |
