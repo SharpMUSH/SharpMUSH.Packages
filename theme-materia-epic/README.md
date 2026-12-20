@@ -18,7 +18,7 @@ A theme package: one dark portal theme after late-1990s console role-playing gam
 
 The theme uses the portal's own style choices for the window fill (`material: gradient`), the rim (`frame: bevel`),
 the cursor (`selection: hand`) and the meters (`meters: orbs`), and the cursor's nudge (`motion: nudge`) from
-[Wayfinder Styles](../theme-style-wayfinder/), which must be installed first; any other theme can take those too. Its stylesheet (`materia-epic.css`) adds the background: the night (`images/reactor-night.svg`: far skylines, a lit district, the reactor tower; the current rises from somewhere below), orbs that drift
+[Motion Pack](../motion-pack/), which must be installed first; any other theme can take those too. Its stylesheet (`materia-epic.css`) adds the background: the night (`images/reactor-night.svg`: far skylines, a lit district, the reactor tower; the current rises from somewhere below), orbs that drift
 up and down (`images/orbs.svg`), three steady streams of light rising from the current's source and wiggling as
 they climb (`images/stream.svg`: a few dotted paths whose dots CSS carries up them while the paths wiggle; still as `images/stream-still.svg`), passing behind the towers (`images/skyline-cut.svg`),
 wisps rising off it and a glow that slowly breathes at its foot. The background stands still under reduced motion and the portal's Reduce motion
@@ -27,11 +27,11 @@ separators as a silver bar.
 
 ## Installing
 
-Install **Wayfinder Styles** first: until it is installed, Materia Epic's review is blocked. Then, in Admin → Packages,
+Install **Motion Pack** first: until it is installed, Materia Epic's review is blocked. Then, in Admin → Packages,
 find **Materia Epic**, review and apply. The theme appears in every character's theme menu without
 a reload, and in Admin → Themes with a **Package** tag. To make it the game's dark default, choose it there.
 
-Needs SharpMUSH 1.2.4 or later (package format 1.22, and the five style choices above) and Wayfinder Styles.
+Needs SharpMUSH 1.2.4 or later (package format 1.22, and the five style choices above) and Motion Pack.
 
 ## Changing it
 

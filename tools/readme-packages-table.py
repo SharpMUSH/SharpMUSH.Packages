@@ -39,7 +39,6 @@ CATEGORIES = {
 	"Community": "Ways for players to talk across the grid.",
 	"Games": "Games to play inside the game.",
 	"Themes": "Portal themes: a look for the whole site, chosen by staff for the game or by each player for themselves.",
-	"Theme styles": "Style choices for the theme editor, such as a motion or a current-line marker, that any theme can pick.",
 	"Sounds": "Sound packs for the notification sounds players pick in Play and the client.",
 }
 UNCATEGORISED = "More packages"
@@ -133,7 +132,7 @@ def package_cell(package):
 	name = f"[{cell(package['title'])}]({package['path']}/)"
 	if package["logo"]:
 		name = f'<img src="{package["logo"]}" alt="" width="20" /> {name}'
-	badge = {"theme": " · theme", "application": " · portal page", "sound_pack": " · sound pack", "theme_style": " · style choices"}.get(package["kind"], "")
+	badge = {"theme": " · theme", "application": " · portal page", "sound_pack": " · sound pack", "theme_style": " · style pack"}.get(package["kind"], "")
 	if package["wiki"]:
 		badge = " · wiki"
 	return f"{name}<br><sub>`{package['id']}`{badge}</sub>"

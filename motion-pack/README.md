@@ -1,28 +1,27 @@
-# Wayfinder Styles
+# Motion Pack
 
-A theme style package: four choices for the theme editor's style settings, for any theme the game makes.
+Three motions any theme can pick in the theme editor's Motion setting.
 
-| Setting | Choice | What it does |
-|---|---|---|
-| Selection | Star | A four-pointed star in the accent beside the current menu line |
-| Motion | Nudge | Cards rise, and the current line's marker nudges back and forth toward it, as a pointer does |
-| Motion | Pulse | Cards rise, and the current line's marker swells and settles slowly |
-| Motion | Glide | Cards and menu lines glide in from the left as a page opens; nothing loops |
+| Choice | What it does |
+|---|---|
+| Nudge | Cards rise, and the current line's cursor nudges back and forth toward it, as a pointer does |
+| Pulse | Cards rise, and the current line's cursor swells and settles slowly |
+| Glide | Cards and menu lines glide in from the left as a page opens; nothing loops |
 
-Each choice is a stylesheet (`star.css`, `nudge.css`, `pulse.css`, `glide.css`) that applies only while a theme picks it. The star
-is a picture (`images/star.svg`) the marker is cut from, so it takes each theme's accent. Nudge, Pulse and Glide stop when a
-player turns on Reduce motion, as every theme's motion does. The art is original to this package.
+Each choice is a stylesheet (`nudge.css`, `pulse.css`, `glide.css`) that applies only while a theme picks it. All three
+stop when a player turns on Reduce motion, as every theme's motion does. Nudge suits a pointing cursor, such as the
+hand or one from [Cursor Pack](../cursor-pack/); Pulse suits the star.
 
 ## Installing
 
-Admin → Packages, find **Wayfinder Styles**, review and apply. In Admin → Themes, the Selection and Motion menus then
-offer the new choices, marked with the package. Pick one in a theme of the game's own and save; a built-in theme
-can't be changed, so **Duplicate** it first.
+Admin → Packages, find **Motion Pack**, review and apply. In Admin → Themes, the Motion menu then offers the three
+choices, marked with the package. Pick one in a theme of the game's own and save; a built-in theme can't be changed,
+so **Duplicate** it first.
 
-A new version of the package replaces its choices. Uninstalling removes them, and a theme that used one shows the
-setting's default: Standard for Selection, Calm for Motion. The uninstall prompt names those themes.
+A new version of the package replaces its choices. Uninstalling removes them, and a theme that used one shows Calm.
+The uninstall prompt names those themes.
 
-A theme package can use these choices too, once this package is installed; it names `theme-style-wayfinder` under
-`depends`.
+A theme package can use these choices too, once this package is installed; it names `motion-pack` under `depends`.
+[Materia Epic](../theme-materia-epic/) does, for its cursor's nudge.
 
 Needs SharpMUSH 1.2.4 or later (package format 1.32).
