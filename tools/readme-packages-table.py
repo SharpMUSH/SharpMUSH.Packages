@@ -39,6 +39,7 @@ CATEGORIES = {
 	"Community": "Ways for players to talk across the grid.",
 	"Games": "Games to play inside the game.",
 	"Themes": "Portal themes: a look for the whole site, chosen by staff for the game or by each player for themselves.",
+	"Theme styles": "Style choices for the theme editor, such as a motion or a current-line marker, that any theme can pick.",
 	"Sounds": "Sound packs for the notification sounds players pick in Play and the client.",
 }
 UNCATEGORISED = "More packages"
