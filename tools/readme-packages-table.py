@@ -132,7 +132,7 @@ def package_cell(package):
 	name = f"[{cell(package['title'])}]({package['path']}/)"
 	if package["logo"]:
 		name = f'<img src="{package["logo"]}" alt="" width="20" /> {name}'
-	badge = {"theme": " · theme", "application": " · portal page", "sound_pack": " · sound pack"}.get(package["kind"], "")
+	badge = {"theme": " · theme", "application": " · portal page", "sound_pack": " · sound pack", "theme_style": " · style choices"}.get(package["kind"], "")
 	if package["wiki"]:
 		badge = " · wiki"
 	return f"{name}<br><sub>`{package['id']}`{badge}</sub>"
