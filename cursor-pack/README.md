@@ -22,8 +22,11 @@ such as Nudge or Pulse from [Motion Pack](../motion-pack/). The drawings are ori
 ## Installing
 
 Admin → Packages, find **Cursor Pack**, review and apply. In Admin → Themes, the Current line menu then offers the
-nine cursors, marked with the package. Pick one in a theme of the game's own and save; a built-in theme can't be
+nine cursors under **Cursor Pack**, after the built-in ones. Pick one in a theme of the game's own and save; a built-in theme can't be
 changed, so **Duplicate** it first.
+
+A theme saves a cursor with the package in front, such as `cursor-pack/star`, so another pack's star never clashes
+with this one. A theme package that uses one names `cursor-pack` under `depends`.
 
 A new version of the package replaces its choices. Uninstalling removes them, and a theme that used one shows
 Standard. The uninstall prompt names those themes.

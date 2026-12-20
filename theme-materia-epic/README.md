@@ -17,7 +17,7 @@ A theme package: one dark portal theme after late-1990s console role-playing gam
 | Materia Epic | dark | Blue menu windows lit from their four corners in a turned silver rim, a pointing-hand cursor that nudges at the current line, orb meters, and light flowing up a green current through a night of dark towers, with wisps rising off it and glowing orbs drifting past |
 
 The theme uses the portal's own style choices for the window fill (`material: gradient`), the rim (`frame: bevel`),
-the cursor (`selection: hand`) and the meters (`meters: orbs`), and the cursor's nudge (`motion: nudge`) from
+the cursor (`selection: hand`) and the meters (`meters: orbs`), and the cursor's nudge (`motion: motion-pack/nudge`) from
 [Motion Pack](../motion-pack/), which must be installed first; any other theme can take those too. Its stylesheet (`materia-epic.css`) adds the background: the night (`images/reactor-night.svg`: far skylines, a lit district, the reactor tower; the current rises from somewhere below), orbs that drift
 up and down (`images/orbs.svg`), three steady streams of light rising from the current's source and wiggling as
 they climb (`images/stream.svg`: a few dotted paths whose dots CSS carries up them while the paths wiggle; still as `images/stream-still.svg`), passing behind the towers (`images/skyline-cut.svg`),
