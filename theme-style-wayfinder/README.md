@@ -20,7 +20,7 @@ offer the new choices, marked with the package. Pick one in a theme of the game'
 can't be changed, so **Duplicate** it first.
 
 A new version of the package replaces its choices. Uninstalling removes them, and a theme that used one shows the
-setting's default: Standard for Selection, Calm for Motion. The review screen names those themes first.
+setting's default: Standard for Selection, Calm for Motion. The uninstall prompt names those themes.
 
 A theme package can use these choices too, once this package is installed; it names `theme-style-wayfinder` under
 `depends`.
