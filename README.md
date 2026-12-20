@@ -191,7 +191,7 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 | <img src="theme-code-rain/logo.svg" alt="" width="20" /> [Code Rain](theme-code-rain/)<br><sub>`theme-code-rain` · theme</sub> | 1.0.1 | A green phosphor portal theme with falling glyphs, scanlines, and optional portrait tint. |
 | <img src="theme-night-metropolis/logo.svg" alt="" width="20" /> [Night Metropolis](theme-night-metropolis/)<br><sub>`theme-night-metropolis` · theme</sub> | 1.0.1 | A dark portal theme with neon signage, angular navigation, and a quiet nighttime skyline. |
 | <img src="theme-materia-epic/logo.svg" alt="" width="20" /> [Materia Epic](theme-materia-epic/)<br><sub>`theme-materia-epic` · theme</sub> | 1.2.0 | A dark portal theme after late-1990s console role-playing menus: corner-lit blue windows in a silver rim, a nudging pointing-hand cursor, orb meters and a living background. |
-| <img src="theme-chronicle/logo.svg" alt="" width="20" /> [Chronicle](theme-chronicle/)<br><sub>`theme-chronicle` · theme</sub> | 1.0.3 | Two portal themes in the manner of an illuminated chronicle, Chronicle (light parchment) and Chronicle by Candlelight (dark), with crimson banners, torn parchment headings and framed pages. |
+| <img src="theme-chronicle/logo.svg" alt="" width="20" /> [Chronicle](theme-chronicle/)<br><sub>`theme-chronicle` · theme</sub> | 1.1.0 | Two portal themes in the manner of an illuminated chronicle, Chronicle (light parchment) and Chronicle by Candlelight (dark), with crimson banners, torn parchment headings and framed pages. |
 
 ### Theme Styles
 
