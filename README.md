@@ -186,7 +186,7 @@ Portal themes: a look for the whole site, chosen by staff for the game or by eac
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="theme-harbor-lights/logo.svg" alt="" width="20" /> [Harbor Lights](theme-harbor-lights/)<br><sub>`theme-harbor-lights` · theme</sub> | 1.0.1 | Two portal themes for a seaside game, Harbor Night (dark) and Harbor Morning (light), with their own harbour pictures |
+| <img src="theme-harbor-lights/logo.svg" alt="" width="20" /> [Harbor Lights](theme-harbor-lights/)<br><sub>`theme-harbor-lights` · theme</sub> | 1.1.0 | Two portal themes for a seaside game, Harbor Night (dark) and Harbor Morning (light), with their own harbour pictures |
 | <img src="theme-sierra-nostalgia/logo.svg" alt="" width="20" /> [Sierra Nostalgia](theme-sierra-nostalgia/)<br><sub>`theme-sierra-nostalgia` · theme</sub> | 1.0.3 | A dark portal theme inspired by classic adventure games: pixel lettering, EGA colors, and optional two-color checkerboard dithering. |
 | <img src="theme-code-rain/logo.svg" alt="" width="20" /> [Code Rain](theme-code-rain/)<br><sub>`theme-code-rain` · theme</sub> | 1.0.1 | A green phosphor portal theme with falling glyphs, scanlines, and optional portrait tint. |
 | <img src="theme-night-metropolis/logo.svg" alt="" width="20" /> [Night Metropolis](theme-night-metropolis/)<br><sub>`theme-night-metropolis` · theme</sub> | 1.0.1 | A dark portal theme with neon signage, angular navigation, and a quiet nighttime skyline. |
