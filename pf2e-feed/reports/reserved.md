@@ -1,6 +1,6 @@
 # Reserved Material report
 
-Foundry pf2e commit `312d70f4b2800b9ecf99e4fafab164eb904ca72b`.
+Foundry pf2e commit `3b505c82a91087575423d2f0a9d71cb413aea375`.
 
 The ORC License does not license Paizo's proper nouns: deities, places, organizations, planes, named characters.
 Terms matched: every deity in the Foundry deities pack (less a few ordinary words) and the setting list in
