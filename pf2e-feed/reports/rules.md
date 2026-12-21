@@ -1,19 +1,19 @@
 # Rule elements and licence filter
 
-Foundry pf2e commit `312d70f4b2800b9ecf99e4fafab164eb904ca72b`.
+Foundry pf2e commit `3b505c82a91087575423d2f0a9d71cb413aea375`.
 
 Every rule element kind in the feed, with how often it appears and on how many items. The pf2e package
 applies the kinds it has a handler for and shows the others as unsupported on the sheet.
 
 | Kind | Rule elements | Items |
 | --- | --- | --- |
-| FlatModifier | 1182 | 918 |
+| FlatModifier | 1184 | 919 |
 | RollOption | 691 | 563 |
 | ItemAlteration | 533 | 333 |
-| ActiveEffectLike | 504 | 356 |
+| ActiveEffectLike | 488 | 357 |
 | GrantItem | 400 | 326 |
 | Note | 360 | 268 |
-| ChoiceSet | 327 | 279 |
+| ChoiceSet | 329 | 281 |
 | DamageDice | 229 | 195 |
 | AdjustModifier | 169 | 114 |
 | Resistance | 161 | 116 |
@@ -49,13 +49,13 @@ applies the kinds it has a handler for and shows the others as unsupported on th
 
 | Licence | Book | Items |
 | --- | --- | --- |
-| ORC | Pathfinder Impossible Magic | 1262 |
+| ORC | Pathfinder Impossible Magic | 1265 |
 | ORC | Pathfinder Treasure Vault (Remastered) | 1259 |
 | ORC | Pathfinder Guns & Gears | 773 |
 | ORC | Pathfinder Battlecry! | 757 |
 | ORC | Pathfinder War of Immortals | 638 |
 | OGL | Pathfinder Rage of Elements | 590 |
-| ORC | Pathfinder Howl of the Wild | 543 |
+| ORC | Pathfinder Howl of the Wild | 544 |
 | ORC | Pathfinder Dark Archive (Remastered) | 511 |
 | ORC | Pathfinder Lost Omens Tian Xia Character Guide | 508 |
 | OGL | Pathfinder Lost Omens The Grand Bazaar | 398 |
@@ -66,7 +66,7 @@ applies the kinds it has a handler for and shows the others as unsupported on th
 | OGL | Pathfinder Lost Omens Impossible Lands | 272 |
 | ORC | Pathfinder Lost Omens Divine Mysteries | 267 |
 | ORC | Pathfinder Lost Omens Rival Academies | 241 |
-| OGL | Pathfinder Secrets of Magic | 230 |
+| OGL | Pathfinder Secrets of Magic | 229 |
 | OGL | Pathfinder Lost Omens Character Guide | 222 |
 | OGL | Pathfinder Advanced Player's Guide | 200 |
 | ORC | Pathfinder Lost Omens Hellfire Dispatches | 196 |
@@ -80,7 +80,7 @@ applies the kinds it has a handler for and shows the others as unsupported on th
 | OGL | Pathfinder Lost Omens Firebrands | 112 |
 | ORC | Pathfinder Lost Omens High Seas | 107 |
 | OGL | Pathfinder Lost Omens The Mwangi Expanse | 100 |
-| ORC | Pathfinder #202: Severed at the Root | 89 |
+| ORC | Pathfinder #202: Severed at the Root | 91 |
 | ORC | Pathfinder #219: Lord of the Trinity Star | 85 |
 | ORC | Pathfinder #222: Hellbreakers | 81 |
 | ORC | Pathfinder Adventure Path: Gatewalkers | 75 |
