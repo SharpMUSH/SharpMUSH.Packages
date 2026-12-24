@@ -41,6 +41,7 @@ CATEGORIES = {
 	"Themes": "Portal themes: a look for the whole site, chosen by staff for the game or by each player for themselves.",
 	"Theme Styles": "Style packs: more choices for the theme editor's style settings, such as cursors and motions, for any theme to pick.",
 	"Sounds": "Sound packs for the notification sounds players pick in Play and the client.",
+	"Tile Maps": "Tile sets that draw painted World maps as pictures.",
 }
 UNCATEGORISED = "More packages"
 
