@@ -65,7 +65,7 @@ The set can put `gull`, `crow`, `leaf` and `dragon` in the air over a map:
 &MAP`LAYERS`GULLS Wilds={"kind":"sky","sprite":"gull","count":4}
 ```
 
-Or pick **In the air** under **Light, fog and sky** in the map's settings.
+Or pick **In the air** under **Light, weather and sky** in the map's settings.
 
 ## Another arrangement
 

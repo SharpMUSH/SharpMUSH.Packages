@@ -49,7 +49,7 @@ A type the set does not know stays plain.
 
 ## Darkness and bats
 
-The set is not dark by itself. Add layers under **Light, fog and sky** in the map's settings, or in the game:
+The set is not dark by itself. Add layers under **Light, weather and sky** in the map's settings, or in the game:
 
 ```
 &MAP`LAYERS`GLOOM Deep={"kind":"dark","strength":60}
