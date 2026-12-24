@@ -55,6 +55,16 @@ looks, so a map can change with the hour:
 &MAP`PALETTE Wilds=if(or(lt(timefmt($H),6),gte(timefmt($H),20)),night)
 ```
 
+## Birds, leaves and snow
+
+The set can put `gull`, `crow`, `leaf` and `snow` in the air over a map:
+
+```
+&MAP`LAYERS`GULLS Wilds={"kind":"sky","sprite":"gull","count":4}
+```
+
+Or pick **In the air** under **Light, fog and sky** in the map's settings.
+
 ## Another arrangement
 
 ``MAP`SEED`` is a number that decides where single trees, houses and flowers stand. **New look** in the map's settings
