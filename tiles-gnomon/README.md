@@ -44,11 +44,13 @@ For a sky effect: Sky rays, Spores.
 | `forest` | forest, wood, woods, jungle, mushrooms, rainforest, mushroom |
 | `village` | village, hamlet, settlement, home, house, houses, cottage, residential, apartments |
 | `geyser` | geyser, spring, vent |
+| `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
 | `paving` | paving, plaza, square, street, market, floor, marketplace |
 | `town` | town, city, shop, inn, tavern, shops, store, bar, pub, hotel |
 | `pearl` | temple, shrine, church, oracle, pearl, chapel |
 | `lamps` | lamp, lamps |
+| `volcano` | volcano, crater |
 | `palace` | castle, palace, fort, keep, hall, town-hall, manor, government, fortress, stronghold, base |
 | `gnomon` | gnomon, sundial, monument |
 | `turtle` | turtle, boat, boats, ship, harbour, port, dock, docks, pier |
@@ -77,6 +79,7 @@ For a sky effect: Gulls, Petals.
 | `forest` | forest, wood, woods, jungle, rainforest |
 | `village` | village, hamlet, settlement |
 | `mill` | mill, windmill |
+| `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
 | `paving` | paving, plaza, square, street, floor |
 | `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, shops, store, bar, pub, hotel |
@@ -113,6 +116,7 @@ For a sky effect: Crows, Airships.
 | `grass` | grass, plains, plain, field, grassland, meadow, farm, crops, pasture, farmland, wheat |
 | `hills` | hill, hills, highland |
 | `forest` | forest, wood, woods, orchard, jungle, rainforest |
+| `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
 | `village` | village, hamlet, settlement |
 | `paving` | paving, plaza, square, street, floor |
@@ -149,15 +153,17 @@ For a sky effect: Kites, Blown salt.
 | `scrub` | grass, plains, plain, field, grassland, meadow, scrub, farm, crops, pasture, farmland, wheat, wasteland, badlands, barren, waste |
 | `hills` | hill, hills, highland |
 | `thorns` | forest, wood, woods, orchard, jungle, rainforest |
+| `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, mesa, stone, cliff, cliffs |
 | `camp` | village, hamlet, settlement, camp |
 | `paving` | paving, plaza, square, street, floor |
 | `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, shops, store, bar, pub, hotel |
 | `market` | market, marketplace, bazaar, cargo |
 | `spring` | spring, well, fountain, mill, windmill |
+| `ruins` | ruin, ruins, rubble |
 | `beacon` | beacon, lighthouse, mast, tower, spire |
 | `lamps` | lamp, lamps, torch |
-| `wreck` | wreck, shipwreck, boat, boats, ship, harbour, ruins, ruin, rubble, port, dock, docks, pier |
+| `wreck` | wreck, shipwreck, boat, boats, ship, harbour, port, dock, docks, pier |
 | `ribs` | bones, ribs, skeleton |
 | `crystals` | crystal, crystals |
 | `crawler` | crawler, wagon, caravan, train, turtle |
@@ -185,6 +191,7 @@ For a sky effect: Sky drakes, Motes of light.
 | `glade` | meadow, flowers, garden, orchard |
 | `hills` | hill, hills, highland |
 | `forest` | forest, wood, woods, jungle, rainforest |
+| `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
 | `village` | village, hamlet, settlement |
 | `paving` | paving, plaza, square, street, floor |
@@ -192,6 +199,7 @@ For a sky effect: Sky drakes, Motes of light.
 | `fountain` | fountain, well |
 | `crystals` | crystal, crystals, mill, windmill |
 | `ruins` | ruin, ruins, wreck, market, rubble, marketplace |
+| `sunken` | sunken, drowned |
 | `spire` | lighthouse, beacon, mast, temple, shrine, church, chapel, tower, spire |
 | `lamps` | lamp, lamps |
 | `pod` | airship, airships, train, balloon |

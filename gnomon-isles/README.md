@@ -14,6 +14,22 @@ You get:
 
 The words, the land and the pictures are free to change. To add rooms, buildings or a story, use **Edit map** on the World map page, or build in the game as usual.
 
+## Places that change
+
+Some places are there in every age, but never the same:
+
+| Where | Coral | Orchard | Brass | Salt | Lantern | High Gardens |
+|---|---|---|---|---|---|---|
+| The Mere, south of the bay | A lagoon | A lake, with the village of Merefold | Drained to a river, and Merefold is a factory town | A dry bed with a stranded ferry | A larger lake, with roofs above the water | A pool in the sky |
+| Hythe, on the north coast | A mushroom wood | A fishing village | A port | Ruins | Drowned; New Hythe stands inland | A last floating rock |
+| Newcross, in the south-west | Hills | A chapel | A railway town | Ruins | Two broken arches in the woods | A village in rose gardens |
+| Candle Isle, in the south-east | A giant clam | An island with a chapel | Joined to the land by a railway bridge | A hill in the salt, with a beacon | An island again, past the drowned bridge | Adrift in the air |
+| The crater, in the east | A volcano | A lake in the hills | Mines | A camp | Crystals | A pool that falls over the edge |
+
+![Four places, a row each, in each of the six ages.](shots/places.webp)
+
+High ground with rock faces stays where it is from the Coral Age to the Lantern Age.
+
 ## Connect it to your game
 
 Find the room at the great stone, then open an exit to it from your grid. Use the number that `@find` shows:
