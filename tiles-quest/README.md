@@ -34,6 +34,8 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=inn
 ```
 
+Each set has a companion for the rooms inside its buildings, in the package [Quest Rooms](../tiles-quest-rooms/).
+
 Every set has the palette `night`, in which windows, lamps and fires light up, and at least one more.
 
 ## Glass Realm
