@@ -27,9 +27,9 @@ Each set has the palette `night`, in which windows, lamps and fires light up. To
 
 ## Night Parade
 
-A dark country of spirits. Blue flames float over the graves, a fox spirit watches from the hill, and odd creatures walk the road to a black castle.
+A dark country of spirits. Blue flames float over the graves, red spider lilies grow in the fields, and a black castle stands above a crooked town.
 
-![A dark land with a town by a lake, a black castle, graves with blue flames and a huge white fox.](shots/night-parade.webp)
+![A dark land with a town by a lake, a black castle, red lilies and graves with blue flames.](shots/night-parade.webp)
 
 At night:
 
@@ -37,7 +37,7 @@ At night:
 
 Palettes: Night (`night`), Red moon (`blood-moon`).
 
-Sky effects: Spirit wisps (`wisps`), Drifting lanterns (`lanterns`), Crows (`crows`).
+Sky effects: Spirit wisps (`wisps`), Drifting lanterns (`lanterns`).
 
 | Drawn as | Terrain types |
 |---|---|
@@ -56,17 +56,15 @@ Sky effects: Spirit wisps (`wisps`), Drifting lanterns (`lanterns`), Crows (`cro
 | `bamboo` | bamboo, jungle, rainforest |
 | `village` | village, hamlet, settlement |
 | `graves` | graveyard, cemetery, grave, crypt, tomb |
-| `flames` | spirit-flames, ghosts, haunted, wisps |
-| `statues` | statues, statue, roadside-shrine |
+| `flames` | spirit-flames, ghosts, spirits, haunted, wisps |
+| `statues` | statues, statue, monument, roadside-shrine |
 | `ruins` | ruins, ruin, ruined-temple, rubble |
 | `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
 | `paving` | street, plaza, square, paving, city |
-| `parade` | parade, procession, spirits |
 | `festival` | festival, night-market, fair |
 | `town` | town, house, home, houses, cottage, residential, apartments, building |
 | `market` | market, marketplace, bazaar |
 | `keep` | dark-keep, castle, palace, fortress, fort, keep, stronghold, base |
-| `spirit` | fox-spirit, monument |
 | `shrine` | shrine, temple, church, monastery, chapel |
 | `gate` | gate, arch, gatehouse |
 | `inn` | inn, tavern, pub, hotel, teahouse, bar |
@@ -85,7 +83,7 @@ Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water b
 
 ## Thousand Gates
 
-A shrine mountain in autumn. Rows of red gates climb between maples to the great shrine, past hot springs, tea fields and a garden of raked gravel.
+A shrine mountain in autumn. Rows of red gates climb between maples to the great shrine, past hot springs, tea fields and a garden of raked gravel. Each place painted `gates` has one gate; paint `steps` between them to set the gates further apart.
 
 ![A row of red gates that climbs from a town to a shrine among red and orange trees.](shots/thousand-gates.webp)
 

@@ -81,9 +81,9 @@ Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water b
 
 ## Three Banners
 
-Three armies camp along one river, with red, blue and gold banners. Between them lie watchtowers, stakes, a fortress town and red cliffs.
+Three armies camp along one river, with blue, green and red banners. Between them lie watchtowers, stakes, a fortress town and red cliffs.
 
-![Tents with red, blue and gold banners on both sides of a river, a walled fortress and red cliffs.](shots/three-banners.webp)
+![Tents with blue, green and red banners on both sides of a river, a walled fortress and red cliffs.](shots/three-banners.webp)
 
 At night:
 
@@ -109,7 +109,7 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `mud` | camp-ground, mud, badlands |
 | `village` | village, hamlet, settlement |
 | `red` | red-camp, camp, encampment, tents |
-| `gold` | gold-camp |
+| `green` | green-camp |
 | `blue` | blue-camp |
 | `hq` | headquarters, command-tent, war-room |
 | `palisade` | palisade, stakes, defences |
