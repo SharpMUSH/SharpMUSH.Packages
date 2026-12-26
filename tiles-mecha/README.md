@@ -15,7 +15,7 @@ Eight pixel tile sets for World maps of mecha games. Each one goes with a theme 
 | [Ice Moon](#ice-moon) | Jovian |
 | [Red Plains](#red-plains) | Jovian |
 
-The themes come with SharpMUSH.
+The themes come with SharpMUSH. The package [Mecha Room Tiles](../tiles-mecha-rooms/) has an indoor set for each of these.
 
 To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
 

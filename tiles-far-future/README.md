@@ -2,18 +2,19 @@
 
 # Far Future Tiles
 
-Six pixel tile sets for World maps of science fiction games. Each one goes with a theme of the portal, and any map can use any of them.
+Seven pixel tile sets for World maps of science fiction games. Each one goes with a theme of the portal, and any map can use any of them.
 
 | Set | Portal themes it goes with |
 |---|---|
 | [Grey Reach](#grey-reach) | Directive, Directive Light |
+| [Storm Road](#storm-road) | Directive, Directive Light |
 | [Proving Grounds](#proving-grounds) | Arena |
 | [Quiet City](#quiet-city) | Archivist |
 | [Sleeping Stones](#sleeping-stones) | Relic Slate |
 | [Deep Dunes](#deep-dunes) | Desert Planet |
 | [Plotting Table](#plotting-table) | Fleet Command |
 
-The themes come with SharpMUSH. Two more of its science fiction themes go with sets it already has: Space Opera with Star Map, and Starship Console with Space Station.
+The themes come with SharpMUSH. The package [Far Future Room Tiles](../tiles-far-future-rooms/) has an indoor set for each of these. Two more of its science fiction themes go with sets it already has: Space Opera with Star Map, and Starship Console with Space Station.
 
 To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
 
@@ -84,6 +85,67 @@ Large pictures: `facility`, `castle`, `conveyor`.
 | `containment` | castle, containment, fortress, fort, base |
 | `conveyor` | conveyor, quarry, refinery |
 | `relay` | tower, relay, antenna |
+| `flowers` | flowers, wildflowers |
+| `bushes` | bushes, shrubs, undergrowth |
+
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+
+## Storm Road
+
+Plains scoured by storms, black crystals, and crowded cities of flat roofs, some of which travel on tracks.
+
+![A map drawn with Storm Road.](shots/storm-road.webp)
+
+At night:
+
+![The same map at night.](shots/storm-road-night.webp)
+
+Palettes: Night, Storm.
+
+For a sky effect: Crows, Drones.
+
+Large pictures: `castle`, `landship`, `gate`, `freight`, `power`.
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, sea, ocean, river, lake, stream, pond, canal |
+| `sand` | beach, sand, shore |
+| `dust` | desert, wasteland, badlands, barren, dunes |
+| `steppe` | field, grass, plains, plain, grassland, meadow, pasture |
+| `snow` | snow, snowfield, tundra, ice |
+| `scar` | swamp, crater, blast, crystal, lava |
+| `forest` | forest, wood, woods, jungle |
+| `farmland` | farmland, farm, crops |
+| `hills` | hills, hill, highland |
+| `rock` | mountain, mountains, peak |
+| `crag` | rock, cliff, cliffs, stone |
+| `ruins` | ruins, ruin, rubble |
+| `paving` | street, city, paving, square, plaza |
+| `home` | home, house, building, village, settlement |
+| `town` | town |
+| `shop` | shop, shops, store, market, marketplace |
+| `inn` | inn, tavern, bar, pub, hotel, cafe |
+| `works` | smithy, forge, blacksmith, workshop, factory, foundry |
+| `library` | library, archive, school |
+| `hall` | hall, town-hall, palace, manor, government |
+| `barracks` | barracks, garrison, armoury |
+| `garage` | stable, stables, garage |
+| `prison` | prison, jail, gaol |
+| `bell-hall` | temple, shrine, church, monument |
+| `mast` | mast, pylon, cables |
+| `crane` | crane, construction |
+| `clinic` | clinic, hospital, laboratory, lab |
+| `silo` | silo, silos, storage |
+| `dock` | harbour, harbor, port, dock |
+| `shaft` | cave, cavern, mine, underground, shaft |
+| `vans` | truck, van, convoy, vehicle |
+| `barge` | boat, boats, ship, ships |
+| `rolling-city` | castle, fortress, fort, base, capital |
+| `landship` | landship, carrier, transport |
+| `checkpoint` | gate, checkpoint, border, wall |
+| `freight-yard` | freight, depot, warehouse, containers |
+| `power-works` | power, reactor, refinery, quarry |
+| `signal-tower` | tower, relay, antenna |
 | `flowers` | flowers, wildflowers |
 | `bushes` | bushes, shrubs, undergrowth |
 
@@ -269,7 +331,7 @@ Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, hig
 
 ## Deep Dunes
 
-High dunes, stepped citadels, wind towers, towns built against canyon walls, and wells with steps down to the water.
+High dunes, heavy stone buildings with sloped walls and slatted light wells, wind towers, towns cut into cliffs, and wells with steps down to the water.
 
 ![A map drawn with Deep Dunes.](shots/deep-dunes.webp)
 
