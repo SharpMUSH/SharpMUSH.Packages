@@ -1,0 +1,507 @@
+![Mecha Tiles logo](logo.webp)
+
+# Mecha Tiles
+
+Eight pixel tile sets for World maps of mecha games. Each one goes with a theme of the portal, and any map can use any of them.
+
+| Set | Portal themes it goes with |
+|---|---|
+| [Rust Marches](#rust-marches) | Mech Machine |
+| [Titan Bay](#titan-bay) | Super Robot |
+| [World Powers](#world-powers) | Real Robot |
+| [Colony Interior](#colony-interior) | Real Robot |
+| [High Orbit](#high-orbit) | Real Robot |
+| [Near Side](#near-side) | Real Robot, Jovian |
+| [Ice Moon](#ice-moon) | Jovian |
+| [Red Plains](#red-plains) | Jovian |
+
+The themes come with SharpMUSH.
+
+To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
+
+```
+&MAP`TILES Westmarch=tiles-mecha/rust-marches
+```
+
+Each level of a map can have a set of its own, so one map can hold a planet, the space above it and its moon:
+
+```
+&MAP`LEVEL`1`TILES Westmarch=tiles-mecha/high-orbit
+&MAP`LEVEL`2`TILES Westmarch=tiles-mecha/near-side
+```
+
+Every set draws the standard terrain types, such as `field`, `forest`, `city` and `inn`, or the nearest thing it has. Land painted for one set can be drawn in another. A few types belong to one set; the tables below list them all.
+
+The types under **Large pictures** have a big picture, which appears where four places in a square have that type. One place alone gets a small picture.
+
+On a map of rooms, set the terrain and what stands in the room:
+
+```
+&ENVIRONMENT here=city
+&MAP`LANDMARK here=inn
+```
+
+## Rust Marches
+
+A worn-out frontier of mud, pines and scrap, fought over by walking war machines from brick factories and earth forts.
+
+![A map drawn with Rust Marches.](shots/rust-marches.webp)
+
+Palettes: Night, Ashfall.
+
+For a sky effect: Crows, Gunships.
+
+Large pictures: `castle`, `mech-bay`, `steelworks`.
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, sea, ocean, river, lake, stream, pond, canal |
+| `sand` | beach, sand, shore |
+| `mud` | swamp, marsh, bog, mud |
+| `grass` | field, grass, plains, plain, grassland, meadow, pasture |
+| `farmland` | farmland, farm, crops |
+| `hills` | hills, hill, highland |
+| `forest` | forest, wood, woods, jungle |
+| `wasteland` | wasteland, badlands, battlefield, barren, desert |
+| `tundra` | tundra, snow, ice, snowfield |
+| `rock` | mountain, mountains, peak |
+| `crag` | rock, cliff, cliffs, stone |
+| `wreckage` | ruins, ruin, wreck, wrecks |
+| `mine` | cave, cavern, mine, underground, bunker |
+| `paving` | street, city, paving, square, plaza |
+| `home` | home, house, building, village, settlement |
+| `town` | town |
+| `shop` | shop, shops, store, market, marketplace |
+| `inn` | inn, tavern, bar, pub, hotel, cafe |
+| `works` | smithy, forge, blacksmith, workshop, factory, foundry |
+| `library` | library, archive, school |
+| `hall` | hall, town-hall, palace, manor, government |
+| `barracks` | barracks, garrison, armoury |
+| `garage` | stable, stables, garage |
+| `prison` | prison, jail, gaol |
+| `temple` | temple, church, shrine, chapel |
+| `tower` | tower, watchtower, beacon |
+| `harbour` | harbour, harbor, port, dock, docks |
+| `depot` | depot, supplies, cargo |
+| `pad` | landing-pad, helipad, airfield |
+| `walker` | walker, walkers, mech, mechs, robot |
+| `fort` | castle, fort, fortress, stronghold, base |
+| `bays` | mech-bay, hangar, bays |
+| `foundry` | steelworks, refinery, industry |
+| `barge` | boat, boats, ship, ships |
+| `flowers` | flowers, wildflowers, heath |
+| `bushes` | bushes, shrubs, undergrowth |
+
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+
+## Titan Bay
+
+A bright bay with a science institute, a giant robot in its cliff hangar, and monsters that wade ashore.
+
+![A map drawn with Titan Bay.](shots/titan-bay.webp)
+
+At night:
+
+![The same map at night.](shots/titan-bay-night.webp)
+
+Palettes: Night, Sunset.
+
+For a sky effect: Gulls, Jets.
+
+Large pictures: `institute`, `castle`, `lair`, `battleship`.
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, sea, ocean, river, lake, stream, pond, canal |
+| `sand` | beach, sand, shore |
+| `grass` | field, grass, plains, plain, grassland, meadow, pasture |
+| `hills` | hills, hill, highland |
+| `forest` | forest, wood, woods |
+| `rock` | mountain, mountains, peak |
+| `crag` | rock, cliff, cliffs, stone |
+| `flowers` | flowers, wildflowers, heath |
+| `bushes` | bushes, shrubs, undergrowth |
+| `jungle` | jungle, swamp, rainforest |
+| `farmland` | farmland, farm, crops |
+| `desert` | desert, dunes |
+| `tundra` | tundra, snow, ice |
+| `ash` | wasteland, badlands, barren |
+| `lava` | lava, magma |
+| `minehead` | cave, cavern, mine, underground |
+| `paving` | street, city, paving, square, plaza |
+| `home` | home, house, building, village, settlement |
+| `town` | town |
+| `shop` | shop, shops, store, market, marketplace |
+| `inn` | inn, tavern, bar, pub, hotel, cafe |
+| `works` | smithy, forge, blacksmith, workshop, factory, foundry |
+| `library` | library, archive, school |
+| `hall` | hall, town-hall, palace, manor, government |
+| `barracks` | barracks, garrison, armoury |
+| `garage` | stable, stables, garage |
+| `prison` | prison, jail, gaol |
+| `temple` | temple, shrine, church |
+| `watch` | tower, lighthouse, beacon |
+| `dock` | harbour, harbor, port, dock |
+| `tvtower` | broadcast-tower, antenna |
+| `rocket` | launchpad, spaceport, rocket |
+| `robots` | robot, robots, titan, mech |
+| `beasts` | monster, machine-beast |
+| `ruins` | ruins, ruin, rubble |
+| `institute` | institute, laboratory, lab |
+| `hangar` | castle, base, hangar, fortress, fort |
+| `lair` | lair, volcano, evil-castle |
+| `carrier` | battleship, airship, flagship |
+| `boat` | boat, boats, ship, ships |
+
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+
+## World Powers
+
+An Earth of rival countries. Each has a capital and towns of its own: northern, desert, island, highland, union and southern.
+
+![A map drawn with World Powers.](shots/world-powers.webp)
+
+Palettes: Night, War room.
+
+For a sky effect: Gulls, Jets.
+
+Large pictures: `carrier`, `castle`, `arsenal`, `northern-capital`, `desert-capital`, `island-capital`, `highland-capital`, `union-capital`, `southern-capital`.
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, sea, ocean, river, lake, stream, pond, canal |
+| `sand` | beach, sand, shore |
+| `grass` | field, grass, plains, plain, grassland, meadow, pasture |
+| `hills` | hills, hill, highland |
+| `forest` | forest, wood, woods |
+| `rock` | mountain, mountains, peak |
+| `crag` | rock, cliff, cliffs, stone |
+| `flowers` | flowers, wildflowers, heath |
+| `bushes` | bushes, shrubs, undergrowth |
+| `jungle` | jungle, rainforest, swamp |
+| `farmland` | farmland, farm, crops |
+| `desert` | desert, dunes |
+| `snow` | tundra, snow, ice, snowfield |
+| `taiga` | taiga, pines |
+| `trench` | wasteland, battlefield, front, barren, trench |
+| `ruins` | ruins, ruin, wreck |
+| `paving` | street, city, paving, square, plaza |
+| `home` | home, house, building, village, settlement |
+| `town` | town |
+| `shop` | shop, shops, store, market, marketplace |
+| `inn` | inn, tavern, bar, pub, hotel, cafe |
+| `works` | smithy, forge, blacksmith, workshop, factory, foundry |
+| `library` | library, archive, school |
+| `hall` | hall, town-hall, palace, manor, government |
+| `barracks` | barracks, garrison, armoury |
+| `garage` | stable, stables, garage |
+| `prison` | prison, jail, gaol |
+| `chapel` | temple, shrine, church, chapel |
+| `watch` | tower, watchtower, radar |
+| `dock` | harbour, harbor, port, dock, naval-base |
+| `minehead` | cave, cavern, mine, underground |
+| `bunkers` | bunker, bunkers |
+| `border` | border, checkpoint, frontier |
+| `airfield` | airfield, airbase, airport |
+| `launch` | launchpad, spaceport, rocket |
+| `suits` | suit, suits, robot, mech |
+| `tanks` | tank, tanks, army |
+| `carrier` | carrier, fleet, navy |
+| `boat` | boat, boats, ship, ships |
+| `bastion` | castle, base, fortress, fort, headquarters |
+| `arsenal` | arsenal, hangar, suit-works |
+| `north` | northern-capital |
+| `north-town` | northern-town |
+| `desert-city` | desert-capital |
+| `desert-town` | desert-town |
+| `isles` | island-capital |
+| `isles-town` | island-town |
+| `high` | highland-capital |
+| `high-town` | highland-town |
+| `union` | union-capital, capital |
+| `union-town` | union-town |
+| `south` | southern-capital |
+| `south-town` | southern-town |
+
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+
+## Colony Interior
+
+The land inside a turning space colony: towns and fields between long windows that look out on the stars.
+
+![A map drawn with Colony Interior.](shots/colony-interior.webp)
+
+Palettes: Night, Evening mirrors.
+
+For a sky effect: Birds, Drones.
+
+Large pictures: `downtown`, `arsenal`, `castle`.
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, sea, ocean, river, lake, stream, pond, canal |
+| `window` | space, void, air, sky, window, ice |
+| `sand` | beach, sand, shore |
+| `gravel` | desert, dunes, tundra, snow |
+| `grass` | field, grass, plains, plain, grassland, meadow, pasture |
+| `hills` | hills, hill, highland |
+| `forest` | forest, wood, woods, jungle |
+| `rock` | mountain, mountains, peak, terrace |
+| `crag` | rock, cliff, cliffs, stone |
+| `flowers` | flowers, wildflowers, heath |
+| `bushes` | bushes, shrubs, undergrowth |
+| `farmland` | farmland, farm, crops |
+| `scar` | wasteland, badlands, barren, breach, lava |
+| `wrecks` | ruins, ruin, wreck |
+| `paving` | street, city, paving, square, plaza |
+| `home` | home, house, building, village, settlement |
+| `town` | town |
+| `shop` | shop, shops, store, market, marketplace |
+| `inn` | inn, tavern, bar, pub, hotel, cafe |
+| `works` | smithy, forge, blacksmith, workshop, factory, foundry |
+| `library` | library, archive, school |
+| `hall` | hall, town-hall, palace, manor, government |
+| `barracks` | barracks, garrison, armoury |
+| `garage` | stable, stables, garage |
+| `prison` | prison, jail, gaol |
+| `chapel` | temple, shrine, church, chapel |
+| `pylon` | tower, light-tower, beacon |
+| `dock` | harbour, harbor, port, dock |
+| `hatch` | cave, cavern, mine, underground, airlock |
+| `tram` | tram, train |
+| `trucks` | truck, trucks, cargo |
+| `suits` | suit, suits, robot, mech |
+| `downtown` | downtown, capital, high-rise |
+| `spoke` | spoke, lift, elevator |
+| `arsenal` | arsenal, hangar, suit-works |
+| `fort` | castle, base, fortress, fort, keep |
+
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+
+## High Orbit
+
+Space round a home world, with planets, a moon, warships and about twenty kinds of station: wheels, twin cylinders, spheres, hollow rocks, shipyards and more.
+
+![A map drawn with High Orbit.](shots/high-orbit.webp)
+
+Palettes: Tactical display, Eclipse.
+
+For a sky effect: Ships, Comets.
+
+Large pictures: `planet`, `moon`, `mountain`, `city`, `town`, `sphere`, `castle`, `shipyard`, `flagship`.
+
+| Drawn as | Terrain types |
+|---|---|
+| `space` | space, void, vacuum, field, grass, plains, plain, water, air, sky, beach, sand |
+| `nebula` | nebula, cloud, clouds, forest, jungle, swamp |
+| `dust` | dust, haze, desert, wasteland, lava |
+| `home` | planet, home-world, world, earth |
+| `luna` | moon, luna |
+| `worlds` | worlds, dwarf, rocky-planet |
+| `giants` | gas-giant, giant |
+| `sun` | sun, star |
+| `asteroids` | rock, hills, hill, asteroids, asteroid, belt |
+| `boulder` | mountain, mountains, great-asteroid |
+| `ices` | ice, tundra, snow, crystal, comets |
+| `debris` | ruins, ruin, debris, wreck, battlefield |
+| `mines` | minefield, mines |
+| `wheel` | city, wheel, wheel-station, station |
+| `twins` | town, colony, cylinder, cylinder-colony |
+| `sphere` | sphere, sphere-colony, village, settlement |
+| `rockbase` | castle, fortress, fort, base, asteroid-base, cave, underground |
+| `yard` | shipyard, yard |
+| `hub` | home, house, building, habitat, outpost |
+| `spindle` | tower, spindle |
+| `bowl` | bowl-colony, garden, park |
+| `farms` | farmland, farm, crops, farm-station |
+| `solar` | solar-station, power-station |
+| `relay` | relay, antenna, beacon |
+| `market` | shop, store, market, trade-station |
+| `resort` | inn, tavern, bar, hotel, resort |
+| `works` | smithy, forge, workshop, factory, refinery |
+| `observatory` | temple, shrine, church, observatory |
+| `archive` | library, archive |
+| `command` | hall, palace, barracks, garrison, command-post |
+| `hangarpod` | stable, hangar, garage |
+| `cellblock` | prison, jail |
+| `dockring` | harbour, harbor, port, dock, docks |
+| `elevator` | space-elevator, elevator |
+| `gate` | gate, jumpgate, portal |
+| `fleet` | fleet, ship, ships, boat |
+| `flagship` | flagship, battleship |
+| `suits` | suits, suit, robot, mech |
+
+Ways: `lane` (lane, route, road, path, trail, bridge, street, square, corridor, paving, plaza).
+
+## Near Side
+
+The Moon, with cities under glass domes, bases dug into the ground, a mass driver and a listening dish in a crater.
+
+![A map drawn with Near Side.](shots/near-side.webp)
+
+At night:
+
+![The same map at night.](shots/near-side-night.webp)
+
+Palettes: Night, Earthlight.
+
+For a sky effect: Shuttles.
+
+Large pictures: `crater`, `hangar`, `dome`, `port-dome`, `terrace-dome`, `tube-town`, `castle`, `mass-driver`, `observatory`.
+
+| Drawn as | Terrain types |
+|---|---|
+| `mare` | water, sea, ocean, lake, river, stream, mare, basalt |
+| `dust` | desert, dunes, beach, sand, shore |
+| `regolith` | field, grass, plains, plain, meadow, wasteland, barren, regolith |
+| `shadow` | badlands, lava, swamp, marsh, polar-shadow |
+| `ice` | ice, tundra, snow |
+| `farmland` | farmland, farm, crops, pasture |
+| `graded` | landing-field, runway, spaceport-field |
+| `hills` | hills, hill, highland |
+| `craters` | crater, craters |
+| `rock` | mountain, mountains, peak, mesa |
+| `crag` | rock, cliff, cliffs, stone, crystal |
+| `paving` | street, city, paving, square, plaza |
+| `home` | home, house, building, village, settlement |
+| `town` | town |
+| `shop` | shop, shops, store, market, marketplace |
+| `inn` | inn, tavern, bar, pub, hotel, cafe |
+| `works` | smithy, forge, blacksmith, workshop, factory, foundry |
+| `library` | library, archive, school |
+| `hall` | hall, town-hall, palace, manor, government |
+| `barracks` | barracks, garrison, armoury |
+| `garage` | stable, stables, garage |
+| `prison` | prison, jail, gaol |
+| `garden` | forest, wood, jungle, garden, park, garden-dome |
+| `chapel` | temple, shrine, church, chapel |
+| `mast` | tower, antenna, relay |
+| `solar` | solar-farm, power-station |
+| `dock` | harbour, harbor, port, dock |
+| `port` | spaceport, launchpad, shuttle |
+| `shaft` | cave, cavern, mine, underground |
+| `landers` | ruins, ruin, wreck, old-lander |
+| `frames` | frame, frames, robot, mech |
+| `rover` | rover, rovers, buggy, wagon |
+| `harvester` | harvester, machine |
+| `hangar` | hangar, frame-hangar |
+| `capital` | dome, dome-city, domes, capital, city-dome |
+| `harbourdome` | port-dome, harbour-dome |
+| `terraces` | terrace-dome, green-dome |
+| `tubetown` | tube-town, settlement-domes, outpost |
+| `base` | castle, fortress, fort, base, moon-base, keep |
+| `driver` | mass-driver, launcher |
+| `ear` | observatory, listening-dish, telescope |
+
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+
+## Ice Moon
+
+A frozen moon of a giant planet, with domed towns, geysers, mirrors that gather the faint sunlight, and hangars for robots.
+
+![A map drawn with Ice Moon.](shots/ice-moon.webp)
+
+Palettes: Night, Giantrise.
+
+For a sky effect: Shuttles.
+
+Large pictures: `dome`, `castle`, `hangar`, `launchpad`.
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, sea, ocean, river, lake, stream, pond |
+| `ice` | field, grass, plains, plain, ice, tundra, glacier |
+| `snow` | snow, beach, sand, shore, frost |
+| `dust` | desert, dust, dunes |
+| `rifts` | wasteland, badlands, rift, barren, swamp |
+| `crystal` | crystal, crystals |
+| `hills` | hills, hill, highland |
+| `rock` | mountain, mountains, peak |
+| `crag` | rock, cliff, cliffs, stone |
+| `geyser` | geyser, geysers, vent, lava |
+| `paving` | street, city, paving, square, plaza |
+| `home` | home, house, building, village, settlement |
+| `town` | town |
+| `shop` | shop, shops, store, market, marketplace |
+| `inn` | inn, tavern, bar, pub, hotel, cafe |
+| `works` | smithy, forge, blacksmith, workshop, factory, foundry |
+| `library` | library, archive, school |
+| `hall` | hall, town-hall, palace, manor, government |
+| `barracks` | barracks, garrison, armoury |
+| `garage` | stable, stables, garage |
+| `prison` | prison, jail, gaol |
+| `garden` | forest, wood, jungle, garden, gardens, park |
+| `glasshouse` | farmland, farm, crops, pasture |
+| `chapel` | temple, shrine, church, chapel |
+| `mast` | tower, antenna, relay |
+| `dock` | harbour, harbor, port, dock |
+| `drill` | drill, refinery, mine |
+| `minehead` | cave, cavern, underground |
+| `wrecks` | ruins, ruin, wreck |
+| `frames` | frame, frames, robot, mech |
+| `rover` | rover, rovers, buggy |
+| `city` | dome, dome-city, domes, capital |
+| `citadel` | castle, fortress, fort, base, keep |
+| `hangar` | hangar, frame-hangar |
+| `rail` | launchpad, spaceport, launch-rail |
+
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+
+## Red Plains
+
+Mars, with three kinds of domed city, a space elevator, and plants that make air.
+
+![A map drawn with Red Plains.](shots/red-plains.webp)
+
+At night:
+
+![The same map at night.](shots/red-plains-night.webp)
+
+Palettes: Night, Dust storm.
+
+For a sky effect: Shuttles.
+
+Large pictures: `hangar`, `dome`, `lake-dome`, `market-dome`, `castle`, `air-plant`.
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, sea, ocean, river, lake, stream, pond, canal |
+| `regolith` | field, grass, plains, plain, wasteland, barren |
+| `dust` | desert, dunes, beach, sand, shore |
+| `dark` | badlands, lava, crystal |
+| `ice` | ice, tundra, snow |
+| `moss` | swamp, marsh, moss, meadow |
+| `farmland` | farmland, farm, crops, pasture |
+| `hills` | hills, hill, highland |
+| `craters` | crater, craters |
+| `rock` | mountain, mountains, peak, mesa |
+| `crag` | rock, cliff, cliffs, stone |
+| `paving` | street, city, paving, square, plaza |
+| `home` | home, house, building, village, settlement |
+| `town` | town |
+| `shop` | shop, shops, store, market, marketplace |
+| `inn` | inn, tavern, bar, pub, hotel, cafe |
+| `works` | smithy, forge, blacksmith, workshop, factory, foundry |
+| `library` | library, archive, school |
+| `hall` | hall, town-hall, palace, manor, government |
+| `barracks` | barracks, garrison, armoury |
+| `garage` | stable, stables, garage |
+| `prison` | prison, jail, gaol |
+| `garden` | forest, wood, jungle, garden, park |
+| `chapel` | temple, shrine, church, chapel |
+| `mast` | tower, antenna, relay |
+| `dock` | harbour, harbor, port, dock |
+| `minehead` | cave, cavern, mine, underground |
+| `hulks` | ruins, ruin, wreck |
+| `frames` | frame, frames, robot, mech |
+| `rover` | rover, rovers, buggy |
+| `shuttle` | spaceport, launchpad, shuttle |
+| `hangar` | hangar, frame-hangar |
+| `capital` | dome, dome-city, domes, capital |
+| `lakecity` | lake-dome, green-dome |
+| `market` | market-dome, old-dome |
+| `citadel` | castle, fortress, fort, base, keep |
+| `elevator` | space-elevator, elevator |
+| `airplant` | air-plant, terraformer |
+
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
