@@ -434,9 +434,9 @@ Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path
 
 ## Green Current
 
-A dark city of furnaces, flats and homes made of scrap, and the cracked land round it, where green light runs under the ground.
+A dark city of iron towers over huts built from scrap, with a great works that draws green light out of the cracked ground.
 
-![A dark city of furnaces, flats and homes made of scrap, and the cracked land round it, where green light runs under the ground.](shots/green-current.webp)
+![A dark city of iron towers over huts built from scrap, with a great works that draws green light out of the cracked ground.](shots/green-current.webp)
 
 At night:
 
