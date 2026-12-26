@@ -23,7 +23,7 @@ back if you change your mind.
   them as a map of steps in the portal, staff approve them, and the rolls come from whichever sheet the game uses.
 - **Things to do on the grid.** Ninefold, a card game for two on a three-by-three board; Radio, frequencies players
   tune in to and speak on; verse and canon details for scenes; and roll tables for the GM.
-- **Tiles for your maps.** Eight pixel tile sets for World maps, five in anime settings and three of school life.
+- **Tiles for your maps.** Sixteen pixel tile sets for World maps, ten in anime settings and six of school life, for outdoors and for indoor rooms.
 - **A look for the portal.** Themes staff pick for the whole game, or players pick for themselves.
 - **Sound packs** for the notification sounds in Play and the client.
 
@@ -211,8 +211,8 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="tiles-anime/logo.svg" alt="" width="20" /> [Anime Tiles](tiles-anime/)<br><sub>`tiles-anime`</sub> | 1.0.0 | Five pixel tile sets for World maps in anime settings: Ribbon City (Magical Girl), Encore District (Idol), Tournament Lands (Shonen), Ranger Country (Wild Tamer) and Data Land (Data Partner). |
-| <img src="tiles-school/logo.svg" alt="" width="20" /> [School Life Tiles](tiles-school/)<br><sub>`tiles-school`</sub> | 1.0.0 | Three pixel tile sets for World maps of school life: Rose Academy (Shojo), Seaside School (Slice of Life) and Sports Park (Sports). |
+| <img src="tiles-anime/logo.svg" alt="" width="20" /> [Anime Tiles](tiles-anime/)<br><sub>`tiles-anime`</sub> | 1.0.0 | Ten pixel tile sets for World maps in anime settings. The themes Magical Girl, Idol, Shonen, Wild Tamer and Data Partner each get one set for outdoors and one for indoor rooms. |
+| <img src="tiles-school/logo.svg" alt="" width="20" /> [School Life Tiles](tiles-school/)<br><sub>`tiles-school`</sub> | 1.0.0 | Six pixel tile sets for World maps of school life. The themes Shojo, Slice of Life and Sports each get one set for outdoors and one for indoor rooms. |
 
 ### Sounds
 
