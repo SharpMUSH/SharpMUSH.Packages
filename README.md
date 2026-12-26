@@ -221,13 +221,13 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="tiles-dry-gulch/logo.svg" alt="" width="20" /> [Dry Gulch Tiles](tiles-dry-gulch/)<br><sub>`tiles-dry-gulch`</sub> | 1.0.0 | A timber town in mesa country: false-front shops, a saloon, a fort, ranches, mines and a railway under a wide sky. |
-| <img src="tiles-black-spires/logo.svg" alt="" width="20" /> [Black Spires Tiles](tiles-black-spires/)<br><sub>`tiles-black-spires`</sub> | 1.0.0 | A dark modern city of black spires, gargoyles, tenements and red lamps, with old graveyards and bare woods around it. |
-| <img src="tiles-gaslight-row/logo.svg" alt="" width="20" /> [Gaslight Row Tiles](tiles-gaslight-row/)<br><sub>`tiles-gaslight-row`</sub> | 1.0.0 | A foggy city of brick terraces and gas lamps, with a park, a theatre, seance rooms, an observatory and a ring of standing stones. |
-| <img src="tiles-lamplight-bay/logo.svg" alt="" width="20" /> [Lamplight Bay Tiles](tiles-lamplight-bay/)<br><sub>`tiles-lamplight-bay`</sub> | 1.0.0 | A small fishing harbour: painted board houses, shops with striped awnings, piers, boats, sand dunes and a striped lighthouse. |
-| <img src="tiles-rosemere/logo.svg" alt="" width="20" /> [Rosemere Tiles](tiles-rosemere/)<br><sub>`tiles-rosemere`</sub> | 1.0.0 | A lakeside town of pastel houses and rose gardens, with a manor, a ballroom, gazebos, swans and a white bridge. |
-| <img src="tiles-quiet-heights/logo.svg" alt="" width="20" /> [Quiet Heights Tiles](tiles-quiet-heights/)<br><sub>`tiles-quiet-heights`</sub> | 1.0.0 | A mountain valley of ivory halls with violet and gold domes, lotus ponds, raked stone gardens, a walking labyrinth and a bell tower. |
-| <img src="tiles-rustwater/logo.svg" alt="" width="20" /> [Rustwater Tiles](tiles-rustwater/)<br><sub>`tiles-rustwater`</sub> | 1.0.0 | A painted harbour quarter gone to rust: peeling tenements, a police station, a shell-scarred ministry, a gantry crane and wet cobbles. |
+| <img src="tiles-dry-gulch/logo.svg" alt="" width="20" /> [Dry Gulch Tiles](tiles-dry-gulch/)<br><sub>`tiles-dry-gulch`</sub> | 1.0.0 | A timber town in mesa country, with a railway, a fort and mines, and a second set for indoors: a saloon, a jail, a general store and stables. |
+| <img src="tiles-black-spires/logo.svg" alt="" width="20" /> [Black Spires Tiles](tiles-black-spires/)<br><sub>`tiles-black-spires`</sub> | 1.0.0 | A dark modern city of black spires, gargoyles and red lamps, and a second set for indoors: a club, a chapel, a throne room and crypts. |
+| <img src="tiles-gaslight-row/logo.svg" alt="" width="20" /> [Gaslight Row Tiles](tiles-gaslight-row/)<br><sub>`tiles-gaslight-row`</sub> | 1.0.0 | A foggy city of brick terraces and gas lamps, and a second set for indoors: a seance room, a laboratory, a museum and an observatory. |
+| <img src="tiles-lamplight-bay/logo.svg" alt="" width="20" /> [Lamplight Bay Tiles](tiles-lamplight-bay/)<br><sub>`tiles-lamplight-bay`</sub> | 1.0.0 | A small fishing harbour with piers, dunes and a lighthouse, and a second set for indoors: a tavern, a boat shed, a net store and a lamp room. |
+| <img src="tiles-rosemere/logo.svg" alt="" width="20" /> [Rosemere Tiles](tiles-rosemere/)<br><sub>`tiles-rosemere`</sub> | 1.0.0 | A lakeside town of pastel houses and rose gardens, and a second set for indoors: a ballroom, a conservatory, a tea room and a dressing room. |
+| <img src="tiles-quiet-heights/logo.svg" alt="" width="20" /> [Quiet Heights Tiles](tiles-quiet-heights/)<br><sub>`tiles-quiet-heights`</sub> | 1.0.0 | A mountain valley of ivory halls and lotus ponds, and a second set for indoors: a meditation hall, a shrine, a bath and a weaving room. |
+| <img src="tiles-rustwater/logo.svg" alt="" width="20" /> [Rustwater Tiles](tiles-rustwater/)<br><sub>`tiles-rustwater`</sub> | 1.0.0 | A painted harbour quarter gone to rust, and a second painted set for indoors: a police station, cells, tenement flats, a bar and a boiler room. |
 
 ### Sounds
 

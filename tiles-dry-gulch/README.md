@@ -2,17 +2,20 @@
 
 # Dry Gulch Tiles
 
-A timber town in mesa country: false-front shops, a saloon, a fort, ranches, mines and a railway under a wide sky. One tile set for World maps, made to go with the Frontier theme. It works under any other theme too.
+A timber town in mesa country, with a railway, a fort and mines, and a second set for indoors: a saloon, a jail, a general store and stables. Both sets go with the Frontier theme and work under any other theme too.
 
 ![Dry Gulch by day.](shots/day.webp)
 
-To use it, open a map on the World map page and choose **Edit map**. On the **Map** tab, open **Tile set and colours**, pick **Dry Gulch**, then choose **Review and apply**. In the game, name the set on the map:
+To use it, open a map on the World map page and choose **Edit map**. On the **Map** tab, open **Tile set and colours**, pick **Dry Gulch**, then choose **Review and apply**. For the inside of a building, pick **Dry Gulch Indoors**. In the game, name the set on the map:
 
 ```
 &MAP`TILES <map>=tiles-dry-gulch/dry-gulch
+&MAP`TILES <map>=tiles-dry-gulch/dry-gulch-indoors
 ```
 
-It draws land, water, streets and buildings, such as `field`, `beach`, `city` and `tower`. For a standard type it has no picture of, such as `lava` or `kitchen`, it draws the nearest one it has. Paint `road` over water and it becomes a bridge.
+## Town and land
+
+`dry-gulch` draws land, water, streets and buildings, such as `field`, `beach`, `city` and `tower`. For a standard type it has no picture of, such as `lava` or `kitchen`, it draws the nearest one it has. Paint `road` over water and it becomes a bridge.
 
 Rails are a way of their own. Paint `rail` for the line; where it crosses water it becomes a trestle. Two places by two of `castle` make the stockade, and two by two of `ranch` make the ranch house. One place alone gets a smaller picture.
 
@@ -25,9 +28,25 @@ On a map of rooms, set the terrain and what stands in the room:
 
 ![A map of rooms in Dry Gulch.](shots/rooms.webp)
 
-The 3D view shows the same pictures standing up:
+The 2.5D view shows the same pictures standing up:
 
 ![Dry Gulch in the 2.5D view.](shots/slant.webp)
+
+## Indoors
+
+`dry-gulch-indoors` draws a building from its rooms: walls, doors, windows, and the furniture of what each room is for.
+
+![The rooms of a building in Dry Gulch Indoors.](shots/indoors.webp)
+
+Set what a room is for as its terrain:
+
+```
+&ENVIRONMENT here=saloon
+```
+
+Besides `saloon`, `sheriff` and `stable`, it has the usual rooms, such as `bedroom`, `kitchen`, `library` and `prison`. Halls, libraries and stables next to each other become one large room when an exit joins them. Bedrooms, shops and cells stay apart. A room with no terrain is an empty floor. `garden` is outside, and an exit from there to a room gets a front door.
+
+![Dry Gulch Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
 ## Palettes
 
@@ -35,21 +54,26 @@ In `night`, windows and lamps light up.
 
 ![Dry Gulch at night.](shots/night.webp)
 
-| Palette | Name |
-|---|---|
-| `night` | Night |
-| `high-noon` | High noon |
-| `sundown` | Sundown |
+![Dry Gulch Indoors at night.](shots/indoors-night.webp)
+
+| Palette | In `dry-gulch` | In `dry-gulch-indoors` |
+|---|---|---|
+| `night` | Night | Night |
+| `high-noon` | High noon | High noon |
+| `sundown` | Sundown |  |
+| `sepia` |  | Old photograph |
 
 To keep a map in one palette, name it:
 
 ```
-&MAP`PALETTE <map>=high-noon
+&MAP`PALETTE <map>=night
 ```
 
 Under **Light, weather and sky** on the same tab you can add vultures and tumbleweeds to the air over the map.
 
 ## Terrain types
+
+In `dry-gulch`:
 
 | Drawn as | Terrain types |
 |---|---|
@@ -90,3 +114,38 @@ Under **Light, weather and sky** on the same tab you can add vultures and tumble
 | `lamps` | lamp, lamps |
 
 Ways: `rail` (rail, railway, tracks); `trestle` (rail, railway, tracks); `trail` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+
+In `dry-gulch-indoors`:
+
+| Drawn as | Terrain types |
+|---|---|
+| `yard` | desert, outside, garden, grass, plains, field, park, yard |
+| `corral` | maze, hedge, corral, forest |
+| `well` | fountain, water, pond, well |
+| `beds` | flowers, conservatory, greenhouse |
+| `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `rug` | carpet, rug |
+| `tin` | tiles |
+| `stone` | cobbles |
+| `straw` | straw |
+| `bedroom` | bedroom, quarters, bedchamber, guest-room, nursery |
+| `kitchen` | kitchen, scullery, pantry, galley |
+| `bath` | bath, bathroom, washroom, laundry |
+| `library` | library, archive, reading-room |
+| `study` | study, office, police, sheriff |
+| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
+| `dining` | dining, dining-room, banquet |
+| `cellar` | cellar, vault, basement, storage, storeroom, bank |
+| `prison` | prison, jail, cell, brig |
+| `shop` | shop, store, market |
+| `inn` | inn, tavern, bar, pub, hotel, saloon |
+| `temple` | temple, chapel, church, shrine |
+| `barracks` | barracks, bunkroom, dormitory, guard, garrison |
+| `infirmary` | infirmary, clinic, hospital, surgery |
+| `stable` | stable, stables, barn, livery |
+| `hearth` | hearth, fireplace, smoking-room |
+| `stairs` | stairs, staircase, stairway |
+| `forge` | smithy, workshop, forge, blacksmith |
+| `foyer` | hall, foyer, lobby, gallery, entrance-hall |
+
+Ways: `trail` (path, road, trail, drive); `runner` (path, road, trail, drive).

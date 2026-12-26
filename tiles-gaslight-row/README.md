@@ -2,17 +2,20 @@
 
 # Gaslight Row Tiles
 
-A foggy city of brick terraces and gas lamps, with a park, a theatre, seance rooms, an observatory and a ring of standing stones. One tile set for World maps, made to go with the Gaslight Occult theme. It works under any other theme too.
+A foggy city of brick terraces and gas lamps, and a second set for indoors: a seance room, a laboratory, a museum and an observatory. Both sets go with the Gaslight Occult theme and work under any other theme too.
 
 ![Gaslight Row by day.](shots/day.webp)
 
-To use it, open a map on the World map page and choose **Edit map**. On the **Map** tab, open **Tile set and colours**, pick **Gaslight Row**, then choose **Review and apply**. In the game, name the set on the map:
+To use it, open a map on the World map page and choose **Edit map**. On the **Map** tab, open **Tile set and colours**, pick **Gaslight Row**, then choose **Review and apply**. For the inside of a building, pick **Gaslight Row Indoors**. In the game, name the set on the map:
 
 ```
 &MAP`TILES <map>=tiles-gaslight-row/gaslight-row
+&MAP`TILES <map>=tiles-gaslight-row/gaslight-row-indoors
 ```
 
-It draws land, water, streets and buildings, such as `field`, `beach`, `city` and `tower`. For a standard type it has no picture of, such as `lava` or `kitchen`, it draws the nearest one it has. Paint `road` over water and it becomes a bridge.
+## Town and land
+
+`gaslight-row` draws land, water, streets and buildings, such as `field`, `beach`, `city` and `tower`. For a standard type it has no picture of, such as `lava` or `kitchen`, it draws the nearest one it has. Paint `road` over water and it becomes a bridge.
 
 The park is a ground of its own, with flower beds, lamps and a bandstand. Two places by two make the large picture of `theatre`, of `castle` (a mansion behind railings) and of `stones` (the ring). One place alone gets a smaller picture.
 
@@ -25,9 +28,25 @@ On a map of rooms, set the terrain and what stands in the room:
 
 ![A map of rooms in Gaslight Row.](shots/rooms.webp)
 
-The 3D view shows the same pictures standing up:
+The 2.5D view shows the same pictures standing up:
 
 ![Gaslight Row in the 2.5D view.](shots/slant.webp)
+
+## Indoors
+
+`gaslight-row-indoors` draws a building from its rooms: walls, doors, windows, and the furniture of what each room is for.
+
+![The rooms of a building in Gaslight Row Indoors.](shots/indoors.webp)
+
+Set what a room is for as its terrain:
+
+```
+&ENVIRONMENT here=seance
+```
+
+Besides `seance`, `laboratory`, `museum` and `observatory`, it has the usual rooms, such as `bedroom`, `kitchen`, `library` and `prison`. Halls, libraries and museum rooms next to each other become one large room when an exit joins them. Bedrooms, shops and cells stay apart. A room with no terrain is an empty floor. `garden` is outside, and an exit from there to a room gets a front door.
+
+![Gaslight Row Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
 ## Palettes
 
@@ -35,21 +54,26 @@ In `night`, windows and lamps light up.
 
 ![Gaslight Row at night.](shots/night.webp)
 
-| Palette | Name |
-|---|---|
-| `night` | Night |
-| `fog` | Yellow fog |
-| `ectoplasm` | Ectoplasm |
+![Gaslight Row Indoors at night.](shots/indoors-night.webp)
+
+| Palette | In `gaslight-row` | In `gaslight-row-indoors` |
+|---|---|---|
+| `night` | Night | Night |
+| `fog` | Yellow fog |  |
+| `ectoplasm` | Ectoplasm | Ectoplasm |
+| `candlelight` |  | Candlelight |
 
 To keep a map in one palette, name it:
 
 ```
-&MAP`PALETTE <map>=fog
+&MAP`PALETTE <map>=night
 ```
 
 Under **Light, weather and sky** on the same tab you can add moths and spirits to the air over the map.
 
 ## Terrain types
+
+In `gaslight-row`:
 
 | Drawn as | Terrain types |
 |---|---|
@@ -93,3 +117,41 @@ Under **Light, weather and sky** on the same tab you can add moths and spirits t
 | `crops` | farmland, farm, crops, wheat, allotment |
 
 Ways: `street` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+
+In `gaslight-row-indoors`:
+
+| Drawn as | Terrain types |
+|---|---|
+| `yard` | outside, garden, grass, plains, field, park, yard |
+| `fountain` | fountain, water, pond, well |
+| `maze` | maze, hedge, forest, bushes |
+| `beds` | flowers, conservatory, greenhouse |
+| `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `rug` | carpet, rug |
+| `tin` | tiles |
+| `stone` | cobbles |
+| `stars` | planetarium |
+| `bedroom` | bedroom, quarters, bedchamber, guest-room, nursery |
+| `kitchen` | kitchen, scullery, pantry, galley |
+| `bath` | bath, bathroom, washroom, laundry |
+| `library` | library, archive, reading-room |
+| `study` | study, office |
+| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
+| `dining` | dining, dining-room, banquet |
+| `cellar` | cellar, vault, basement, storage, storeroom |
+| `prison` | prison, jail, cell, brig |
+| `shop` | shop, store, market |
+| `inn` | inn, tavern, bar, pub, hotel, saloon |
+| `temple` | temple, chapel, church, shrine |
+| `smithy` | smithy, workshop, forge, blacksmith |
+| `barracks` | barracks, bunkroom, dormitory, guard, garrison |
+| `infirmary` | infirmary, clinic, hospital, surgery |
+| `hearth` | hearth, fireplace, smoking-room |
+| `stairs` | stairs, staircase, stairway |
+| `seance` | seance, ritual, occult |
+| `laboratory` | laboratory, lab, morgue |
+| `museum` | museum, exhibit, trophy-room |
+| `observatory` | observatory, astronomy |
+| `foyer` | hall, foyer, lobby, gallery, entrance-hall |
+
+Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).
