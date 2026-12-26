@@ -65,6 +65,12 @@ The sea, rivers, mountains and open sky are closed to walkers. The map's legend 
 &MAP`LEGEND`WATER`LOCK #816=
 ```
 
+Every room in Merrow has the terrain `city`, and its landmark says what stands there, such as a market, a temple or a dock:
+
+```
+&MAP`LANDMARK here=market
+```
+
 ![Merrow in the Orchard Age: six rooms joined by streets, with houses between them.](shots/merrow.webp)
 
 ## Six ages on one map

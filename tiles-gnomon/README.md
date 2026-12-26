@@ -16,10 +16,18 @@ Each level of a map can have a set of its own:
 &MAP`LEVEL`2`TILES Westmarch=tiles-gnomon/brass-age
 ```
 
-The sets read the same terrain words, so land painted for one can be drawn in another. A type that a set does not draw stays plain. The map's legend can say what to draw for it:
+The sets read the same terrain words, so land painted for one can be drawn in another. They draw the standard types, such as `field`, `beach`, `city` and `tower`. For a standard type that a set lacks, it draws the nearest one it has.
+
+Woods, bushes and flowers grow in uneven groups with several kinds of plant. Old paving has moss or grass between its stones, or dust in the Salt Age. Rivers bend round corners, and a road or bridge painted two places wide is drawn as one wide surface, except for the rails of the Brass Age. Two ways to make a bridge:
+
+- paint `road` over water, and it becomes a bridge there
+- paint `bridge` where you want one and leave the road as it is
+
+On a map of rooms, set the terrain and what stands in the room:
 
 ```
-&MAP`LEGEND`SHRINE`TILE Westmarch=<ground>
+&ENVIRONMENT here=city
+&MAP`LANDMARK here=inn
 ```
 
 All six have the palette `night`, in which windows, lamps and fires light up.
@@ -42,20 +50,22 @@ For a sky effect: Sky rays, Spores.
 | `grass` | grass, plains, plain, field, grassland, meadow, farm, pasture, farmland, wheat, crops |
 | `hills` | hill, hills, highland, mound |
 | `forest` | forest, wood, woods, jungle, mushrooms, rainforest, mushroom |
-| `village` | village, hamlet, settlement, home, house, houses, cottage, residential, apartments |
+| `village` | village, hamlet, settlement, home, house, houses, cottage, residential, apartments, building |
 | `geyser` | geyser, spring, vent |
 | `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
-| `paving` | paving, plaza, square, street, market, floor, marketplace |
-| `town` | town, city, shop, inn, tavern, shops, store, bar, pub, hotel |
+| `paving` | city, paving, plaza, square, street, floor |
+| `town` | town, shop, inn, tavern, shops, store, market, marketplace, bar, pub, hotel |
 | `pearl` | temple, shrine, church, oracle, pearl, chapel |
 | `lamps` | lamp, lamps |
 | `volcano` | volcano, crater |
 | `palace` | castle, palace, fort, keep, hall, town-hall, manor, government, fortress, stronghold, base |
 | `gnomon` | gnomon, sundial, monument |
 | `turtle` | turtle, boat, boats, ship, harbour, port, dock, docks, pier |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, undergrowth, heathland |
 
-Ways: `road` (road, path, trail); `bridge` (road, path, trail, bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
 
 ## Orchard Age
 
@@ -72,7 +82,7 @@ For a sky effect: Gulls, Petals.
 | `water` | water, sea, ocean, river, lake, canal, stream, pond |
 | `sand` | sand, beach, shore, desert, dunes |
 | `grass` | grass, plains, plain, field, grassland |
-| `meadow` | meadow, flowers, garden |
+| `meadow` | meadow, garden |
 | `soil` | farm, farmland, crops, pasture, wheat |
 | `hills` | hill, hills, highland |
 | `orchard` | orchard, blossom, grove |
@@ -81,19 +91,21 @@ For a sky effect: Gulls, Petals.
 | `mill` | mill, windmill |
 | `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
-| `paving` | paving, plaza, square, street, floor |
-| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, shops, store, bar, pub, hotel |
+| `paving` | city, paving, plaza, square, street, floor |
+| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, building, shops, store, bar, pub, hotel |
 | `market` | market, marketplace, bazaar |
 | `well` | well, fountain |
 | `chapel` | temple, shrine, church, chapel |
 | `lamps` | lamp, lamps |
 | `lighthouse` | lighthouse, beacon, tower, spire |
-| `town` | town, city |
+| `town` | town |
 | `castle` | castle, palace, fort, keep, hall, town-hall, manor, government, fortress, stronghold, base |
 | `gnomon` | gnomon, sundial, monument |
 | `boat` | boat, boats, ship, harbour, turtle, port, dock, docks, pier |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, undergrowth, heathland |
 
-Ways: `road` (road, path, trail); `bridge` (road, path, trail, bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
 
 ## Brass Age
 
@@ -119,8 +131,8 @@ For a sky effect: Crows, Airships.
 | `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
 | `village` | village, hamlet, settlement |
-| `paving` | paving, plaza, square, street, floor |
-| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, shops, store, bar, pub, hotel |
+| `paving` | city, paving, plaza, square, street, floor |
+| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, building, shops, store, bar, pub, hotel |
 | `works` | factory, works, foundry, mill, windmill, smithy, forge, blacksmith, workshop |
 | `mine` | mine, cave, quarry, cavern, underground |
 | `train` | train, station |
@@ -128,12 +140,14 @@ For a sky effect: Crows, Airships.
 | `airship` | airship, airships |
 | `lamps` | lamp, lamps |
 | `crates` | crates, cargo, market, marketplace |
-| `town` | town, city |
+| `town` | town |
 | `exchange` | castle, palace, hall, keep, temple, shrine, church, chapel, town-hall, manor, government, fort, fortress, stronghold, base |
 | `gnomon` | gnomon, sundial, monument |
 | `steamer` | boat, boats, ship, harbour, turtle, port, dock, docks, pier |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, undergrowth, heathland |
 
-Ways: `rail` (road, path, trail, rail, railway); `trestle` (road, path, trail, bridge, rail, railway).
+Ways: `rail` (road, path, trail, rail, railway); `span` (road, path, trail, rail, railway); `trestle` (bridge).
 
 ## Salt Age
 
@@ -156,8 +170,8 @@ For a sky effect: Kites, Blown salt.
 | `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, mesa, stone, cliff, cliffs |
 | `camp` | village, hamlet, settlement, camp |
-| `paving` | paving, plaza, square, street, floor |
-| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, shops, store, bar, pub, hotel |
+| `paving` | city, paving, plaza, square, street, floor |
+| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, building, shops, store, bar, pub, hotel |
 | `market` | market, marketplace, bazaar, cargo |
 | `spring` | spring, well, fountain, mill, windmill |
 | `ruins` | ruin, ruins, rubble |
@@ -167,11 +181,13 @@ For a sky effect: Kites, Blown salt.
 | `ribs` | bones, ribs, skeleton |
 | `crystals` | crystal, crystals |
 | `crawler` | crawler, wagon, caravan, train, turtle |
-| `town` | town, city |
+| `town` | town |
 | `hold` | castle, palace, hall, keep, fort, temple, shrine, church, chapel, town-hall, manor, government, fortress, stronghold, base |
 | `gnomon` | gnomon, sundial, monument |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, undergrowth, heathland |
 
-Ways: `road` (road, path, trail); `track` (road, path, trail, track).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `ruts` (road, path, trail); `track` (track, bridge).
 
 ## Lantern Age
 
@@ -188,14 +204,14 @@ For a sky effect: Sky drakes, Motes of light.
 | `water` | water, sea, ocean, river, lake, canal, stream, pond |
 | `sand` | sand, beach, shore, desert, dunes |
 | `grass` | grass, plains, plain, field, grassland, farm, crops, pasture, farmland, wheat |
-| `glade` | meadow, flowers, garden, orchard |
+| `glade` | meadow, garden, orchard |
 | `hills` | hill, hills, highland |
 | `forest` | forest, wood, woods, jungle, rainforest |
 | `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
 | `village` | village, hamlet, settlement |
-| `paving` | paving, plaza, square, street, floor |
-| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, shops, store, bar, pub, hotel |
+| `paving` | city, paving, plaza, square, street, floor |
+| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, building, shops, store, bar, pub, hotel |
 | `fountain` | fountain, well |
 | `crystals` | crystal, crystals, mill, windmill |
 | `ruins` | ruin, ruins, wreck, market, rubble, marketplace |
@@ -203,12 +219,14 @@ For a sky effect: Sky drakes, Motes of light.
 | `spire` | lighthouse, beacon, mast, temple, shrine, church, chapel, tower, spire |
 | `lamps` | lamp, lamps |
 | `pod` | airship, airships, train, balloon |
-| `town` | town, city |
+| `town` | town |
 | `palace` | castle, palace, hall, keep, town-hall, manor, government, fort, fortress, stronghold, base |
 | `gnomon` | gnomon, sundial, monument |
 | `boat` | boat, boats, ship, harbour, turtle, port, dock, docks, pier |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, undergrowth, heathland |
 
-Ways: `road` (road, path, trail); `bridge` (road, path, trail, bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
 
 ## High Gardens
 
@@ -232,17 +250,18 @@ For a sky effect: Herons, Petals.
 | `forest` | forest, wood, woods, orchard, jungle, rainforest |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
 | `village` | village, hamlet, settlement |
-| `paving` | paving, plaza, square, street, floor |
-| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, shops, store, bar, pub, hotel |
+| `paving` | city, paving, plaza, square, street, floor |
+| `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, building, shops, store, bar, pub, hotel |
 | `fountain` | fountain, well |
 | `pergola` | pergola, market, marketplace |
 | `spire` | tower, spire, lighthouse, beacon, temple, shrine, church, chapel |
 | `lamps` | lamp, lamps |
-| `glasshouse` | town, city, glasshouse |
+| `glasshouse` | town, glasshouse |
 | `court` | castle, palace, hall, keep, town-hall, manor, government, fort, fortress, stronghold, base |
 | `gnomon` | gnomon, sundial, monument |
 | `skiff` | boat, boats, ship, harbour, airship, airships, port, dock, docks, pier |
 | `island` | island, islands |
 | `islet` | islet, islets |
+| `bushes` | bushes, shrubs, undergrowth, heathland |
 
-Ways: `road` (road, path, trail); `bridge` (road, path, trail, bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
