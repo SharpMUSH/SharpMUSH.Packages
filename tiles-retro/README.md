@@ -34,7 +34,7 @@ Each set goes with a portal theme, and you can use it with any other theme:
 
 ## Sunset Coast
 
-Palms, pink beaches and neon signs on a violet grid, with wireframe mountains on the horizon.
+Palms, pink beaches and neon signs on violet meadows, with wireframe mountains on the horizon.
 
 ![Sunset Coast in the 2.5D view.](shots/sunset-coast.webp)
 
