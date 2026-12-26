@@ -10,13 +10,13 @@ Three pixel tile sets for World maps of school life. Each goes with one of the p
 | [Seaside School](#seaside-school) | Slice of Life |
 | [Sports Park](#sports-park) | Sports |
 
-To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
+To use a set, open a map on the World map page, choose **Edit map**, open **Tile set and colours** on the **Map** tab, pick the set, and apply. In the game, name the set on the map:
 
 ```
 &MAP`TILES Westmarch=tiles-school/rose-academy
 ```
 
-The sets draw the standard types, such as `field`, `beach`, `city` and `tower`. For a standard type that a set lacks, it draws the nearest one it has. So land painted for one set can be drawn in another.
+The sets draw the standard types, such as `field`, `beach`, `city` and `tower`. For a standard type that a set lacks, it draws the nearest one it has. A type that only one set knows, such as `lifeguard`, stays an empty place in every other set.
 
 Some buildings are large. Paint the same type on four places that form a square, and the set draws one large building there. On a single place it draws a small one.
 
@@ -29,7 +29,7 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=school
 ```
 
-All the sets have the palette `night`, in which windows and lamps light up. Each set also has pictures for the effect **In the air**, which you add under **Light, weather and sky** in Edit map.
+All the sets have the palette `night`, in which windows and lamps light up. Each set also has pictures for the effect **In the air**, which you add under **Light, weather and sky** on the same tab.
 
 ## Rose Academy
 
