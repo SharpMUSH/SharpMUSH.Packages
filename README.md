@@ -23,7 +23,7 @@ back if you change your mind.
   them as a map of steps in the portal, staff approve them, and the rolls come from whichever sheet the game uses.
 - **Things to do on the grid.** Ninefold, a card game for two on a three-by-three board; Radio, frequencies players
   tune in to and speak on; verse and canon details for scenes; and roll tables for the GM.
-- **Tiles for your maps.** Six tile sets that draw a World map as old and modern Japan or as historical China.
+- **Tiles for your maps.** Twelve tile sets that draw a World map as old and modern Japan or as historical China, outdoors and indoors.
 - **A look for the portal.** Themes staff pick for the whole game, or players pick for themselves.
 - **Sound packs** for the notification sounds in Play and the client.
 
@@ -211,8 +211,8 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="tiles-japan/logo.svg" alt="" width="20" /> [Japan Tiles](tiles-japan/)<br><sub>`tiles-japan`</sub> | 1.0.0 | Four tile sets for World maps, from the myth and cities of Japan: Night Parade, a dark country of spirits; Thousand Gates, a shrine mountain in autumn; Ink Scroll, painted in black ink with a brush; and Loop Line, a modern city by the bay. |
-| <img src="tiles-china/logo.svg" alt="" width="20" /> [China Tiles](tiles-china/)<br><sub>`tiles-china`</sub> | 1.0.0 | Two pixel tile sets for World maps, from China's history: Golden Eaves, a palace city of red walls and gold roofs, and Three Banners, the war camps of three rival armies by a river. |
+| <img src="tiles-japan/logo.svg" alt="" width="20" /> [Japan Tiles](tiles-japan/)<br><sub>`tiles-japan`</sub> | 1.0.0 | Four tile sets for World maps, from the myth and cities of Japan, and four more for the rooms inside: a dark country of spirits and its inn, a shrine mountain and its hall, a land and a house painted in black ink, and a modern city with its flats, shops and offices. |
+| <img src="tiles-china/logo.svg" alt="" width="20" /> [China Tiles](tiles-china/)<br><sub>`tiles-china`</sub> | 1.0.0 | Two tile sets for World maps, from China's history, and two more for the rooms inside: a palace city of red walls and gold roofs with its halls, and the war camps of three rival armies with the inside of their fortress. |
 
 ### Sounds
 

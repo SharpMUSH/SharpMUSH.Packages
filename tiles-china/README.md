@@ -2,7 +2,7 @@
 
 # China Tiles
 
-Two pixel tile sets for World maps, from China's history: a palace city in peace, and a river valley at war.
+Four pixel tile sets for World maps, from China's history: a palace city in peace and a river valley at war, each with a set of the rooms inside.
 
 To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
 
@@ -10,13 +10,20 @@ To use a set, open a map on the World map page, choose **Edit map**, pick the se
 &MAP`TILES Westmarch=tiles-china/golden-eaves
 ```
 
-The sets draw the standard terrain types, such as `field`, `beach`, `city` and `tower`, so a map painted for another set can use them. Each set also has types of its own, such as `lotus`, `tea` or `red-camp`. For a standard type that a set lacks, it draws the nearest one it has.
+The sets of the land draw the standard terrain types, such as `field`, `beach`, `city` and `tower`, so a map painted for another set can use them. Each also has types of its own, such as `lotus`, `tea` or `red-camp`. For a standard type that one lacks, it draws the nearest it has.
 
 On a map of rooms, set the terrain and what stands in the room:
 
 ```
 &ENVIRONMENT here=city
 &MAP`LANDMARK here=temple
+```
+
+A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and furniture for each kind of room. Name the kind as the room's terrain, or choose a ground of the set:
+
+```
+&ENVIRONMENT here=throne-room
+&MAP`TILE here=armoury
 ```
 
 Each set has the palette `night`, in which windows, lamps and fires light up. To add one of a set's sky effects, name it on the map:
@@ -79,6 +86,50 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 
 Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water becomes a bridge.
 
+## Inner Court
+
+The halls and private rooms of a palace: round gates, red pillars, a gold throne before a carved screen, curtained beds and shelves of porcelain.
+
+![Palace rooms with a gold throne, a round feast table, curtained beds and a hall with round gates.](shots/inner-court.webp)
+
+At night:
+
+![The palace rooms by candlelight.](shots/inner-court-night.webp)
+
+Palettes: Lamplight (`night`), Dawn (`dawn`).
+
+Sky effects: Petals (`petals`).
+
+| Drawn as | Terrain types |
+|---|---|
+| `garden` | garden, grass, plains, park, outside, field, lawn |
+| `grove` | forest, wood, trees, orchard |
+| `flowers` | flowers, flowerbed |
+| `pond` | water, pond, fountain, river, lake |
+| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby |
+| `rug` | rug, carpet |
+| `parlour` | parlour, parlor, lounge, sitting-room, tearoom, salon |
+| `jade` | jade, green-rug |
+| `library` | library, archive |
+| `marble` | marble, flagstones |
+| `stores` | treasury, vault, cellar, basement, storeroom, storage |
+| `boards` | kitchen, scullery, pantry |
+| `study` | study, office |
+| `bedroom` | bedroom, bedchamber, guest-room, nursery, quarters |
+| `bath` | bath, bathroom, washroom, bathhouse |
+| `hearth` | hearth, fireplace, smoking-room |
+| `throne` | throne, throne-room, audience-hall, court |
+| `shrine` | shrine, temple, chapel, altar |
+| `dining` | dining, dining-room, ballroom, banquet, feast |
+| `stairs` | stairs, staircase, stairway |
+| `door` | door, doorway |
+| `side-door` | side-door |
+| `front-door` | front-door, entrance, porch |
+| `window` | window |
+| `wall` | rock, mountain, wall |
+
+Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
+
 ## Three Banners
 
 Three armies camp along one river, with blue, green and red banners. Between them lie watchtowers, stakes, a fortress town and red cliffs.
@@ -138,3 +189,50 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `raft` | raft, boat, boats, fishing |
 
 Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water becomes a bridge.
+
+## War Hall
+
+The inside of a fortress, of stone and heavy timber: a map table with the pieces of three armies, weapon racks, bunks, store rooms and cells.
+
+![Stone rooms with a painted map on a great table, racks of spears, armour, bunks and cells.](shots/war-hall.webp)
+
+At night:
+
+![The fortress by the light of its fires.](shots/war-hall-night.webp)
+
+Palettes: Firelight (`night`), Under siege (`siege`).
+
+Sky effects: Embers (`embers`).
+
+| Drawn as | Terrain types |
+|---|---|
+| `garden` | garden, grass, plains, park, outside, field, lawn |
+| `grove` | forest, wood, trees, orchard |
+| `flowers` | flowers, flowerbed |
+| `pond` | water, pond, fountain, river, lake |
+| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, guardroom |
+| `boards` | boards, wooden-floor |
+| `barracks` | barracks, bedroom, quarters, bedchamber, guest-room |
+| `dirt` | dirt, earth-floor |
+| `stores` | storeroom, storage, granary, cellar, basement, vault |
+| `rug` | rug, carpet |
+| `council` | parlour, parlor, lounge, sitting-room, council |
+| `armoury` | armoury, armory, arsenal, training-hall |
+| `war-room` | war-room, map-room, headquarters, command |
+| `study` | study, office |
+| `library` | library, archive |
+| `kitchen` | kitchen, scullery, pantry |
+| `cell` | prison, cell, jail, dungeon |
+| `bath` | bath, bathroom, washroom |
+| `hearth` | hearth, fireplace, smoking-room |
+| `shrine` | shrine, temple, chapel, altar |
+| `throne` | throne, throne-room, audience-hall, court |
+| `dining` | dining, dining-room, mess, mess-hall, ballroom, banquet |
+| `stairs` | stairs, staircase, stairway |
+| `door` | door, doorway |
+| `side-door` | side-door |
+| `front-door` | front-door, entrance, porch |
+| `window` | window |
+| `wall` | rock, mountain, wall |
+
+Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
