@@ -2,7 +2,7 @@
 
 # Gnomon Tiles
 
-Six pixel tile sets for World maps. They draw one land in six ages, and each has a sundial as large as a hill, so the same landmark can stand on every map while the world around it changes. [The Gnomon Isles](../gnomon-isles/) is a finished map made with them.
+Six pixel tile sets for World maps. They draw one land in six ages, and each has a sundial as large as a hill, so the same landmark can stand on every map while the world around it changes.
 
 To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
 
