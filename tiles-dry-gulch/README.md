@@ -6,7 +6,7 @@ A timber town in mesa country: false-front shops, a saloon, a fort, ranches, min
 
 ![Dry Gulch by day.](shots/day.webp)
 
-To use it, open a map on the World map page, choose **Edit map**, pick **Dry Gulch** under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
+To use it, open a map on the World map page and choose **Edit map**. On the **Map** tab, open **Tile set and colours**, pick **Dry Gulch**, then choose **Review and apply**. In the game, name the set on the map:
 
 ```
 &MAP`TILES <map>=tiles-dry-gulch/dry-gulch
@@ -47,7 +47,7 @@ To keep a map in one palette, name it:
 &MAP`PALETTE <map>=high-noon
 ```
 
-In the map's settings, **Light, weather and sky** also offers vultures and tumbleweeds for the air.
+Under **Light, weather and sky** on the same tab you can add vultures and tumbleweeds to the air over the map.
 
 ## Terrain types
 

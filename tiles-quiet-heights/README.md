@@ -6,7 +6,7 @@ A mountain valley of ivory halls with violet and gold domes, lotus ponds, raked 
 
 ![Quiet Heights by day.](shots/day.webp)
 
-To use it, open a map on the World map page, choose **Edit map**, pick **Quiet Heights** under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
+To use it, open a map on the World map page and choose **Edit map**. On the **Map** tab, open **Tile set and colours**, pick **Quiet Heights**, then choose **Review and apply**. In the game, name the set on the map:
 
 ```
 &MAP`TILES <map>=tiles-quiet-heights/quiet-heights
@@ -46,7 +46,7 @@ To keep a map in one palette, name it:
 &MAP`PALETTE <map>=dawn
 ```
 
-In the map's settings, **Light, weather and sky** also offers cranes and petals for the air.
+Under **Light, weather and sky** on the same tab you can add cranes and petals to the air over the map.
 
 ## Terrain types
 

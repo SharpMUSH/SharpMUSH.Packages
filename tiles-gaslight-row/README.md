@@ -6,7 +6,7 @@ A foggy city of brick terraces and gas lamps, with a park, a theatre, seance roo
 
 ![Gaslight Row by day.](shots/day.webp)
 
-To use it, open a map on the World map page, choose **Edit map**, pick **Gaslight Row** under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
+To use it, open a map on the World map page and choose **Edit map**. On the **Map** tab, open **Tile set and colours**, pick **Gaslight Row**, then choose **Review and apply**. In the game, name the set on the map:
 
 ```
 &MAP`TILES <map>=tiles-gaslight-row/gaslight-row
@@ -47,7 +47,7 @@ To keep a map in one palette, name it:
 &MAP`PALETTE <map>=fog
 ```
 
-In the map's settings, **Light, weather and sky** also offers moths and spirits for the air.
+Under **Light, weather and sky** on the same tab you can add moths and spirits to the air over the map.
 
 ## Terrain types
 
