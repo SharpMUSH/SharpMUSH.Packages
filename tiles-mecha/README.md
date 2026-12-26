@@ -335,7 +335,7 @@ Ways: `lane` (lane, route, road, path, trail, bridge, street, square, corridor, 
 
 ## Near Side
 
-The Moon, with cities under glass domes, bases dug into the ground, a mass driver and a listening dish in a crater.
+The Moon, with high-rise cities, a port and farms under glass domes, bases dug into the ground, a mass driver and a listening dish in a crater.
 
 ![A map drawn with Near Side.](shots/near-side.webp)
 
@@ -387,7 +387,7 @@ Large pictures: `crater`, `hangar`, `dome`, `port-dome`, `terrace-dome`, `tube-t
 | `hangar` | hangar, frame-hangar |
 | `capital` | dome, dome-city, domes, capital, city-dome |
 | `harbourdome` | port-dome, harbour-dome |
-| `terraces` | terrace-dome, green-dome |
+| `terraces` | terrace-dome, green-dome, farm-dome |
 | `tubetown` | tube-town, settlement-domes, outpost |
 | `base` | castle, fortress, fort, base, moon-base, keep |
 | `driver` | mass-driver, launcher |
@@ -397,7 +397,7 @@ Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, hig
 
 ## Ice Moon
 
-A frozen moon of a giant planet, with domed towns, geysers, mirrors that gather the faint sunlight, and hangars for robots.
+A frozen moon of a giant planet, with a high-rise city and farms under glass domes, geysers, mirrors that gather the faint sunlight, and hangars for robots.
 
 ![A map drawn with Ice Moon.](shots/ice-moon.webp)
 
@@ -405,7 +405,7 @@ Palettes: Night, Giantrise.
 
 For a sky effect: Shuttles.
 
-Large pictures: `dome`, `castle`, `hangar`, `launchpad`.
+Large pictures: `dome`, `farm-dome`, `castle`, `hangar`, `launchpad`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -441,6 +441,7 @@ Large pictures: `dome`, `castle`, `hangar`, `launchpad`.
 | `frames` | frame, frames, robot, mech |
 | `rover` | rover, rovers, buggy |
 | `city` | dome, dome-city, domes, capital |
+| `farmdome` | farm-dome, green-dome |
 | `citadel` | castle, fortress, fort, base, keep |
 | `hangar` | hangar, frame-hangar |
 | `rail` | launchpad, spaceport, launch-rail |
@@ -449,7 +450,7 @@ Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, hig
 
 ## Red Plains
 
-Mars, with three kinds of domed city, a space elevator, and plants that make air.
+Mars, with high-rise cities and farms under glass domes, a space elevator, and plants that make air.
 
 ![A map drawn with Red Plains.](shots/red-plains.webp)
 
@@ -498,8 +499,8 @@ Large pictures: `hangar`, `dome`, `lake-dome`, `market-dome`, `castle`, `air-pla
 | `shuttle` | spaceport, launchpad, shuttle |
 | `hangar` | hangar, frame-hangar |
 | `capital` | dome, dome-city, domes, capital |
-| `lakecity` | lake-dome, green-dome |
-| `market` | market-dome, old-dome |
+| `lakecity` | lake-dome, green-dome, farm-dome |
+| `market` | market-dome, old-dome, tower-dome |
 | `citadel` | castle, fortress, fort, base, keep |
 | `elevator` | space-elevator, elevator |
 | `airplant` | air-plant, terraformer |

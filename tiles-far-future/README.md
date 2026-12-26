@@ -413,8 +413,8 @@ Large pictures: `radar`, `planet`, `castle`, `flagship`, `carrier`.
 | `worlds` | worlds, moon, dwarf, rocky-planet, island |
 | `giant` | gas-giant, giant |
 | `sun` | sun, star |
-| `rocks` | hills, hill, rock, asteroids, asteroid, belt, cliff, cliffs |
-| `great-rock` | mountain, mountains, great-asteroid, peak |
+| `rocks` | hills, hill, rock, asteroids, asteroid-belt, belt, cliff, cliffs |
+| `great-rock` | mountain, mountains, asteroid, great-asteroid, peak |
 | `ices` | crystal, comets, glacier |
 | `debris` | ruins, ruin, debris, wreck, battlefield, graveyard, cemetery |
 | `mines` | minefield, mines |
