@@ -19,7 +19,7 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=temple
 ```
 
-A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and furniture for each kind of room. Name the kind as the room's terrain, or choose a ground of the set:
+A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Name the kind as the room's terrain, or choose a ground of the set:
 
 ```
 &ENVIRONMENT here=throne-room
@@ -90,7 +90,7 @@ Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water b
 
 The halls and private rooms of a palace: round gates, red pillars, a gold throne before a carved screen, curtained beds and shelves of porcelain.
 
-![Palace rooms with a gold throne, a round feast table, curtained beds and a hall with round gates.](shots/inner-court.webp)
+![Palace rooms with a gold throne, round tables, shelves of porcelain and a hall with round gates.](shots/inner-court.webp)
 
 At night:
 
@@ -194,7 +194,7 @@ Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water b
 
 The inside of a fortress, of stone and heavy timber: a map table with the pieces of three armies, weapon racks, bunks, store rooms and cells.
 
-![Stone rooms with a painted map on a great table, racks of spears, armour, bunks and cells.](shots/war-hall.webp)
+![Stone rooms with a painted map on a great table, a rack of spears, armour, bookshelves and a cell.](shots/war-hall.webp)
 
 At night:
 

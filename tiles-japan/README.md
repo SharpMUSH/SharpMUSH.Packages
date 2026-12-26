@@ -19,7 +19,7 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=shrine
 ```
 
-A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and furniture for each kind of room. Name the kind as the room's terrain, or choose a ground of the set:
+A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Name the kind as the room's terrain, or choose a ground of the set:
 
 ```
 &ENVIRONMENT here=kitchen
@@ -294,7 +294,7 @@ Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water b
 
 A scholar's house painted in black ink on pale paper, with red for cushions, seals and umbrellas. The study has brushes and half-finished paintings.
 
-![Rooms painted in ink: paper walls, low tables, a study with brushes, and pines in the garden.](shots/paper-rooms.webp)
+![Rooms painted in ink: paper walls, low tables, folding screens, bookshelves and a shrine, with pines in the garden.](shots/paper-rooms.webp)
 
 At night:
 
@@ -402,7 +402,7 @@ Ways: `road` (road, path, trail, highway); `bridge` (bridge); `rail` (railway, r
 
 Flats, shops, offices, classrooms, bars and arcades of a city today.
 
-![A bright hall with a shop, an office, a classroom, a flat with sofas and a cafe.](shots/city-rooms.webp)
+![A bright hall with a shop, an office, a classroom, a living room, a kitchen and a bathroom.](shots/city-rooms.webp)
 
 At night:
 
