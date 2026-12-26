@@ -4,7 +4,7 @@
 
 Four tile sets with a retro look: a neon coast, a world of glowing lines, a city after dark and the pictures of early home computer games.
 
-To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
+To use a set, open a map on the World map page, choose **Edit map**, open the **Map** tab, pick the set under **Tile set and colours**, and apply. In the game, name the set on the map:
 
 ```
 &MAP`TILES Westmarch=tiles-retro/sunset-coast
