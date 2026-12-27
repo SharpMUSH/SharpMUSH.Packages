@@ -80,19 +80,23 @@ Make a room at the edge of the town a gate, and a wall goes around the whole tow
 &ENVIRONMENT here=gatehouse
 ```
 
-On a painted map, paint `wall` around the town. Where a road crosses it there is a gate, and `wall-tower` adds a tower. Land with a height gets a cliff at its edge, and a road can climb it.
+On a painted map, paint `wall` around the town. It can run straight or at a slant. Where a road crosses it there is a gate, where a river crosses it the water runs through an arch, and `wall-tower` adds a tower. Land with a height gets a cliff at its edge, and a road can climb it.
 
 ![A painted town in Dry Gulch with a wall, next to a hill.](shots/walls.webp)
 
-### The 2.5D view
+### The 2.5D and 3D views
 
 The 2.5D view shows the same pictures standing up:
 
 ![Dry Gulch in the 2.5D view.](shots/slant.webp)
 
+In the 3D view you can turn the map. Buildings are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you, and so do town walls.
+
+![A town in Dry Gulch in the 3D view, seen from a corner.](shots/solid.webp)
+
 ## Indoors
 
-`dry-gulch-indoors` draws a building from its rooms: walls, doors, windows, and the furniture of what each room is for.
+`dry-gulch-indoors` draws a building from its rooms: walls, doors, windows, and the furniture for each kind of room. The furniture is drawn for this setting.
 
 ![The rooms of a building in Dry Gulch Indoors.](shots/indoors.webp)
 
