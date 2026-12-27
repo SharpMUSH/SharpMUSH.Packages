@@ -33,6 +33,8 @@ To put a wall round a town, give the room at its gate the landmark `gatehouse`. 
 
 Where an exit leads up or down to a room on another level, every set draws stairs that go that way, also in the streets and in cellars.
 
+In the 2.5D and 3D views, the buildings and most of the furniture are solid, so you can turn the map and see them from the side and from behind. Trees, lamps and small pieces are flat pictures that always face you.
+
 A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Name the kind as the room's terrain, or choose a ground of the set:
 
 ```
