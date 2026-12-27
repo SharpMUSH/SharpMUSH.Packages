@@ -36,7 +36,7 @@ Each set has three styles: one for homes, one for places such as `inn`, `shop` a
 
 An exit to a room on another level of the map is drawn as stairs, inside and outside.
 
-The buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins, domes, cranes and lattice towers are flat pictures that always face you.
+Most buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins, domes, round buildings, cranes and lattice towers are flat pictures that always face you.
 
 Outside, use `street`, `plaza` or a type of land such as `field` for the terrain. An exit can be an `alley` or an `avenue`:
 

@@ -57,7 +57,7 @@ On a painted map, paint the wall with the type `wall`. A road that crosses it ge
 
 ## Buildings in 3D
 
-The buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins, domes, cranes and lattice towers are flat pictures that always face you.
+Most buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins, domes, round buildings, cranes and lattice towers are flat pictures that always face you.
 
 ![A Storm Road city in the 3D view, seen from two sides.](shots/turned.webp)
 
