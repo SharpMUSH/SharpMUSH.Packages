@@ -48,9 +48,17 @@ Each set has furniture of its own:
 
 ![Seat, bed, fireplace, bookshelf, desk, stove, stage, clock and plant of each set in the package.](shots/furniture.webp)
 
+So do the small things:
+
+![Globe, piano, statue, narrow bed, barrels, garden seat, banner, lift and stairs of each set in the package.](shots/small-things.webp)
+
 ## Town walls
 
 A room with the landmark `gatehouse` puts a wall around the town of rooms it belongs to. The road goes through the gate.
+
+On a painted map, paint the wall with the terrain `wall`. It can run straight or slanting. Where a road crosses it there is a gate, and where a river crosses it there is a gate for the water.
+
+![A town of Star Kingdom with straight and slanting walls. A river runs through a gate in the wall.](shots/walls.webp)
 
 ## Buildings in the 3D view
 
