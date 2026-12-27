@@ -49,6 +49,12 @@ Rooms can be further apart, which makes the buildings larger. The number is 4, 6
 &MAP`SPACING Westmarch=6
 ```
 
+## Public buildings
+
+Each set draws these eleven in shapes of its own. `works` is the picture for a smithy, a workshop or a factory.
+
+![Eleven public buildings of each street set.](shots/buildings.webp)
+
 ## Grey Reach Streets
 
 Grey halls and yellow tin sheds on broken concrete, with cargo and pipes in the yards.
@@ -154,11 +160,12 @@ Palettes: Night, Storm.
 | `barracks` | barracks, garrison, armoury, castle, fort, fortress, base, headquarters |
 | `garage` | stable, stables, garage, hangar |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
 | `office` | office, offices, bank |
 | `bell-hall` | temple, shrine, church, monument |
 | `mast` | mast, pylon, cables |
 | `crane` | crane, construction |
-| `clinic` | clinic, hospital, laboratory, lab |
+| `clinic` | clinic, hospital, healer |
 | `silo` | silo, silos, storage |
 | `dock` | harbour, harbor, port, dock |
 | `shaft` | cave, cavern, mine, underground, shaft |
@@ -286,6 +293,7 @@ Palettes: Night, Old record.
 | `barracks` | barracks, garrison, armoury, fort, base, headquarters |
 | `garage` | stable, stables, garage, hangar |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
 | `office` | office, offices, bank |
 | `hospital` | hospital, healer, clinic |
 | `chapel` | temple, shrine, church, chapel |

@@ -239,7 +239,7 @@ Large pictures: `carrier`, `castle`, `arsenal`, `northern-capital`, `desert-capi
 | `shop` | shop, shops, store, market, marketplace |
 | `inn` | inn, tavern, bar, pub, hotel, cafe |
 | `works` | smithy, forge, blacksmith, workshop, factory, foundry |
-| `library` | library, archive, school |
+| `library` | library, archive, school, laboratory, lab, science |
 | `hall` | hall, town-hall, palace, manor, government |
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
@@ -386,9 +386,9 @@ Large pictures: `planet`, `moon`, `mountain`, `city`, `town`, `sphere`, `castle`
 | `market` | shop, store, market, trade-station |
 | `resort` | inn, tavern, bar, hotel, resort, theatre, arena |
 | `works` | smithy, forge, workshop, factory, refinery |
-| `observatory` | temple, shrine, church, observatory |
+| `observatory` | temple, shrine, church, observatory, laboratory, lab, science |
 | `archive` | library, archive |
-| `command` | hall, palace, barracks, garrison, command-post |
+| `command` | hall, palace, barracks, garrison, command-post, office |
 | `hangarpod` | stable, hangar, garage |
 | `cellblock` | prison, jail |
 | `dockring` | harbour, harbor, port, dock, docks, airport, spaceport |

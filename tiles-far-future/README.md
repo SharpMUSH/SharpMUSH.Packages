@@ -169,11 +169,12 @@ Large pictures: `castle`, `landship`, `gate`, `freight`, `power`, `slum`, `cryst
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
 | `office` | office, offices, bank |
 | `bell-hall` | temple, shrine, church, monument |
 | `mast` | mast, pylon, cables |
 | `crane` | crane, construction |
-| `clinic` | clinic, hospital, laboratory, lab |
+| `clinic` | clinic, hospital, healer |
 | `silo` | silo, silos, storage |
 | `dock` | harbour, harbor, port, dock |
 | `shaft` | cave, cavern, mine, underground, shaft |
@@ -309,6 +310,7 @@ Large pictures: `library`, `colossus`, `fairground`, `bunker`.
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
 | `office` | office, offices, bank |
 | `hospital` | hospital, healer, clinic |
 | `chapel` | temple, shrine, church, chapel |
@@ -509,16 +511,16 @@ Large pictures: `radar`, `planet`, `castle`, `flagship`, `carrier`, `shipyard`, 
 | `debris` | ruins, ruin, debris, wreck, battlefield, graveyard, cemetery, scrapyard |
 | `mines` | minefield, mines |
 | `citadel` | castle, fortress, fort, base, starbase |
-| `stations` | town, village, settlement, home, house, building, station, colony, outpost, habitat |
+| `stations` | town, village, settlement, home, house, building, station, colony, outpost, habitat, hospital, clinic |
 | `beacon` | tower, lighthouse, beacon, watchtower |
 | `farm` | farm-station, garden, park, greenhouse, flowers, bushes |
 | `relay` | relay, antenna, monument |
 | `shop` | shop, store, market, depot, trade-station |
 | `inn` | inn, tavern, bar, hotel |
 | `works` | smithy, forge, workshop, factory |
-| `observatory` | temple, shrine, church, observatory |
+| `observatory` | temple, shrine, church, observatory, laboratory, lab, science |
 | `library` | library, archive |
-| `hall` | hall, palace, headquarters, command-post, flag-post |
+| `hall` | hall, palace, headquarters, command-post, flag-post, office |
 | `barracks` | barracks, garrison, battery |
 | `hangar` | stable, hangar, garage |
 | `prison` | prison, jail, dungeon |

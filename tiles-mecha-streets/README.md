@@ -50,6 +50,12 @@ Rooms can be further apart, which makes the buildings larger. The number is 4, 6
 &MAP`SPACING Westmarch=6
 ```
 
+## Public buildings
+
+Each set draws these eleven in shapes of its own. `works` is the picture for a smithy, a workshop or a factory.
+
+![Eleven public buildings of each street set.](shots/buildings.webp)
+
 ## Rust Marches Streets
 
 Brick and stone houses under red, green and grey roofs, with crates, benches and handcarts along the streets.
@@ -222,6 +228,7 @@ Palettes: Night, War room.
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
 | `hospital` | hospital, healer, clinic |
 | `chapel` | temple, shrine, church, chapel |
 | `watch` | tower, watchtower, radar |
