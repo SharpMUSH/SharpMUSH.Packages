@@ -29,13 +29,13 @@ An exit can be a narrow alley or a wide avenue instead of a road:
 &ENVIRONMENT north=alley
 ```
 
-To put a wall round a town, give the room at its gate the landmark `gatehouse`. On a painted map, draw the wall with the terrain `wall` and its gates with `gatehouse`.
+To put a wall round a town, give the room at its gate the landmark `gatehouse`. On a painted map, draw the wall with the terrain `wall` and its gates with `gatehouse`. A wall can run straight or at a slant, and where it crosses a river it gets a water gate; paint the river after the wall.
 
 Where an exit leads up or down to a room on another level, every set draws stairs that go that way, also in the streets and in cellars.
 
 In the 2.5D and 3D views, the buildings and most of the furniture are solid, so you can turn the map and see them from the side and from behind. Trees, lamps and small pieces are flat pictures that always face you.
 
-A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Name the kind as the room's terrain, or choose a ground of the set:
+A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Working rooms such as `forge`, `stable` and `apothecary` have pieces of their own too. Name the kind as the room's terrain, or choose a ground of the set:
 
 ```
 &ENVIRONMENT here=throne-room
@@ -77,31 +77,34 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `tea` | tea, tea-field, vineyard |
 | `bamboo` | bamboo, jungle, rainforest |
 | `village` | village, hamlet, settlement |
-| `garden` | garden, park, moon-gate |
+| `garden` | garden, park, moon-gate, scholars-garden |
 | `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs, cave |
 | `paving` | street, plaza, square, paving, city |
 | `marble` | terrace, court, courtyard |
 | `town` | town, house, home, houses, cottage, residential, apartments, building |
 | `market` | market, marketplace, bazaar |
 | `hall` | hall, town-hall, manor, government |
-| `palace` | palace, castle, fortress, keep, fort, stronghold, base |
-| `altar` | altar, monument |
-| `temple` | temple, shrine, church, monastery, chapel |
-| `pagoda` | tower, pagoda |
-| `arch` | gate, arch |
+| `palace` | palace, castle, fortress, keep, fort, stronghold, base, imperial-palace |
+| `altar` | altar, monument, statue, statues, lions, prayer-hall |
+| `temple` | temple, shrine, church, monastery, chapel, hospital |
+| `pagoda` | tower, pagoda, spire, lighthouse |
+| `arch` | gate, arch, memorial-arch |
 | `gatehouse` | palace-gate |
-| `inn` | inn, tavern, pub, hotel, teahouse, bar |
-| `shop` | shop, store, shops |
+| `inn` | inn, tavern, pub, hotel, teahouse, bar, tea-house, cafe, station, restaurant |
+| `shop` | shop, store, shops, apothecary, herbalist, clinic, healer |
 | `smithy` | smithy, forge, blacksmith, workshop |
-| `library` | library, archive, study |
-| `barracks` | barracks, guard, garrison |
+| `library` | library, archive, study, school, academy, office, museum |
+| `barracks` | barracks, guard, garrison, arena, police |
 | `drum` | drum-tower, bell-tower, clock |
 | `stable` | stable, stables |
 | `prison` | prison, jail |
-| `boat` | boat, boats, ship, harbour, port, dock, docks, pier |
+| `boat` | boat, boats, ship, harbour, port, dock, docks, pier, harbor |
 | `stage` | opera-stage, theatre, theater, stage |
 | `mausoleum` | imperial-tomb, tomb, grave, graveyard, cemetery, crypt |
 | `star-tower` | observatory, star-tower |
+| `snow` | snow, ice, tundra, snowfield |
+| `marsh` | swamp, marsh, bog, mire |
+| `ruins` | ruins, ruin, rubble |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `town-gate` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
@@ -138,12 +141,12 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `paving` | street, plaza, square, paving, city |
 | `yard` | yard, alley-corner, backyard |
 | `home` | home, house, houses, cottage, residential, apartments, town, village, settlement, hamlet, building |
-| `inn` | inn, tavern, bar, pub, hotel |
+| `inn` | inn, tavern, bar, pub, hotel, station, restaurant |
 | `teahouse` | teahouse, tea-house, cafe |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
-| `apothecary` | apothecary, herbalist, clinic |
-| `barracks` | barracks, guard, garrison |
+| `apothecary` | apothecary, herbalist, clinic, healer, hospital |
+| `barracks` | barracks, guard, garrison, arena, police |
 | `prison` | prison, jail, brig |
 | `stable` | stable, stables |
 | `palace` | palace, imperial-palace, castle, fort, fortress, keep, stronghold, base |
@@ -151,9 +154,9 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `altar` | altar, prayer-hall |
 | `temple` | temple, shrine, church, chapel, monastery |
 | `pagoda` | tower, pagoda, spire, lighthouse |
-| `library` | library, archive, study |
+| `library` | library, archive, study, school, academy, office, museum |
 | `drum` | drum-tower, bell-tower, clock |
-| `arch` | gate, arch, memorial-arch |
+| `arch` | gate, arch, memorial-arch, palace-gate |
 | `stage` | opera-stage, theatre, theater, stage |
 | `mausoleum` | imperial-tomb, tomb, grave, graveyard, cemetery, crypt |
 | `star-tower` | observatory, star-tower |
@@ -168,6 +171,9 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `bamboo` | bamboo, jungle, rainforest |
 | `patch` | allotment, kitchen-garden, backyard-garden |
 | `lamps` | lamp, lantern, streetlamp |
+| `snow` | snow, ice, tundra, snowfield |
+| `marsh` | swamp, marsh, bog, mire |
+| `ruins` | ruins, ruin, rubble |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
@@ -198,14 +204,14 @@ Sky effects: Petals (`petals`).
 | `pond` | water, pond, fountain, river, lake |
 | `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, side-door |
 | `rug` | rug, carpet |
-| `parlour` | parlour, parlor, lounge, sitting-room, tearoom, salon |
+| `parlour` | parlour, parlor, lounge, sitting-room, tearoom, salon, home, house, apartment |
 | `jade` | jade, green-rug |
 | `library` | library, archive |
 | `marble` | marble, flagstones |
-| `stores` | treasury, vault, cellar, basement, storeroom, storage |
+| `stores` | treasury, vault, cellar, basement, storeroom, storage, warehouse, mill, factory, garage |
 | `boards` | kitchen, scullery, pantry |
-| `study` | study, office |
-| `bedroom` | bedroom, bedchamber, guest-room, nursery, quarters |
+| `study` | study, office, school, classroom |
+| `bedroom` | bedroom, bedchamber, guest-room, nursery, quarters, ward, hospital |
 | `bath` | bath, bathroom, washroom, bathhouse |
 | `hearth` | hearth, fireplace, smoking-room |
 | `throne` | throne, throne-room, audience-hall, court |
@@ -217,14 +223,19 @@ Sky effects: Petals (`petals`).
 | `window` | window |
 | `wall` | rock, mountain, wall |
 | `theatre` | opera, stage, theatre, theater, opera-stage, playhouse |
-| `teahouse` | teahouse, tea-house, tavern, inn, restaurant, shop |
+| `teahouse` | teahouse, tea-house, tavern, inn, restaurant, shop, bar, pub |
 | `observatory` | observatory, star-tower, laboratory |
 | `bronze-chimes` | music-room, chimes, bell-hall |
 | `vanity` | dressing-room, powder-room, wardrobe |
 | `bridal-chair` | bridal-hall, wedding-hall, sedan-chair |
 | `embroidery` | sewing-room, embroidery-room, weaving-room |
-| `lotus-bowl` | lotus-room, conservatory, winter-garden |
+| `lotus-bowl` | lotus-room, conservatory, winter-garden, greenhouse |
 | `jade-mountain` | jade-room, gift-room, museum |
+| `bronze-foundry` | forge, smithy, blacksmith, foundry, workshop |
+| `imperial-stall` | stable, stables, imperial-stable |
+| `red-cell` | prison, cell, jail, dungeon |
+| `halberds` | armoury, armory, barracks, guardroom |
+| `medicine-drawers` | apothecary, herbalist, clinic, healer, medicine-room |
 | `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
@@ -264,7 +275,7 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `hq` | headquarters, command-tent, war-room |
 | `palisade` | stakes, defences |
 | `battle` | battlefield, ruins, ruin, rubble |
-| `watch` | watchtower, lookout, tower |
+| `watch` | watchtower, lookout, tower, outpost |
 | `beacon` | beacon, signal-tower, lighthouse |
 | `tomb` | tomb, grave, graveyard, cemetery, crypt |
 | `rock` | mountain, mountains, peak, stone |
@@ -273,25 +284,27 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `town` | town, house, home, houses, cottage, residential, apartments, building |
 | `market` | market, marketplace, bazaar |
 | `fort` | fortress, fort, castle, keep, stronghold, base |
-| `hall` | hall, palace, manor, government, town-hall |
+| `hall` | hall, palace, manor, government, town-hall, office, theatre |
 | `gatehouse` | gate |
-| `inn` | inn, tavern, pub, hotel, teahouse, bar |
-| `shop` | shop, store, shops |
+| `inn` | inn, tavern, pub, hotel, teahouse, bar, station, tea-house, restaurant |
+| `shop` | shop, store, shops, healer, apothecary |
 | `smithy` | smithy, forge, blacksmith, workshop, armoury |
-| `library` | library, archive, study |
-| `barracks` | barracks, guard, garrison |
+| `library` | library, archive, study, school, academy, museum |
+| `barracks` | barracks, guard, garrison, police |
 | `stable` | stable, stables |
 | `prison` | prison, jail |
-| `temple` | temple, shrine, church, monastery, chapel |
+| `temple` | temple, shrine, church, monastery, chapel, hospital |
 | `pagoda` | pagoda, spire, bell-tower |
-| `junk` | warship, fleet, junk, ship, harbour, port, dock, docks, pier |
+| `junk` | warship, fleet, junk, ship, harbour, port, dock, docks, pier, harbor |
 | `raft` | raft, boat, boats, fishing |
 | `siege` | siege-works, siege, siege-engine, catapult |
 | `granary` | granary, storehouse, warehouse, supplies |
 | `drill` | training-ground, drill-ground, archery-range, arena |
 | `pass` | mountain-pass, pass |
 | `peach` | peach-orchard, orchard, blossoms |
-| `terrace` | oath-altar, altar, terrace |
+| `terrace` | oath-altar, altar, terrace, monument |
+| `snow` | snow, ice, tundra, snowfield |
+| `marsh` | swamp, marsh, bog, mire |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `town-gate` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
@@ -328,24 +341,24 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `paving` | street, plaza, square, paving, city |
 | `yard` | yard, alley-corner, backyard |
 | `home` | home, house, houses, cottage, residential, apartments, town, village, settlement, hamlet, building |
-| `inn` | inn, tavern, bar, pub, hotel, teahouse |
-| `shop` | shop, store, shops |
+| `inn` | inn, tavern, bar, pub, hotel, teahouse, station, tea-house, restaurant |
+| `shop` | shop, store, shops, healer, apothecary |
 | `smithy` | smithy, forge, blacksmith, workshop, armoury |
-| `library` | library, archive, study |
-| `barracks` | barracks, guard, garrison |
+| `library` | library, archive, study, school, academy, museum |
+| `barracks` | barracks, guard, garrison, police |
 | `stable` | stable, stables |
 | `prison` | prison, jail, brig |
 | `fort` | castle, fort, fortress, stronghold, keep, base |
-| `hall` | hall, palace, manor, government, town-hall |
+| `hall` | hall, palace, manor, government, town-hall, office, theatre |
 | `hq` | headquarters, command-tent, war-room |
-| `watch` | watchtower, lookout, tower |
+| `watch` | watchtower, lookout, tower, outpost |
 | `beacon` | beacon, signal-tower, lighthouse |
-| `temple` | temple, shrine, church, chapel, monastery |
+| `temple` | temple, shrine, church, chapel, monastery, hospital |
 | `pagoda` | pagoda, spire, bell-tower |
 | `granary` | granary, storehouse, warehouse, supplies |
-| `drill` | training-ground, drill-ground, archery-range, arena |
+| `drill` | training-ground, drill-ground, archery-range, arena, mud, camp-ground |
 | `siege` | siege-works, siege, siege-engine, catapult |
-| `pass` | mountain-pass, pass |
+| `pass` | mountain-pass, pass, gorge, canyon |
 | `terrace` | oath-altar, altar, terrace, monument |
 | `tomb` | tomb, grave, graveyard, cemetery, crypt |
 | `camp-red` | red-camp, camp, encampment, tents |
@@ -358,8 +371,10 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `raft` | raft, boat, boats, fishing |
 | `millet` | farmland, farm, millet, crops, wheat, pasture |
 | `bamboo` | bamboo, jungle, rainforest |
-| `patch` | allotment, kitchen-garden, backyard-garden, garden |
+| `patch` | allotment, kitchen-garden, backyard-garden, garden, vegetables, crop-rows |
 | `torches` | lamp, lantern, torch, brazier |
+| `snow` | snow, ice, tundra, snowfield |
+| `marsh` | swamp, marsh, bog, mire |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
@@ -390,14 +405,14 @@ Sky effects: Embers (`embers`).
 | `pond` | water, pond, fountain, river, lake |
 | `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, guardroom, side-door |
 | `boards` | boards, wooden-floor |
-| `barracks` | barracks, bedroom, quarters, bedchamber, guest-room |
+| `barracks` | barracks, bedroom, quarters, bedchamber, guest-room, ward, hospital |
 | `dirt` | dirt, earth-floor |
-| `stores` | storeroom, storage, granary, cellar, basement, vault |
+| `stores` | storeroom, storage, granary, cellar, basement, vault, warehouse, mill, factory, garage |
 | `rug` | rug, carpet |
-| `council` | parlour, parlor, lounge, sitting-room, council |
+| `council` | parlour, parlor, lounge, sitting-room, council, home, house, theatre |
 | `armoury` | armoury, armory, arsenal, training-hall |
 | `war-room` | war-room, map-room, headquarters, command |
-| `study` | study, office |
+| `study` | study, office, school, classroom |
 | `library` | library, archive |
 | `kitchen` | kitchen, scullery, pantry |
 | `cell` | prison, cell, jail, dungeon |
@@ -405,7 +420,7 @@ Sky effects: Embers (`embers`).
 | `hearth` | hearth, fireplace, smoking-room |
 | `shrine` | shrine, temple, chapel, altar |
 | `throne` | throne, throne-room, audience-hall, court |
-| `dining` | dining, dining-room, mess, mess-hall, ballroom, banquet |
+| `dining` | dining, dining-room, mess, mess-hall, ballroom, banquet, inn, restaurant, tavern, bar, pub |
 | `stairs` | stairs, stairs-up, upstairs, staircase, stairway |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch |
@@ -420,6 +435,7 @@ Sky effects: Embers (`embers`).
 | `chariot` | chariot-house, coach-house, carriage-house |
 | `saddles` | tack-room, saddlery, stable |
 | `oath-table` | oath-hall, sworn-hall, banner-room |
+| `sutler` | shop, store, market, bazaar, night-market |
 | `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
