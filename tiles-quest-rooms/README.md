@@ -55,7 +55,7 @@ For a sky effect: Glass dust, Falling stars.
 |---|---|
 | `void` | void, stars, sky, space, outside, water, pool, clouds |
 | `lawn` | garden, courtyard, park, grass |
-| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby |
+| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby, side-door |
 | `hall` | hall, great-hall, palace, manor, government, gallery |
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bedroom` | bedroom, quarters, bedchamber, guest-room, dormitory, home |
@@ -89,7 +89,6 @@ For a sky effect: Glass dust, Falling stars.
 | `stairs` | stairs, staircase, stairway |
 | `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | wall, rock, mountain, stone, cliff |
@@ -114,7 +113,7 @@ For a sky effect: Motes of light.
 |---|---|
 | `water` | water, pool, well, pond, moat, canal |
 | `snow` | snow, garden, courtyard, field, outside, park, tundra |
-| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby |
+| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby, side-door |
 | `hall` | hall, great-hall, palace, manor, government, gallery |
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bedroom` | bedroom, quarters, bedchamber, guest-room, dormitory, home |
@@ -148,7 +147,6 @@ For a sky effect: Motes of light.
 | `council` | council, war-room, map-room, planetarium |
 | `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | wall, rock, mountain, stone, cliff |
@@ -173,7 +171,7 @@ For a sky effect: Gulls.
 |---|---|
 | `water` | water, pool, well, pond, moat, canal |
 | `field` | outside, garden, courtyard, field, grass, yard, park, paper |
-| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby |
+| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby, side-door |
 | `hall` | hall, great-hall, palace, manor, government, gallery |
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bedroom` | bedroom, quarters, bedchamber, guest-room, dormitory, home |
@@ -207,7 +205,6 @@ For a sky effect: Gulls.
 | `trap` | trap, pit, danger |
 | `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | wall, rock, mountain, stone, cliff |
@@ -227,7 +224,7 @@ For a sky effect: Dust.
 | Drawn as | Terrain types |
 |---|---|
 | `water` | water, pool, well, pond, hot-spring, springs, moat |
-| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby |
+| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby, side-door |
 | `hall` | hall, great-hall, palace, manor, government, gallery |
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bedroom` | bedroom, quarters, bedchamber, guest-room, dormitory, home |
@@ -262,7 +259,6 @@ For a sky effect: Dust.
 | `nest` | nest, nests, hatchery, eggs |
 | `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
-| `side-door` | side-door |
 | `wall` | wall, rock, mountain, stone, cliff |
 
 ## Academy Halls
@@ -281,7 +277,7 @@ For a sky effect: Stray magic, Owls.
 |---|---|
 | `water` | water, pool, well, pond, moat, canal |
 | `grass` | grass, garden, courtyard, quadrangle, yard, outside, park, lawn |
-| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby |
+| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby, side-door |
 | `hall` | hall, great-hall, palace, manor, government, gallery |
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bedroom` | bedroom, quarters, bedchamber, guest-room, dormitory, home |
@@ -315,7 +311,6 @@ For a sky effect: Stray magic, Owls.
 | `circle` | circle, rune, runes, portal, summoning, magic |
 | `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | wall, rock, mountain, stone, cliff |
@@ -340,7 +335,7 @@ For a sky effect: Ash.
 |---|---|
 | `water` | water, pool, well, pond, moat, canal |
 | `waste` | wasteland, garden, courtyard, field, yard, outside, waste, grass, park |
-| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby |
+| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby, side-door |
 | `hall` | hall, great-hall, palace, manor, government, gallery |
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bedroom` | bedroom, quarters, bedchamber, guest-room, dormitory, home |
@@ -374,7 +369,6 @@ For a sky effect: Ash.
 | `stairs` | stairs, staircase, stairway |
 | `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | wall, rock, mountain, stone, cliff |
@@ -395,7 +389,7 @@ For a sky effect: Dust in the light, Crows.
 |---|---|
 | `water` | water, pool, well, pond, moat, canal |
 | `grass` | garden, courtyard, field, grass, yard, outside, park |
-| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby |
+| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby, side-door |
 | `hall` | hall, great-hall, palace, manor, government, gallery |
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bedroom` | bedroom, quarters, bedchamber, guest-room, dormitory, home |
@@ -429,7 +423,6 @@ For a sky effect: Dust in the light, Crows.
 | `council` | council, war-room, map-room |
 | `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | wall, rock, mountain, stone, cliff |
@@ -455,7 +448,7 @@ For a sky effect: Green motes.
 | `water` | water, pool, canal, sewer, reservoir |
 | `waste` | wasteland, yard, outside, waste, courtyard, field, grass, garden, park |
 | `spring` | spring, springs, energy, current, lava, magma, crystal |
-| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby |
+| `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby, side-door |
 | `hall` | hall, great-hall, palace, manor, government, gallery |
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bedroom` | bedroom, quarters, bedchamber, guest-room, dormitory, home |
@@ -491,7 +484,6 @@ For a sky effect: Green motes.
 | `lift` | lift, elevator, shaft |
 | `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | wall, rock, mountain, stone, cliff |

@@ -103,6 +103,9 @@ For a sky effect: Glass dust, Falling stars.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -165,6 +168,9 @@ For a sky effect: White birds, Motes of light.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -234,6 +240,9 @@ For a sky effect: Gulls.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -296,6 +305,9 @@ For a sky effect: Dragons, Dust.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -361,6 +373,9 @@ For a sky effect: Owls, Stray magic.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -424,6 +439,9 @@ For a sky effect: Crows, Ash.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -487,6 +505,9 @@ For a sky effect: Crows, Snow.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -552,5 +573,8 @@ For a sky effect: Green motes, Soot.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
