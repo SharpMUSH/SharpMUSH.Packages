@@ -31,6 +31,8 @@ Rooms of one kind that an exit joins become one large room. Quarters, inns, shop
 
 An exit to a room on another level of the map is drawn as stairs.
 
+Most furniture is solid in the 2.5D and 3D views, so when you turn a 3D map you see its sides and back. The largest pieces, and deep ones that stand by a wall, are flat pictures that always face you.
+
 ## Terrain types
 
 All the sets have these types, and each draws them with furniture of its own. Each set also has six objects that no other set has. They are listed with its picture below.

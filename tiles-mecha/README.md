@@ -61,6 +61,12 @@ On a painted map, paint the wall with the type `wall`. A road that crosses it ge
 
 ![A town of rooms with a wall and four gates, drawn with Titan Bay.](shots/town.webp)
 
+## Buildings in 3D
+
+The buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins and domes are flat pictures that always face you.
+
+![A Titan Bay town in the 3D view, seen from two sides.](shots/turned.webp)
+
 ## Rust Marches
 
 A worn-out frontier of mud, pines and scrap, fought over by walking war machines from brick factories and earth forts.

@@ -53,6 +53,12 @@ On a painted map, paint the wall with the type `wall`. A road that crosses it ge
 
 ![A town of rooms with a wall and four gates, drawn with Deep Dunes.](shots/town.webp)
 
+## Buildings in 3D
+
+The buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins and domes are flat pictures that always face you.
+
+![A Storm Road city in the 3D view, seen from two sides.](shots/turned.webp)
+
 ## Grey Reach
 
 A cold industrial frontier of concrete, cargo yards and drilling rigs, under round fortresses with heavy cranes.
