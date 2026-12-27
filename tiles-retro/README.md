@@ -48,7 +48,7 @@ Each set has furniture of its own:
 
 ![Seat, bed, fireplace, bookshelf, desk, stove, stage, clock and plant of each set in the package.](shots/furniture.webp)
 
-So do the small things:
+Small things have a shape of their own too:
 
 ![Globe, piano, statue, narrow bed, barrels, garden seat, banner, lift and stairs of Sunset Coast, Midnight City and Sixteen Colours.](shots/small-things.webp)
 
