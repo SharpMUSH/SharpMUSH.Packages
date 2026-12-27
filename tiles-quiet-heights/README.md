@@ -2,7 +2,7 @@
 
 # Quiet Heights Tiles
 
-A mountain valley of ivory halls and lotus ponds, and a second set for indoors: a meditation hall, a shrine, a bath and a weaving room. Both sets go with the Spiritual theme and work under any other theme too.
+A mountain valley of ivory halls, with a bath house, a windmill and a great tree, and a second set for indoors: a meditation hall, a shrine, a bell room and a cave. Both sets go with the Spiritual theme and work under any other theme too.
 
 ![Quiet Heights by day.](shots/day.webp)
 
@@ -28,6 +28,34 @@ On a map of rooms, set the terrain and what stands in the room:
 
 ![A map of rooms in Quiet Heights.](shots/rooms.webp)
 
+### Famous places
+
+These words draw places that suit the Spiritual theme. Set one as a room's landmark, or paint it on a painted map.
+
+| Word | What it draws |
+|---|---|
+| `healer` | The healing house |
+| `tea-house` | A tea house with open sides |
+| `bath-house` | A bath house with steam |
+| `windmill` | A windmill with turning sails |
+| `camp` | Round tents for pilgrims |
+| `observatory` | The star house |
+| `amphitheatre` | An open-air theatre |
+| `great-tree` | An old tree hung with lamps |
+
+![The famous places of Quiet Heights on a map of rooms.](shots/places.webp)
+
+### Streets
+
+An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a wide one, and set the distance between rooms to 6 or 8 to leave space for more houses:
+
+```
+&ENVIRONMENT East=avenue
+&MAP`SPACING <map>=6
+```
+
+Houses turn their fronts to the street beside them.
+
 The 2.5D view shows the same pictures standing up:
 
 ![Quiet Heights in the 2.5D view.](shots/slant.webp)
@@ -45,6 +73,19 @@ Set what a room is for as its terrain:
 ```
 
 Besides `meditation`, `shrine`, `pool`, `courtyard` and `weaving`, it has the usual rooms, such as `bedroom`, `kitchen`, `library` and `prison`. Halls, libraries and meditation halls next to each other become one large room when an exit joins them. Bedrooms, shops and cells stay apart. A room with no terrain is an empty floor. `garden` is outside, and an exit from there to a room gets a front door.
+
+### Rooms of this setting
+
+| Word | What it draws |
+|---|---|
+| `bell-room` | Great bronze bells |
+| `tea-room` | Low tables and cushions |
+| `candle-hall` | Racks of candles |
+| `crystal-cave` | Tall crystals |
+
+`classroom` and `stage` work in this set too. On a painted map, two places by two of `bell-room` and `stage` make a larger picture.
+
+![Rooms of this setting in Quiet Heights Indoors.](shots/inside.webp)
 
 ![Quiet Heights Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -110,8 +151,19 @@ In `quiet-heights`:
 | `lantern-boat` | boat, boats, ferry, ship |
 | `lamps` | lamp, lamps |
 | `herbs` | farmland, farm, crops, wheat, herbs, terraces |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `healing-house` | healer, hospital, infirmary, clinic, herbalist |
+| `tea-house` | restaurant, tea-house, cafe, pavilion |
+| `bath-house` | bath-house, spa, hot-spring |
+| `amphitheatre` | theatre, arena, amphitheatre, stadium |
+| `wind-mill` | mill, windmill, prayer-wheel |
+| `pilgrim-camp` | camp, tents, yurts, campsite |
+| `star-house` | observatory, laboratory, astronomy |
+| `great-tree` | sacred-tree, great-tree, grove |
 
-Ways: `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 In `quiet-heights-indoors`:
 
@@ -122,6 +174,7 @@ In `quiet-heights-indoors`:
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers |
 | `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `plain-floor` | plain-floor |
 | `mats` | carpet, rug, mat |
 | `tin` | tiles |
 | `stone` | cobbles |
@@ -140,13 +193,20 @@ In `quiet-heights-indoors`:
 | `inn` | inn, tavern, bar, pub, hotel, saloon |
 | `temple` | temple, chapel, church, shrine, sanctuary |
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison |
-| `infirmary` | infirmary, clinic, hospital, surgery |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `stairs` | stairs, staircase, stairway |
 | `meditation` | meditation, dojo, prayer, ceremony |
 | `pool` | pool, spring, spa |
 | `stone-garden` | courtyard, atrium, conservatory |
 | `loom` | loom, smithy, workshop, weaving, crafts |
 | `hearth` | hearth, fireplace, smoking-room |
+| `cave-floor` | cave-floor |
+| `bell-room` | bell-room, belfry, bell-tower |
+| `tea-room` | tea-room, cafe, restaurant, tea-ceremony |
+| `candle-hall` | candle-hall, memorial, votive, remembrance |
+| `cave` | cave, crystal-cave, hermitage, cavern |
+| `classroom` | classroom, schoolroom, lecture-hall |
+| `stage` | stage, theatre, auditorium, playhouse |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

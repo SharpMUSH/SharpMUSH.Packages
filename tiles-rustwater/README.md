@@ -2,7 +2,7 @@
 
 # Rustwater Tiles
 
-A painted harbour quarter gone to rust, and a second painted set for indoors: a police station, cells, tenement flats, a bar and a boiler room. Both sets go with the Precinct theme and work under any other theme too.
+A painted harbour quarter gone to rust, with a cinema, a clinic and a scrapyard, and a second set for indoors: a police station, a morgue, a dance floor and a wrecked flat. Both sets go with the Precinct theme and work under any other theme too.
 
 ![Rustwater by day.](shots/day.webp)
 
@@ -28,6 +28,34 @@ On a map of rooms, set the terrain and what stands in the room:
 
 ![A map of rooms in Rustwater.](shots/rooms.webp)
 
+### Famous places
+
+These words draw places that suit the Precinct theme. Set one as a room's landmark, or paint it on a painted map.
+
+| Word | What it draws |
+|---|---|
+| `cinema` | An old cinema |
+| `clinic` | The clinic |
+| `canteen` | The workers' canteen |
+| `nightclub` | A chapel turned nightclub |
+| `school` | The school |
+| `works` | The power works |
+| `scrapyard` | A scrapyard |
+| `slum` | Tin shacks |
+
+![The famous places of Rustwater on a map of rooms.](shots/places.webp)
+
+### Streets
+
+An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a wide one, and set the distance between rooms to 6 or 8 to leave space for more houses:
+
+```
+&ENVIRONMENT East=avenue
+&MAP`SPACING <map>=6
+```
+
+Houses turn their fronts to the street beside them.
+
 The 2.5D view shows the same pictures standing up:
 
 ![Rustwater in the 2.5D view.](shots/slant.webp)
@@ -45,6 +73,22 @@ Set what a room is for as its terrain:
 ```
 
 Besides `police`, `interrogation`, `evidence`, `locker-room` and `boiler`, it has the usual rooms, such as `bedroom`, `kitchen`, `library` and `prison`. Halls, libraries and police rooms next to each other become one large room when an exit joins them. Bedrooms, shops and cells stay apart. A room with no terrain is an empty floor. `garden` is outside, and an exit from there to a room gets a front door.
+
+### Rooms of this setting
+
+| Word | What it draws |
+|---|---|
+| `wrecked` | A torn mattress and rubble |
+| `canteen` | Counters and trays |
+| `dance-floor` | Speakers and coloured lights |
+| `morgue` | Tables and cold drawers |
+| `control` | Consoles and screens |
+| `cargo` | A container and crates |
+| `union` | A banner, a lectern and chairs |
+
+`classroom`, `stage` and `armoury` work in this set too. On a painted map, two places by two of `cargo` and `stage` make a larger picture.
+
+![Rooms of this setting in Rustwater Indoors.](shots/inside.webp)
 
 ![Rustwater Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -98,7 +142,7 @@ In `rustwater`:
 | `tram-shed` | stable, stables, depot, tram, warehouse |
 | `underpass` | subway, underground, underpass, station |
 | `ministry` | castle, palace, manor, fort, fortress, keep, stronghold, ministry |
-| `crane` | crane, shipyard, containers, terminal, factory |
+| `crane` | crane, shipyard, containers, terminal |
 | `ruins` | ruins, ruin, rubble |
 | `cars` | car, cars, parking |
 | `dry-fountain` | fountain, well, statue, monument |
@@ -108,8 +152,19 @@ In `rustwater`:
 | `boats` | boat, boats, ferry, ship, wreck |
 | `allotment` | farmland, farm, crops, wheat, garden, park, allotment |
 | `lamps` | lamp, lamps |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `clinic` | hospital, clinic, healer, infirmary, morgue |
+| `canteen` | restaurant, cafe, diner, canteen |
+| `cinema` | theatre, theater, cinema, opera |
+| `works` | factory, works, power-station, tannery, industry |
+| `school` | school, university, academy |
+| `scrapyard` | scrapyard, junkyard, scrap |
+| `chapel-club` | nightclub, club, disco, dance-hall |
+| `shacks` | slum, shanty, shacks, fishing-village, camp |
 
-Ways: `road` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 In `rustwater-indoors`:
 
@@ -120,12 +175,13 @@ In `rustwater-indoors`:
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers, conservatory, greenhouse |
 | `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `plain-floor` | plain-floor |
 | `boards` | planks |
 | `rug` | carpet, rug |
 | `tin` | tiles |
 | `stone` | cobbles |
 | `bedroom` | bedroom, quarters, bedchamber, guest-room, nursery |
-| `kitchen` | kitchen, scullery, pantry, galley, canteen |
+| `kitchen` | kitchen, scullery, pantry, galley |
 | `bath` | bath, bathroom, washroom, laundry |
 | `library` | library, archive, reading-room |
 | `study` | study, office, bureau |
@@ -138,13 +194,23 @@ In `rustwater-indoors`:
 | `temple` | temple, chapel, church, shrine |
 | `smithy` | smithy, workshop, forge, blacksmith |
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison, locker-room |
-| `infirmary` | infirmary, clinic, hospital, surgery |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway |
 | `police` | police, precinct, squad-room, watch |
 | `interrogation` | interrogation, questioning |
 | `evidence` | evidence, archive-room, records |
 | `boiler` | boiler, boiler-room, engine-room, machinery |
+| `wrecked` | wrecked, ruin, squat, abandoned |
+| `cafeteria` | cafeteria, canteen, restaurant, mess, diner |
+| `dance-floor` | nightclub, club, dance-floor, disco |
+| `morgue` | morgue, mortuary, autopsy |
+| `control` | control, radio-room, command, studio |
+| `cargo` | cargo, container, warehouse, freight, storage-bay |
+| `union` | union, meeting, assembly, party-office |
+| `classroom` | classroom, schoolroom, lecture-hall |
+| `stage` | stage, theatre, auditorium, playhouse |
+| `armoury` | armoury, armory, gunsmith, weapon-room |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

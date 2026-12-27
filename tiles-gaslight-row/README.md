@@ -2,7 +2,7 @@
 
 # Gaslight Row Tiles
 
-A foggy city of brick terraces and gas lamps, and a second set for indoors: a seance room, a laboratory, a museum and an observatory. Both sets go with the Gaslight Occult theme and work under any other theme too.
+A foggy city of brick terraces, with a railway terminus, a hospital and a private club, and a second set for indoors: a seance room, a laboratory and a detective's rooms. Both sets go with the Gaslight Occult theme and work under any other theme too.
 
 ![Gaslight Row by day.](shots/day.webp)
 
@@ -28,6 +28,33 @@ On a map of rooms, set the terrain and what stands in the room:
 
 ![A map of rooms in Gaslight Row.](shots/rooms.webp)
 
+### Famous places
+
+These words draw places that suit the Gaslight Occult theme. Set one as a room's landmark, or paint it on a painted map.
+
+| Word | What it draws |
+|---|---|
+| `terminus` | The railway terminus with its clock |
+| `hospital` | The royal hospital |
+| `college` | A college with tall windows |
+| `club` | A private club |
+| `apothecary` | An apothecary shop |
+| `laboratory` | A workshop tower that draws lightning |
+| `works` | The gas works |
+
+![The famous places of Gaslight Row on a map of rooms.](shots/places.webp)
+
+### Streets
+
+An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a wide one, and set the distance between rooms to 6 or 8 to leave space for more houses:
+
+```
+&ENVIRONMENT East=avenue
+&MAP`SPACING <map>=6
+```
+
+Houses turn their fronts to the street beside them.
+
 The 2.5D view shows the same pictures standing up:
 
 ![Gaslight Row in the 2.5D view.](shots/slant.webp)
@@ -45,6 +72,19 @@ Set what a room is for as its terrain:
 ```
 
 Besides `seance`, `laboratory`, `museum` and `observatory`, it has the usual rooms, such as `bedroom`, `kitchen`, `library` and `prison`. Halls, libraries and museum rooms next to each other become one large room when an exit joins them. Bedrooms, shops and cells stay apart. A room with no terrain is an empty floor. `garden` is outside, and an exit from there to a room gets a front door.
+
+### Rooms of this setting
+
+| Word | What it draws |
+|---|---|
+| `detective` | A board of clues, an armchair and a violin |
+| `apothecary` | Drawers, bottles and scales |
+| `relic-vault` | Sealed relics and a ritual circle |
+| `club` | Billiards and cards |
+
+`classroom`, `stage` and `armoury` work in this set too. On a painted map, two places by two of `relic-vault`, `club` and `stage` make a larger picture.
+
+![Rooms of this setting in Gaslight Row Indoors.](shots/inside.webp)
 
 ![Gaslight Row Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -115,8 +155,18 @@ In `gaslight-row`:
 | `barge` | boat, ferry, ship |
 | `lamps` | lamp, lamps |
 | `crops` | farmland, farm, crops, wheat, allotment |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `terminus` | station, terminus, railway-station, train |
+| `college` | school, university, academy, college |
+| `hospital` | hospital, clinic, infirmary, morgue |
+| `club` | restaurant, cafe, club, chophouse |
+| `apothecary` | healer, apothecary, herbalist, chemist |
+| `works` | factory, works, warehouse, mill, industry |
+| `laboratory` | laboratory, lab, workshop-tower |
 
-Ways: `street` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `street` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 In `gaslight-row-indoors`:
 
@@ -127,6 +177,7 @@ In `gaslight-row-indoors`:
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers, conservatory, greenhouse |
 | `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |
 | `stone` | cobbles |
@@ -145,13 +196,20 @@ In `gaslight-row-indoors`:
 | `temple` | temple, chapel, church, shrine |
 | `smithy` | smithy, workshop, forge, blacksmith |
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison |
-| `infirmary` | infirmary, clinic, hospital, surgery |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway |
 | `seance` | seance, ritual, occult |
 | `laboratory` | laboratory, lab, morgue |
 | `museum` | museum, exhibit, trophy-room |
 | `observatory` | observatory, astronomy |
+| `detective` | detective, consulting-room, investigation, evidence |
+| `apothecary` | apothecary, herbalist, pharmacy, chemist |
+| `vault` | occult-vault, relic-vault, ritual-vault, crypt |
+| `club-room` | club, clubroom, billiard-room, games-room |
+| `classroom` | classroom, schoolroom, lecture-hall |
+| `stage` | stage, theatre, auditorium, playhouse |
+| `armoury` | armoury, armory, gunsmith, weapon-room |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

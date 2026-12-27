@@ -2,7 +2,7 @@
 
 # Dry Gulch Tiles
 
-A timber town in mesa country, with a railway, a fort and mines, and a second set for indoors: a saloon, a jail, a general store and stables. Both sets go with the Frontier theme and work under any other theme too.
+A timber town in mesa country, with a railway depot, a stamp mill, a rodeo and a fort, and a second set for indoors: a saloon, a bank, a jail and a mine. Both sets go with the Frontier theme and work under any other theme too.
 
 ![Dry Gulch by day.](shots/day.webp)
 
@@ -28,6 +28,34 @@ On a map of rooms, set the terrain and what stands in the room:
 
 ![A map of rooms in Dry Gulch.](shots/rooms.webp)
 
+### Famous places
+
+These words draw places that suit the Frontier theme. Set one as a room's landmark, or paint it on a painted map.
+
+| Word | What it draws |
+|---|---|
+| `depot` | The railway depot |
+| `stamp-mill` | The ore mill with its headframe |
+| `opera` | The opera house |
+| `school` | The red schoolhouse |
+| `doctor` | The doctor's house |
+| `trading-post` | A log trading post with a wagon |
+| `camp` | Tents around a fire |
+| `rodeo` | The rodeo ring and its stand |
+
+![The famous places of Dry Gulch on a map of rooms.](shots/places.webp)
+
+### Streets
+
+An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a wide one, and set the distance between rooms to 6 or 8 to leave space for more houses:
+
+```
+&ENVIRONMENT East=avenue
+&MAP`SPACING <map>=6
+```
+
+Houses turn their fronts to the street beside them.
+
 The 2.5D view shows the same pictures standing up:
 
 ![Dry Gulch in the 2.5D view.](shots/slant.webp)
@@ -45,6 +73,19 @@ Set what a room is for as its terrain:
 ```
 
 Besides `saloon`, `sheriff` and `stable`, it has the usual rooms, such as `bedroom`, `kitchen`, `library` and `prison`. Halls, libraries and stables next to each other become one large room when an exit joins them. Bedrooms, shops and cells stay apart. A room with no terrain is an empty floor. `garden` is outside, and an exit from there to a room gets a front door.
+
+### Rooms of this setting
+
+| Word | What it draws |
+|---|---|
+| `bank` | A vault door and a teller's window |
+| `telegraph` | A printing press and a telegraph key |
+| `mine` | Ore carts and a shaft |
+| `undertaker` | Coffins and a workbench |
+
+`classroom`, `stage` and `armoury` work in this set too. On a painted map, two places by two of `stage` make a larger picture.
+
+![Rooms of this setting in Dry Gulch Indoors.](shots/inside.webp)
 
 ![Dry Gulch Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -106,14 +147,25 @@ In `dry-gulch`:
 | `mine` | cave, cavern, tunnel, mine, underground |
 | `ruins` | ruins, ruin, rubble, ghost-town |
 | `boot-hill` | graveyard, cemetery, graves, crypt, tomb |
-| `train` | train, station, depot |
+| `train` | train, locomotive |
 | `coach` | coach, stagecoach, wagon |
 | `landing` | harbour, harbor, port, dock, docks, pier |
 | `raft` | boat, ferry, raft |
 | `goods` | goods, barrels, crates |
 | `lamps` | lamp, lamps |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `school` | school, schoolhouse, academy |
+| `doctor` | healer, doctor, hospital, clinic, apothecary, barber, undertaker |
+| `opera-house` | theatre, theater, opera, dance-hall |
+| `depot` | station, depot, terminus, telegraph-office |
+| `stamp-mill` | factory, works, stamp-mill, headframe, industry |
+| `trading-post` | outpost, trading-post, warehouse |
+| `camp` | camp, campsite, tents, wagon-camp |
+| `rodeo` | arena, stadium, rodeo |
 
-Ways: `rail` (rail, railway, tracks); `trestle` (rail, railway, tracks); `trail` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `rail` (rail, railway, tracks); `trestle` (rail, railway, tracks); `trail` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 In `dry-gulch-indoors`:
 
@@ -124,6 +176,7 @@ In `dry-gulch-indoors`:
 | `well` | fountain, water, pond, well |
 | `beds` | flowers, conservatory, greenhouse |
 | `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |
 | `stone` | cobbles |
@@ -135,17 +188,25 @@ In `dry-gulch-indoors`:
 | `study` | study, office, police, sheriff |
 | `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
 | `dining` | dining, dining-room, banquet |
-| `cellar` | cellar, vault, basement, storage, storeroom, bank |
+| `cellar` | cellar, vault, basement, storage, storeroom |
 | `prison` | prison, jail, cell, brig |
 | `shop` | shop, store, market |
 | `inn` | inn, tavern, bar, pub, hotel, saloon |
 | `temple` | temple, chapel, church, shrine |
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison |
-| `infirmary` | infirmary, clinic, hospital, surgery |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `stable` | stable, stables, barn, livery |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway |
 | `forge` | smithy, workshop, forge, blacksmith |
+| `dirt` | dirt, mine-floor |
+| `bank-hall` | bank, treasury, counting-house |
+| `telegraph` | telegraph, newspaper, press, post-office |
+| `mine` | mine, tunnel, shaft, diggings |
+| `undertaker` | undertaker, funeral-parlour, mortuary, morgue |
+| `classroom` | classroom, schoolroom, lecture-hall |
+| `stage` | stage, theatre, auditorium, playhouse |
+| `armoury` | armoury, armory, gunsmith, weapon-room |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `trail` (path, road, trail, drive); `runner` (path, road, trail, drive).

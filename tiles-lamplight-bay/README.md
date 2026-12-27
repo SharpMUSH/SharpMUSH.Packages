@@ -2,7 +2,7 @@
 
 # Lamplight Bay Tiles
 
-A small fishing harbour with piers, dunes and a lighthouse, and a second set for indoors: a tavern, a boat shed, a net store and a lamp room. Both sets go with the Harbor Night and Harbor Morning themes and work under any other theme too.
+A small fishing harbour with a ferry terminal, a fish market and a fairground, and a second set for indoors: a tavern, a ship's bridge, a cafe and a whale museum. Both sets go with the Harbor Night and Harbor Morning themes and work under any other theme too.
 
 ![Lamplight Bay by day.](shots/day.webp)
 
@@ -28,6 +28,33 @@ On a map of rooms, set the terrain and what stands in the room:
 
 ![A map of rooms in Lamplight Bay.](shots/rooms.webp)
 
+### Famous places
+
+These words draw places that suit the Harbor Night and Harbor Morning themes. Set one as a room's landmark, or paint it on a painted map.
+
+| Word | What it draws |
+|---|---|
+| `ferry-terminal` | The ferry terminal |
+| `fish-market` | The fish market under its awning |
+| `cafe` | A cafe with parasols |
+| `school` | The village school |
+| `clinic` | The clinic |
+| `radio` | A weather station with its mast |
+| `fairground` | A funfair with a big wheel |
+
+![The famous places of Lamplight Bay on a map of rooms.](shots/places.webp)
+
+### Streets
+
+An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a wide one, and set the distance between rooms to 6 or 8 to leave space for more houses:
+
+```
+&ENVIRONMENT East=avenue
+&MAP`SPACING <map>=6
+```
+
+Houses turn their fronts to the street beside them.
+
 The 2.5D view shows the same pictures standing up:
 
 ![Lamplight Bay in the 2.5D view.](shots/slant.webp)
@@ -45,6 +72,20 @@ Set what a room is for as its terrain:
 ```
 
 Besides `boat-shed`, `net-store`, `chart-room` and `lamp-room`, it has the usual rooms, such as `bedroom`, `kitchen`, `library` and `prison`. Halls, libraries and net stores next to each other become one large room when an exit joins them. Bedrooms, shops and cells stay apart. A room with no terrain is an empty floor. `garden` is outside, and an exit from there to a room gets a front door.
+
+### Rooms of this setting
+
+| Word | What it draws |
+|---|---|
+| `wheelhouse` | A ship's wheel and charts |
+| `radio-room` | A radio set and a globe |
+| `fish-market` | Fish on ice, crates and a scale |
+| `whale-hall` | A whale skeleton and an anchor |
+| `cafe` | Small tables and a coffee counter |
+
+`classroom` and `stage` work in this set too. On a painted map, two places by two of `whale-hall` and `stage` make a larger picture.
+
+![Rooms of this setting in Lamplight Bay Indoors.](shots/inside.webp)
 
 ![Lamplight Bay Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -109,8 +150,18 @@ In `lamplight-bay`:
 | `boats` | boat, boats, ferry, ship |
 | `lamps` | lamp, lamps |
 | `crops` | farmland, farm, crops, wheat, garden, allotment |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `school` | school, academy, college |
+| `cafe` | restaurant, cafe, diner |
+| `fish-market` | fish-market, market-hall, stalls |
+| `clinic` | hospital, clinic, healer, infirmary, apothecary |
+| `ferry-terminal` | station, ferry-terminal, terminus |
+| `weather-station` | antenna, mast, radio, weather-station, laboratory |
+| `fairground` | theatre, funfair, fairground, amusement, arena, pavilion |
 
-Ways: `lane` (road, path, trail); `jetty` (road, path, trail); `bridge` (bridge, jetty, boardwalk).
+Ways: `lane` (road, path, trail); `jetty` (road, path, trail); `bridge` (bridge, jetty, boardwalk); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 In `lamplight-bay-indoors`:
 
@@ -121,6 +172,7 @@ In `lamplight-bay-indoors`:
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers, conservatory, greenhouse |
 | `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |
 | `stone` | cobbles |
@@ -138,12 +190,19 @@ In `lamplight-bay-indoors`:
 | `temple` | temple, chapel, church, shrine |
 | `smithy` | smithy, workshop, forge, blacksmith |
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison, crew |
-| `infirmary` | infirmary, clinic, hospital, surgery |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway |
 | `nets` | net-store, nets, chandlery |
 | `boat-shed` | boathouse, boat-shed, dock, docks, harbour, harbor |
 | `lamp-room` | lamp-room, lighthouse, tower |
+| `cafe` | cafe, restaurant, diner, coffee-house |
+| `bridge` | bridge, wheelhouse, control, command |
+| `radio-room` | radio-room, radio, wireless, weather-room |
+| `museum` | museum, exhibit, whale-hall |
+| `fish-hall` | fish-market, cannery, market-hall |
+| `classroom` | classroom, schoolroom, lecture-hall |
+| `stage` | stage, theatre, auditorium, playhouse |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

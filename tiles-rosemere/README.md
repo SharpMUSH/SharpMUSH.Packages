@@ -2,7 +2,7 @@
 
 # Rosemere Tiles
 
-A lakeside town of pastel houses and rose gardens, and a second set for indoors: a ballroom, a conservatory, a tea room and a dressing room. Both sets go with the Romance theme and work under any other theme too.
+A lakeside town of pastel houses, with a wedding arch, an orangery and a vineyard, and a second set for indoors: a ballroom, a restaurant, a bridal room and a tea room. Both sets go with the Romance theme and work under any other theme too.
 
 ![Rosemere by day.](shots/day.webp)
 
@@ -28,6 +28,33 @@ On a map of rooms, set the terrain and what stands in the room:
 
 ![A map of rooms in Rosemere.](shots/rooms.webp)
 
+### Famous places
+
+These words draw places that suit the Romance theme. Set one as a room's landmark, or paint it on a painted map.
+
+| Word | What it draws |
+|---|---|
+| `wedding` | A rose arch with rows of seats |
+| `orangery` | A glass orangery |
+| `academy` | The academy |
+| `patisserie` | A cake shop |
+| `halt` | A small railway halt |
+| `vineyard` | Rows of vines |
+| `healer` | A herbalist's cottage |
+
+![The famous places of Rosemere on a map of rooms.](shots/places.webp)
+
+### Streets
+
+An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a wide one, and set the distance between rooms to 6 or 8 to leave space for more houses:
+
+```
+&ENVIRONMENT East=avenue
+&MAP`SPACING <map>=6
+```
+
+Houses turn their fronts to the street beside them.
+
 The 2.5D view shows the same pictures standing up:
 
 ![Rosemere in the 2.5D view.](shots/slant.webp)
@@ -45,6 +72,19 @@ Set what a room is for as its terrain:
 ```
 
 Besides `ballroom`, `conservatory`, `tea-room` and `dressing`, it has the usual rooms, such as `bedroom`, `kitchen`, `library` and `prison`. Halls, libraries and ballrooms next to each other become one large room when an exit joins them. Bedrooms, shops and cells stay apart. A room with no terrain is an empty floor. `garden` is outside, and an exit from there to a room gets a front door.
+
+### Rooms of this setting
+
+| Word | What it draws |
+|---|---|
+| `bridal-suite` | A screen, a canopy bed and roses |
+| `art-gallery` | Paintings and a statue |
+| `restaurant` | Laid tables and a cake trolley |
+| `writing-room` | Writing desks and a sofa |
+
+`classroom` and `stage` work in this set too. On a painted map, two places by two of `stage` make a larger picture.
+
+![Rooms of this setting in Rosemere Indoors.](shots/inside.webp)
 
 ![Rosemere Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -113,8 +153,18 @@ In `rosemere`:
 | `rowing-boat` | boat, boats, ferry, ship |
 | `lamps` | lamp, lamps |
 | `lavender` | farmland, farm, crops, wheat, lavender |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `patisserie` | restaurant, cafe, patisserie, bakery, tea-room |
+| `academy` | school, academy, university, college |
+| `orangery` | greenhouse, conservatory, orangery |
+| `wedding-arch` | wedding, altar, arch, ceremony |
+| `halt` | station, terminus, halt, train |
+| `vineyard` | vineyard, winery, vines |
+| `healer` | healer, apothecary, herbalist, hospital, clinic |
 
-Ways: `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 In `rosemere-indoors`:
 
@@ -125,6 +175,7 @@ In `rosemere-indoors`:
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers |
 | `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |
 | `stone` | cobbles |
@@ -143,13 +194,19 @@ In `rosemere-indoors`:
 | `inn` | inn, tavern, bar, pub, hotel, saloon |
 | `temple` | temple, chapel, church, shrine |
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison |
-| `infirmary` | infirmary, clinic, hospital, surgery |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway |
 | `ballroom` | ballroom, music, music-room, dance |
 | `tea-room` | tea-room, cafe, bakery |
 | `dressing` | dressing, dressing-room, boudoir, tailor |
 | `glasshouse` | conservatory, greenhouse, winter-garden, florist |
+| `bridal` | bridal-suite, honeymoon, suite, royal-bedroom |
+| `picture-room` | museum, art-gallery, picture-room, exhibit |
+| `restaurant` | restaurant, bistro, terrace-dining |
+| `writing-room` | writing-room, letters, correspondence |
+| `classroom` | classroom, schoolroom, lecture-hall |
+| `stage` | stage, theatre, auditorium, playhouse |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

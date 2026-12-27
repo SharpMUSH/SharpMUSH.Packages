@@ -2,7 +2,7 @@
 
 # Black Spires Tiles
 
-A dark modern city of black spires, gargoyles and red lamps, and a second set for indoors: a club, a chapel, a throne room and crypts. Both sets go with the Gothic Punk theme and work under any other theme too.
+A dark modern city of black spires, with a hospital, a theatre and an elevated railway, and a second set for indoors: a club, a crypt, a museum and a metro platform. Both sets go with the Gothic Punk theme and work under any other theme too.
 
 ![Black Spires by day.](shots/day.webp)
 
@@ -28,6 +28,32 @@ On a map of rooms, set the terrain and what stands in the room:
 
 ![A map of rooms in Black Spires.](shots/rooms.webp)
 
+### Famous places
+
+These words draw places that suit the Gothic Punk theme. Set one as a room's landmark, or paint it on a painted map.
+
+| Word | What it draws |
+|---|---|
+| `hospital` | The city hospital |
+| `university` | The old university |
+| `theatre` | A theatre with a lit canopy |
+| `diner` | An all-night diner |
+| `station` | An elevated railway station |
+| `factory` | The ironworks |
+
+![The famous places of Black Spires on a map of rooms.](shots/places.webp)
+
+### Streets
+
+An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a wide one, and set the distance between rooms to 6 or 8 to leave space for more houses:
+
+```
+&ENVIRONMENT East=avenue
+&MAP`SPACING <map>=6
+```
+
+Houses turn their fronts to the street beside them.
+
 The 2.5D view shows the same pictures standing up:
 
 ![Black Spires in the 2.5D view.](shots/slant.webp)
@@ -45,6 +71,19 @@ Set what a room is for as its terrain:
 ```
 
 Besides `club`, `throne`, `crypt`, `laboratory` and `sewer`, it has the usual rooms, such as `bedroom`, `kitchen`, `library` and `prison`. Halls, libraries and club rooms next to each other become one large room when an exit joins them. Bedrooms, shops and cells stay apart. A room with no terrain is an empty floor. `garden` is outside, and an exit from there to a room gets a front door.
+
+### Rooms of this setting
+
+| Word | What it draws |
+|---|---|
+| `haven` | A coffin, a curtained alcove and red chairs |
+| `art-gallery` | Paintings and statues |
+| `metro` | A platform with a map and ticket gates |
+| `garage` | Motorbikes and tools |
+
+`classroom`, `stage` and `armoury` work in this set too. On a painted map, two places by two of `metro` and `stage` make a larger picture.
+
+![Rooms of this setting in Black Spires Indoors.](shots/inside.webp)
 
 ![Black Spires Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -110,8 +149,17 @@ In `black-spires`:
 | `lamps` | lamp, lamps |
 | `dead-wood` | dead-forest, haunted, blight |
 | `marsh` | swamp, marsh, mire, bog, fen |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `hospital` | hospital, clinic, infirmary, morgue, healer |
+| `university` | school, university, academy, college |
+| `theatre` | theatre, theater, cinema, opera |
+| `diner` | restaurant, diner, cafe |
+| `elevated` | station, terminus, train, tram |
+| `factory` | factory, warehouse, works, industry, foundry, depot |
 
-Ways: `road` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 In `black-spires-indoors`:
 
@@ -122,6 +170,7 @@ In `black-spires-indoors`:
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers, conservatory, greenhouse |
 | `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |
 | `stone` | cobbles |
@@ -141,13 +190,20 @@ In `black-spires-indoors`:
 | `temple` | temple, chapel, church, shrine |
 | `smithy` | smithy, workshop, forge, blacksmith |
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison |
-| `infirmary` | infirmary, clinic, hospital, surgery |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway |
 | `club` | club, nightclub, ballroom, dance |
 | `throne` | throne, court, audience |
 | `laboratory` | laboratory, lab, morgue |
 | `sewer` | sewer, tunnel, sewers |
+| `haven` | haven, lair, sanctum, tomb-chamber |
+| `museum` | museum, art-gallery, exhibit, penthouse |
+| `platform` | platform, subway, metro, underground-station |
+| `garage` | garage, warehouse, loading-bay, storage-bay |
+| `classroom` | classroom, schoolroom, lecture-hall |
+| `stage` | stage, theatre, auditorium, playhouse |
+| `armoury` | armoury, armory, gunsmith, weapon-room |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).
