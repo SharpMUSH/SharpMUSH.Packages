@@ -57,9 +57,11 @@ In every set but High Orbit, a town can have a wall. Make one room outside the t
 &MAP`LANDMARK here=gatehouse
 ```
 
-On a painted map, paint the wall with the type `wall`. A road that crosses it gets a gate.
+On a painted map, paint the wall with the type `wall`. A road that crosses it gets a gate. The wall can also run diagonally from corner to corner. Paint a river after the wall, up to three places wide, and it flows through a water gate.
 
 ![A town of rooms with a wall and four gates, drawn with Titan Bay.](shots/town.webp)
+
+![A painted town with a slanting wall, gates and a river, drawn with Titan Bay.](shots/river.webp)
 
 ## Buildings in 3D
 
