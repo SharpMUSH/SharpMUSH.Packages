@@ -39,11 +39,11 @@ Every set has the palette `night`, in which windows, lamps and fires light up, a
 
 ## House of Glass
 
-Rooms with floors of stained glass, standing among the stars, with a nursery full of toys and a hall of mirrors. It goes with Glass Realm.
+Rooms with floors of stained glass, standing among the stars, with a nursery, a clockwork room, a small theatre and a hall of mirrors. It goes with Glass Realm.
 
-![Rooms with floors of stained glass, standing among the stars, with a nursery full of toys and a hall of mirrors.](shots/glass-house.webp)
+![Rooms with floors of stained glass, standing among the stars, with a nursery, a clockwork room, a small theatre and a hall of mirrors.](shots/glass-house.webp)
 
-Rooms of its own: `nursery`, `mirror`, `crystal`.
+Rooms of its own: `nursery`, `mirror`, `crystal`, `clockwork`, `theatre`.
 
 Palettes: Night, Rose dusk.
 
@@ -77,6 +77,8 @@ For a sky effect: Glass dust, Falling stars.
 | `mirrors` | mirror, mirrors, gallery-of-mirrors, maze, labyrinth, dream |
 | `toys` | nursery, toys, playroom, toy-shop |
 | `gems` | crystal, crystals, cave, cavern |
+| `clockwork` | clockwork, clock-room, clock-tower, clockmaker |
+| `theatre` | theatre, theater, stage, puppets, playhouse |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -91,15 +93,15 @@ For a sky effect: Glass dust, Falling stars.
 
 ## Crystal Keep
 
-White marble halls with blue floors, lit by crystals, with snow outside and a great crystal on a dais. It goes with Crystal Reach.
+White marble halls with blue floors, lit by crystals, with an airship cabin, a training hall and a great crystal on a dais. It goes with Crystal Reach.
 
-![White marble halls with blue floors, lit by crystals, with snow outside and a great crystal on a dais.](shots/crystal-keep.webp)
+![White marble halls with blue floors, lit by crystals, with an airship cabin, a training hall and a great crystal on a dais.](shots/crystal-keep.webp)
 
 At night:
 
 ![The Crystal Keep at night, lit by its crystals.](shots/crystal-keep-night.webp)
 
-Rooms of its own: `heart`, `council`, `water`.
+Rooms of its own: `heart`, `council`, `airship`, `relics`, `training`.
 
 Palettes: Night, Gold dawn.
 
@@ -130,6 +132,9 @@ For a sky effect: Motes of light.
 | `stable` | stable, stables |
 | `tower` | tower, observatory, spire |
 | `conservatory` | conservatory, greenhouse, garden-room |
+| `cabin` | airship, cabin, ship, wheelhouse, helm, engine-room, engine, skyport |
+| `relics` | relic, relics, relic-room, museum, artifact |
+| `training` | arena, training, training-hall, dojo, practice |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -146,15 +151,15 @@ For a sky effect: Motes of light.
 
 ## Inked Floor Plan
 
-A plan of rooms on old paper, with walls cross-hatched in brown ink, a map room, a pit trap and a stone idol. It goes with Inked Map.
+A plan of rooms on old paper, with walls cross-hatched in brown ink, a guild hall, a map room, a pit trap and a monster in its den. It goes with Inked Map.
 
-![A plan of rooms on old paper, with walls cross-hatched in brown ink, a map room, a pit trap and a stone idol.](shots/inked-plan.webp)
+![A plan of rooms on old paper, with walls cross-hatched in brown ink, a guild hall, a map room, a pit trap and a monster in its den.](shots/inked-plan.webp)
 
 In the palette Engraved:
 
 ![The same plan in brown and cream.](shots/inked-plan-engraved.webp)
 
-Rooms of its own: `map-room`, `trap`, `puzzle`.
+Rooms of its own: `map-room`, `trap`, `puzzle`, `guild`, `lair`.
 
 Palettes: Night, Engraved.
 
@@ -186,6 +191,8 @@ For a sky effect: Gulls.
 | `tower` | tower, observatory, spire |
 | `conservatory` | conservatory, greenhouse, garden-room |
 | `puzzle` | puzzle, riddle, ruins, dungeon-hall, challenge |
+| `guild` | guildhall, guild, notice-board, quest-board |
+| `den` | lair, den, monster, monsters |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -202,11 +209,11 @@ For a sky effect: Gulls.
 
 ## Wyrm Hold
 
-Halls and homes cut into red rock, with a dragon in its lair, a nest of eggs, a harness store and a hot spring. It goes with Wyrm Cliffs.
+Halls and homes cut into red rock, with a dragon in its lair, a nest of eggs, a sickroom, a gathering hall and a hot spring. It goes with Wyrm Cliffs.
 
-![Halls and homes cut into red rock, with a dragon in its lair, a nest of eggs, a harness store and a hot spring.](shots/wyrm-hold.webp)
+![Halls and homes cut into red rock, with a dragon in its lair, a nest of eggs, a sickroom, a gathering hall and a hot spring.](shots/wyrm-hold.webp)
 
-Rooms of its own: `dragon`, `nest`, `harness`, `hot-spring`, `lava`.
+Rooms of its own: `dragon`, `nest`, `harness`, `hot-spring`, `lava`, `healer`, `gathering`.
 
 Palettes: Night, Sunset.
 
@@ -238,6 +245,8 @@ For a sky effect: Dust.
 | `conservatory` | conservatory, greenhouse, garden-room |
 | `harness` | harness, saddlery, tack, gear, riders |
 | `lava` | lava, magma, volcano, forge-pit, fire |
+| `healer` | infirmary, healer, healers, clinic, hospital |
+| `gather` | gathering, council, gathering-hall, war-room, meeting |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -252,11 +261,11 @@ For a sky effect: Dust.
 
 ## Academy Halls
 
-The rooms of a school of magic: classrooms, common rooms, a laboratory, a summoning circle and candles that hang in the air. It goes with Academy Grounds.
+The rooms of a school of magic: classrooms, a duelling hall, a trophy room, an attic, a summoning circle and candles that hang in the air. It goes with Academy Grounds.
 
-![The rooms of a school of magic: classrooms, common rooms, a laboratory, a summoning circle and candles that hang in the air.](shots/academy-halls.webp)
+![The rooms of a school of magic: classrooms, a duelling hall, a trophy room, an attic, a summoning circle and candles that hang in the air.](shots/academy-halls.webp)
 
-Rooms of its own: `classroom`, `circle`, `laboratory`.
+Rooms of its own: `classroom`, `circle`, `duelling-hall`, `trophy-room`, `attic`.
 
 Palettes: Night, Autumn term.
 
@@ -288,6 +297,9 @@ For a sky effect: Stray magic, Owls.
 | `tower` | tower, observatory, spire |
 | `conservatory` | conservatory, greenhouse, garden-room |
 | `classroom` | classroom, class, school, university, academy, lecture |
+| `duelling` | duelling-hall, duel, duelling-ring, training, practice, arena |
+| `trophies` | trophy-room, trophies, portraits, gallery-of-portraits |
+| `attic` | attic, loft, lost-property, storage-loft |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -303,15 +315,15 @@ For a sky effect: Stray magic, Owls.
 
 ## Ashen Halls
 
-Cold rooms with cracked floors, leaning shelves and broken pillars, spiders in the corners and a few fires still burning. It goes with Ashen Ruins.
+Cold rooms with cracked floors, leaning shelves and broken pillars, an ossuary, a bell chamber and a few fires still burning. It goes with Ashen Ruins.
 
-![Cold rooms with cracked floors, leaning shelves and broken pillars, spiders in the corners and a few fires still burning.](shots/ashen-halls.webp)
+![Cold rooms with cracked floors, leaning shelves and broken pillars, an ossuary, a bell chamber and a few fires still burning.](shots/ashen-halls.webp)
 
 At night:
 
 ![The Ashen Halls at night, with their fires burning.](shots/ashen-halls-night.webp)
 
-Rooms of its own: `webs`, `rubble`, `crypt`.
+Rooms of its own: `webs`, `rubble`, `ossuary`, `belfry`, `cages`.
 
 Palettes: Night, Ember dusk.
 
@@ -344,6 +356,9 @@ For a sky effect: Ash.
 | `conservatory` | conservatory, greenhouse, garden-room |
 | `rubble` | ruins, ruin, rubble, collapsed, tunnel, cave, cavern, sewer |
 | `webs` | web, webs, spider, spiders, lair, den |
+| `ossuary` | ossuary, bones, bone-room, catacombs, charnel |
+| `bells` | belfry, bell, bells, bell-tower |
+| `cages` | cages, oubliette, dungeon-cages |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -358,11 +373,11 @@ For a sky effect: Ash.
 
 ## Banner Keep
 
-The rooms of a castle: straw on the floor of the great hall, long tables, a council table with a map, stables and a mews for the hawks. It goes with Banner Realm.
+The rooms of a castle: straw on the floor of the great hall, long tables, a brewhouse, a tourney pavilion, stables and a mews for the hawks. It goes with Banner Realm.
 
-![The rooms of a castle: straw on the floor of the great hall, long tables, a council table with a map, stables and a mews for the hawks.](shots/banner-keep.webp)
+![The rooms of a castle: straw on the floor of the great hall, long tables, a brewhouse, a tourney pavilion, stables and a mews for the hawks.](shots/banner-keep.webp)
 
-Rooms of its own: `council`, `mews`, `dining`.
+Rooms of its own: `council`, `mews`, `solar`, `brewhouse`, `pavilion`.
 
 Palettes: Night, Candlelight, Winter.
 
@@ -393,6 +408,9 @@ For a sky effect: Dust in the light, Crows.
 | `stable` | stable, stables |
 | `tower` | tower, observatory, spire |
 | `conservatory` | conservatory, greenhouse, garden-room |
+| `solar` | solar, bower, weaving, loom, music-room |
+| `brewhouse` | brewhouse, buttery, brewery, distillery |
+| `pavilion` | pavilion, tent, camp, encampment |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -409,15 +427,15 @@ For a sky effect: Dust in the light, Crows.
 
 ## Current Works
 
-Steel decks and pipes, with a reactor of green light, a control room, a clinic, a lift and bunks. It goes with Green Current.
+Steel decks and pipes, with a reactor of green light, a control room, a clinic, a train carriage, a club with a stage and a tank room. It goes with Green Current.
 
-![Steel decks and pipes, with a reactor of green light, a control room, a clinic, a lift and bunks.](shots/current-works.webp)
+![Steel decks and pipes, with a reactor of green light, a control room, a clinic, a train carriage, a club with a stage and a tank room.](shots/current-works.webp)
 
 At night:
 
 ![The Current Works at night, with green light in the tanks.](shots/current-works-night.webp)
 
-Rooms of its own: `reactor`, `control`, `clinic`, `lift`, `spring`.
+Rooms of its own: `reactor`, `control`, `clinic`, `lift`, `spring`, `carriage`, `specimen`, `stage`.
 
 Palettes: Night, Amber smog.
 
@@ -451,6 +469,9 @@ For a sky effect: Green motes.
 | `conservatory` | conservatory, greenhouse, garden-room |
 | `control` | control, control-room, bridge, operations, security, communications, computer |
 | `clinic` | clinic, hospital, infirmary, medical, medbay, surgery |
+| `carriage` | train, carriage, metro, station, platform, railway |
+| `specimen` | specimen, specimens, containment, experiment, research |
+| `stage` | club, nightclub, stage, theatre, cabaret, casino |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |

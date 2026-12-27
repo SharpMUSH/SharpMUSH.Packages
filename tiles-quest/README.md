@@ -40,9 +40,9 @@ Every set has the palette `night`, in which windows, lamps and fires light up, a
 
 ## Glass Realm
 
-Lands of stained glass adrift among the stars, with crooked houses, a toy tower and a rose window that stands by itself.
+Lands of stained glass adrift among the stars, with crooked houses, a carousel, a clock tower and a rose window that stands by itself.
 
-![Lands of stained glass adrift among the stars, with crooked houses, a toy tower and a rose window that stands by itself.](shots/glass-realm.webp)
+![Lands of stained glass adrift among the stars, with crooked houses, a carousel, a clock tower and a rose window that stands by itself.](shots/glass-realm.webp)
 
 At night:
 
@@ -71,6 +71,9 @@ For a sky effect: Glass dust, Falling stars.
 | `ruins` | ruins, ruin, rubble |
 | `village` | village, settlement, hamlet |
 | `home` | home, house, houses, cottage, residential, apartments, building |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `inn` | inn, tavern, bar, pub, hotel |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
@@ -91,16 +94,19 @@ For a sky effect: Glass dust, Falling stars.
 | `town` | town |
 | `harbour` | harbour, harbor, port, dock, docks, pier |
 | `boat` | boat, boats, ship, ships, airship |
+| `carousel` | carousel, funfair, fairground, carnival, circus |
+| `clock-tower` | clock-tower, clock, clocktower |
+| `sky-stair` | sky-stair, stairs, stairway, staircase |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Crystal Reach
 
-Cold blue country under a midnight sky: white towns with blue roofs, and crystals taller than the houses.
+Cold blue country under a midnight sky: white towns with blue roofs, an airship at its dock, and crystals taller than the houses.
 
-![Cold blue country under a midnight sky: white towns with blue roofs, and crystals taller than the houses.](shots/crystal-reach.webp)
+![Cold blue country under a midnight sky: white towns with blue roofs, an airship at its dock, and crystals taller than the houses.](shots/crystal-reach.webp)
 
 Palettes: Night, Gold dawn.
 
@@ -126,6 +132,9 @@ For a sky effect: White birds, Motes of light.
 | `crystal` | crystal, crystals, gems, shards |
 | `village` | village, settlement, hamlet |
 | `home` | home, house, houses, cottage, residential, apartments, building |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `inn` | inn, tavern, bar, pub, hotel |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
@@ -145,16 +154,19 @@ For a sky effect: White birds, Motes of light.
 | `town` | town |
 | `harbour` | harbour, harbor, port, dock, docks, pier |
 | `boat` | boat, boats, ship, ships |
+| `skyport` | skyport, airship, airships, airfield, airport |
+| `arena` | arena, colosseum, coliseum, amphitheatre, battle-arena |
+| `wayshrine` | wayshrine, altar, sanctum, sacred-ground |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Inked Map
 
-A chart on old paper, drawn in brown ink and touched with watercolour, with a compass rose and a sea serpent.
+A chart on old paper, drawn in brown ink and touched with watercolour, with a compass rose, a dungeon mouth, a wizard's tower and a sea serpent.
 
-![A chart on old paper, drawn in brown ink and touched with watercolour, with a compass rose and a sea serpent.](shots/inked-map.webp)
+![A chart on old paper, drawn in brown ink and touched with watercolour, with a compass rose, a dungeon mouth, a wizard's tower and a sea serpent.](shots/inked-map.webp)
 
 In the palette Engraved:
 
@@ -183,6 +195,9 @@ For a sky effect: Gulls.
 | `ruins` | ruins, ruin, rubble |
 | `village` | village, settlement, hamlet |
 | `home` | home, house, houses, cottage, residential, apartments, building |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `inn` | inn, tavern, bar, pub, hotel |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
@@ -205,16 +220,20 @@ For a sky effect: Gulls.
 | `harbour` | harbour, harbor, port, dock, docks, pier |
 | `boat` | boat, boats, ship, ships |
 | `serpent` | serpent, sea-monster, monster, maelstrom |
+| `delve` | dungeon-gate, delve, dungeon-entrance, undercroft |
+| `wizard-tower` | wizard-tower, mage-tower, wizard, mage, sorcerer |
+| `lair` | lair, hoard, den, monster-den, treasure |
+| `guildhall` | guildhall, guild, adventurers-guild, quest-board |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Wyrm Cliffs
 
-A dry country of terraces, with homes cut in the rock, a volcano, and dragons asleep on the ledges.
+A dry country of terraces, with homes cut in the rock, a volcano, a hatching ground, and dragons asleep on the ledges.
 
-![A dry country of terraces, with homes cut in the rock, a volcano, and dragons asleep on the ledges.](shots/wyrm-cliffs.webp)
+![A dry country of terraces, with homes cut in the rock, a volcano, a hatching ground, and dragons asleep on the ledges.](shots/wyrm-cliffs.webp)
 
 Palettes: Night, Sunset.
 
@@ -262,16 +281,19 @@ For a sky effect: Dragons, Dust.
 | `town` | town |
 | `harbour` | harbour, harbor, port, dock, docks, pier |
 | `boat` | boat, boats, ship, ships |
+| `hatching-ground` | hatching-ground, amphitheatre, arena, hatching-sands |
+| `paddock` | paddock, herd, herds, livestock, ranch |
+| `cliffhold` | cliffhold, cliff-dwellings, hold, eyrie, weyrs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Academy Grounds
 
-A school of magic among old trees, with quadrangles, a glasshouse, an observatory and candles that float.
+A school of magic among old trees, with quadrangles, a glasshouse, an observatory, a playing field, a duelling ring and candles that float.
 
-![A school of magic among old trees, with quadrangles, a glasshouse, an observatory and candles that float.](shots/academy-grounds.webp)
+![A school of magic among old trees, with quadrangles, a glasshouse, an observatory, a playing field, a duelling ring and candles that float.](shots/academy-grounds.webp)
 
 Palettes: Night, Autumn term.
 
@@ -295,6 +317,9 @@ For a sky effect: Owls, Stray magic.
 | `ruins` | ruins, ruin, rubble |
 | `village` | village, settlement, hamlet |
 | `home` | home, house, houses, cottage, residential, apartments, building, dormitory |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `inn` | inn, tavern, bar, pub, hotel |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
@@ -318,16 +343,20 @@ For a sky effect: Owls, Stray magic.
 | `town` | town |
 | `harbour` | harbour, harbor, port, dock, docks, pier, boathouse |
 | `boat` | boat, boats, ship, ships |
+| `duelling-ring` | duelling-ring, duel, arena, practice-ground, training |
+| `playing-field` | playing-field, pitch, stadium, sports-ground, field-day |
+| `menagerie` | menagerie, creatures, creature-pens, paddock, beasts |
+| `clock-tower` | clock-tower, clock, clocktower |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Ashen Ruins
 
-Grey land under falling ash: embers in the cracks of the ground, a roofless cathedral and a stone hand as tall as a house.
+Grey land under falling ash: embers in the cracks of the ground, a roofless cathedral, a leaning belfry and a stone hand as tall as a house.
 
-![Grey land under falling ash: embers in the cracks of the ground, a roofless cathedral and a stone hand as tall as a house.](shots/ashen-ruins.webp)
+![Grey land under falling ash: embers in the cracks of the ground, a roofless cathedral, a leaning belfry and a stone hand as tall as a house.](shots/ashen-ruins.webp)
 
 Palettes: Night, Ember dusk.
 
@@ -352,6 +381,9 @@ For a sky effect: Crows, Ash.
 | `ruins` | ruins, ruin, rubble |
 | `village` | village, settlement, hamlet |
 | `home` | home, house, houses, cottage, residential, apartments, building |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `inn` | inn, tavern, bar, pub, hotel |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
@@ -373,16 +405,19 @@ For a sky effect: Crows, Ash.
 | `town` | town |
 | `harbour` | harbour, harbor, port, dock, docks, pier |
 | `boat` | boat, boats, ship, ships |
+| `belfry` | belfry, bell-tower, bell, campanile |
+| `great-tree` | great-tree, hollow-tree, dead-tree, old-tree |
+| `gibbet` | gibbet, gallows, cages, execution-ground |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Banner Realm
 
-A land of castles: a keep on its hill, thatched villages, tents for a tourney and a ring of old stones.
+A land of castles: a keep on its hill, thatched villages, windmills, a tiltyard with tents around it and a ring of old stones.
 
-![A land of castles: a keep on its hill, thatched villages, tents for a tourney and a ring of old stones.](shots/banner-realm.webp)
+![A land of castles: a keep on its hill, thatched villages, windmills, a tiltyard with tents around it and a ring of old stones.](shots/banner-realm.webp)
 
 Palettes: Night, Candlelight, Winter.
 
@@ -407,6 +442,9 @@ For a sky effect: Crows, Snow.
 | `ruins` | ruins, ruin, rubble |
 | `village` | village, settlement, hamlet |
 | `home` | home, house, houses, cottage, residential, apartments, building |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `inn` | inn, tavern, bar, pub, hotel |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
@@ -427,16 +465,20 @@ For a sky effect: Crows, Snow.
 | `town` | town |
 | `harbour` | harbour, harbor, port, dock, docks, pier |
 | `boat` | boat, boats, ship, ships |
+| `tiltyard` | tiltyard, lists, tournament, joust, tourney-ground, arena |
+| `windmill` | windmill, mill, granary, miller |
+| `old-tree` | old-tree, great-tree, sacred-grove, grove |
+| `watchtower` | watchtower, lookout, outpost, border-fort, beacon |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Green Current
 
-A dark city of iron towers over huts built from scrap, with a great works that draws green light out of the cracked ground.
+A dark city of iron towers over huts built from scrap, with a railway station, a playhouse, a helicopter pad and a great works that draws green light out of the cracked ground.
 
-![A dark city of iron towers over huts built from scrap, with a great works that draws green light out of the cracked ground.](shots/green-current.webp)
+![A dark city of iron towers over huts built from scrap, with a railway station, a playhouse, a helicopter pad and a great works that draws green light out of the cracked ground.](shots/green-current.webp)
 
 At night:
 
@@ -486,7 +528,11 @@ For a sky effect: Green motes, Soot.
 | `town` | town |
 | `harbour` | harbour, harbor, port, dock, docks, pier |
 | `boat` | boat, boats, ship, ships, barge |
+| `station` | station, railway, train, trains, platform, metro |
+| `helipad` | helipad, airfield, airport, aircraft, landing-pad, skyport |
+| `scrapyard` | scrapyard, junkyard, dump, salvage |
+| `playhouse` | playhouse, theatre, theater, nightclub, casino, cinema |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
