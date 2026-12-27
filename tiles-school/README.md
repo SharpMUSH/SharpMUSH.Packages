@@ -40,7 +40,7 @@ An exit's `ENVIRONMENT` chooses the street it is drawn as on an outdoor map: `al
 &ENVIRONMENT east=avenue
 ```
 
-Each outdoor set has a town wall with towers and gates in its own style. On a painted map, paint `wall`; a road that crosses the wall gets a gate. On a map of rooms, a room with the landmark `gatehouse` puts a wall round the whole town:
+Each outdoor set has a town wall with towers and gates in its own style. On a painted map, paint `wall`, in straight or diagonal lines; a road that crosses the wall gets a gate. A river up to three places wide gets a water gate: paint the river after the wall. On a map of rooms, a room with the landmark `gatehouse` puts a wall round the whole town:
 
 ```
 &MAP`LANDMARK here=gatehouse
