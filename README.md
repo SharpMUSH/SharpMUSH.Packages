@@ -211,8 +211,8 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="tiles-cartoon/logo.svg" alt="" width="20" /> [Cartoon Tiles](tiles-cartoon/)<br><sub>`tiles-cartoon`</sub> | 1.0.0 | Three tile sets drawn like cartoons: Comic City in ink and printed dots, Silver Screen in the black and white of early film cartoons, and Star Kingdom in the bright colours of 1980s adventure cartoons. |
-| <img src="tiles-retro/logo.svg" alt="" width="20" /> [Retro Tiles](tiles-retro/)<br><sub>`tiles-retro`</sub> | 1.0.0 | Four tile sets for retro and night-time looks: Sunset Coast with neon signs and palms, Light Grid in glowing lines, Midnight City with its lit towers, and Sixteen Colours in the style of early home computer games. |
+| <img src="tiles-cartoon/logo.svg" alt="" width="20" /> [Cartoon Tiles](tiles-cartoon/)<br><sub>`tiles-cartoon`</sub> | 1.0.0 | Three worlds drawn like cartoons, each with a set for outdoors and one for indoors: Comic City in ink and printed dots, Silver Screen in the black and white of early film cartoons, and Star Kingdom in the bright colours of 1980s adventure cartoons. |
+| <img src="tiles-retro/logo.svg" alt="" width="20" /> [Retro Tiles](tiles-retro/)<br><sub>`tiles-retro`</sub> | 1.0.0 | Four worlds for retro and night-time looks, each with a set for outdoors and one for indoors: Sunset Coast with neon signs and palms, Light Grid in glowing lines, Midnight City with its lit towers, and Sixteen Colours in the style of early home computer games. |
 
 ### Sounds
 
