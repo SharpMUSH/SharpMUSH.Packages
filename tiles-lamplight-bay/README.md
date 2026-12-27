@@ -89,6 +89,10 @@ Besides `boat-shed`, `net-store`, `chart-room` and `lamp-room`, it has the usual
 
 ![Lamplight Bay Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
+## Stairs
+
+Both sets draw stairs in a room that has an exit named `Up` or `Down`. Upstairs, the places without a room are empty, so the floor below shows through.
+
 ## Palettes
 
 In `night`, windows and lamps light up.
@@ -160,6 +164,8 @@ In `lamplight-bay`:
 | `ferry-terminal` | station, ferry-terminal, terminus |
 | `weather-station` | antenna, mast, radio, weather-station, laboratory |
 | `fairground` | theatre, funfair, fairground, amusement, arena, pavilion |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `lane` (road, path, trail); `jetty` (road, path, trail); `bridge` (bridge, jetty, boardwalk); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -192,7 +198,8 @@ In `lamplight-bay-indoors`:
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison, crew |
 | `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `hearth` | hearth, fireplace, smoking-room |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `nets` | net-store, nets, chandlery |
 | `boat-shed` | boathouse, boat-shed, dock, docks, harbour, harbor |
 | `lamp-room` | lamp-room, lighthouse, tower |

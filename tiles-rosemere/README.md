@@ -88,6 +88,10 @@ Besides `ballroom`, `conservatory`, `tea-room` and `dressing`, it has the usual 
 
 ![Rosemere Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
+## Stairs
+
+Both sets draw stairs in a room that has an exit named `Up` or `Down`. Upstairs, the places without a room are empty, so the floor below shows through.
+
 ## Palettes
 
 In `night`, windows and lamps light up.
@@ -163,6 +167,8 @@ In `rosemere`:
 | `halt` | station, terminus, halt, train |
 | `vineyard` | vineyard, winery, vines |
 | `healer` | healer, apothecary, herbalist, hospital, clinic |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -196,7 +202,8 @@ In `rosemere-indoors`:
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison |
 | `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `hearth` | hearth, fireplace, smoking-room |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `ballroom` | ballroom, music, music-room, dance |
 | `tea-room` | tea-room, cafe, bakery |
 | `dressing` | dressing, dressing-room, boudoir, tailor |

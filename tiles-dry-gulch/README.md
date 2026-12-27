@@ -89,6 +89,10 @@ Besides `saloon`, `sheriff` and `stable`, it has the usual rooms, such as `bedro
 
 ![Dry Gulch Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
+## Stairs
+
+Both sets draw stairs in a room that has an exit named `Up` or `Down`. Upstairs, the places without a room are empty, so the floor below shows through.
+
 ## Palettes
 
 In `night`, windows and lamps light up.
@@ -164,6 +168,8 @@ In `dry-gulch`:
 | `trading-post` | outpost, trading-post, warehouse |
 | `camp` | camp, campsite, tents, wagon-camp |
 | `rodeo` | arena, stadium, rodeo |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `rail` (rail, railway, tracks); `trestle` (rail, railway, tracks); `trail` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -197,7 +203,8 @@ In `dry-gulch-indoors`:
 | `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `stable` | stable, stables, barn, livery |
 | `hearth` | hearth, fireplace, smoking-room |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `forge` | smithy, workshop, forge, blacksmith |
 | `dirt` | dirt, mine-floor |
 | `bank-hall` | bank, treasury, counting-house |

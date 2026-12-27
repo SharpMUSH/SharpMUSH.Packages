@@ -89,6 +89,10 @@ Besides `meditation`, `shrine`, `pool`, `courtyard` and `weaving`, it has the us
 
 ![Quiet Heights Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
+## Stairs
+
+Both sets draw stairs in a room that has an exit named `Up` or `Down`. Upstairs, the places without a room are empty, so the floor below shows through.
+
 ## Palettes
 
 In `night`, windows and lamps light up.
@@ -162,6 +166,8 @@ In `quiet-heights`:
 | `pilgrim-camp` | camp, tents, yurts, campsite |
 | `star-house` | observatory, laboratory, astronomy |
 | `great-tree` | sacred-tree, great-tree, grove |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -194,7 +200,8 @@ In `quiet-heights-indoors`:
 | `temple` | temple, chapel, church, shrine, sanctuary |
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison |
 | `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `meditation` | meditation, dojo, prayer, ceremony |
 | `pool` | pool, spring, spa |
 | `stone-garden` | courtyard, atrium, conservatory |

@@ -92,6 +92,10 @@ Besides `police`, `interrogation`, `evidence`, `locker-room` and `boiler`, it ha
 
 ![Rustwater Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
+## Stairs
+
+Both sets draw stairs in a room that has an exit named `Up` or `Down`. Upstairs, the places without a room are empty, so the floor below shows through.
+
 ## Palettes
 
 In `night`, windows and lamps light up.
@@ -163,6 +167,8 @@ In `rustwater`:
 | `scrapyard` | scrapyard, junkyard, scrap |
 | `chapel-club` | nightclub, club, disco, dance-hall |
 | `shacks` | slum, shanty, shacks, fishing-village, camp |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -196,7 +202,8 @@ In `rustwater-indoors`:
 | `barracks` | barracks, bunkroom, dormitory, guard, garrison, locker-room |
 | `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `hearth` | hearth, fireplace, smoking-room |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `police` | police, precinct, squad-room, watch |
 | `interrogation` | interrogation, questioning |
 | `evidence` | evidence, archive-room, records |
