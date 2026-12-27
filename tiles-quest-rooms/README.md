@@ -81,6 +81,8 @@ For a sky effect: Glass dust, Falling stars.
 | `gems` | crystal, crystals, cave, cavern |
 | `clockwork` | clockwork, clock-room, clock-tower, clockmaker |
 | `theatre` | theatre, theater, stage, puppets, playhouse |
+| `schoolroom` | classroom, class, school, university, academy, lecture |
+| `sickroom` | healer, infirmary, ward, hospital, clinic, medical |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -143,6 +145,9 @@ For a sky effect: Motes of light.
 | `cabin` | airship, cabin, ship, wheelhouse, helm, engine-room, engine, skyport |
 | `relics` | relic, relics, relic-room, museum, artifact |
 | `training` | arena, training, training-hall, dojo, practice |
+| `schoolroom` | classroom, class, school, university, academy, lecture |
+| `sickroom` | healer, infirmary, ward, hospital, clinic, medical |
+| `stage` | stage, theatre, theater, playhouse, performance, music-hall |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -152,7 +157,7 @@ For a sky effect: Motes of light.
 | `heart` | crystal, crystals, heart, sanctum, power, landmark |
 | `council` | council, war-room, map-room, planetarium |
 | `steps-down` | stairs-down, downstairs |
-| `organ` | organ, music-room, music-hall |
+| `organ` | organ, music-room |
 | `skyship` | model-ship, shipwright, chart-house |
 | `icefountain` | fountain, frozen-fountain |
 | `moondial` | moon-dial, moon-room, astrology |
@@ -207,6 +212,9 @@ For a sky effect: Gulls.
 | `puzzle` | puzzle, riddle, ruins, dungeon-hall, challenge |
 | `guild` | guildhall, guild, notice-board, quest-board |
 | `den` | lair, den, monster, monsters |
+| `schoolroom` | classroom, class, school, university, academy, lecture |
+| `sickroom` | healer, infirmary, ward, hospital, clinic, medical |
+| `stage` | stage, theatre, theater, playhouse, performance, music-hall |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -242,6 +250,7 @@ For a sky effect: Dust.
 | Drawn as | Terrain types |
 |---|---|
 | `water` | water, pool, well, pond, hot-spring, springs, moat |
+| `grass` | grass, garden, courtyard, field, yard, outside, park, ledge |
 | `floor` | inside, indoors, room, floor, corridor, passage, hallway, building, metal, lobby, side-door |
 | `hall` | hall, great-hall, palace, manor, government, gallery |
 | `kitchen` | kitchen, scullery, pantry, galley |
@@ -267,6 +276,8 @@ For a sky effect: Dust.
 | `lava` | lava, magma, volcano, forge-pit, fire |
 | `healer` | infirmary, healer, healers, clinic, hospital |
 | `gather` | gathering, council, gathering-hall, war-room, meeting |
+| `schoolroom` | classroom, class, school, university, academy, lecture |
+| `stage` | stage, theatre, theater, playhouse, performance, music-hall |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -283,6 +294,8 @@ For a sky effect: Dust.
 | `glider` | glider, wings, wing-store, flying |
 | `paintings` | cave-paintings, painted-wall, story-stone |
 | `door` | door, doorway, gate |
+| `front-door` | front-door, entrance, porch |
+| `window` | window |
 | `wall` | wall, rock, mountain, stone, cliff |
 
 ## Academy Halls
@@ -326,6 +339,8 @@ For a sky effect: Stray magic, Owls.
 | `duelling` | duelling-hall, duel, duelling-ring, training, practice, arena |
 | `trophies` | trophy-room, trophies, portraits, gallery-of-portraits |
 | `attic` | attic, loft, lost-property, storage-loft |
+| `sickroom` | healer, infirmary, ward, hospital, clinic, medical |
+| `stage` | stage, theatre, theater, playhouse, performance, music-hall |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -391,6 +406,9 @@ For a sky effect: Ash.
 | `ossuary` | ossuary, bones, bone-room, catacombs, charnel |
 | `bells` | belfry, bell, bells, bell-tower |
 | `cages` | cages, oubliette, dungeon-cages |
+| `schoolroom` | classroom, class, school, university, academy, lecture |
+| `sickroom` | healer, infirmary, ward, hospital, clinic, medical |
+| `stage` | stage, theatre, theater, playhouse, performance, music-hall |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -449,6 +467,9 @@ For a sky effect: Dust in the light, Crows.
 | `solar` | solar, bower, weaving, loom, music-room |
 | `brewhouse` | brewhouse, buttery, brewery, distillery |
 | `pavilion` | pavilion, tent, camp, encampment |
+| `schoolroom` | classroom, class, school, university, academy, lecture |
+| `sickroom` | healer, infirmary, ward, hospital, clinic, medical |
+| `stage` | stage, theatre, theater, playhouse, performance, music-hall |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |
@@ -512,10 +533,11 @@ For a sky effect: Green motes.
 | `tower` | tower, observatory, spire |
 | `conservatory` | conservatory, greenhouse, garden-room |
 | `control` | control, control-room, bridge, operations, security, communications, computer |
-| `clinic` | clinic, hospital, infirmary, medical, medbay, surgery |
+| `clinic` | clinic, healer, ward, hospital, infirmary, medical, medbay, surgery |
 | `carriage` | train, carriage, metro, station, platform, railway |
 | `specimen` | specimen, specimens, containment, experiment, research |
 | `stage` | club, nightclub, stage, theatre, cabaret, casino |
+| `schoolroom` | classroom, class, school, university, academy, lecture |
 | `temple` | temple, church, shrine, altar |
 | `forge` | smithy, forge, blacksmith |
 | `hearth` | hearth, fireplace, smoking-room |

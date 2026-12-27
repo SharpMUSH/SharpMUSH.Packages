@@ -107,6 +107,13 @@ For a sky effect: Glass dust, Falling stars.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `healer` | healer, hospital, infirmary, clinic |
+| `school` | school, college |
+| `theatre` | theatre, theater, amphitheatre, arena, stage |
+| `graveyard` | graveyard, cemetery, graves |
+| `mill` | mill, windmill, watermill |
+| `warehouse` | warehouse, storehouse, granary |
+| `camp` | camp, tents, campfire, encampment |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate |
 | `wall-tower` | wall-tower, turret, watchtower |
@@ -172,6 +179,13 @@ For a sky effect: White birds, Motes of light.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `healer` | healer, hospital, infirmary, clinic |
+| `school` | school, college |
+| `theatre` | theatre, theater, stage |
+| `graveyard` | graveyard, cemetery, graves |
+| `mill` | mill, windmill, watermill |
+| `warehouse` | warehouse, storehouse, granary |
+| `camp` | camp, tents, campfire, encampment |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
@@ -221,7 +235,7 @@ For a sky effect: Gulls.
 | `hall` | hall, palace, manor, government, town-hall |
 | `barracks` | barracks, guard, garrison |
 | `tower` | tower, spire, lighthouse |
-| `stable` | stable, stables |
+| `stable` | stable, stables, warehouse, storehouse, granary, barn |
 | `prison` | prison, jail, cell, brig |
 | `temple` | temple, church, shrine, chapel |
 | `market` | market, marketplace, bazaar |
@@ -244,6 +258,11 @@ For a sky effect: Gulls.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `healer` | healer, hospital, infirmary, clinic |
+| `school` | school, college |
+| `theatre` | theatre, theater, amphitheatre, arena, stage |
+| `graveyard` | graveyard, cemetery, graves |
+| `mill` | mill, windmill, watermill |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
@@ -280,6 +299,9 @@ For a sky effect: Dragons, Dust.
 | `ruins` | ruins, ruin, rubble |
 | `village` | village, settlement, hamlet |
 | `home` | home, house, houses, cottage, residential, apartments, building |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `inn` | inn, tavern, bar, pub, hotel |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
@@ -287,7 +309,7 @@ For a sky effect: Dragons, Dust.
 | `hall` | hall, palace, manor, government, town-hall |
 | `barracks` | barracks, guard, garrison |
 | `tower` | tower, spire, lighthouse |
-| `stable` | stable, stables |
+| `stable` | stable, stables, warehouse, storehouse, granary, barn |
 | `prison` | prison, jail, cell, brig |
 | `temple` | temple, church, shrine, chapel |
 | `market` | market, marketplace, bazaar |
@@ -309,6 +331,11 @@ For a sky effect: Dragons, Dust.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `healer` | healer, hospital, infirmary, clinic |
+| `school` | school, college |
+| `theatre` | theatre, theater, stage |
+| `graveyard` | graveyard, cemetery, graves |
+| `mill` | mill, windmill, watermill |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
@@ -353,7 +380,7 @@ For a sky effect: Owls, Stray magic.
 | `hall` | hall, palace, manor, government, town-hall |
 | `barracks` | barracks, guard, garrison |
 | `tower` | tower, spire, lighthouse |
-| `stable` | stable, stables |
+| `stable` | stable, stables, warehouse, storehouse, granary, barn |
 | `prison` | prison, jail, cell, brig |
 | `temple` | temple, church, shrine, chapel |
 | `market` | market, marketplace, bazaar |
@@ -377,6 +404,11 @@ For a sky effect: Owls, Stray magic.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `healer` | healer, hospital, infirmary, clinic |
+| `theatre` | theatre, theater, amphitheatre, stage |
+| `graveyard` | graveyard, cemetery, graves |
+| `mill` | mill, windmill, watermill |
+| `camp` | camp, tents, campfire, encampment |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
@@ -443,6 +475,12 @@ For a sky effect: Crows, Ash.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `healer` | healer, hospital, infirmary, clinic |
+| `school` | school, college |
+| `theatre` | theatre, theater, amphitheatre, arena, stage |
+| `mill` | mill, windmill, watermill |
+| `warehouse` | warehouse, storehouse, granary |
+| `camp` | camp, tents, campfire, encampment |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
@@ -509,6 +547,11 @@ For a sky effect: Crows, Snow.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `healer` | healer, hospital, infirmary, clinic |
+| `school` | school, college |
+| `theatre` | theatre, theater, amphitheatre, stage |
+| `graveyard` | graveyard, cemetery, graves |
+| `warehouse` | warehouse, storehouse |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret |
@@ -549,6 +592,9 @@ For a sky effect: Green motes, Soot.
 | `ruins` | ruins, ruin, rubble, scrap |
 | `village` | village, settlement, hamlet, slum, slums |
 | `home` | home, house, houses, cottage, residential, apartments, building |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `inn` | inn, tavern, bar, pub, hotel |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
@@ -569,7 +615,7 @@ For a sky effect: Green motes, Soot.
 | `town` | town |
 | `harbour` | harbour, harbor, port, dock, docks, pier |
 | `boat` | boat, boats, ship, ships, barge |
-| `station` | station, railway, train, trains, platform, metro |
+| `station` | station, platform, metro |
 | `helipad` | helipad, airfield, airport, aircraft, landing-pad, skyport |
 | `scrapyard` | scrapyard, junkyard, dump, salvage |
 | `playhouse` | playhouse, theatre, theater, nightclub, casino, cinema |
@@ -577,8 +623,14 @@ For a sky effect: Green motes, Soot.
 | `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
+| `healer` | healer, hospital, infirmary, clinic |
+| `school` | school, college, university |
+| `warehouse` | warehouse, storehouse, depot |
+| `police` | police, police-station, outpost |
+| `restaurant` | restaurant, diner, cafe, noodle-bar |
+| `graveyard` | graveyard, cemetery, graves |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard); `rail` (rail, railway, tracks, train, tram).
