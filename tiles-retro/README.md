@@ -44,9 +44,17 @@ An exit up or down to a room on another level draws stairs.
 
 Every set has four kinds of front for its buildings. Which one a building gets can depend on the rooms inside it: a shop doesn't look like a prison.
 
+Each set has furniture of its own:
+
+![Seat, bed, fireplace, bookshelf, desk, stove, stage, clock and plant of each set in the package.](shots/furniture.webp)
+
 ## Town walls
 
 A room with the landmark `gatehouse` puts a wall around the town of rooms it belongs to. The road goes through the gate.
+
+## Buildings in the 3D view
+
+In the 2.5D and 3D views most buildings are solid: turn the map to see their sides and backs. Round and very thin ones, such as a water tower, turn to face you instead.
 
 ## Portal themes
 
