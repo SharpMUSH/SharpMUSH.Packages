@@ -2,7 +2,7 @@
 
 # China Tiles
 
-Four pixel tile sets for World maps, from China's history: a palace city in peace and a river valley at war, each with a set of the rooms inside.
+Six pixel tile sets for World maps, from China's history: a palace city in peace and a river valley at war, each with a town and the rooms inside the houses.
 
 To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
 
@@ -10,7 +10,9 @@ To use a set, open a map on the World map page, choose **Edit map**, pick the se
 &MAP`TILES Westmarch=tiles-china/golden-eaves
 ```
 
-The sets of the land draw the standard terrain types, such as `field`, `beach`, `city` and `tower`, so a map painted for another set can use them. Each also has types of its own, such as `lotus`, `tea` or `red-camp`. For a standard type that one lacks, it draws the nearest it has.
+The sets come at two sizes. Golden Eaves and Three Banners are for maps of a whole country, where a town is a few squares. Red Walls and Garrison Town draw one town street by street, with a room of the game for each part of a street. Inner Court and War Hall are the inside of its houses.
+
+The sets of the land and of the streets draw the standard terrain types, such as `field`, `beach`, `city` and `tower`, so a map painted for another set can use them. Each also has types of its own, such as `lotus`, `tea` or `red-camp`. For a standard type that one lacks, it draws the nearest it has.
 
 On a map of rooms, set the terrain and what stands in the room:
 
@@ -18,6 +20,16 @@ On a map of rooms, set the terrain and what stands in the room:
 &ENVIRONMENT here=city
 &MAP`LANDMARK here=temple
 ```
+
+With a set of streets, rooms such as a kitchen or a hallway that lead into each other are drawn as one house. The house has a roof, which lifts for the players who walk in, and the rooms under it use the set of the rooms inside.
+
+An exit can be a narrow alley or a wide avenue instead of a road:
+
+```
+&ENVIRONMENT north=alley
+```
+
+To put a wall round a town, give the room at its gate the landmark `gatehouse`. On a painted map, draw the wall with the terrain `wall` and its gates with `gatehouse`.
 
 A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Name the kind as the room's terrain, or choose a ground of the set:
 
@@ -34,7 +46,7 @@ Each set has the palette `night`, in which windows, lamps and fires light up. To
 
 ## Golden Eaves
 
-A palace city with red walls and gold roofs, white marble terraces, a round altar, lotus ponds and tea on the hills.
+A palace city with red walls and gold roofs, white marble terraces, a round altar, lotus ponds and tea on the hills. It also has an opera stage, an observatory and an imperial tomb.
 
 ![A palace with a gold roof on white marble beside a canal, and a town with a round blue-roofed altar.](shots/golden-eaves.webp)
 
@@ -69,11 +81,11 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `market` | market, marketplace, bazaar |
 | `hall` | hall, town-hall, manor, government |
 | `palace` | palace, castle, fortress, keep, fort, stronghold, base |
-| `altar` | altar, monument, observatory |
+| `altar` | altar, monument |
 | `temple` | temple, shrine, church, monastery, chapel |
 | `pagoda` | tower, pagoda |
 | `arch` | gate, arch |
-| `gatehouse` | gatehouse, city-gate, wall |
+| `gatehouse` | palace-gate |
 | `inn` | inn, tavern, pub, hotel, teahouse, bar |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
@@ -83,14 +95,84 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `stable` | stable, stables |
 | `prison` | prison, jail |
 | `boat` | boat, boats, ship, harbour, port, dock, docks, pier |
+| `stage` | opera-stage, theatre, theater, stage |
+| `mausoleum` | imperial-tomb, tomb, grave, graveyard, cemetery, crypt |
+| `star-tower` | observatory, star-tower |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `town-gate` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water becomes a bridge.
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
+
+## Red Walls
+
+A quarter of the palace city, street by street: grey-roofed houses with red doors, tea houses, a market, an opera stage, stone lions and the high red wall with its gold tiles.
+
+![Streets of grey-roofed houses with red doors, a temple with a green roof and a garden with a pond.](shots/red-walls.webp)
+
+At night:
+
+![The same streets at night, with red lanterns lit.](shots/red-walls-night.webp)
+
+Palettes: Night (`night`), Dusk (`dusk`).
+
+Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, river, lake, sea, ocean, stream, canal |
+| `sand` | beach, sand, shore |
+| `grass` | field, grass, plains, plain, grassland, meadow |
+| `hills` | hills, hill, highland |
+| `forest` | forest, wood, woods |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, scrub, undergrowth, heathland, badlands, barren, waste |
+| `desert` | desert, dunes, wasteland |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `paving` | street, plaza, square, paving, city |
+| `yard` | yard, alley-corner, backyard |
+| `home` | home, house, houses, cottage, residential, apartments, town, village, settlement, hamlet, building |
+| `inn` | inn, tavern, bar, pub, hotel |
+| `teahouse` | teahouse, tea-house, cafe |
+| `shop` | shop, store, shops |
+| `smithy` | smithy, forge, blacksmith, workshop |
+| `apothecary` | apothecary, herbalist, clinic |
+| `barracks` | barracks, guard, garrison |
+| `prison` | prison, jail, brig |
+| `stable` | stable, stables |
+| `palace` | palace, imperial-palace, castle, fort, fortress, keep, stronghold, base |
+| `court` | hall, town-hall, manor, government |
+| `altar` | altar, prayer-hall |
+| `temple` | temple, shrine, church, chapel, monastery |
+| `pagoda` | tower, pagoda, spire, lighthouse |
+| `library` | library, archive, study |
+| `drum` | drum-tower, bell-tower, clock |
+| `arch` | gate, arch, memorial-arch |
+| `stage` | opera-stage, theatre, theater, stage |
+| `mausoleum` | imperial-tomb, tomb, grave, graveyard, cemetery, crypt |
+| `star-tower` | observatory, star-tower |
+| `stalls` | market, marketplace, bazaar |
+| `lions` | statue, statues, monument, lions |
+| `scholar` | garden, park, moon-gate, scholars-garden |
+| `marble` | terrace, court, courtyard |
+| `lotus` | pond, lotus, lilies |
+| `boat` | boat, boats, ship, harbour, harbor, port, dock, docks, pier |
+| `rice` | farmland, farm, rice, paddy, crops, pasture, wheat |
+| `tea` | tea, tea-field, vineyard |
+| `bamboo` | bamboo, jungle, rainforest |
+| `patch` | allotment, kitchen-garden, backyard-garden |
+| `lamps` | lamp, lantern, streetlamp |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
+
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
 ## Inner Court
 
-The halls and private rooms of a palace: round gates, red pillars, a gold throne before a carved screen, curtained beds and shelves of porcelain.
+The halls and private rooms of a palace: round gates, red pillars, a gold throne before a carved screen, curtained beds and shelves of porcelain. It also has an opera stage, a tea house and a room for watching the stars.
 
-![Palace rooms with a gold throne, round tables, shelves of porcelain and a hall with round gates.](shots/inner-court.webp)
+![Palace rooms with a gold throne, shelves of porcelain, an opera stage, a tea house and a brass globe of the stars.](shots/inner-court.webp)
 
 At night:
 
@@ -106,7 +188,7 @@ Sky effects: Petals (`petals`).
 | `grove` | forest, wood, trees, orchard |
 | `flowers` | flowers, flowerbed |
 | `pond` | water, pond, fountain, river, lake |
-| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby |
+| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, side-door |
 | `rug` | rug, carpet |
 | `parlour` | parlour, parlor, lounge, sitting-room, tearoom, salon |
 | `jade` | jade, green-rug |
@@ -123,16 +205,18 @@ Sky effects: Petals (`petals`).
 | `dining` | dining, dining-room, ballroom, banquet, feast |
 | `stairs` | stairs, staircase, stairway |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | rock, mountain, wall |
+| `theatre` | opera, stage, theatre, theater, opera-stage, playhouse |
+| `teahouse` | teahouse, tea-house, tavern, inn, restaurant, shop |
+| `observatory` | observatory, star-tower, laboratory |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
 
 ## Three Banners
 
-Three armies camp along one river, with blue, green and red banners. Between them lie watchtowers, stakes, a fortress town and red cliffs.
+Three armies camp along one river, with blue, green and red banners. Between them lie watchtowers, stakes, a fortress town, red cliffs, a mountain pass, a peach orchard and the altar where oaths are sworn.
 
 ![Tents with blue, green and red banners on both sides of a river, a walled fortress and red cliffs.](shots/three-banners.webp)
 
@@ -163,7 +247,7 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `green` | green-camp |
 | `blue` | blue-camp |
 | `hq` | headquarters, command-tent, war-room |
-| `palisade` | palisade, stakes, defences |
+| `palisade` | stakes, defences |
 | `battle` | battlefield, ruins, ruin, rubble |
 | `watch` | watchtower, lookout, tower |
 | `beacon` | beacon, signal-tower, lighthouse |
@@ -175,7 +259,7 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `market` | market, marketplace, bazaar |
 | `fort` | fortress, fort, castle, keep, stronghold, base |
 | `hall` | hall, palace, manor, government, town-hall |
-| `gatehouse` | gate, gatehouse, city-gate, wall |
+| `gatehouse` | gate |
 | `inn` | inn, tavern, pub, hotel, teahouse, bar |
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop, armoury |
@@ -187,14 +271,89 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `pagoda` | pagoda, spire, bell-tower |
 | `junk` | warship, fleet, junk, ship, harbour, port, dock, docks, pier |
 | `raft` | raft, boat, boats, fishing |
+| `siege` | siege-works, siege, siege-engine, catapult |
+| `granary` | granary, storehouse, warehouse, supplies |
+| `drill` | training-ground, drill-ground, archery-range, arena |
+| `pass` | mountain-pass, pass |
+| `peach` | peach-orchard, orchard, blossoms |
+| `terrace` | oath-altar, altar, terrace |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `town-gate` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water becomes a bridge.
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
+
+## Garrison Town
+
+A town that serves the armies, street by street: timber houses, barracks, stables, granaries, fire baskets on poles and a wall of rammed earth with square towers.
+
+![Streets of timber houses with brown and grey roofs, fire baskets and vegetable gardens.](shots/garrison-town.webp)
+
+At night:
+
+![The same streets at night, with fires and windows lit.](shots/garrison-town-night.webp)
+
+Palettes: Night (`night`), Dusk (`dusk`), River mist (`river-mist`).
+
+Sky effects: Geese (`geese`), Falling leaves (`leaves`).
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, river, lake, sea, ocean, stream, canal, pond |
+| `sand` | beach, sand, shore |
+| `grass` | field, grass, plains, plain, grassland, meadow |
+| `hills` | hills, hill, highland |
+| `forest` | forest, wood, woods |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, scrub, undergrowth, heathland, badlands, barren, waste |
+| `desert` | desert, dunes, wasteland |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `paving` | street, plaza, square, paving, city |
+| `yard` | yard, alley-corner, backyard |
+| `home` | home, house, houses, cottage, residential, apartments, town, village, settlement, hamlet, building |
+| `inn` | inn, tavern, bar, pub, hotel, teahouse |
+| `shop` | shop, store, shops |
+| `smithy` | smithy, forge, blacksmith, workshop, armoury |
+| `library` | library, archive, study |
+| `barracks` | barracks, guard, garrison |
+| `stable` | stable, stables |
+| `prison` | prison, jail, brig |
+| `fort` | castle, fort, fortress, stronghold, keep, base |
+| `hall` | hall, palace, manor, government, town-hall |
+| `hq` | headquarters, command-tent, war-room |
+| `watch` | watchtower, lookout, tower |
+| `beacon` | beacon, signal-tower, lighthouse |
+| `temple` | temple, shrine, church, chapel, monastery |
+| `pagoda` | pagoda, spire, bell-tower |
+| `granary` | granary, storehouse, warehouse, supplies |
+| `drill` | training-ground, drill-ground, archery-range, arena |
+| `siege` | siege-works, siege, siege-engine, catapult |
+| `pass` | mountain-pass, pass |
+| `terrace` | oath-altar, altar, terrace, monument |
+| `tomb` | tomb, grave, graveyard, cemetery, crypt |
+| `camp-red` | red-camp, camp, encampment, tents |
+| `camp-green` | green-camp |
+| `camp-blue` | blue-camp |
+| `stall` | market, marketplace, bazaar |
+| `battle` | battlefield, ruins, ruin, rubble |
+| `peach` | peach-orchard, orchard, blossoms |
+| `junk` | warship, fleet, junk, ship, harbour, harbor, port, dock, docks, pier |
+| `raft` | raft, boat, boats, fishing |
+| `millet` | farmland, farm, millet, crops, wheat, pasture |
+| `bamboo` | bamboo, jungle, rainforest |
+| `patch` | allotment, kitchen-garden, backyard-garden, garden |
+| `torches` | lamp, lantern, torch, brazier |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
+
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
 ## War Hall
 
-The inside of a fortress, of stone and heavy timber: a map table with the pieces of three armies, weapon racks, bunks, store rooms and cells.
+The inside of a fortress, of stone and heavy timber: a map table with the pieces of three armies, weapon racks, bunks, store rooms and cells. It also has the commander's tent, a treasury and the deck of a warship.
 
-![Stone rooms with a painted map on a great table, a rack of spears, armour, bookshelves and a cell.](shots/war-hall.webp)
+![Stone rooms with a painted map on a table, a rack of spears, armour, a treasure chest, a tent and a cell.](shots/war-hall.webp)
 
 At night:
 
@@ -210,7 +369,7 @@ Sky effects: Embers (`embers`).
 | `grove` | forest, wood, trees, orchard |
 | `flowers` | flowers, flowerbed |
 | `pond` | water, pond, fountain, river, lake |
-| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, guardroom |
+| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, guardroom, side-door |
 | `boards` | boards, wooden-floor |
 | `barracks` | barracks, bedroom, quarters, bedchamber, guest-room |
 | `dirt` | dirt, earth-floor |
@@ -230,9 +389,11 @@ Sky effects: Embers (`embers`).
 | `dining` | dining, dining-room, mess, mess-hall, ballroom, banquet |
 | `stairs` | stairs, staircase, stairway |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | rock, mountain, wall |
+| `tent` | tent, command-tent, camp, field-camp |
+| `deck` | deck, ship, ship-deck, boat, galley, bridge-deck |
+| `treasury` | treasury, treasure-room, treasure-hall, spoils |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.

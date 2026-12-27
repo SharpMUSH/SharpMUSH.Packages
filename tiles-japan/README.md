@@ -2,7 +2,7 @@
 
 # Japan Tiles
 
-Eight tile sets for World maps, from the myth and cities of Japan: four of the land and its towns, and four of the rooms inside. Six are pixel art. Ink Scroll and Paper Rooms are painted in black ink with a brush.
+Nine tile sets for World maps, from the myth and history of Japan: three countries, a town in each, and the rooms inside the houses. Six sets are pixel art. Ink Scroll, Willow Lanes and Paper Rooms are painted in black ink with a brush.
 
 To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
 
@@ -10,7 +10,9 @@ To use a set, open a map on the World map page, choose **Edit map**, pick the se
 &MAP`TILES Westmarch=tiles-japan/night-parade
 ```
 
-The sets of the land draw the standard terrain types, such as `field`, `beach`, `city` and `tower`, so a map painted for another set can use them. Each also has types of its own, such as `spider-lilies`, `gate-path` or `ferris-wheel`. For a standard type that one lacks, it draws the nearest it has.
+The sets come at two sizes. Night Parade, Thousand Gates and Ink Scroll are for maps of a whole country, where a town is a few squares. Lantern Row, Shrine Town and Willow Lanes draw one town street by street, with a room of the game for each part of a street. Lantern Inn, Cedar Hall and Paper Rooms are the inside of its houses.
+
+The sets of the land and of the streets draw the standard terrain types, such as `field`, `beach`, `city` and `tower`, so a map painted for another set can use them. Each also has types of its own, such as `spider-lilies`, `haunted-mansion` or `lantern-path`. For a standard type that one lacks, it draws the nearest it has.
 
 On a map of rooms, set the terrain and what stands in the room:
 
@@ -18,6 +20,16 @@ On a map of rooms, set the terrain and what stands in the room:
 &ENVIRONMENT here=city
 &MAP`LANDMARK here=shrine
 ```
+
+With a set of streets, rooms such as a kitchen or a hallway that lead into each other are drawn as one house. The house has a roof, which lifts for the players who walk in, and the rooms under it use the set of the rooms inside.
+
+An exit can be a narrow alley or a wide avenue instead of a road:
+
+```
+&ENVIRONMENT north=alley
+```
+
+To put a wall round a town, give the room at its gate the landmark `gatehouse`. On a painted map, draw the wall with the terrain `wall` and its gates with `gatehouse`.
 
 A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Name the kind as the room's terrain, or choose a ground of the set:
 
@@ -34,7 +46,7 @@ Each set has the palette `night`, in which windows, lamps and fires light up. To
 
 ## Night Parade
 
-A dark country of spirits. Blue flames float over the graves, red spider lilies grow in the fields, and a black castle stands above a crooked town.
+A dark country of spirits. Blue flames float over the graves, red spider lilies grow in the fields, and a black castle stands above a crooked town. Its places include a haunted mansion, a tunnel through the mountain, a tree hung with lanterns and a bathhouse.
 
 ![A dark land with a town by a lake, a black castle, red lilies and graves with blue flames.](shots/night-parade.webp)
 
@@ -73,7 +85,7 @@ Sky effects: Spirit wisps (`wisps`), Drifting lanterns (`lanterns`).
 | `market` | market, marketplace, bazaar |
 | `keep` | dark-keep, castle, palace, fortress, fort, keep, stronghold, base |
 | `shrine` | shrine, temple, church, monastery, chapel |
-| `gate` | gate, arch, gatehouse |
+| `gate` | gate, arch |
 | `inn` | inn, tavern, pub, hotel, teahouse, bar |
 | `bath` | bathhouse, bath, hot-spring, hall, manor, town-hall, government |
 | `shop` | shop, store, shops |
@@ -85,14 +97,86 @@ Sky effects: Spirit wisps (`wisps`), Drifting lanterns (`lanterns`).
 | `tower` | tower, pagoda, spire, lighthouse |
 | `ghost-ship` | ghost-ship, ship, harbour, port, dock, docks, pier |
 | `raft` | boat, boats, raft |
+| `well` | well, old-well, wishing-well |
+| `mansion` | haunted-mansion, haunted-house, mansion, abandoned-house |
+| `crooked` | crooked-tree, old-tree, lantern-tree |
+| `tunnel` | tunnel, cave, cavern, mine, underground |
+| `stairs` | lantern-stairs, steps, stairs, stairway |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water becomes a bridge.
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
+
+## Lantern Row
+
+A town in the dark country, street by street: old wooden houses with lit paper windows, lanterns on poles, a bathhouse, a night market and the haunted mansion at the end of the lane.
+
+![Streets of dark wooden houses with tiled roofs, red lanterns, a shrine and a garden with a pond.](shots/lantern-row.webp)
+
+At night:
+
+![The same streets at night, with lit windows and lanterns.](shots/lantern-row-night.webp)
+
+Palettes: Night (`night`), Red moon (`red-moon`).
+
+Sky effects: Spirit wisps (`wisps`), Drifting lanterns (`lanterns`).
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, river, lake, sea, ocean, stream, canal, pond |
+| `sand` | beach, sand, shore |
+| `grass` | field, grass, plains, plain, grassland, meadow |
+| `hills` | hills, hill, highland |
+| `forest` | forest, wood, woods |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, scrub, undergrowth, heathland, badlands, barren, waste |
+| `desert` | desert, dunes, wasteland |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `paving` | street, plaza, square, paving, city |
+| `yard` | yard, alley-corner, backyard |
+| `home` | home, house, houses, cottage, residential, apartments, town, village, settlement, hamlet, building |
+| `inn` | inn, tavern, bar, pub, hotel, teahouse |
+| `shop` | shop, store, shops |
+| `smithy` | smithy, forge, blacksmith, workshop |
+| `library` | library, archive, study |
+| `barracks` | barracks, guard, garrison |
+| `stable` | stable, stables |
+| `prison` | prison, jail, brig |
+| `keep` | castle, dark-keep, fort, fortress, stronghold, keep, palace, manor, government, base |
+| `shrine` | temple, shrine, church, chapel, monastery |
+| `gate` | gate, arch, torii |
+| `tower` | tower, pagoda, spire, lighthouse |
+| `bath` | bathhouse, hot-spring, hall, town-hall |
+| `mansion` | haunted-mansion, haunted-house, mansion, abandoned-house |
+| `well` | well, old-well, fountain |
+| `crooked` | crooked-tree, old-tree, lantern-tree |
+| `tunnel` | tunnel, cave, cavern, mine, underground, catacomb, dungeon, sewer |
+| `stairs` | lantern-stairs, steps, stairs, stairway |
+| `graves` | graveyard, cemetery, grave, crypt, tomb |
+| `ruins` | ruins, ruin, rubble, ruined-temple |
+| `statues` | statues, statue, monument, roadside-shrine |
+| `stall` | market, marketplace, bazaar, festival, night-market, fair |
+| `flames` | spirit-flames, ghosts, spirits, haunted, wisps |
+| `ghost-ship` | ghost-ship, ship, harbour, harbor, port, dock, docks, pier |
+| `raft` | boat, boats, raft |
+| `marsh` | swamp, marsh, bog, mire, fen |
+| `lilies` | spider-lilies, red-lilies |
+| `rice` | farmland, farm, rice, paddy, crops, pasture, wheat |
+| `bamboo` | bamboo, jungle, rainforest |
+| `patch` | allotment, kitchen-garden, backyard-garden, garden |
+| `lamps` | lamp, lantern, streetlamp |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
+
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
 ## Lantern Inn
 
-An old inn at night, of dark timber, with lanterns that burn blue. It has round wooden baths, straw mats, folding screens and a small shrine.
+An old inn at night, of dark timber, with lanterns that burn blue. It has round wooden baths, straw mats, folding screens, a stage, a night market and a haunted room.
 
-![The dark rooms of an inn, with steaming baths, low tables, bookshelves and umbrellas along the hall.](shots/lantern-inn.webp)
+![The dark rooms of an inn, with a round bath, a small stage, market stalls and a haunted room.](shots/lantern-inn.webp)
 
 At night:
 
@@ -109,7 +193,7 @@ Sky effects: Blue flames (`wisps`).
 | `flowers` | flowers, flowerbed |
 | `pond` | water, pond, fountain, river, lake |
 | `raked` | courtyard, gravel, sand |
-| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby |
+| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, side-door |
 | `mats` | mats, tatami, matting |
 | `parlour` | parlour, parlor, lounge, sitting-room, tearoom |
 | `stone` | flagstones, stone-floor |
@@ -125,16 +209,18 @@ Sky effects: Blue flames (`wisps`).
 | `alcove` | alcove, tokonoma |
 | `stairs` | stairs, staircase, stairway |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | rock, mountain, wall |
+| `theatre` | stage, theatre, theater, playhouse, opera |
+| `night-market` | night-market, market, shop, store, bazaar, festival |
+| `haunted` | haunted-room, attic, abandoned-room, ghost-room |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
 
 ## Thousand Gates
 
-A shrine mountain in autumn. Rows of red gates climb between maples to the great shrine, past hot springs, tea fields and a garden of raked gravel. Each place painted `gates` has one gate; paint `steps` between them to set the gates further apart.
+A shrine mountain in autumn. Rows of red gates climb between maples to the great shrine, past hot springs, a waterfall, tea fields and a garden of raked gravel, and one gate stands in the sea. Each place painted `gates` has one gate; paint `steps` between them to set the gates further apart.
 
 ![A row of red gates that climbs from a town to a shrine among red and orange trees.](shots/thousand-gates.webp)
 
@@ -167,9 +253,9 @@ Sky effects: Maple leaves (`leaves`), Fireflies (`fireflies`).
 | `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
 | `paving` | street, plaza, square, paving, city |
 | `steps` | steps, stairs, stairway |
-| `avenue` | lantern-path, lanterns, avenue |
+| `lantern-path` | lantern-path, lanterns |
 | `gates` | gates, gate-path, thousand-gates |
-| `gate` | gate, big-gate, arch, gatehouse |
+| `gate` | gate, big-gate, arch |
 | `stone-gate` | stone-gate, small-gate |
 | `foxes` | fox-statues, statue, statues |
 | `town` | town, house, home, houses, cottage, residential, apartments, building |
@@ -187,14 +273,86 @@ Sky effects: Maple leaves (`leaves`), Fireflies (`fireflies`).
 | `store` | storehouse, library, archive, study, warehouse |
 | `dojo` | dojo, barracks, guard, garrison |
 | `boat` | boat, boats, ship, harbour, port, dock, docks, pier |
+| `cascade` | waterfall, cascade, falls |
+| `sea-gate` | sea-gate, floating-gate, water-gate |
+| `basin` | purification-fountain, fountain, washing-basin, well |
+| `wishes` | prayer-boards, wishing-boards, plaques |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water becomes a bridge.
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
+
+## Shrine Town
+
+The town at the foot of the shrine mountain, street by street: cedar houses, stone lanterns, tea houses, a dojo, a hot spring, and the great shrine with its fox statues and its prayer boards.
+
+![Streets of cedar houses among red maples, with stone lanterns and a shrine.](shots/shrine-town.webp)
+
+At night:
+
+![The same streets at night, with stone lanterns and windows lit.](shots/shrine-town-night.webp)
+
+Palettes: Night (`night`), Dusk (`dusk`).
+
+Sky effects: Maple leaves (`leaves`), Fireflies (`fireflies`).
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, river, lake, sea, ocean, stream, canal, pond |
+| `sand` | beach, sand, shore |
+| `grass` | field, grass, plains, plain, grassland, meadow |
+| `hills` | hills, hill, highland |
+| `forest` | forest, wood, woods |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, scrub, undergrowth, heathland, badlands, barren, waste |
+| `desert` | desert, dunes, wasteland |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `paving` | street, plaza, square, paving, city |
+| `yard` | yard, alley-corner, backyard |
+| `home` | home, house, houses, cottage, residential, apartments, town, village, settlement, hamlet, building |
+| `inn` | inn, tavern, bar, pub, hotel, bathhouse |
+| `teahouse` | teahouse, tea-house, cafe |
+| `shop` | shop, store, shops |
+| `smithy` | smithy, forge, blacksmith, workshop |
+| `library` | library, archive, study |
+| `dojo` | dojo, barracks, guard, garrison, prison, jail |
+| `stable` | stable, stables |
+| `great` | great-shrine, hall, town-hall, palace, manor, government, castle, fort, fortress, keep, stronghold, base |
+| `shrine` | temple, shrine, church, chapel, monastery |
+| `pagoda` | pagoda, spire |
+| `gate` | gate, big-gate, arch, torii |
+| `drum` | tower, drum-tower, bell-tower, lighthouse |
+| `store` | storehouse, warehouse, granary |
+| `basin` | purification-fountain, fountain, washing-basin, well |
+| `wishes` | prayer-boards, wishing-boards, plaques |
+| `cascade` | waterfall, cascade, falls, cave, cavern, underground |
+| `sea-gate` | sea-gate, floating-gate, water-gate |
+| `sacred` | sacred-tree, giant-tree, old-tree |
+| `foxes` | fox-statues, statue, statues, monument |
+| `graves` | graveyard, cemetery, grave, crypt, tomb |
+| `steps` | steps, stairs, stairway |
+| `gates` | gates, gate-path, thousand-gates |
+| `gravel` | rock-garden, raked-gravel |
+| `spring` | hot-spring, onsen, spring |
+| `market` | market, marketplace, bazaar, festival |
+| `boat` | boat, boats, ship, harbour, harbor, port, dock, docks, pier |
+| `rice` | farmland, farm, rice, paddy, crops, pasture, wheat |
+| `tea` | tea, tea-field |
+| `bamboo` | bamboo, jungle, rainforest |
+| `patch` | allotment, kitchen-garden, backyard-garden, garden |
+| `lamps` | lamp, lantern, streetlamp |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
+
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
 ## Cedar Hall
 
-A shrine and its guest house in cedar wood, with red doorways, paper screens and straw mats. The altar stands under a thick straw rope.
+A shrine and its guest house in cedar wood, with red doorways, paper screens and straw mats. It has an altar under a thick straw rope, a stage for dances, a treasury, a practice hall and an indoor hot spring.
 
-![Rooms off a wooden hall: an altar under a straw rope, shelves of scrolls, beds on the floor and a kitchen.](shots/cedar-hall.webp)
+![Rooms off a wooden hall: an altar under a straw rope, a stage, a kitchen, a hot spring and a practice hall.](shots/cedar-hall.webp)
 
 At night:
 
@@ -211,7 +369,7 @@ Sky effects: Falling leaves (`leaves`).
 | `flowers` | flowers, flowerbed |
 | `pond` | water, pond, fountain, river, lake |
 | `raked` | courtyard, gravel, sand |
-| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby |
+| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, side-door |
 | `mats` | mats, tatami, matting |
 | `parlour` | parlour, parlor, lounge, sitting-room, tearoom |
 | `stone` | flagstones, stone-floor |
@@ -227,16 +385,19 @@ Sky effects: Falling leaves (`leaves`).
 | `alcove` | alcove, tokonoma |
 | `stairs` | stairs, staircase, stairway |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | rock, mountain, wall |
+| `theatre` | stage, theatre, theater, playhouse, dance-stage |
+| `treasury` | treasury, treasure-hall, treasure-room, museum |
+| `dojo` | dojo, training-hall, armoury, armory, barracks |
+| `hot-spring` | hot-spring, onsen, spring-bath, spa |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
 
 ## Ink Scroll
 
-Mountains, rivers and temples in black ink on pale paper, with red for gates, maples and seals.
+Mountains, rivers and temples in black ink on pale paper, with red for gates, maples and seals. Among its places are a great waterfall, pillars of stone, a village on stilts and a round bridge.
 
 ![Ink mountains in mist, a wide river and a temple town, painted in black and grey with touches of red.](shots/ink-scroll.webp)
 
@@ -275,7 +436,7 @@ Sky effects: Cranes (`crane`), Drifting mist (`drift`).
 | `cliff-temple` | cliff-temple, hermitage, mountain-temple |
 | `pagoda` | tower, pagoda, spire, lighthouse |
 | `pavilion` | pavilion, teahouse, gazebo |
-| `gate` | gate, arch, gatehouse |
+| `gate` | gate, arch |
 | `castle` | castle, palace, fortress, fort, keep, stronghold, base |
 | `inn` | inn, tavern, pub, hotel, bar |
 | `shop` | shop, store, shops |
@@ -287,14 +448,86 @@ Sky effects: Cranes (`crane`), Drifting mist (`drift`).
 | `statue` | statue, statues |
 | `boat` | boat, boats, ship, fishing |
 | `dock` | harbour, port, dock, docks, pier |
+| `cascade` | waterfall, cascade, falls |
+| `pillars` | stone-pillars, pillars, rock-spires |
+| `stilts` | stilt-village, fishing-village, fishing-huts |
+| `moon-bridge` | moon-bridge, arched-bridge |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `bridge` (bridge). A road that crosses water becomes a bridge.
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
+
+## Willow Lanes
+
+A river town painted in ink, street by street: white walls under grey tiles, red doors, willows, stone lanterns and a garden with a pond.
+
+![Pale streets between ink houses with grey roofs and red doors, with willows and pines.](shots/willow-lanes.webp)
+
+At night:
+
+![The same streets by moonlight, with lit windows.](shots/willow-lanes-night.webp)
+
+Palettes: Moonlight (`night`), Old paper (`old-paper`), Indigo ink (`indigo`).
+
+Sky effects: Cranes (`crane`), Drifting mist (`drift`).
+
+| Drawn as | Terrain types |
+|---|---|
+| `water` | water, river, lake, sea, ocean, stream, canal, pond |
+| `mist` | mist, fog, air, cloud, clouds, sky, void, space |
+| `sand` | beach, sand, shore, desert, dunes |
+| `grass` | field, grass, plains, plain, grassland, meadow |
+| `hills` | hills, hill, highland |
+| `forest` | forest, wood, woods |
+| `bamboo` | bamboo, jungle, rainforest |
+| `flowers` | flowers, flowerbed, wildflowers, heath |
+| `bushes` | bushes, shrubs, scrub, undergrowth, heathland, wasteland, badlands, barren, waste |
+| `marsh` | swamp, marsh, bog, mire |
+| `rice` | farmland, farm, rice, paddy, crops, pasture, wheat |
+| `tea` | tea, tea-field |
+| `rock` | mountain, mountains, peak, rock, stone |
+| `cliffs` | cliff, cliffs, plateau, mesa |
+| `paving` | city, street, plaza, square, paving |
+| `home` | home, house, houses, cottage, residential, apartments, town, village, settlement, hamlet, building |
+| `inn` | inn, tavern, bar, pub, hotel, bathhouse |
+| `shop` | shop, store, shops |
+| `teahouse` | teahouse, tea-house, cafe |
+| `smithy` | smithy, forge, blacksmith, workshop |
+| `library` | library, archive, study, school, academy |
+| `barracks` | barracks, guard, garrison, dojo |
+| `stable` | stable, stables |
+| `prison` | prison, jail, brig |
+| `temple` | temple, shrine, church, chapel, monastery |
+| `pagoda` | pagoda, tower, spire, lighthouse |
+| `castle` | castle, palace, fortress, fort, keep, stronghold, manor, government, base |
+| `pavilion` | pavilion, gazebo, poets-pavilion |
+| `gate` | gate, arch, torii |
+| `stall` | market, marketplace, bazaar, festival |
+| `statue` | statue, statues, monument, fountain |
+| `graves` | graveyard, cemetery, grave, crypt, tomb |
+| `ruins` | ruins, ruin, rubble |
+| `cliff-temple` | cliff-temple, hermitage, mountain-temple |
+| `cascade` | waterfall, cascade, falls, cave, cavern, underground |
+| `moon-bridge` | moon-bridge, arched-bridge |
+| `stilts` | stilt-village, fishing-village, fishing-huts |
+| `dock` | dock, docks, harbour, harbor, port, pier |
+| `boat` | boat, boats, ship, fishing |
+| `scholars` | scholar-stones, rock-garden |
+| `yard` | yard, alley-corner, backyard |
+| `patch` | garden, allotment, kitchen-garden, backyard-garden |
+| `lamps` | lamp, lantern, streetlamp |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, town-gate |
+| `wall-tower` | wall-tower, turret |
+
+Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
 ## Paper Rooms
 
-A scholar's house painted in black ink on pale paper, with red for cushions, seals and umbrellas. The study has brushes and half-finished paintings.
+A scholar's house painted in black ink on pale paper, with red for cushions, seals and umbrellas. The study has brushes and half-finished paintings, and there is a music room and a hall for meditation.
 
-![Rooms painted in ink: paper walls, low tables, folding screens, bookshelves and a shrine, with pines in the garden.](shots/paper-rooms.webp)
+![Rooms painted in ink: a study, bookshelves, a music room, a shrine and a hall for meditation.](shots/paper-rooms.webp)
 
 At night:
 
@@ -312,7 +545,7 @@ Sky effects: Drifting mist (`drift`).
 | `flowers` | flowers, flowerbed |
 | `pond` | water, pond, fountain, river, lake |
 | `raked` | courtyard, gravel, sand |
-| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby |
+| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, side-door |
 | `mats` | mats, tatami, matting |
 | `parlour` | parlour, parlor, lounge, sitting-room, tearoom |
 | `stone` | flagstones, stone-floor |
@@ -328,122 +561,10 @@ Sky effects: Drifting mist (`drift`).
 | `alcove` | alcove, tokonoma |
 | `stairs` | stairs, staircase, stairway |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | rock, mountain, wall |
-
-Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
-
-## Loop Line
-
-A modern city by the bay, with cherry trees, a railway, a red lattice tower and a snow-capped mountain behind it.
-
-![A city with a station, a red and white tower and a ferris wheel by blue water, under a snow-capped mountain.](shots/loop-line.webp)
-
-At night:
-
-![The city at night, with lit windows and signs.](shots/loop-line-night.webp)
-
-Palettes: Night (`night`), Dusk (`dusk`).
-
-Sky effects: Cherry petals (`petals`), Gulls (`gulls`).
-
-| Drawn as | Terrain types |
-|---|---|
-| `water` | water, river, lake, sea, ocean, stream, canal, pond |
-| `sand` | beach, sand, shore |
-| `grass` | field, grass, plains, plain, grassland, meadow |
-| `hills` | hills, hill, highland |
-| `forest` | forest, wood, woods |
-| `flowers` | flowers, flowerbed, wildflowers, heath |
-| `bushes` | bushes, shrubs, scrub, undergrowth, heathland, badlands, barren, waste |
-| `desert` | desert, dunes, wasteland |
-| `rice` | farmland, farm, rice, paddy |
-| `crops` | garden, crops, vegetables, allotment, pasture, wheat |
-| `cherry` | cherry-trees, cherry, blossom, blossoms |
-| `park` | park, playground |
-| `village` | village, hamlet, settlement |
-| `graves` | graveyard, cemetery, grave, crypt, tomb |
-| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
-| `volcano` | great-mountain, sacred-mountain |
-| `paving` | street, plaza, square, paving, city |
-| `town` | town, house, home, houses, suburb, cottage |
-| `flats` | apartments, flats, residential, tenement |
-| `neon` | neon-street, nightlife, shopping-street, arcade |
-| `offices` | downtown, offices, skyscraper, building |
-| `konbini` | convenience-store, store |
-| `market` | shop, shops, market, marketplace |
-| `gateway` | gate, arch, shopping-arch |
-| `izakaya` | inn, tavern, pub, bar, restaurant |
-| `hotel` | hotel |
-| `bath` | bathhouse, bath, hot-spring |
-| `school` | school, academy, university |
-| `hospital` | hospital, clinic |
-| `police` | police, police-box, prison, jail |
-| `fire` | fire-station, barracks, guard |
-| `library` | library, archive, study, museum |
-| `hall` | hall, city-hall, manor, government, town-hall |
-| `works` | smithy, factory, workshop, warehouse |
-| `barn` | stable, stables, barn |
-| `temple` | temple, monastery, church, chapel |
-| `shrine` | shrine |
-| `castle` | castle, palace, fortress, fort, keep, stronghold, base |
-| `tower` | lattice-tower, tower, spire, monument, lighthouse |
-| `station` | station, railway-station, platform |
-| `wheel` | ferris-wheel, funfair, amusement |
-| `crane` | docks, dock, crane, container-port |
-| `ship` | ship, ferry, harbour, port, pier |
-| `fishing` | boat, boats, fishing |
-
-Ways: `road` (road, path, trail, highway); `bridge` (bridge); `rail` (railway, rail, train, tracks, tram). A road that crosses water becomes a bridge.
-
-## City Rooms
-
-Flats, shops, offices, classrooms, bars and arcades of a city today.
-
-![A bright hall with a shop, an office, a classroom, a living room, a kitchen and a bathroom.](shots/city-rooms.webp)
-
-At night:
-
-![The rooms at night, with screens and lamps lit.](shots/city-rooms-night.webp)
-
-Palettes: Night (`night`), Sunset (`sunset`), Neon (`neon`).
-
-Sky effects: Dust in the light (`dust`).
-
-| Drawn as | Terrain types |
-|---|---|
-| `garden` | garden, grass, plains, park, outside, field, lawn |
-| `grove` | forest, wood, trees, orchard |
-| `flowers` | flowers, flowerbed |
-| `pond` | water, pond, fountain, river, lake |
-| `floor` | hall, hallway, corridor, passage, room, foyer, gallery, lobby, station |
-| `boards` | boards, wooden-floor |
-| `living` | parlour, parlor, lounge, sitting-room, living-room, apartment, home |
-| `tiles` | tiles, tiled-floor |
-| `kitchen` | kitchen, scullery, pantry |
-| `carpet` | carpet, rug |
-| `office` | office, study |
-| `concrete` | concrete, garage |
-| `stores` | cellar, vault, basement, storeroom, storage |
-| `library` | library, archive |
-| `bedroom` | bedroom, bedchamber, guest-room, nursery, quarters |
-| `bath` | bath, bathroom, washroom |
-| `laundry` | laundry |
-| `shop` | shop, store, convenience-store, market |
-| `classroom` | classroom, school |
-| `lectern` | blackboard, lecture-hall |
-| `lockers` | lockers, changing-room, locker-room |
-| `bar` | bar, tavern, pub, inn, hearth |
-| `arcade` | arcade, casino, game-room |
-| `meeting` | meeting-room, boardroom, conference-room |
-| `dining` | dining, dining-room, cafe, restaurant, ballroom, banquet |
-| `stairs` | stairs, staircase, stairway, escalator |
-| `door` | door, doorway |
-| `side-door` | side-door |
-| `front-door` | front-door, entrance, porch |
-| `window` | window |
-| `wall` | rock, mountain, wall |
+| `music` | music-room, music, theatre, theater, stage |
+| `meditation` | meditation-hall, meditation, monastery, dojo, training-hall |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
