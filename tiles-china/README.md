@@ -31,6 +31,8 @@ An exit can be a narrow alley or a wide avenue instead of a road:
 
 To put a wall round a town, give the room at its gate the landmark `gatehouse`. On a painted map, draw the wall with the terrain `wall` and its gates with `gatehouse`.
 
+Where an exit leads up or down to a room on another level, every set draws stairs that go that way, also in the streets and in cellars.
+
 A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Name the kind as the room's terrain, or choose a ground of the set:
 
 ```
@@ -74,7 +76,7 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `bamboo` | bamboo, jungle, rainforest |
 | `village` | village, hamlet, settlement |
 | `garden` | garden, park, moon-gate |
-| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs, cave |
 | `paving` | street, plaza, square, paving, city |
 | `marble` | terrace, court, courtyard |
 | `town` | town, house, home, houses, cottage, residential, apartments, building |
@@ -101,6 +103,8 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `town-gate` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -128,7 +132,7 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, scrub, undergrowth, heathland, badlands, barren, waste |
 | `desert` | desert, dunes, wasteland |
-| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs, cave |
 | `paving` | street, plaza, square, paving, city |
 | `yard` | yard, alley-corner, backyard |
 | `home` | home, house, houses, cottage, residential, apartments, town, village, settlement, hamlet, building |
@@ -165,6 +169,8 @@ Sky effects: Sky lanterns (`lantern`), Cranes (`crane`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -203,7 +209,7 @@ Sky effects: Petals (`petals`).
 | `throne` | throne, throne-room, audience-hall, court |
 | `shrine` | shrine, temple, chapel, altar |
 | `dining` | dining, dining-room, ballroom, banquet, feast |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, stairs-up, upstairs, staircase, stairway |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -211,6 +217,7 @@ Sky effects: Petals (`petals`).
 | `theatre` | opera, stage, theatre, theater, opera-stage, playhouse |
 | `teahouse` | teahouse, tea-house, tavern, inn, restaurant, shop |
 | `observatory` | observatory, star-tower, laboratory |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
 
@@ -253,7 +260,7 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `beacon` | beacon, signal-tower, lighthouse |
 | `tomb` | tomb, grave, graveyard, cemetery, crypt |
 | `rock` | mountain, mountains, peak, stone |
-| `gorge` | gorge, cliffs, cliff, canyon, rock |
+| `gorge` | gorge, cliffs, cliff, canyon, rock, cave |
 | `paving` | street, plaza, square, paving, city |
 | `town` | town, house, home, houses, cottage, residential, apartments, building |
 | `market` | market, marketplace, bazaar |
@@ -280,6 +287,8 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `town-gate` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -307,7 +316,7 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, scrub, undergrowth, heathland, badlands, barren, waste |
 | `desert` | desert, dunes, wasteland |
-| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs, cave |
 | `paving` | street, plaza, square, paving, city |
 | `yard` | yard, alley-corner, backyard |
 | `home` | home, house, houses, cottage, residential, apartments, town, village, settlement, hamlet, building |
@@ -346,6 +355,8 @@ Sky effects: Geese (`geese`), Falling leaves (`leaves`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -387,7 +398,7 @@ Sky effects: Embers (`embers`).
 | `shrine` | shrine, temple, chapel, altar |
 | `throne` | throne, throne-room, audience-hall, court |
 | `dining` | dining, dining-room, mess, mess-hall, ballroom, banquet |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, stairs-up, upstairs, staircase, stairway |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -395,5 +406,6 @@ Sky effects: Embers (`embers`).
 | `tent` | tent, command-tent, camp, field-camp |
 | `deck` | deck, ship, ship-deck, boat, galley, bridge-deck |
 | `treasury` | treasury, treasure-room, treasure-hall, spoils |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.

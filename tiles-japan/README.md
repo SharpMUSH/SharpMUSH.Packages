@@ -31,6 +31,8 @@ An exit can be a narrow alley or a wide avenue instead of a road:
 
 To put a wall round a town, give the room at its gate the landmark `gatehouse`. On a painted map, draw the wall with the terrain `wall` and its gates with `gatehouse`.
 
+Where an exit leads up or down to a room on another level, every set draws stairs that go that way, also in the streets and in cellars.
+
 A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Name the kind as the room's terrain, or choose a ground of the set:
 
 ```
@@ -105,6 +107,8 @@ Sky effects: Spirit wisps (`wisps`), Drifting lanterns (`lanterns`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -169,6 +173,8 @@ Sky effects: Spirit wisps (`wisps`), Drifting lanterns (`lanterns`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -207,7 +213,7 @@ Sky effects: Blue flames (`wisps`).
 | `altar` | shrine, temple, chapel, altar, sanctuary |
 | `dining` | dining, dining-room, ballroom, banquet, feast |
 | `alcove` | alcove, tokonoma |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, stairs-up, upstairs, staircase, stairway |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -215,6 +221,7 @@ Sky effects: Blue flames (`wisps`).
 | `theatre` | stage, theatre, theater, playhouse, opera |
 | `night-market` | night-market, market, shop, store, bazaar, festival |
 | `haunted` | haunted-room, attic, abandoned-room, ghost-room |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
 
@@ -250,7 +257,7 @@ Sky effects: Maple leaves (`leaves`), Fireflies (`fireflies`).
 | `old-tree` | old-tree, giant-tree |
 | `graves` | graveyard, cemetery, grave, crypt, tomb |
 | `gravel` | rock-garden, garden, raked-gravel |
-| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs, cave |
 | `paving` | street, plaza, square, paving, city |
 | `steps` | steps, stairs, stairway |
 | `lantern-path` | lantern-path, lanterns |
@@ -262,7 +269,7 @@ Sky effects: Maple leaves (`leaves`), Fireflies (`fireflies`).
 | `market` | market, marketplace, bazaar |
 | `great` | great-shrine, castle, palace, fortress, keep, fort, stronghold, base |
 | `sacred` | sacred-tree, monument |
-| `shrine` | shrine, temple, church, hall, chapel, town-hall |
+| `shrine` | shrine, temple, church, hall, chapel, town-hall, theatre |
 | `temple` | monastery, prayer-hall, manor, government |
 | `pagoda` | pagoda, spire, lighthouse |
 | `drum` | tower, drum-tower, bell-tower |
@@ -271,7 +278,7 @@ Sky effects: Maple leaves (`leaves`), Fireflies (`fireflies`).
 | `shop` | shop, store, shops |
 | `smithy` | smithy, forge, blacksmith, workshop |
 | `store` | storehouse, library, archive, study, warehouse |
-| `dojo` | dojo, barracks, guard, garrison |
+| `dojo` | dojo, barracks, guard, garrison, school, police, prison |
 | `boat` | boat, boats, ship, harbour, port, dock, docks, pier |
 | `cascade` | waterfall, cascade, falls |
 | `sea-gate` | sea-gate, floating-gate, water-gate |
@@ -280,6 +287,8 @@ Sky effects: Maple leaves (`leaves`), Fireflies (`fireflies`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -345,6 +354,8 @@ Sky effects: Maple leaves (`leaves`), Fireflies (`fireflies`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -383,7 +394,7 @@ Sky effects: Falling leaves (`leaves`).
 | `altar` | shrine, temple, chapel, altar, sanctuary |
 | `dining` | dining, dining-room, ballroom, banquet, feast |
 | `alcove` | alcove, tokonoma |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, stairs-up, upstairs, staircase, stairway |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -392,6 +403,7 @@ Sky effects: Falling leaves (`leaves`).
 | `treasury` | treasury, treasure-hall, treasure-room, museum |
 | `dojo` | dojo, training-hall, armoury, armory, barracks |
 | `hot-spring` | hot-spring, onsen, spring-bath, spa |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
 
@@ -426,16 +438,16 @@ Sky effects: Cranes (`crane`), Drifting mist (`drift`).
 | `village` | village, hamlet, settlement |
 | `graves` | graveyard, cemetery, grave, crypt, tomb |
 | `ruins` | ruins, ruin, rubble |
-| `rock` | mountain, mountains, peak, rock, stone |
+| `rock` | mountain, mountains, peak, rock, stone, cave |
 | `cliffs` | cliff, cliffs, plateau, mesa |
 | `great-peak` | great-peak, sacred-mountain, monument |
 | `paving` | city, street, plaza, square, paving |
 | `town` | town, house, home, houses, cottage, residential, apartments, building |
 | `market` | market, marketplace, bazaar |
-| `temple` | temple, shrine, church, monastery, chapel |
+| `temple` | temple, shrine, church, monastery, chapel, hospital |
 | `cliff-temple` | cliff-temple, hermitage, mountain-temple |
 | `pagoda` | tower, pagoda, spire, lighthouse |
-| `pavilion` | pavilion, teahouse, gazebo |
+| `pavilion` | pavilion, teahouse, gazebo, theatre |
 | `gate` | gate, arch |
 | `castle` | castle, palace, fortress, fort, keep, stronghold, base |
 | `inn` | inn, tavern, pub, hotel, bar |
@@ -455,6 +467,8 @@ Sky effects: Cranes (`crane`), Drifting mist (`drift`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -498,10 +512,10 @@ Sky effects: Cranes (`crane`), Drifting mist (`drift`).
 | `barracks` | barracks, guard, garrison, dojo |
 | `stable` | stable, stables |
 | `prison` | prison, jail, brig |
-| `temple` | temple, shrine, church, chapel, monastery |
+| `temple` | temple, shrine, church, chapel, monastery, hospital |
 | `pagoda` | pagoda, tower, spire, lighthouse |
 | `castle` | castle, palace, fortress, fort, keep, stronghold, manor, government, base |
-| `pavilion` | pavilion, gazebo, poets-pavilion |
+| `pavilion` | pavilion, gazebo, poets-pavilion, theatre |
 | `gate` | gate, arch, torii |
 | `stall` | market, marketplace, bazaar, festival |
 | `statue` | statue, statues, monument, fountain |
@@ -520,6 +534,8 @@ Sky effects: Cranes (`crane`), Drifting mist (`drift`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -559,12 +575,13 @@ Sky effects: Drifting mist (`drift`).
 | `altar` | shrine, temple, chapel, altar, sanctuary |
 | `dining` | dining, dining-room, ballroom, banquet, feast |
 | `alcove` | alcove, tokonoma |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, stairs-up, upstairs, staircase, stairway |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
 | `wall` | rock, mountain, wall |
 | `music` | music-room, music, theatre, theater, stage |
 | `meditation` | meditation-hall, meditation, monastery, dojo, training-hall |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.

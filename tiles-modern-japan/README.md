@@ -31,6 +31,8 @@ An exit can be a narrow alley or a wide avenue instead of a road:
 
 To put a wall round a town, give the room at its gate the landmark `gatehouse`. On a painted map, draw the wall with the terrain `wall` and its gates with `gatehouse`.
 
+Where an exit leads up or down to a room on another level, every set draws stairs that go that way, also in the streets and in cellars.
+
 A set of the rooms inside draws walls round the rooms, doors where the exits lead through them, and a little furniture for each kind of room, with open floor for people. Name the kind as the room's terrain, or choose a ground of the set:
 
 ```
@@ -71,10 +73,10 @@ Sky effects: Cherry petals (`petals`), Gulls (`gulls`).
 | `rice` | farmland, farm, rice, paddy |
 | `crops` | garden, crops, vegetables, allotment, pasture, wheat |
 | `cherry` | cherry-trees, cherry, blossom, blossoms |
-| `park` | park, playground |
+| `park` | park, playground, greenhouse |
 | `village` | village, hamlet, settlement |
 | `graves` | graveyard, cemetery, grave, crypt, tomb |
-| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs, cave |
 | `volcano` | great-mountain, sacred-mountain |
 | `paving` | street, plaza, square, paving, city |
 | `town` | town, house, home, houses, suburb, cottage |
@@ -88,7 +90,7 @@ Sky effects: Cherry petals (`petals`), Gulls (`gulls`).
 | `hotel` | hotel |
 | `bath` | bathhouse, bath, hot-spring |
 | `school` | school, academy, university |
-| `hospital` | hospital, clinic |
+| `hospital` | hospital, clinic, healer |
 | `police` | police, police-box, prison, jail |
 | `fire` | fire-station, barracks, guard |
 | `library` | library, archive, study, museum |
@@ -108,10 +110,12 @@ Sky effects: Cherry petals (`petals`), Gulls (`gulls`).
 | `stadium` | stadium, ballpark, arena |
 | `subway` | subway, subway-entrance, metro, underground |
 | `airport` | airport, airfield, hangar |
-| `karaoke` | karaoke, nightclub, club, music-hall |
+| `karaoke` | karaoke, nightclub, club, music-hall, theatre |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail, highway); `bridge` (bridge); `rail` (railway, rail, train, tracks, tram); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -132,14 +136,13 @@ Sky effects: Cherry petals (`petals`), Gulls (`gulls`).
 | Drawn as | Terrain types |
 |---|---|
 | `water` | water, river, lake, sea, ocean, stream, canal, pond |
-| `sand` | beach, sand, shore |
+| `sand` | beach, sand, shore, desert, dunes, wasteland |
 | `grass` | field, grass, plains, plain, grassland, meadow |
 | `hills` | hills, hill, highland |
 | `forest` | forest, wood, woods |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, scrub, undergrowth, heathland, badlands, barren, waste |
-| `desert` | desert, dunes, wasteland |
-| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs |
+| `rock` | mountain, mountains, peak, rock, stone, cliff, cliffs, cave |
 | `paving` | street, plaza, square, paving, city |
 | `yard` | yard, alley-corner, backyard |
 | `home` | home, house, houses, cottage, residential, town, village, settlement, hamlet, suburb |
@@ -147,12 +150,12 @@ Sky effects: Cherry petals (`petals`), Gulls (`gulls`).
 | `shop` | shop, shops, bookshop, bakery |
 | `izakaya` | inn, tavern, pub, bar, restaurant |
 | `ramen` | ramen-shop, noodle-bar, diner |
-| `clinic` | clinic, pharmacy, vet |
+| `clinic` | clinic, pharmacy, vet, healer |
 | `garage` | smithy, workshop, garage, forge |
 | `flats` | apartments, flats, tenement |
 | `neon` | neon-street, nightlife, shopping-street, arcade |
 | `offices` | downtown, offices, office, skyscraper, building, bank |
-| `karaoke` | karaoke, nightclub, club, music-hall |
+| `karaoke` | karaoke, nightclub, club, music-hall, theatre |
 | `hotel` | hotel |
 | `school` | school, academy, university |
 | `hospital` | hospital |
@@ -186,6 +189,7 @@ Sky effects: Cherry petals (`petals`), Gulls (`gulls`).
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, town-gate |
 | `wall-tower` | wall-tower, turret |
+| `steps` | stairs, stairway |
 
 Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard). A road that crosses water becomes a bridge.
 
@@ -230,7 +234,7 @@ Sky effects: Dust in the light (`dust`).
 | `arcade` | arcade, casino, game-room |
 | `meeting` | meeting-room, boardroom, conference-room |
 | `dining` | dining, dining-room, cafe, restaurant, ballroom, banquet |
-| `stairs` | stairs, staircase, stairway, escalator |
+| `stairs` | stairs, stairs-up, upstairs, staircase, stairway, escalator |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -239,5 +243,6 @@ Sky effects: Dust in the light (`dust`).
 | `platform` | platform, train-platform, subway, metro, subway-station |
 | `karaoke` | karaoke, karaoke-room, nightclub, club, stage, theatre, theater |
 | `ramen` | ramen-shop, ramen-bar, noodle-bar, izakaya, food-court |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
