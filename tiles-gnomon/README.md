@@ -48,8 +48,6 @@ On a map of rooms, make the room at the edge of the town a gatehouse, and the wa
 &MAP`LANDMARK here=gatehouse
 ```
 
-In the High Gardens the town ends in the open sky, so the wall stands only at the gates.
-
 ## Buildings and wet ground
 
 Every set has these in its own style: `library`, `barracks`, `stable`, `prison`, `market`, `mill`, `camp`, `ruins`, `graveyard` and `cave`. Fields (`farmland`) are rows of the crops of that age. A `swamp` is dark ground with pools and reeds, and people can walk on it.
