@@ -55,7 +55,7 @@ Rooms with the terrain `inside` that exits join become one building with a roof.
 
 ## In 3D
 
-When you turn a map in 3D, buildings and large furniture are solid, with sides and a back. Trees, lamps and other slim things always face you.
+When you turn a map in 3D, buildings and large furniture are solid, with sides and a back. Trees, lamps, other slim things and a few buildings with pointed towers always face you.
 
 ## Stairs and floors
 
@@ -146,24 +146,24 @@ Large on four places: `academy`, `clock-tower`, `theatre`, `manor`.
 | `greenhouse` | greenhouse, conservatory, orangery |
 | `library` | library, archive, study, museum |
 | `music-hall` | music-hall, ballroom, concert |
-| `tea-house` | shop, store, market, shops, cafe, tavern, bar, bakery |
+| `tea-house` | shop, store, market, shops, cafe, tavern, bar, bakery, restaurant, diner, nightclub, club |
 | `tea-terrace` | terrace, tea, picnic |
 | `gazebo` | gazebo, pavilion, park, bandstand |
 | `rose-garden` | rose-garden, roses, orchard, grove |
 | `maze` | maze, labyrinth |
 | `fountain` | fountain, well, statue |
 | `gate` | gate, gates, entrance |
-| `stable` | stable, stables |
+| `stable` | stable, stables, smithy, forge, workshop, garage, factory |
 | `rowboat` | boat, boats, harbour, harbor, dock, pier |
 | `lamp` | lamp, lamps |
 | `clock-tower` | tower, clocktower, clock-tower, clock, spire |
-| `theatre` | theatre, theater, opera, stage |
+| `theatre` | theatre, theater, opera, stage, arena |
 | `dress-shop` | dress-shop, boutique, tailor |
 | `manor` | manor, mansion, villa, estate |
 | `station` | station, train, train-station, railway |
 | `town-hall` | town-hall, hall, government, city-hall |
 | `hospital` | hospital, clinic, infirmary |
-| `police` | police, police-station |
+| `police` | police, police-station, prison, jail, barracks |
 | `fire-station` | fire-station |
 | `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
@@ -196,7 +196,7 @@ Large on four places: `ballroom`, `stairs`, `council`, `stage`, `dining`.
 
 | Drawn as | Terrain types |
 |---|---|
-| `lawn` | garden, grass, field, park, outside, plains, meadow |
+| `lawn` | garden, grass, field, park, outside, plains, meadow, beach, sand, desert, wasteland |
 | `flowers` | flowers, flowerbed, farmland, farm |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
@@ -206,19 +206,19 @@ Large on four places: `ballroom`, `stairs`, `council`, `stage`, `dining`.
 | `rose` | carpet |
 | `green` | green-carpet |
 | `tiles` | tiles |
-| `flags` | stone-floor |
+| `flags` | stone-floor, cave, cavern, underground, ruins |
 | `classroom` | classroom, school, academy, lecture, lesson |
 | `ballroom` | ballroom, dance, dancing, throne, castle, palace, fort, keep |
 | `music` | music, music-room, concert |
 | `salon` | lounge, parlour, parlor, tea-room, salon, cafe, common-room, inn, tavern |
-| `library` | library, archive, study, records |
+| `library` | library, archive, study, records, tower, laboratory |
 | `art` | art, art-room, studio, workshop, smithy, forge |
 | `chapel` | temple, chapel, church, shrine |
 | `bedroom` | bedroom, dormitory, dorm, quarters |
 | `kitchen` | kitchen, scullery, pantry |
 | `bath` | bath, bathroom, washroom |
 | `infirmary` | infirmary, hospital, clinic |
-| `office` | office, headmistress, government |
+| `office` | office, headmistress, government, control, command |
 | `greenhouse` | greenhouse, conservatory, rose-house |
 | `cellar` | cellar, vault, storage, basement |
 | `prison` | prison, jail, cell, detention |
@@ -228,7 +228,7 @@ Large on four places: `ballroom`, `stairs`, `council`, `stage`, `dining`.
 | `dressing` | dressing-room, wardrobe, boutique, dress-shop, shop, store |
 | `stage` | stage, theatre, theater, backstage, opera |
 | `dining` | dining, dining-room, dining-hall, banquet, canteen |
-| `foils` | fencing, fencing-hall, duel, salle |
+| `foils` | fencing, fencing-hall, duel, salle, barracks, armoury, armory, training, gym, practice, arena |
 | `gramophone` | gramophone, record-room |
 | `doll-house` | doll-house, playroom, nursery |
 | `portrait` | portrait, portrait-hall, founder |
@@ -292,7 +292,7 @@ Large on four places: `school`, `pool`, `sports-field`.
 | `playground` | playground, park, swings |
 | `sports-field` | playing-field, sports-field, arena, stadium, track |
 | `clinic` | clinic, hospital, infirmary, surgery |
-| `library` | library, museum, archive, theatre, prison |
+| `library` | library, museum, archive |
 | `chapel` | church, chapel |
 | `allotment` | allotment, orchard, greenhouse, vegetable-garden |
 | `fountain` | fountain, well, statue, monument |
@@ -304,8 +304,8 @@ Large on four places: `school`, `pool`, `sports-field`.
 | `bathhouse` | bathhouse, public-bath, bath, baths, hot-spring |
 | `stalls` | festival, stalls, fair, bazaar |
 | `corner-store` | corner-store, convenience-store, corner-shop |
-| `town-hall` | town-hall, hall, government, city-hall |
-| `police` | police, police-station |
+| `town-hall` | town-hall, hall, government, city-hall, theatre, theater, cinema |
+| `police` | police, police-station, prison, jail |
 | `fire-station` | fire-station |
 | `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
@@ -338,8 +338,8 @@ Large on four places: `pool`, `bathhouse`, `council`.
 
 | Drawn as | Terrain types |
 |---|---|
-| `lawn` | garden, grass, field, park, outside, plains, schoolyard |
-| `flowers` | flowers, flowerbed, farmland, farm |
+| `lawn` | garden, grass, field, park, outside, plains, schoolyard, beach, sand, desert, wasteland |
+| `flowers` | flowers, flowerbed, farmland, farm, greenhouse, conservatory |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
 | `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer |
@@ -347,12 +347,12 @@ Large on four places: `pool`, `bathhouse`, `council`.
 | `lino` | lino |
 | `straw` | tatami |
 | `gymfloor` | gym-floor |
-| `grey` | stone-floor |
+| `grey` | stone-floor, cave, cavern, underground, ruins |
 | `blue` | pool-tiles |
 | `classroom` | classroom, school, academy, lesson |
 | `entry` | shoe-lockers, entry, genkan, cloakroom |
 | `science` | science, science-room, laboratory, lab, workshop, smithy, forge |
-| `gym` | gym, training, practice, barracks, stadium, sports |
+| `gym` | gym, training, practice, barracks, stadium, sports, stage, theatre, theater, arena |
 | `club` | club, club-room, office, study, government, art, music |
 | `infirmary` | infirmary, hospital, clinic, nurse |
 | `canteen` | canteen, cafeteria, dining, dining-room, cafe, restaurant, inn, tavern |
@@ -433,13 +433,13 @@ Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`, `velodro
 | `ice-rink` | ice-rink, rink, ice, skating |
 | `skate-park` | skate-park, playground, ramp |
 | `gym` | gym, gymnasium, sports-hall, training |
-| `clubhouse` | clubhouse, tavern, bar |
+| `clubhouse` | clubhouse, tavern, bar, nightclub, club |
 | `stands` | stands, bleachers, crowd, audience |
 | `scoreboard` | scoreboard, sign, board |
 | `floodlight` | floodlight, floodlights, tower, spire, watchtower |
 | `shops` | shop, store, market, shops, cafe |
 | `gates` | gate, gates, entrance, ticket-booth, turnstile |
-| `trophy` | trophy, statue, monument, museum |
+| `trophy` | trophy, statue, monument |
 | `fountain` | fountain, well |
 | `clinic` | clinic, hospital, physio, infirmary |
 | `chapel` | temple, church, shrine, chapel |
@@ -450,9 +450,9 @@ Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`, `velodro
 | `training-inn` | training-inn, training-camp, inn, hotel, dormitory, camp |
 | `velodrome` | velodrome, cycling, cycling-track |
 | `climbing-wall` | climbing, climbing-wall |
-| `school` | school, academy, library, university |
+| `school` | school, academy, library, university, museum |
 | `town-hall` | town-hall, hall, government, city-hall |
-| `police` | police, police-station |
+| `police` | police, police-station, prison, jail |
 | `fire-station` | fire-station |
 | `restaurant` | restaurant, diner |
 | `station` | station, train, train-station, railway, tram |
@@ -487,8 +487,8 @@ Large on four places: `basketball`, `pool`, `boxing`.
 
 | Drawn as | Terrain types |
 |---|---|
-| `lawn` | garden, grass, field, park, outside, plains, pitch |
-| `flowers` | flowers, flowerbed, farmland, farm |
+| `lawn` | garden, grass, field, park, outside, plains, pitch, beach, sand, desert, wasteland |
+| `flowers` | flowers, flowerbed, farmland, farm, greenhouse, conservatory |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
 | `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer |
@@ -498,18 +498,18 @@ Large on four places: `basketball`, `pool`, `boxing`.
 | `tiles` | tiles |
 | `tatami` | mat |
 | `carpet` | carpet |
-| `grey` | stone-floor |
-| `basketball` | gym, basketball, court, hall-of-sport, stadium, arena, coliseum |
+| `grey` | stone-floor, cave, cavern, underground, ruins |
+| `basketball` | gym, basketball, court, hall-of-sport, stadium, arena, coliseum, theatre |
 | `volleyball` | volleyball, badminton, tennis |
 | `weights` | weights, weight-room, training, practice, fitness, barracks |
 | `pool` | pool, swimming, swimming-pool |
-| `dojo` | dojo, judo, martial-arts |
+| `dojo` | dojo, judo, martial-arts, temple, shrine, chapel, church, meditation |
 | `gymnastics` | gymnastics, dance, dancing, cheer, stage |
 | `lockers` | locker-room, lockers, changing-room, dressing-room, wardrobe |
 | `showers` | bath, bathroom, washroom, showers |
 | `physio` | infirmary, hospital, clinic, physio, first-aid |
 | `stands` | audience, crowd, seats, stands, spectators |
-| `trophies` | trophy-room, trophies, museum, hall-of-fame, temple, shrine, chapel, church |
+| `trophies` | trophy-room, trophies, museum, hall-of-fame |
 | `office` | office, coach, study, government, library, archive |
 | `canteen` | canteen, cafe, snack-bar, restaurant, dining, inn, tavern, shop, store, market, lounge |
 | `kitchen` | kitchen, scullery, pantry |

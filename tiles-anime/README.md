@@ -59,7 +59,7 @@ Rooms with the terrain `inside` that exits join become one building with a roof.
 
 ## In 3D
 
-When you turn a map in 3D, buildings and large furniture are solid, with sides and a back. Trees, lamps and other slim things always face you.
+When you turn a map in 3D, buildings and large furniture are solid, with sides and a back. Trees, lamps, other slim things and a few buildings with pointed towers always face you.
 
 ## Stairs and floors
 
@@ -81,7 +81,7 @@ High ground has cliffs in the set's own stone, and a road up to it slopes throug
 
 ## Make a whole town
 
-On the **Make** tab, **Edit map** can make a whole town of rooms. It starts with the kind of town that suits the tile set, and every outdoor set has a picture for each special building of that kind. Encore District gets a modern town, Data Land a neon district, and the other three a market town.
+On the **Make** tab, **Edit map** can make a whole town of rooms. It starts with the kind of town that suits the tile set, and every outdoor set has a picture for each special building of that kind. Ribbon City and Encore District get a modern town, Data Land a neon district, and the other two a market town.
 
 ![A town that Edit map made, drawn with Encore District.](shots/made-town.webp)
 
@@ -143,25 +143,28 @@ Large on four places: `moon-clock`, `palace`, `wheel`, `school`, `dark-castle`.
 | `house-east` | house-east |
 | `house-west` | house-west |
 | `moon-clock` | clock, clocktower, tower, spire, monument |
-| `palace` | castle, palace, fort, keep, hall, manor, government |
-| `wheel` | fairground, funfair, amusement, carnival, wheel |
+| `palace` | castle, palace, fort, keep, manor |
+| `wheel` | fairground, funfair, amusement, carnival, wheel, theatre, theater, cinema, arena, stadium |
 | `shops` | shop, store, market, shops, bakery |
 | `carousel` | carousel, park, playground |
-| `fountain` | fountain, well, wishing-well |
-| `school` | school, academy, library, archive, university |
-| `observatory` | observatory, planetarium |
+| `fountain` | fountain, well, wishing-well, statue |
+| `school` | school, academy, library, archive, university, museum |
+| `observatory` | observatory, planetarium, laboratory |
 | `moon-gate` | gate, portal, church, chapel |
 | `crystals` | crystal, crystals |
 | `swan` | boat, boats, ship, harbour, harbor, dock, pier |
 | `lamp` | lamp, lamps |
 | `balloons` | balloon, balloons, sky, air |
-| `broadcast-tower` | broadcast-tower, antenna, radio, television, laboratory |
+| `broadcast-tower` | broadcast-tower, antenna, radio, television |
 | `dark-castle` | lair, dark-castle, nightmare, fortress, stronghold, prison, jail, dungeon |
-| `cafe` | cafe, patisserie, restaurant, tea-room, diner |
+| `cafe` | cafe, patisserie, restaurant, tea-room, diner, nightclub, club |
 | `shrine` | shrine, temple |
 | `inn` | inn, tavern, bar, pub, hotel |
-| `smithy` | smithy, forge, blacksmith, workshop |
-| `stable` | stable, stables |
+| `town-hall` | town-hall, hall, government, city-hall |
+| `hospital` | hospital, clinic, infirmary |
+| `police` | police, police-station, barracks |
+| `fire-station` | fire-station |
+| `station` | station, train, train-station, railway, tram |
 | `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
@@ -193,8 +196,8 @@ Large on four places: `throne`, `stairs`, `lair`, `stage`.
 
 | Drawn as | Terrain types |
 |---|---|
-| `lawn` | garden, grass, field, park, outside, plains, meadow |
-| `flowers` | flowers, flowerbed, farmland, farm |
+| `lawn` | garden, grass, field, park, outside, plains, meadow, beach, sand, desert, wasteland |
+| `flowers` | flowers, flowerbed, farmland, farm, greenhouse, conservatory |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
 | `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer |
@@ -204,20 +207,20 @@ Large on four places: `throne`, `stairs`, `lair`, `stage`.
 | `mint` | mint-tiles |
 | `night` | starlight |
 | `parquet` | parquet |
-| `stone` | flags |
-| `throne` | throne, throne-room, castle, palace, keep, fort |
+| `stone` | flags, cave, cavern, underground, ruins |
+| `throne` | throne, throne-room, castle, palace, keep, fort, council, meeting, government |
 | `ballroom` | ballroom, dance, dancing |
-| `parlour` | parlour, parlor, lounge, sitting-room, drawing-room, tea-room |
+| `parlour` | parlour, parlor, lounge, sitting-room, drawing-room, tea-room, dining, canteen, restaurant |
 | `mirror` | mirror, transformation, portal, dressing-room, wardrobe |
-| `base` | control, command, observatory, laboratory, lab, base, workshop, smithy, forge |
+| `base` | control, command, observatory, laboratory, lab, base, workshop, smithy, forge, tower |
 | `altar` | temple, shrine, chapel, church, altar, crystal |
 | `sweets` | shop, store, market, cafe, bakery, inn, tavern, sweets |
 | `kitchen` | kitchen, scullery, pantry |
-| `bedroom` | bedroom, quarters, dormitory, dorm, nursery |
+| `bedroom` | bedroom, quarters, dormitory, dorm, nursery, infirmary, hospital, clinic |
 | `bath` | bath, bathroom, washroom |
 | `library` | library, archive, study, office |
 | `treasury` | cellar, vault, treasury, storage |
-| `prison` | prison, jail, cell, tower |
+| `prison` | prison, jail, cell |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `classroom` | classroom, school, academy, lecture |
@@ -228,7 +231,7 @@ Large on four places: `throne`, `stairs`, `lair`, `stage`.
 | `rooftop` | rooftop, roof, balcony |
 | `music-box` | music-box, jewel-box |
 | `star-well` | wishing-well, star-well |
-| `wand-rack` | wand-room, wand-rack |
+| `wand-rack` | wand-room, wand-rack, armoury, armory |
 | `moon-swing` | moon-swing, swing |
 | `star-tree` | star-tree, wish-tree |
 | `ribbon-loom` | ribbon-loom, weaving, sewing-room |
@@ -261,15 +264,16 @@ Large on four places: `stage`, `meeting`, `theatre`.
 
 | Drawn as | Terrain types |
 |---|---|
-| `plaza` | plaza, outside, city, town, garden, park, grass |
+| `plaza` | plaza, outside, city, town, garden, park, grass, beach, sand, desert, wasteland |
 | `forest` | forest, wood, woods, trees |
+| `pond` | water, pond, river, lake, sea |
 | `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer, backstage |
 | `lino` | gallery |
 | `maple` | studio-floor |
 | `dark` | arena-floor |
 | `soft` | carpet |
 | `straw` | tatami |
-| `grey` | concrete |
+| `grey` | concrete, cave, cavern, underground, ruins |
 | `audience` | audience, crowd, seats, stands, fans |
 | `stage` | stage, concert, show, arena, stadium |
 | `control` | control, control-room, sound-booth, lighting |
@@ -279,18 +283,18 @@ Large on four places: `stage`, `meeting`, `theatre`.
 | `broadcast` | broadcast, television, tv-studio |
 | `office` | office, agency, study, work, government, reception |
 | `meeting` | meeting, meeting-room, conference |
-| `lounge` | lounge, green-room, break-room, common-room, canteen, cafe, waiting-room |
+| `lounge` | lounge, green-room, break-room, common-room, canteen, cafe, waiting-room, dining, restaurant, inn, tavern, bar, pub |
 | `goods` | shop, store, market, goods, merchandise, souvenir |
 | `tickets` | tickets, ticket-office, ticket-gate, box-office |
 | `bedroom` | bedroom, dormitory, dorm, quarters |
 | `kitchen` | kitchen, scullery, pantry |
 | `bath` | bath, bathroom, washroom, showers |
-| `storage` | cellar, vault, storage, basement, warehouse |
+| `storage` | cellar, vault, storage, basement, warehouse, workshop, smithy, forge, factory, garage |
 | `archive` | library, archive, records |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs, lift, elevator |
 | `steps-down` | stairs-down, downstairs |
 | `fans` | fan-meeting, handshake, autograph, signing |
-| `karaoke` | karaoke, arcade, party |
+| `karaoke` | karaoke, arcade, party, nightclub, club |
 | `classroom` | classroom, school, academy, lecture |
 | `theatre` | theatre, theater, opera |
 | `press` | press, press-room, interview, conference-room |
@@ -371,7 +375,7 @@ Large on four places: `station`, `dome`, `open-stage`.
 | `town-hall` | town-hall, hall, government, city-hall |
 | `school` | school, academy, university, college |
 | `hospital` | hospital, clinic, infirmary |
-| `police` | police, police-station |
+| `police` | police, police-station, prison, jail |
 | `fire-station` | fire-station |
 | `restaurant` | restaurant, diner |
 | `graveyard` | graveyard, cemetery, graves |
@@ -477,21 +481,21 @@ Large on four places: `arena`, `throne`, `stairs`, `council`.
 
 | Drawn as | Terrain types |
 |---|---|
-| `lawn` | garden, grass, field, park, outside, plains, meadow |
-| `flowers` | flowers, flowerbed, farmland, farm |
+| `lawn` | garden, grass, field, park, outside, plains, meadow, beach, sand, desert, wasteland |
+| `flowers` | flowers, flowerbed, farmland, farm, greenhouse, conservatory |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
 | `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer |
 | `mat` | mat |
 | `red` | carpet |
 | `slabs` | arena-floor |
-| `dark` | dungeon |
+| `dark` | dungeon, cave, cavern, underground, ruins |
 | `clean` | sickroom |
 | `kitchen-tiles` | tiles |
 | `dojo` | dojo, training, gym, practice, barracks, guard, garrison |
-| `arena` | arena, ring, tournament, duel, battle, stadium |
+| `arena` | arena, ring, tournament, duel, battle, stadium, stage, theatre |
 | `stands` | audience, crowd, stands, seats, spectators |
-| `guild` | guild, guildhall, tavern, inn, bar, pub, dining, restaurant, canteen |
+| `guild` | guild, guildhall, tavern, inn, bar, pub, dining, restaurant, canteen, lounge, parlour, parlor, common-room, sitting-room |
 | `kitchen` | kitchen, scullery, noodle-shop, cafe, pantry |
 | `school` | classroom, school, academy, lecture |
 | `library` | library, archive, study, records |
@@ -617,7 +621,7 @@ Large on four places: `court`, `museum`.
 
 | Drawn as | Terrain types |
 |---|---|
-| `lawn` | garden, grass, field, park, outside, plains, meadow |
+| `lawn` | garden, grass, field, park, outside, plains, meadow, beach, sand, desert, wasteland |
 | `flowers` | flowers, flowerbed, farmland, farm |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
@@ -625,10 +629,10 @@ Large on four places: `court`, `museum`.
 | `rug` | rug |
 | `straw` | straw |
 | `clean` | clinic-floor |
-| `flags` | stone-floor |
+| `flags` | stone-floor, cave, cavern, underground, ruins |
 | `earth` | planting |
-| `hearth` | hearth, fireplace, inn, tavern |
-| `lounge` | lounge, common-room, parlour, parlor, sitting-room, lodge, manor, government |
+| `hearth` | hearth, fireplace, inn, tavern, cafe, restaurant, bar, pub |
+| `lounge` | lounge, common-room, parlour, parlor, sitting-room, lodge, manor, government, castle |
 | `hatchery` | hatchery, nursery, nest, incubator |
 | `pens` | stable, stables, pens, kennel, paddock, barn |
 | `clinic` | clinic, infirmary, hospital, healing |
@@ -697,7 +701,7 @@ Large on four places: `data-core`, `dark-server`.
 | `house-east` | house-east |
 | `house-west` | house-west |
 | `data-core` | castle, palace, fort, keep, government, core, data-core, hall |
-| `server-towers` | server, tower, spire, skyscraper, watchtower, lighthouse |
+| `server-towers` | server, tower, spire, skyscraper, watchtower, lighthouse, bunker |
 | `portal` | portal, gate, gates, temple, church, shrine, chapel |
 | `antenna` | antenna, laboratory, school, academy, relay, observatory |
 | `shops` | shop, store, market, shops, tavern, inn, bar |
@@ -712,13 +716,13 @@ Large on four places: `data-core`, `dark-server`.
 | `lamp` | lamp, lamps |
 | `works` | factory, works, workshop, smithy, forge, foundry |
 | `archive` | archive, library, museum, memory |
-| `dark-server` | lair, dark-server, fortress, barracks, stronghold |
+| `dark-server` | lair, dark-server, fortress, stronghold |
 | `data-train` | station, train, train-station, railway, tram |
 | `office` | office, offices, bank |
 | `nightclub` | nightclub, club, casino |
 | `restaurant` | restaurant, diner, cafe |
 | `garage` | garage |
-| `police` | police, police-station |
+| `police` | police, police-station, barracks, fire-station |
 | `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
@@ -750,12 +754,12 @@ Large on four places: `core`, `pit`, `lair`.
 
 | Drawn as | Terrain types |
 |---|---|
-| `grid` | grid, garden, grass, field, park, outside, air, space, void |
+| `grid` | grid, garden, grass, field, park, outside, air, space, void, beach, sand, desert, wasteland, water, pond, river, lake, sea |
 | `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer, metal |
 | `bright` | bright-floor |
 | `warm` | warm-floor |
 | `pink` | pink-floor |
-| `dark` | dark-floor |
+| `dark` | dark-floor, cave, cavern, underground, ruins |
 | `servers` | server, servers, server-room, engine, machine, workshop, smithy, forge |
 | `core` | core, reactor, power, temple, shrine, church, throne, castle, palace |
 | `terminals` | control, command, terminal, terminals, office, bridge |
@@ -764,13 +768,13 @@ Large on four places: `core`, `pit`, `lair`.
 | `storage` | cellar, vault, storage, warehouse, cargo, recycle-bin |
 | `quarantine` | prison, jail, cell, brig, firewall, quarantine |
 | `sleep` | bedroom, quarters, dormitory, dorm, sleep-mode, inn |
-| `mess` | kitchen, scullery, dining, canteen, cafe, tavern, bar |
+| `mess` | kitchen, scullery, dining, canteen, cafe, tavern, bar, nightclub, club, pub, restaurant |
 | `repair` | infirmary, hospital, clinic, repair, bath, bathroom |
 | `shop` | shop, store, market, exchange |
 | `garden` | greenhouse, conservatory, flowers, planters, common-room |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
-| `home` | home, house, living-room, study, lounge |
+| `home` | home, house, study, lounge, living-room |
 | `pit` | arena, ring, duel, training, stadium |
 | `void` | void-floor |
 | `lair` | lair, dark-server, virus, nightmare |
