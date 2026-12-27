@@ -41,6 +41,9 @@ These words draw places that suit the Harbor Night and Harbor Morning themes. Se
 | `clinic` | The clinic |
 | `radio` | A weather station with its mast |
 | `fairground` | A funfair with a big wheel |
+| `smock-mill` | A white windmill |
+| `lifeboat-station` | The lifeboat station with its slipway |
+| `harbour-office` | The harbour office with signal flags |
 
 ![The famous places of Lamplight Bay on a map of rooms.](shots/places.webp)
 
@@ -54,6 +57,33 @@ An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a w
 ```
 
 Houses turn their fronts to the street beside them.
+
+### Buildings you can enter
+
+Rooms can stand inside the town. Give each one the terrain `inside`, and say what it is for as its landmark:
+
+```
+&ENVIRONMENT here=inside
+&MAP`LANDMARK here=tavern
+```
+
+Rooms that exits join share one roof. It comes off the building the player is in, and the rooms are drawn with `lamplight-bay-indoors`.
+
+![A walled town in Lamplight Bay with one building open.](shots/buildings.webp)
+
+### Town walls and hills
+
+Make a room at the edge of the town a gate, and a wall goes around the whole town:
+
+```
+&ENVIRONMENT here=gatehouse
+```
+
+On a painted map, paint `wall` around the town. Where a road crosses it there is a gate, and `wall-tower` adds a tower. Land with a height gets a cliff at its edge, and a road can climb it.
+
+![A painted town in Lamplight Bay with a wall, next to a hill.](shots/walls.webp)
+
+### The 2.5D view
 
 The 2.5D view shows the same pictures standing up:
 
@@ -166,6 +196,12 @@ In `lamplight-bay`:
 | `fairground` | theatre, funfair, fairground, amusement, arena, pavilion |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
+| `smock-mill` | mill, windmill, watermill, smock-mill |
+| `lifeboat-station` | fire-station, lifeboat, lifeboat-station |
+| `harbour-office` | office, offices, bank, harbour-office |
+| `town-wall` | wall, town-wall, sea-wall, rampart |
+| `town-gate` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `lane` (road, path, trail); `jetty` (road, path, trail); `bridge` (bridge, jetty, boardwalk); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -177,7 +213,7 @@ In `lamplight-bay-indoors`:
 | `fountain` | fountain, water, pond, well |
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers, conservatory, greenhouse |
-| `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `hall` | inside, indoors, room, floor, corridor, hallway, passage, side-door |
 | `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |

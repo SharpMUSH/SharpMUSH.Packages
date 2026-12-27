@@ -42,6 +42,9 @@ These words draw places that suit the Spiritual theme. Set one as a room's landm
 | `observatory` | The star house |
 | `amphitheatre` | An open-air theatre |
 | `great-tree` | An old tree hung with lamps |
+| `cable-car` | A cable car station |
+| `herb-dome` | A glass dome for herbs |
+| `granary` | A granary on stone posts |
 
 ![The famous places of Quiet Heights on a map of rooms.](shots/places.webp)
 
@@ -55,6 +58,33 @@ An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a w
 ```
 
 Houses turn their fronts to the street beside them.
+
+### Buildings you can enter
+
+Rooms can stand inside the town. Give each one the terrain `inside`, and say what it is for as its landmark:
+
+```
+&ENVIRONMENT here=inside
+&MAP`LANDMARK here=meditation
+```
+
+Rooms that exits join share one roof. It comes off the building the player is in, and the rooms are drawn with `quiet-heights-indoors`.
+
+![A walled town in Quiet Heights with one building open.](shots/buildings.webp)
+
+### Town walls and hills
+
+Make a room at the edge of the town a gate, and a wall goes around the whole town:
+
+```
+&ENVIRONMENT here=gatehouse
+```
+
+On a painted map, paint `wall` around the town. Where a road crosses it there is a gate, and `wall-tower` adds a tower. Land with a height gets a cliff at its edge, and a road can climb it.
+
+![A painted town in Quiet Heights with a wall, next to a hill.](shots/walls.webp)
+
+### The 2.5D view
 
 The 2.5D view shows the same pictures standing up:
 
@@ -168,6 +198,12 @@ In `quiet-heights`:
 | `great-tree` | sacred-tree, great-tree, grove |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
+| `cable-car` | station, terminus, cable-car |
+| `herb-dome` | greenhouse, herb-dome |
+| `granary` | warehouse, granary, depot |
+| `town-wall` | wall, town-wall, cloister-wall, rampart |
+| `town-gate` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -179,7 +215,7 @@ In `quiet-heights-indoors`:
 | `fountain` | fountain, water, pond, well |
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers |
-| `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `hall` | inside, indoors, room, floor, corridor, hallway, passage, side-door |
 | `plain-floor` | plain-floor |
 | `mats` | carpet, rug, mat |
 | `tin` | tiles |

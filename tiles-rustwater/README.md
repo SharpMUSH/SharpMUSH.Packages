@@ -42,6 +42,9 @@ These words draw places that suit the Precinct theme. Set one as a room's landma
 | `works` | The power works |
 | `scrapyard` | A scrapyard |
 | `slum` | Tin shacks |
+| `fire-station` | The fire station |
+| `office-block` | An office block of concrete |
+| `boxing-hall` | A boxing hall |
 
 ![The famous places of Rustwater on a map of rooms.](shots/places.webp)
 
@@ -55,6 +58,33 @@ An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a w
 ```
 
 Houses turn their fronts to the street beside them.
+
+### Buildings you can enter
+
+Rooms can stand inside the town. Give each one the terrain `inside`, and say what it is for as its landmark:
+
+```
+&ENVIRONMENT here=inside
+&MAP`LANDMARK here=police
+```
+
+Rooms that exits join share one roof. It comes off the building the player is in, and the rooms are drawn with `rustwater-indoors`.
+
+![A walled town in Rustwater with one building open.](shots/buildings.webp)
+
+### Town walls and hills
+
+Make a room at the edge of the town a gate, and a wall goes around the whole town:
+
+```
+&ENVIRONMENT here=gatehouse
+```
+
+On a painted map, paint `wall` around the town. Where a road crosses it there is a gate, and `wall-tower` adds a tower. Land with a height gets a cliff at its edge, and a road can climb it.
+
+![A painted town in Rustwater with a wall, next to a hill.](shots/walls.webp)
+
+### The 2.5D view
 
 The 2.5D view shows the same pictures standing up:
 
@@ -169,6 +199,12 @@ In `rustwater`:
 | `shacks` | slum, shanty, shacks, fishing-village, camp |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
+| `fire-station` | fire-station |
+| `office-block` | office, offices, bank, office-block |
+| `boxing-hall` | arena, stadium, boxing-hall, gym |
+| `town-wall` | wall, town-wall, barricade, rampart |
+| `town-gate` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `road` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -180,7 +216,7 @@ In `rustwater-indoors`:
 | `fountain` | fountain, water, pond, well |
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers, conservatory, greenhouse |
-| `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `hall` | inside, indoors, room, floor, corridor, hallway, passage, side-door |
 | `plain-floor` | plain-floor |
 | `boards` | planks |
 | `rug` | carpet, rug |

@@ -41,6 +41,9 @@ These words draw places that suit the Romance theme. Set one as a room's landmar
 | `halt` | A small railway halt |
 | `vineyard` | Rows of vines |
 | `healer` | A herbalist's cottage |
+| `water-mill` | A water mill with its wheel |
+| `riding-ring` | A riding ring with horses |
+| `perfumery` | A perfume maker with a glass wing |
 
 ![The famous places of Rosemere on a map of rooms.](shots/places.webp)
 
@@ -54,6 +57,33 @@ An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a w
 ```
 
 Houses turn their fronts to the street beside them.
+
+### Buildings you can enter
+
+Rooms can stand inside the town. Give each one the terrain `inside`, and say what it is for as its landmark:
+
+```
+&ENVIRONMENT here=inside
+&MAP`LANDMARK here=ballroom
+```
+
+Rooms that exits join share one roof. It comes off the building the player is in, and the rooms are drawn with `rosemere-indoors`.
+
+![A walled town in Rosemere with one building open.](shots/buildings.webp)
+
+### Town walls and hills
+
+Make a room at the edge of the town a gate, and a wall goes around the whole town:
+
+```
+&ENVIRONMENT here=gatehouse
+```
+
+On a painted map, paint `wall` around the town. Where a road crosses it there is a gate, and `wall-tower` adds a tower. Land with a height gets a cliff at its edge, and a road can climb it.
+
+![A painted town in Rosemere with a wall, next to a hill.](shots/walls.webp)
+
+### The 2.5D view
 
 The 2.5D view shows the same pictures standing up:
 
@@ -169,6 +199,12 @@ In `rosemere`:
 | `healer` | healer, apothecary, herbalist, hospital, clinic |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
+| `water-mill` | mill, watermill, windmill, water-mill |
+| `riding-ring` | arena, stadium, riding-ring |
+| `perfumery` | laboratory, factory, perfumery |
+| `town-wall` | wall, town-wall, garden-wall, rampart |
+| `town-gate` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -180,7 +216,7 @@ In `rosemere-indoors`:
 | `fountain` | fountain, water, pond, well |
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers |
-| `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `hall` | inside, indoors, room, floor, corridor, hallway, passage, side-door |
 | `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |

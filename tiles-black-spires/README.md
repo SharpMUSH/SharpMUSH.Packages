@@ -40,6 +40,9 @@ These words draw places that suit the Gothic Punk theme. Set one as a room's lan
 | `diner` | An all-night diner |
 | `station` | An elevated railway station |
 | `factory` | The ironworks |
+| `fight-pit` | A ring of stone for fights |
+| `fire-hall` | A fire station with a tall tower |
+| `signal-mast` | A radio mast |
 
 ![The famous places of Black Spires on a map of rooms.](shots/places.webp)
 
@@ -53,6 +56,33 @@ An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a w
 ```
 
 Houses turn their fronts to the street beside them.
+
+### Buildings you can enter
+
+Rooms can stand inside the town. Give each one the terrain `inside`, and say what it is for as its landmark:
+
+```
+&ENVIRONMENT here=inside
+&MAP`LANDMARK here=club
+```
+
+Rooms that exits join share one roof. It comes off the building the player is in, and the rooms are drawn with `black-spires-indoors`.
+
+![A walled town in Black Spires with one building open.](shots/buildings.webp)
+
+### Town walls and hills
+
+Make a room at the edge of the town a gate, and a wall goes around the whole town:
+
+```
+&ENVIRONMENT here=gatehouse
+```
+
+On a painted map, paint `wall` around the town. Where a road crosses it there is a gate, and `wall-tower` adds a tower. Land with a height gets a cliff at its edge, and a road can climb it.
+
+![A painted town in Black Spires with a wall, next to a hill.](shots/walls.webp)
+
+### The 2.5D view
 
 The 2.5D view shows the same pictures standing up:
 
@@ -164,6 +194,12 @@ In `black-spires`:
 | `factory` | factory, warehouse, works, industry, foundry, depot |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
+| `fight-pit` | arena, stadium, fight-pit |
+| `fire-hall` | fire-station, fire-hall |
+| `signal-mast` | antenna, mast, dish, signal-mast |
+| `town-wall` | wall, town-wall, rampart |
+| `town-gate` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `road` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -175,7 +211,7 @@ In `black-spires-indoors`:
 | `fountain` | fountain, water, pond, well |
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers, conservatory, greenhouse |
-| `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `hall` | inside, indoors, room, floor, corridor, hallway, passage, side-door |
 | `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |

@@ -41,6 +41,9 @@ These words draw places that suit the Gaslight Occult theme. Set one as a room's
 | `apothecary` | An apothecary shop |
 | `laboratory` | A workshop tower that draws lightning |
 | `works` | The gas works |
+| `circus` | A striped circus tent |
+| `fire-brigade` | The fire brigade with its watch tower |
+| `counting-house` | An office with rows of windows |
 
 ![The famous places of Gaslight Row on a map of rooms.](shots/places.webp)
 
@@ -54,6 +57,33 @@ An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a w
 ```
 
 Houses turn their fronts to the street beside them.
+
+### Buildings you can enter
+
+Rooms can stand inside the town. Give each one the terrain `inside`, and say what it is for as its landmark:
+
+```
+&ENVIRONMENT here=inside
+&MAP`LANDMARK here=seance
+```
+
+Rooms that exits join share one roof. It comes off the building the player is in, and the rooms are drawn with `gaslight-row-indoors`.
+
+![A walled town in Gaslight Row with one building open.](shots/buildings.webp)
+
+### Town walls and hills
+
+Make a room at the edge of the town a gate, and a wall goes around the whole town:
+
+```
+&ENVIRONMENT here=gatehouse
+```
+
+On a painted map, paint `wall` around the town. Where a road crosses it there is a gate, and `wall-tower` adds a tower. Land with a height gets a cliff at its edge, and a road can climb it.
+
+![A painted town in Gaslight Row with a wall, next to a hill.](shots/walls.webp)
+
+### The 2.5D view
 
 The 2.5D view shows the same pictures standing up:
 
@@ -171,6 +201,12 @@ In `gaslight-row`:
 | `laboratory` | laboratory, lab, workshop-tower |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
+| `circus` | arena, stadium, circus, big-top |
+| `fire-brigade` | fire-station, fire-brigade |
+| `counting-house` | office, offices, bank, counting-house |
+| `town-wall` | wall, town-wall, railings, rampart |
+| `town-gate` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `street` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -182,7 +218,7 @@ In `gaslight-row-indoors`:
 | `fountain` | fountain, water, pond, well |
 | `maze` | maze, hedge, forest, bushes |
 | `beds` | flowers, conservatory, greenhouse |
-| `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `hall` | inside, indoors, room, floor, corridor, hallway, passage, side-door |
 | `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |

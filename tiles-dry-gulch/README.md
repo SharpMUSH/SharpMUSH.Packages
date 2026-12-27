@@ -42,6 +42,9 @@ These words draw places that suit the Frontier theme. Set one as a room's landma
 | `trading-post` | A log trading post with a wagon |
 | `camp` | Tents around a fire |
 | `rodeo` | The rodeo ring and its stand |
+| `cookhouse` | A cookhouse with a canvas awning |
+| `fire-house` | The fire house with its bell tower |
+| `assay-office` | The assay office, where ore is tested |
 
 ![The famous places of Dry Gulch on a map of rooms.](shots/places.webp)
 
@@ -55,6 +58,33 @@ An exit is an ordinary street. Set `alley` or `avenue` on it for a narrow or a w
 ```
 
 Houses turn their fronts to the street beside them.
+
+### Buildings you can enter
+
+Rooms can stand inside the town. Give each one the terrain `inside`, and say what it is for as its landmark:
+
+```
+&ENVIRONMENT here=inside
+&MAP`LANDMARK here=saloon
+```
+
+Rooms that exits join share one roof. It comes off the building the player is in, and the rooms are drawn with `dry-gulch-indoors`.
+
+![A walled town in Dry Gulch with one building open.](shots/buildings.webp)
+
+### Town walls and hills
+
+Make a room at the edge of the town a gate, and a wall goes around the whole town:
+
+```
+&ENVIRONMENT here=gatehouse
+```
+
+On a painted map, paint `wall` around the town. Where a road crosses it there is a gate, and `wall-tower` adds a tower. Land with a height gets a cliff at its edge, and a road can climb it.
+
+![A painted town in Dry Gulch with a wall, next to a hill.](shots/walls.webp)
+
+### The 2.5D view
 
 The 2.5D view shows the same pictures standing up:
 
@@ -141,7 +171,7 @@ In `dry-gulch`:
 | `chapel` | temple, church, chapel, shrine |
 | `bank-house` | hall, palace, manor, government, bank, courthouse |
 | `newspaper` | library, archive, study, telegraph |
-| `jail` | prison, jail, cell, sheriff |
+| `jail` | prison, jail, cell, sheriff, police |
 | `livery` | stable, stables, barn |
 | `water-tower` | tower, spire, lighthouse, tank |
 | `fort` | castle, fort, fortress, keep, stronghold, base, barracks, guard, garrison |
@@ -170,6 +200,12 @@ In `dry-gulch`:
 | `rodeo` | arena, stadium, rodeo |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
+| `cookhouse` | restaurant, cafe, diner, cookhouse |
+| `fire-house` | fire-station, fire-house |
+| `assay-office` | laboratory, lab, assay-office |
+| `town-wall` | wall, town-wall, palisade, stockade |
+| `town-gate` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
 Ways: `rail` (rail, railway, tracks); `trestle` (rail, railway, tracks); `trail` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -181,7 +217,7 @@ In `dry-gulch-indoors`:
 | `corral` | maze, hedge, corral, forest |
 | `well` | fountain, water, pond, well |
 | `beds` | flowers, conservatory, greenhouse |
-| `hall` | inside, indoors, room, floor, corridor, hallway, passage |
+| `hall` | inside, indoors, room, floor, corridor, hallway, passage, side-door |
 | `plain-floor` | plain-floor |
 | `rug` | carpet, rug |
 | `tin` | tiles |
