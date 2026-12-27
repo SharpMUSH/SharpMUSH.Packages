@@ -29,7 +29,7 @@ On a map made of rooms and exits, each room gets a floor and furniture for its u
 
 Rooms side by side that have the same use and are joined by an exit become one large room: two libraries make one long library. Bedrooms, shops, inns and prisons stay apart. A room with no use named is a plain floor, with a lamp here and there.
 
-Every set draws the same common rooms, among them `kitchen`, `bedroom`, `bath`, `library`, `study`, `shop`, `inn`, `smithy`, `temple`, `throne`, `dining`, `stairs`, `barracks`, `prison`, `crypt`, `laboratory` and `stable`. Each has a few of its own as well, and the tables below list them all.
+Every set draws the same common rooms, among them `kitchen`, `bedroom`, `bath`, `library`, `study`, `shop`, `inn`, `smithy`, `temple`, `throne`, `dining`, `stairs`, `barracks`, `prison`, `crypt`, `laboratory` and `stable`. Each set draws them with furniture of its own, and has rooms that no other set has. The tables below list them all.
 
 An exit up or down is drawn as stairs in its room.
 
@@ -45,7 +45,7 @@ Rooms with floors of stained glass, standing among the stars, with a nursery, a 
 
 ![Rooms with floors of stained glass, standing among the stars, with a nursery, a clockwork room, a small theatre and a hall of mirrors.](shots/glass-house.webp)
 
-Rooms of its own: `nursery`, `mirror`, `crystal`, `clockwork`, `theatre`.
+Rooms of its own: `nursery`, `mirror`, `crystal`, `clockwork`, `theatre`, `jars`, `card-castle`, `kaleidoscope`, `moon-swing`, `glassblower`, `snow-globe`.
 
 Palettes: Night, Rose dusk.
 
@@ -88,6 +88,12 @@ For a sky effect: Glass dust, Falling stars.
 | `throne` | throne, court, castle, fort, fortress, keep, stronghold, base |
 | `stairs` | stairs, staircase, stairway |
 | `steps-down` | stairs-down, downstairs |
+| `jars` | jars, fireflies, wishing-room |
+| `cards` | cards, card-castle, games-room |
+| `kaleidoscope` | kaleidoscope, looking-glass |
+| `swing` | swing, moon-swing |
+| `glassworks` | glassworks, glassblower, bottle-room |
+| `snowglobe` | snow-globe, little-world |
 | `door` | door, doorway, gate |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -103,7 +109,7 @@ At night:
 
 ![The Crystal Keep at night, lit by its crystals.](shots/crystal-keep-night.webp)
 
-Rooms of its own: `heart`, `council`, `airship`, `relics`, `training`.
+Rooms of its own: `heart`, `council`, `airship`, `relics`, `training`, `organ`, `shipwright`, `frozen-fountain`, `moon-dial`, `sleeping-knight`, `robing-room`.
 
 Palettes: Night, Gold dawn.
 
@@ -146,6 +152,12 @@ For a sky effect: Motes of light.
 | `heart` | crystal, crystals, heart, sanctum, power, landmark |
 | `council` | council, war-room, map-room, planetarium |
 | `steps-down` | stairs-down, downstairs |
+| `organ` | organ, music-room, music-hall |
+| `skyship` | model-ship, shipwright, chart-house |
+| `icefountain` | fountain, frozen-fountain |
+| `moondial` | moon-dial, moon-room, astrology |
+| `sleeper` | slumber, sleeping-knight, ice-block |
+| `robing` | robing-room, vestry, regalia |
 | `door` | door, doorway, gate |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -161,7 +173,7 @@ In the palette Engraved:
 
 ![The same plan in brown and cream.](shots/inked-plan-engraved.webp)
 
-Rooms of its own: `map-room`, `trap`, `puzzle`, `guild`, `lair`.
+Rooms of its own: `map-room`, `trap`, `puzzle`, `guild`, `lair`, `printer`, `campsite`, `hourglass`, `secret-door`, `caravan`, `gaming-table`.
 
 Palettes: Night, Engraved.
 
@@ -204,6 +216,12 @@ For a sky effect: Gulls.
 | `map-table` | map-room, council, war-room, camp |
 | `trap` | trap, pit, danger |
 | `steps-down` | stairs-down, downstairs |
+| `press` | printing, press, printer, broadsheets |
+| `bedroll` | campsite, rest, bedroll, night-watch |
+| `hourglass` | hourglass, timer, sand-clock |
+| `hidden` | secret-door, secret, hidden-passage |
+| `handcart` | caravan, handcart, provisions, expedition |
+| `gaming` | games, gaming-table, dice, cards |
 | `door` | door, doorway, gate |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -215,7 +233,7 @@ Halls and homes cut into red rock, with a dragon in its lair, a nest of eggs, a 
 
 ![Halls and homes cut into red rock, with a dragon in its lair, a nest of eggs, a sickroom, a gathering hall and a hot spring.](shots/wyrm-hold.webp)
 
-Rooms of its own: `dragon`, `nest`, `harness`, `hot-spring`, `lava`, `healer`, `gathering`.
+Rooms of its own: `dragon`, `nest`, `harness`, `hot-spring`, `lava`, `healer`, `gathering`, `tannery`, `signal-horn`, `dragon-skull`, `feeding`, `glider`, `cave-paintings`.
 
 Palettes: Night, Sunset.
 
@@ -258,6 +276,12 @@ For a sky effect: Dust.
 | `lair` | dragon, dragons, lair, den, roost, weyr, wyrm, wyvern, monster |
 | `nest` | nest, nests, hatchery, eggs |
 | `steps-down` | stairs-down, downstairs |
+| `tanning` | tannery, tanner, hides |
+| `horn` | signal-horn, horn, alarm, watch |
+| `greatskull` | dragon-skull, great-skull, trophy, trophies |
+| `feeding` | feeding, feeding-room, larder, meat-store |
+| `glider` | glider, wings, wing-store, flying |
+| `paintings` | cave-paintings, painted-wall, story-stone |
 | `door` | door, doorway, gate |
 | `wall` | wall, rock, mountain, stone, cliff |
 
@@ -267,7 +291,7 @@ The rooms of a school of magic: classrooms, a duelling hall, a trophy room, an a
 
 ![The rooms of a school of magic: classrooms, a duelling hall, a trophy room, an attic, a summoning circle and candles that hang in the air.](shots/academy-halls.webp)
 
-Rooms of its own: `classroom`, `circle`, `duelling-hall`, `trophy-room`, `attic`.
+Rooms of its own: `classroom`, `circle`, `duelling-hall`, `trophy-room`, `attic`, `anatomy`, `spell-books`, `chess`, `post-room`, `weather-room`, `music-room`.
 
 Palettes: Night, Autumn term.
 
@@ -310,6 +334,12 @@ For a sky effect: Stray magic, Owls.
 | `stairs` | stairs, staircase, stairway |
 | `circle` | circle, rune, runes, portal, summoning, magic |
 | `steps-down` | stairs-down, downstairs |
+| `skeleton` | anatomy, natural-history, skeleton |
+| `flyingbooks` | spell-books, flying-books, restricted |
+| `chess` | chess, games, games-room |
+| `letters` | post-room, letters, messages, mail |
+| `weather` | weather, storm-glass, weather-room |
+| `cello` | music-room, music, choir, recital |
 | `door` | door, doorway, gate |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -325,7 +355,7 @@ At night:
 
 ![The Ashen Halls at night, with their fires burning.](shots/ashen-halls-night.webp)
 
-Rooms of its own: `webs`, `rubble`, `ossuary`, `belfry`, `cages`.
+Rooms of its own: `webs`, `rubble`, `ossuary`, `belfry`, `cages`, `vigil`, `sealed-door`, `roots`, `colossus`, `last-stand`, `chandelier`.
 
 Palettes: Night, Ember dusk.
 
@@ -368,6 +398,12 @@ For a sky effect: Ash.
 | `throne` | throne, court, castle, fort, fortress, keep, stronghold, base |
 | `stairs` | stairs, staircase, stairway |
 | `steps-down` | stairs-down, downstairs |
+| `vigil` | vigil, candles, remembrance |
+| `sealed` | sealed-door, chained-door, sealed, vault-door |
+| `roots` | roots, overgrown, rootbound |
+| `colossus` | colossus, broken-statue, giant-hand |
+| `laststand` | last-stand, battlefield, old-battle |
+| `chandelier` | chandelier, fallen-chandelier, old-ballroom |
 | `door` | door, doorway, gate |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -379,7 +415,7 @@ The rooms of a castle: straw on the floor of the great hall, long tables, a brew
 
 ![The rooms of a castle: straw on the floor of the great hall, long tables, a brewhouse, a tourney pavilion, stables and a mews for the hawks.](shots/banner-keep.webp)
 
-Rooms of its own: `council`, `mews`, `solar`, `brewhouse`, `pavilion`.
+Rooms of its own: `council`, `mews`, `solar`, `brewhouse`, `pavilion`, `siege-store`, `mill`, `great-kitchen`, `scriptorium`, `heraldry`, `portcullis`.
 
 Palettes: Night, Candlelight, Winter.
 
@@ -422,6 +458,12 @@ For a sky effect: Dust in the light, Crows.
 | `mews` | mews, aviary, falconry |
 | `council` | council, war-room, map-room |
 | `steps-down` | stairs-down, downstairs |
+| `ballista` | siege-store, ballista, siege |
+| `mill` | mill, millstone, flour, granary |
+| `spit` | great-kitchen, roasting, spit, roast |
+| `scriptorium` | scriptorium, scribe, copying-room, illumination |
+| `heraldry` | heraldry, painter, shield-maker |
+| `portcullis` | winch, portcullis, gatehouse, gate-room |
 | `door` | door, doorway, gate |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |
@@ -437,7 +479,7 @@ At night:
 
 ![The Current Works at night, with green light in the tanks.](shots/current-works-night.webp)
 
-Rooms of its own: `reactor`, `control`, `clinic`, `lift`, `spring`, `carriage`, `specimen`, `stage`.
+Rooms of its own: `reactor`, `control`, `clinic`, `lift`, `spring`, `carriage`, `specimen`, `stage`, `vending`, `press-floor`, `radio-room`, `noodle-stall`, `checkpoint`, `valve-room`.
 
 Palettes: Night, Amber smog.
 
@@ -483,6 +525,12 @@ For a sky effect: Green motes.
 | `reactor` | reactor, engine, boiler, power, generator, factory, industrial, tank, plant |
 | `lift` | lift, elevator, shaft |
 | `steps-down` | stairs-down, downstairs |
+| `vending` | vending, vending-machine, break-room |
+| `punchpress` | press-floor, punch-press, assembly, production |
+| `radio` | radio, radio-room, broadcast |
+| `noodles` | noodle-stall, street-food, food-stall |
+| `checkpoint` | checkpoint, turnstile, security-gate |
+| `valve` | valve, valve-room, main-valve, pumps |
 | `door` | door, doorway, gate |
 | `front-door` | front-door, entrance, porch |
 | `window` | window |

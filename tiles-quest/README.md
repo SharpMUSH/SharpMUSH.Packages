@@ -36,6 +36,10 @@ On a map of rooms, set the terrain and what stands in the room:
 
 An exit up or down is drawn as stairs beside its room.
 
+Places painted as `wall` join into a town wall with towers. It can run at an angle, a road through it draws a gate, and a river painted over it draws a water gate. A road more than two places wide, or a river more than three, leaves a gap.
+
+In the 3D view, inns, shops, temples and most other buildings are solid, so they have sides and a back when the map is turned. Most castles and some houses are flat and always face the player.
+
 Each set has a companion for the rooms inside its buildings, in the package [Quest Rooms](../tiles-quest-rooms/).
 
 Every set has the palette `night`, in which windows, lamps and fires light up, and at least one more.
