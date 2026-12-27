@@ -53,6 +53,16 @@ Rooms with the terrain `inside` that exits join become one building with a roof.
 &MAP`LANDMARK here=library
 ```
 
+## Stairs and floors
+
+A room with an exit to another level gets stairs up or down in the style of the set. On a compass map, an exit named `up` leads to the level above:
+
+```
+@dig Attic=Up;u,Down;d
+```
+
+The new room also has to be on the map, as any other room does. An upper floor hides only what is under its own rooms. Everywhere else, the map shows the floor below.
+
 ## Maps of indoor rooms
 
 An indoor set draws floors, walls and furniture. On a map of rooms, the type of the room chooses its floor and furniture, an exit becomes a doorway, and the set draws the walls:
@@ -131,6 +141,8 @@ Large on four places: `academy`, `clock-tower`, `theatre`, `manor`.
 | `dress-shop` | dress-shop, boutique, tailor |
 | `manor` | manor, mansion, villa, estate |
 | `station` | station, train, train-station, railway |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, rampart |
 | `gatehouse` | gatehouse, city-gate |
 | `wall-tower` | wall-tower, turret |
@@ -185,7 +197,8 @@ Large on four places: `ballroom`, `stairs`, `council`, `stage`, `dining`.
 | `greenhouse` | greenhouse, conservatory, rose-house |
 | `cellar` | cellar, vault, storage, basement |
 | `prison` | prison, jail, cell, detention |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `council` | council, student-council, meeting, council-room |
 | `dressing` | dressing-room, wardrobe, boutique, dress-shop, shop, store |
 | `stage` | stage, theatre, theater, backstage, opera |
@@ -260,6 +273,8 @@ Large on four places: `school`, `pool`, `sports-field`.
 | `bathhouse` | bathhouse, public-bath, bath, baths, hot-spring |
 | `stalls` | festival, stalls, fair, bazaar |
 | `corner-store` | corner-store, convenience-store, corner-shop |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, rampart |
 | `gatehouse` | gatehouse, city-gate |
 | `wall-tower` | wall-tower, turret |
@@ -316,7 +331,8 @@ Large on four places: `pool`, `bathhouse`, `council`.
 | `storage` | cellar, vault, storage, warehouse, basement |
 | `pool` | pool, swimming, swimming-pool |
 | `prison` | prison, jail, cell, detention |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `stones` | bath-tiles |
 | `bathhouse` | bathhouse, public-bath, baths, hot-spring |
 | `corner-store` | convenience-store, corner-store, corner-shop, supermarket |
@@ -394,6 +410,8 @@ Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`, `velodro
 | `velodrome` | velodrome, cycling, cycling-track |
 | `climbing-wall` | climbing, climbing-wall |
 | `school` | school, academy, library, university |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, barrier, fence |
 | `gatehouse` | gatehouse, city-gate |
 | `wall-tower` | wall-tower, turret |
@@ -451,7 +469,8 @@ Large on four places: `basketball`, `pool`, `boxing`.
 | `bedroom` | bedroom, quarters, dormitory, dorm |
 | `storage` | cellar, vault, storage, equipment, warehouse, smithy, workshop |
 | `prison` | prison, jail, cell |
-| `stairs` | stairs, staircase, stairway |
+| `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `boxing` | boxing, boxing-ring, ring, duel |
 | `table-tennis` | table-tennis, games-room, ping-pong |
 | `tactics` | tactics, tactics-room, meeting, meeting-room, briefing |
