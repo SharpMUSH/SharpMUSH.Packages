@@ -15,7 +15,7 @@ Eight pixel tile sets for World maps of mecha games. Each one goes with a theme 
 | [Ice Moon](#ice-moon) | Jovian |
 | [Red Plains](#red-plains) | Jovian |
 
-The themes come with SharpMUSH. The package [Mecha Room Tiles](../tiles-mecha-rooms/) has an indoor set for each of these.
+The themes come with SharpMUSH. The package [Mecha Room Tiles](../tiles-mecha-rooms/) has an indoor set for each of these, and [Mecha Street Tiles](../tiles-mecha-streets/) has a set that shows its streets close up.
 
 To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
 
@@ -30,6 +30,8 @@ Each level of a map can have a set of its own, so one map can hold a planet, the
 &MAP`LEVEL`2`TILES Westmarch=tiles-mecha/near-side
 ```
 
+A place on these maps is a wide piece of land, with a whole town in a few places. High Orbit covers more: a place there can hold a planet. For a map where a place is a few steps wide, use the street sets.
+
 Every set draws the standard terrain types, such as `field`, `forest`, `city` and `inn`, or the nearest thing it has. Land painted for one set can be drawn in another. A few types belong to one set; the tables below list them all.
 
 The types under **Large pictures** have a big picture, which appears where four places in a square have that type. One place alone gets a small picture.
@@ -41,6 +43,24 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=inn
 ```
 
+## Streets and town walls
+
+An exit can be a narrow `alley` or a wide `avenue`. With neither, it is a road:
+
+```
+&ENVIRONMENT north=avenue
+```
+
+In every set but High Orbit, a town can have a wall. Make one room outside the town a gatehouse, and a wall goes up round the whole town, with a gate at each gatehouse:
+
+```
+&MAP`LANDMARK here=gatehouse
+```
+
+On a painted map, paint the wall with the type `wall`. A road that crosses it gets a gate.
+
+![A town of rooms with a wall and four gates, drawn with Titan Bay.](shots/town.webp)
+
 ## Rust Marches
 
 A worn-out frontier of mud, pines and scrap, fought over by walking war machines from brick factories and earth forts.
@@ -51,7 +71,7 @@ Palettes: Night, Ashfall.
 
 For a sky effect: Crows, Gunships.
 
-Large pictures: `castle`, `mech-bay`, `steelworks`.
+Large pictures: `castle`, `mech-bay`, `steelworks`, `arena`, `dropship`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -91,8 +111,16 @@ Large pictures: `castle`, `mech-bay`, `steelworks`.
 | `barge` | boat, boats, ship, ships |
 | `flowers` | flowers, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth |
+| `arena` | arena, coliseum, fighting-pit |
+| `lander` | dropship, lander, spaceport |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Titan Bay
 
@@ -108,7 +136,7 @@ Palettes: Night, Sunset.
 
 For a sky effect: Gulls, Jets.
 
-Large pictures: `institute`, `castle`, `lair`, `battleship`.
+Large pictures: `institute`, `castle`, `lair`, `battleship`, `barrier-tower`, `sea-base`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -152,8 +180,16 @@ Large pictures: `institute`, `castle`, `lair`, `battleship`.
 | `lair` | lair, volcano, evil-castle |
 | `carrier` | battleship, airship, flagship |
 | `boat` | boat, boats, ship, ships |
+| `barrier` | barrier-tower, barrier, shield |
+| `seabase` | sea-base, undersea-base, water-base |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## World Powers
 
@@ -165,18 +201,17 @@ Palettes: Night, War room.
 
 For a sky effect: Gulls, Jets.
 
-Large pictures: `carrier`, `castle`, `arsenal`, `northern-capital`, `desert-capital`, `island-capital`, `highland-capital`, `union-capital`, `southern-capital`.
+Large pictures: `carrier`, `castle`, `arsenal`, `northern-capital`, `desert-capital`, `island-capital`, `highland-capital`, `union-capital`, `southern-capital`, `parliament`, `crash-site`.
 
 | Drawn as | Terrain types |
 |---|---|
 | `water` | water, sea, ocean, river, lake, stream, pond, canal |
 | `sand` | beach, sand, shore |
-| `grass` | field, grass, plains, plain, grassland, meadow, pasture |
+| `grass` | field, grass, plains, plain, grassland, meadow, pasture, flowers, wildflowers, heath |
 | `hills` | hills, hill, highland |
 | `forest` | forest, wood, woods |
 | `rock` | mountain, mountains, peak |
 | `crag` | rock, cliff, cliffs, stone |
-| `flowers` | flowers, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth |
 | `jungle` | jungle, rainforest, swamp |
 | `farmland` | farmland, farm, crops |
@@ -222,8 +257,16 @@ Large pictures: `carrier`, `castle`, `arsenal`, `northern-capital`, `desert-capi
 | `union-town` | union-town |
 | `south` | southern-capital |
 | `south-town` | southern-town |
+| `parliament` | parliament, assembly, embassy |
+| `colonyfall` | crash-site, fallen-colony, crater |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Colony Interior
 
@@ -235,7 +278,7 @@ Palettes: Night, Evening mirrors.
 
 For a sky effect: Birds, Drones.
 
-Large pictures: `downtown`, `arsenal`, `castle`.
+Large pictures: `downtown`, `arsenal`, `castle`, `academy`, `spaceport`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -275,8 +318,16 @@ Large pictures: `downtown`, `arsenal`, `castle`.
 | `spoke` | spoke, lift, elevator |
 | `arsenal` | arsenal, hangar, suit-works |
 | `fort` | castle, base, fortress, fort, keep |
+| `academy` | academy, pilot-school, training-ground |
+| `spacegate` | spaceport, shuttle-port, end-wall |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## High Orbit
 
@@ -288,7 +339,7 @@ Palettes: Tactical display, Eclipse.
 
 For a sky effect: Ships, Comets.
 
-Large pictures: `planet`, `moon`, `mountain`, `city`, `town`, `sphere`, `castle`, `shipyard`, `flagship`.
+Large pictures: `planet`, `moon`, `mountain`, `city`, `town`, `sphere`, `castle`, `shipyard`, `flagship`, `colony-cannon`, `broken-colony`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -330,6 +381,8 @@ Large pictures: `planet`, `moon`, `mountain`, `city`, `town`, `sphere`, `castle`
 | `fleet` | fleet, ship, ships, boat |
 | `flagship` | flagship, battleship |
 | `suits` | suits, suit, robot, mech |
+| `cannon` | colony-cannon, cannon, superweapon |
+| `shoal` | broken-colony, shoal, graveyard |
 
 Ways: `lane` (lane, route, road, path, trail, bridge, street, square, corridor, paving, plaza).
 
@@ -347,7 +400,7 @@ Palettes: Night, Earthlight.
 
 For a sky effect: Shuttles.
 
-Large pictures: `crater`, `hangar`, `dome`, `port-dome`, `terrace-dome`, `tube-town`, `castle`, `mass-driver`, `observatory`.
+Large pictures: `crater`, `hangar`, `dome`, `port-dome`, `terrace-dome`, `tube-town`, `castle`, `mass-driver`, `observatory`, `first-landing`, `crater-base`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -392,8 +445,13 @@ Large pictures: `crater`, `hangar`, `dome`, `port-dome`, `terrace-dome`, `tube-t
 | `base` | castle, fortress, fort, base, moon-base, keep |
 | `driver` | mass-driver, launcher |
 | `ear` | observatory, listening-dish, telescope |
+| `first-landing` | first-landing, monument, museum |
+| `crater-base` | crater-base, hidden-base, lunar-command |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Ice Moon
 
@@ -405,7 +463,7 @@ Palettes: Night, Giantrise.
 
 For a sky effect: Shuttles.
 
-Large pictures: `dome`, `farm-dome`, `castle`, `hangar`, `launchpad`.
+Large pictures: `dome`, `farm-dome`, `castle`, `hangar`, `launchpad`, `undersea-town`, `gas-works`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -445,8 +503,13 @@ Large pictures: `dome`, `farm-dome`, `castle`, `hangar`, `launchpad`.
 | `citadel` | castle, fortress, fort, base, keep |
 | `hangar` | hangar, frame-hangar |
 | `rail` | launchpad, spaceport, launch-rail |
+| `undersea` | undersea-town, ice-hole, under-ice |
+| `gasworks` | gas-works, gas-refinery, balloon-station |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Red Plains
 
@@ -462,7 +525,7 @@ Palettes: Night, Dust storm.
 
 For a sky effect: Shuttles.
 
-Large pictures: `hangar`, `dome`, `lake-dome`, `market-dome`, `castle`, `air-plant`.
+Large pictures: `hangar`, `dome`, `lake-dome`, `market-dome`, `castle`, `air-plant`, `canal-town`, `polar-station`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -504,5 +567,10 @@ Large pictures: `hangar`, `dome`, `lake-dome`, `market-dome`, `castle`, `air-pla
 | `citadel` | castle, fortress, fort, base, keep |
 | `elevator` | space-elevator, elevator |
 | `airplant` | air-plant, terraformer |
+| `canal-city` | canal-town, first-town, old-town |
+| `polar` | polar-station, ice-works, ice-mine |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).

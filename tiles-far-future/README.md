@@ -14,13 +14,15 @@ Seven pixel tile sets for World maps of science fiction games. Each one goes wit
 | [Deep Dunes](#deep-dunes) | Desert Planet |
 | [Plotting Table](#plotting-table) | Fleet Command |
 
-The themes come with SharpMUSH. The package [Far Future Room Tiles](../tiles-far-future-rooms/) has an indoor set for each of these. Two more of its science fiction themes go with sets it already has: Space Opera with Star Map, and Starship Console with Space Station.
+The themes come with SharpMUSH. The package [Far Future Room Tiles](../tiles-far-future-rooms/) has an indoor set for each of these, and [Far Future Street Tiles](../tiles-far-future-streets/) has a set that shows its streets close up. Two more of its science fiction themes go with sets it already has: Space Opera with Star Map, and Starship Console with Space Station.
 
 To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
 
 ```
 &MAP`TILES Westmarch=tiles-far-future/deep-dunes
 ```
+
+A place on these maps is a wide piece of land, with a whole town in a few places. Plotting Table covers more: a place there can hold a star or a fleet. For a map where a place is a few steps wide, use the street sets.
 
 Every set draws the standard terrain types, such as `field`, `forest`, `city` and `inn`, or the nearest thing it has. Land painted for one set can be drawn in another. A few types belong to one set; the tables below list them all.
 
@@ -33,6 +35,24 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=inn
 ```
 
+## Streets and town walls
+
+An exit can be a narrow `alley` or a wide `avenue`. With neither, it is a road:
+
+```
+&ENVIRONMENT north=avenue
+```
+
+In every set but Plotting Table, a town can have a wall. Make one room outside the town a gatehouse, and a wall goes up round the whole town, with a gate at each gatehouse:
+
+```
+&MAP`LANDMARK here=gatehouse
+```
+
+On a painted map, paint the wall with the type `wall`. A road that crosses it gets a gate.
+
+![A town of rooms with a wall and four gates, drawn with Deep Dunes.](shots/town.webp)
+
 ## Grey Reach
 
 A cold industrial frontier of concrete, cargo yards and drilling rigs, under round fortresses with heavy cranes.
@@ -43,7 +63,7 @@ Palettes: Night, Alert.
 
 For a sky effect: Crows, Drones.
 
-Large pictures: `facility`, `castle`, `conveyor`.
+Large pictures: `facility`, `castle`, `conveyor`, `substation`, `proving-pit`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -87,8 +107,16 @@ Large pictures: `facility`, `castle`, `conveyor`.
 | `relay` | tower, relay, antenna |
 | `flowers` | flowers, wildflowers |
 | `bushes` | bushes, shrubs, undergrowth |
+| `substation` | substation, power, power-station, reactor |
+| `gunworks` | proving-pit, great-gun, artillery |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Storm Road
 
@@ -104,7 +132,7 @@ Palettes: Night, Storm.
 
 For a sky effect: Crows, Drones.
 
-Large pictures: `castle`, `landship`, `gate`, `freight`, `power`.
+Large pictures: `castle`, `landship`, `gate`, `freight`, `power`, `slum`, `crystal-field`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -148,8 +176,16 @@ Large pictures: `castle`, `landship`, `gate`, `freight`, `power`.
 | `signal-tower` | tower, relay, antenna |
 | `flowers` | flowers, wildflowers |
 | `bushes` | bushes, shrubs, undergrowth |
+| `slum` | slum, slums, shanty-town, undercity |
+| `crystalfall` | crystal-field, meteor, impact |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Proving Grounds
 
@@ -161,7 +197,7 @@ Palettes: Night, Overtime.
 
 For a sky effect: Gulls, Drones.
 
-Large pictures: `castle`, `teal-base`, `arena`, `capture-point`.
+Large pictures: `castle`, `teal-base`, `arena`, `capture-point`, `reactor`, `vault`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -207,8 +243,16 @@ Large pictures: `castle`, `teal-base`, `arena`, `capture-point`.
 | `point` | capture-point, point, objective |
 | `red-ring` | red-point |
 | `teal-ring` | teal-point |
+| `reactor` | reactor, power, power-station |
+| `lootvault` | vault, supply-vault, treasury |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Quiet City
 
@@ -220,7 +264,7 @@ Palettes: Night, Old record.
 
 For a sky effect: Birds.
 
-Large pictures: `library`, `colossus`.
+Large pictures: `library`, `colossus`, `fairground`, `bunker`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -263,8 +307,16 @@ Large pictures: `library`, `colossus`.
 | `archive` | library, archive, great-library, castle, fortress |
 | `colossus` | colossus, giant-machine, crystal |
 | `spire` | tower, record-tower, lighthouse |
+| `fairground` | fairground, fair, amusement-park |
+| `bunker` | bunker, shelter, hideout |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Sleeping Stones
 
@@ -280,7 +332,7 @@ Palettes: Night, Waking.
 
 For a sky effect: Lights, Birds.
 
-Large pictures: `engine`, `castle`, `colossus`.
+Large pictures: `engine`, `castle`, `colossus`, `sky-shrine`, `strider`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -326,8 +378,16 @@ Large pictures: `engine`, `castle`, `colossus`.
 | `vault` | castle, temple, shrine, great-vault, fortress |
 | `giant` | colossus, giant, golem |
 | `spire` | tower, spire, beacon |
+| `skyshrine` | sky-shrine, trial, waking-place |
+| `strider` | strider, walking-tower, watcher |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Deep Dunes
 
@@ -339,7 +399,7 @@ Palettes: Night, Sandstorm, Two moons.
 
 For a sky effect: Hawks, Flyers.
 
-Large pictures: `castle`, `wind-hall`, `cistern`, `canyon-town`, `crawler`.
+Large pictures: `castle`, `wind-hall`, `cistern`, `canyon-town`, `crawler`, `bones`, `dew-traps`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -379,8 +439,16 @@ Large pictures: `castle`, `wind-hall`, `cistern`, `canyon-town`, `crawler`.
 | `cistern` | cistern, well, reservoir |
 | `canyon` | canyon-town, canyon |
 | `crawler` | crawler, harvester, machine |
+| `bones` | bones, skeleton, graveyard |
+| `dewtraps` | dew-traps, water-farm, stillworks |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge).
+Ways: `road` (road, path, trail, highway, track); `span` (road, path, trail, highway, track); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Plotting Table
 
@@ -396,7 +464,7 @@ Palettes: Red alert, Blue lamps.
 
 For a sky effect: Contacts.
 
-Large pictures: `radar`, `planet`, `castle`, `flagship`, `carrier`.
+Large pictures: `radar`, `planet`, `castle`, `flagship`, `carrier`, `shipyard`, `refinery`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -425,7 +493,7 @@ Large pictures: `radar`, `planet`, `castle`, `flagship`, `carrier`.
 | `relay` | relay, antenna, monument |
 | `shop` | shop, store, market, depot, trade-station |
 | `inn` | inn, tavern, bar, hotel |
-| `works` | smithy, forge, workshop, factory, shipyard, refinery |
+| `works` | smithy, forge, workshop, factory |
 | `observatory` | temple, shrine, church, observatory |
 | `library` | library, archive |
 | `hall` | hall, palace, headquarters, command-post, flag-post |
@@ -440,5 +508,7 @@ Large pictures: `radar`, `planet`, `castle`, `flagship`, `carrier`.
 | `flagship` | flagship, battleship |
 | `carrier` | carrier, enemy-flagship |
 | `wings` | fighters, squadron, robot, mech, machine |
+| `shipyard` | shipyard, yard, drydock |
+| `refinery` | refinery, tanker, fuel-depot |
 
 Ways: `lane` (lane, route, road, path, trail, highway, track, bridge, street, corridor).
