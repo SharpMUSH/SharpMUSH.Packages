@@ -32,7 +32,7 @@ An exit to a room on another level of the map is drawn as stairs.
 
 ## Terrain types
 
-All the sets have these types. Each has one more of its own, listed with its picture below.
+All the sets have these types, and each draws them with furniture of its own. Each set also has six objects that no other set has. They are listed with its picture below.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -81,7 +81,7 @@ All the sets have these types. Each has one more of its own, listed with its pic
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 
-On a painted map, these types have a large picture where four places in a square have the type: `command`, `power`, `hangar`, `assembly`. On a map of rooms, they get small furniture.
+On a painted map, these types have a large picture where four places in a square have the type: `command`, `power`, `hangar`, `assembly`. On a map of rooms, the picture is smaller, and small furniture stands round it.
 
 `path` draws a lit strip in the floor.
 
@@ -89,56 +89,133 @@ Each set has the palettes Alarm and Lights out.
 
 ## Grey Reach Rooms
 
-Concrete and grating with yellow stripes, cage lifts and a heavy loader.
+Concrete and grating with yellow stripes, folding bunks, tool cages and a heavy loader.
 
-Only this set has a drilling rig: `drill`, `mine`, `quarry`, `excavation`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/grey-reach-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A drilling rig | drill, mine, quarry, excavation |
+| A zipline tower | zipline, cable-station, line-tower |
+| A conveyor belt with a sorting arm | conveyor, sorting-line, parcel-line |
+| A bank of batteries | battery-bank, battery, power-store |
+| A survey drone on its pad | drone-bay, drone, survey-drone |
+| A crane with a grab | crane-hall, claw-crane, loading-crane |
 
 ![Rooms drawn with Grey Reach Rooms.](shots/grey-reach-rooms.webp)
 
 ## Storm Road Rooms
 
-The inside of a land ship: pale walls with a green line, bunks, a clinic and a loader.
+The inside of a land ship: pale walls, folding tables, padded machines and a crawler that carries a cabin.
 
-Only this set has a store for the black crystals: `containment`, `crystal`, `quarantine`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/storm-road-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A black crystal in a glass column | containment, crystal, quarantine |
+| The wheel that drives the tracks | track-room, drive-room, great-wheel |
+| A storm siren | storm-watch, siren, alarm-room |
+| A game of chess | chess, strategy-game, quiet-room |
+| Courier bags on hooks | courier, mail-room, messenger |
+| A quarantine tent | decontamination, quarantine-tent, ward |
 
 ![Rooms drawn with Storm Road Rooms.](shots/storm-road-rooms.webp)
 
 ## Proving Grounds Rooms
 
-Team rooms in red and teal, with weapon racks and a launch pad.
+Team rooms with hexagon tables, lit in orange and blue, with weapon racks and a launch pad.
 
-Only this set has a point for teams to capture: `objective`, `capture-point`, `arena`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/proving-grounds-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A point for teams to capture | objective, capture-point, arena |
+| A jump pad | jump-pad, bounce, launch-ring |
+| A gun turret | turret, defence-post, sentry |
+| A drop pod | drop-pod, spawn-room, start-line |
+| The winners' trophies | winners, medal-stand, victory |
+| The commentators' desk | commentary, broadcast, studio |
 
 ![Rooms drawn with Proving Grounds Rooms.](shots/proving-grounds-rooms.webp)
 
 ## Quiet City Rooms
 
-Halls that grass and trees have entered, with tall shelves and an old machine asleep under leaves.
+Halls that grass and trees have entered, with worn sofas, old shop fronts and a machine asleep under leaves.
 
-Only this set has a train left in its station: `subway`, `metro`, `train`, `railway-station`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/quiet-city-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A train left in its station | subway, metro, train, railway-station |
+| A telephone box | telephone, phone-box, exchange |
+| A carousel horse | carousel, fairground, merry-go-round |
+| Ticket gates | turnstile, ticket-hall, ticket-gate |
+| An old upright piano | music-hall, concert-hall, old-piano |
+| Shop dummies | dress-shop, mall, shop-window |
 
 ![Rooms drawn with Quiet City Rooms.](shots/quiet-city-rooms.webp)
 
 ## Sleeping Stones Rooms
 
-Slate halls cut with lines of light, with a throne, a floating crystal and a stone machine in its niche.
+Slate halls cut with lines of light. Beds and tables are carved from stone, and a stone machine sits in its niche.
 
-Only this set has a stone where sleepers wake: `awakening`, `resurrection`, `puzzle`, `trial`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/sleeping-stones-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A stone where sleepers wake | awakening, resurrection, puzzle, trial |
+| A model of the planets | orrery, star-chamber, planets |
+| A pressure plate with its weight | pressure-plate, weight-stone, riddle |
+| A lens that turns a beam of light | light-beam, lens, mirror-puzzle |
+| The hand of a fallen statue | statue-hall, colossus, stone-hand |
+| The camp of earlier travellers | travellers-camp, camp, resting-place |
 
 ![Rooms drawn with Sleeping Stones Rooms.](shots/sleeping-stones-rooms.webp)
 
 ## Deep Dunes Rooms
 
-Thick pale stone, woven carpets, cushions and jars, with a throne, a basin of water and a parked flyer.
+Thick pale stone, woven carpets, low cushions, jars and hanging lamps, with a winged flyer on its pad.
 
-Only this set has a still that gathers water: `still`, `water-store`, `well`, `cistern`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/deep-dunes-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A still that gathers water | still, water-store, well, cistern |
+| A shell from an ancient sea, in stone | fossil, sea-shell, old-sea |
+| A hawk on its perch | aviary, falconry, hawk-loft |
+| A sand skiff | skiff, sand-skiff, skiff-shed |
+| A ring of drums | drum-room, drums, dancing |
+| An incense burner | incense, prayer, vigil |
 
 ![Rooms drawn with Deep Dunes Rooms.](shots/deep-dunes-rooms.webp)
 
 ## Warship Rooms
 
-The inside of the warship that holds the chart table: steel, brass and red light, with a gun turret and a boiler.
+The inside of the warship that holds the chart table: dark decks, brass, red light, hammocks and lockers, with a gun turret and a boiler.
 
-Only this set has a torpedo room: `torpedo-room`, `magazine`, `munitions`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/plotting-table-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| Torpedoes on their racks | torpedo-room, magazine, munitions |
+| The ship's wheel | helm, wheelhouse, steering |
+| A figurehead from an older ship | figurehead, ship-museum, gallery |
+| A gun at its port | gun-deck, broadside, cannon |
+| A signal lamp | signals, signal-lamp, flag-deck |
+| A gramophone | wardroom, gramophone, officers-club |
 
 ![Rooms drawn with Warship Rooms.](shots/plotting-table-rooms.webp)

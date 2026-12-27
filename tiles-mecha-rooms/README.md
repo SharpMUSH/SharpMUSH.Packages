@@ -33,7 +33,7 @@ An exit to a room on another level of the map is drawn as stairs.
 
 ## Terrain types
 
-All the sets have these types. Each has one more of its own, listed with its picture below.
+All the sets have these types, and each draws them with furniture of its own. Each set also has six objects that no other set has. They are listed with its picture below.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -82,7 +82,7 @@ All the sets have these types. Each has one more of its own, listed with its pic
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 
-On a painted map, these types have a large picture where four places in a square have the type: `command`, `power`, `hangar`, `assembly`. On a map of rooms, they get small furniture.
+On a painted map, these types have a large picture where four places in a square have the type: `command`, `power`, `hangar`, `assembly`. On a map of rooms, the picture is smaller, and small furniture stands round it.
 
 `path` draws a lit strip in the floor.
 
@@ -90,64 +90,152 @@ Each set has the palettes Alarm and Lights out.
 
 ## Rust Marches Rooms
 
-Brick, planks and iron, with a boiler, a map table and a walking machine under repair.
+Brick, planks and iron. Soldiers sleep on camp beds, the map lies on trestles between sandbags, and a walking machine is under repair.
 
-Only this set has a salvage yard: `salvage`, `scrap`, `scrapyard`, `junk`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/rust-marches-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A heap of salvage | salvage, scrap, scrapyard, junk |
+| A field gun | gun-pit, artillery, field-gun |
+| A field tent | camp, tent, bivouac |
+| A spare track and road wheels | track-store, motor-pool, spares |
+| A motorcycle with a sidecar | motorcycle, dispatch-rider, motor-yard |
+| Rifles and helmets set up for the fallen | war-graves, remembrance, fallen |
 
 ![Rooms drawn with Rust Marches Rooms.](shots/rust-marches-rooms.webp)
 
 ## Titan Bay Rooms
 
-A bright institute in white, blue and red, with a giant robot on its stand.
+A bright institute in white, blue and red, with egg-shaped beds, a round control deck and a giant robot on its stand.
 
-Only this set has a laboratory for captured monsters: `monster-lab`, `specimen`, `containment`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/titan-bay-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A captured monster in a tank | monster-lab, specimen, containment |
+| The chute pilots slide down to their robot | scramble, launch-chute, pilot-chute |
+| A great switch with a red ball on top | activation, great-switch, reactor-switch |
+| A spare robot fist | weapons-bay, giant-fist, arm-store |
+| A red telephone under a glass dome | hotline, director, red-telephone |
+| The claw of a beaten monster | trophy, trophy-room, monster-claw |
 
 ![Rooms drawn with Titan Bay Rooms.](shots/titan-bay-rooms.webp)
 
 ## World Powers Rooms
 
-Government rooms with checked stone floors and red carpet, a map table, and two robots in their bay.
+Government rooms with checked stone floors and red carpet, four-poster beds, a round table for talks, and two robots in their bay.
 
-Only this set has a map room with the flags of the powers: `map-room`, `embassy`, `ministry`, `parliament`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/world-powers-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A globe and a wall map | map-room, embassy, ministry, parliament |
+| A grand piano | music-room, salon, ballroom |
+| A throne | throne-room, audience, coronation |
+| A marble fireplace under a portrait | fireside, drawing-room, hearth |
+| A speaker's stand between two flags | press-room, treaty, podium |
+| A billiard table | games-room, billiards, card-room |
 
 ![Rooms drawn with World Powers Rooms.](shots/world-powers-rooms.webp)
 
 ## Colony Rooms
 
-Light rooms with wooden floors and wide windows on the stars, and a heavy rover in the garage.
+Light rooms with wooden floors, bright quilts and potted trees, wide windows on the stars, and a tram in its depot.
 
-Only this set has an amusement arcade: `arcade`, `games`, `amusement`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/colony-interior-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| Arcade machines | arcade, games, amusement |
+| Cots with hanging toys | nursery, creche, baby-room |
+| A fish tank | pet-shop, fish-tank, aquarium |
+| Washing machines | laundry, launderette, wash-room |
+| Drums and a guitar | band-room, stage, concert |
+| A slide and climbing frame | playroom, playground, kindergarten |
 
 ![Rooms drawn with Colony Rooms.](shots/colony-interior-rooms.webp)
 
 ## High Orbit Rooms
 
-Steel decks, sleeping pods and warning stripes, with two robots in the hangar.
+Steel decks and warning stripes. Beds and benches fold out of the walls, and a small fighter waits on its launching rail.
 
-Only this set has a room for putting on space suits: `suit-room`, `ready-room`, `spacewalk`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/high-orbit-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| Space suits in lockers | suit-room, ready-room, spacewalk |
+| An escape pod | escape-pod, lifeboat |
+| A spinning arm that trains pilots | centrifuge, spin-room, gravity-trainer |
+| A satellite being put together | satellite-bay, assembly-bay, probe-room |
+| A drum of tether cable | tether, winch, cable-drum |
+| A ball court for play without weight | ball-court, free-fall, sports |
 
 ![Rooms drawn with High Orbit Rooms.](shots/high-orbit-rooms.webp)
 
 ## Near Side Rooms
 
-Grey concrete rooms cut into the Moon, with sleeping pods and a rover.
+Grey concrete rooms cut into the Moon, with rounded beds, rows of mission desks and a rover.
 
-Only this set has the loading end of the mass driver: `mass-driver`, `launcher`, `catapult`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/near-side-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| The loading end of the mass driver | mass-driver, launcher, catapult |
+| An open moon buggy | rover-garage, buggy |
+| The first footprints and their flag | landing-site, first-footprints, museum |
+| A tank where ice melts to water | ice-works, water-plant, ice-store |
+| A mirror that brings sunlight down a shaft | mirror-room, sun-trap, light-well |
+| An old space suit on show | suit-museum, old-suit, exhibition |
 
 ![Rooms drawn with Near Side Rooms.](shots/near-side-rooms.webp)
 
 ## Ice Moon Rooms
 
-Pale panels and warm orange lamps, with a pumping station for the water under the ice.
+Pale panels and warm orange lamps. Beds are built into wooden cupboards, and a pumping station draws up the water under the ice.
 
-Only this set has a window on the sea under the ice: `undersea`, `sea-view`, `aquarium`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/ice-moon-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| A window on the sea under the ice | undersea, sea-view, aquarium |
+| A small submarine | submarine, sub-dock, diving-bay |
+| A motor sled | sled, snow-scooter, sled-shed |
+| A sauna stove with hot stones | sauna, steam-room, hot-stones |
+| The skull of a sea beast | bone-hall, sea-beast, trophy-hall |
+| A figure carved in ice | ice-garden, ice-carving, sculpture |
 
 ![Rooms drawn with Ice Moon Rooms.](shots/ice-moon-rooms.webp)
 
 ## Red Plains Rooms
 
-Red brick and green cloth under the domes, with palms in the garden and two robots in the bay.
+Red brick and green cloth under the domes, with clay ovens, garden columns and an airship at its mast.
 
-Only this set has a plant that makes air: `air-plant`, `terraforming`, `life-support`.
+Six objects that only this set has:
+
+![The six objects, in the order of the table.](shots/red-plains-objects.webp)
+
+| Object | Terrain types |
+|---|---|
+| Tanks that make air | air-plant, terraforming, life-support |
+| Beehives | apiary, beehives, honey-room |
+| An orange tree in a round bed | courtyard, orchard, orange-tree |
+| A tiled well | well-house, cistern, well |
+| A sand yacht | yacht-shed, sand-yacht, sail-loft |
+| A sundial in a mosaic floor | sundial, mosaic, noon-court |
 
 ![Rooms drawn with Red Plains Rooms.](shots/red-plains-rooms.webp)
