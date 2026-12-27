@@ -88,7 +88,7 @@ The 2.5D view shows the same pictures standing up:
 
 ![Black Spires in the 2.5D view.](shots/slant.webp)
 
-In the 3D view you can turn the map. Buildings are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you, and so do town walls.
+In the 3D view you can turn the map. Buildings and town walls are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you.
 
 ![A town in Black Spires in the 3D view, seen from a corner.](shots/solid.webp)
 
@@ -110,6 +110,7 @@ Besides `club`, `throne`, `crypt`, `laboratory` and `sewer`, it has the usual ro
 
 | Word | What it draws |
 |---|---|
+| `clock-room` | The wheels, weights and dial of a tower clock |
 | `haven` | A coffin, a curtained alcove and red chairs |
 | `art-gallery` | Paintings and statues |
 | `metro` | A platform with a map and ticket gates |
@@ -118,6 +119,12 @@ Besides `club`, `throne`, `crypt`, `laboratory` and `sewer`, it has the usual ro
 `classroom`, `stage` and `armoury` work in this set too. On a painted map, two places by two of `metro` and `stage` make a larger picture.
 
 ![Rooms of this setting in Black Spires Indoors.](shots/inside.webp)
+
+### Rooms for the places in town
+
+The word for a place in town also works for the room inside it. In this set `home`, `school`, `station`, `tower`, `healer`, `restaurant`, `warehouse`, `factory` and `police` each draw a furnished room.
+
+![Rooms for the places in a town in Black Spires.](shots/town-rooms.webp)
 
 ![Black Spires Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -226,31 +233,32 @@ In `black-spires-indoors`:
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bath` | bath, bathroom, washroom, laundry |
 | `library` | library, archive, reading-room |
-| `study` | study, office |
-| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
-| `dining` | dining, dining-room, banquet |
+| `study` | study, office, police |
+| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room, home, apartments, penthouse-flat |
+| `dining` | dining, dining-room, banquet, restaurant, diner, cafe |
 | `cellar` | cellar, vault, basement, storage, storeroom, underground, crypt, tomb, catacomb |
 | `prison` | prison, jail, cell, brig |
 | `shop` | shop, store, market |
 | `inn` | inn, tavern, bar, pub, hotel, saloon |
 | `temple` | temple, chapel, church, shrine |
 | `smithy` | smithy, workshop, forge, blacksmith |
-| `barracks` | barracks, bunkroom, dormitory, guard, garrison |
-| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
+| `barracks` | barracks, bunkroom, dormitory, guard, garrison, fire-station |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay, healer |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `club` | club, nightclub, ballroom, dance |
-| `throne` | throne, court, audience |
+| `throne` | throne, court, audience, castle, palace |
 | `laboratory` | laboratory, lab, morgue |
 | `sewer` | sewer, tunnel, sewers |
 | `haven` | haven, lair, sanctum, tomb-chamber |
 | `museum` | museum, art-gallery, exhibit, penthouse |
-| `platform` | platform, subway, metro, underground-station |
-| `garage` | garage, warehouse, loading-bay, storage-bay |
-| `classroom` | classroom, schoolroom, lecture-hall |
-| `stage` | stage, theatre, auditorium, playhouse |
+| `platform` | platform, subway, metro, underground-station, station, train, tram |
+| `garage` | garage, warehouse, loading-bay, storage-bay, factory |
+| `classroom` | classroom, schoolroom, lecture-hall, school |
+| `stage` | stage, theatre, auditorium, playhouse, arena |
 | `armoury` | armoury, armory, gunsmith, weapon-room |
+| `clock-room` | clock-room, clock, tower, belfry |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

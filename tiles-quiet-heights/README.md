@@ -90,7 +90,7 @@ The 2.5D view shows the same pictures standing up:
 
 ![Quiet Heights in the 2.5D view.](shots/slant.webp)
 
-In the 3D view you can turn the map. Buildings are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you, and so do town walls.
+In the 3D view you can turn the map. Buildings and town walls are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you.
 
 ![A town in Quiet Heights in the 3D view, seen from a corner.](shots/solid.webp)
 
@@ -112,6 +112,10 @@ Besides `meditation`, `shrine`, `pool`, `courtyard` and `weaving`, it has the us
 
 | Word | What it draws |
 |---|---|
+| `waiting-room` | A cable car and a low bench |
+| `stable` | Goats in a pen, and bales of hay |
+| `mill-room` | Millstones turned by a prayer wheel, and sacks of flour |
+| `star-room` | A telescope, a model of the planets and a star chart |
 | `bell-room` | Great bronze bells |
 | `tea-room` | Low tables and cushions |
 | `candle-hall` | Racks of candles |
@@ -120,6 +124,12 @@ Besides `meditation`, `shrine`, `pool`, `courtyard` and `weaving`, it has the us
 `classroom` and `stage` work in this set too. On a painted map, two places by two of `bell-room` and `stage` make a larger picture.
 
 ![Rooms of this setting in Quiet Heights Indoors.](shots/inside.webp)
+
+### Rooms for the places in town
+
+The word for a place in town also works for the room inside it. In this set `home`, `school`, `station`, `stable`, `mill`, `tower`, `laboratory`, `healer`, `restaurant`, `warehouse` and `police` each draw a furnished room.
+
+![Rooms for the places in a town in Quiet Heights.](shots/town-rooms.webp)
 
 ![Quiet Heights Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -218,7 +228,7 @@ In `quiet-heights-indoors`:
 | `yard` | garden, grass, outside, plains, field, park, yard |
 | `fountain` | fountain, water, pond, well |
 | `maze` | maze, hedge, forest, bushes |
-| `beds` | flowers |
+| `beds` | flowers, greenhouse, herb-dome |
 | `hall` | inside, indoors, room, floor, corridor, hallway, passage, side-door |
 | `plain-floor` | plain-floor |
 | `mats` | carpet, rug, mat |
@@ -230,16 +240,16 @@ In `quiet-heights-indoors`:
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bath` | bath, bathroom, washroom, laundry, baths |
 | `library` | library, archive, reading-room, scriptorium |
-| `study` | study, office |
-| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
+| `study` | study, office, police |
+| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room, home |
 | `dining` | dining, dining-room, banquet |
-| `cellar` | cellar, vault, basement, storage, storeroom |
+| `cellar` | cellar, vault, basement, storage, storeroom, warehouse, granary |
 | `prison` | prison, jail, cell, brig |
 | `shop` | shop, store, market |
-| `inn` | inn, tavern, bar, pub, hotel, saloon |
+| `inn` | inn, tavern, bar, pub, hotel, saloon, guest-house |
 | `temple` | temple, chapel, church, shrine, sanctuary |
-| `barracks` | barracks, bunkroom, dormitory, guard, garrison |
-| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
+| `barracks` | barracks, bunkroom, dormitory, guard, garrison, fire-station |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay, healer |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `meditation` | meditation, dojo, prayer, ceremony |
@@ -248,12 +258,16 @@ In `quiet-heights-indoors`:
 | `loom` | loom, smithy, workshop, weaving, crafts |
 | `hearth` | hearth, fireplace, smoking-room |
 | `cave-floor` | cave-floor |
-| `bell-room` | bell-room, belfry, bell-tower |
+| `bell-room` | bell-room, belfry, bell-tower, tower |
 | `tea-room` | tea-room, cafe, restaurant, tea-ceremony |
 | `candle-hall` | candle-hall, memorial, votive, remembrance |
 | `cave` | cave, crystal-cave, hermitage, cavern |
-| `classroom` | classroom, schoolroom, lecture-hall |
-| `stage` | stage, theatre, auditorium, playhouse |
+| `classroom` | classroom, schoolroom, lecture-hall, school |
+| `stage` | stage, theatre, auditorium, playhouse, arena, amphitheatre |
+| `waiting-room` | waiting-room, station, cable-car, ticket-office |
+| `stable` | stable, stables, goat-shed |
+| `mill-room` | mill, windmill, prayer-wheel, mill-room |
+| `star-room` | observatory, laboratory, star-room, astronomy |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

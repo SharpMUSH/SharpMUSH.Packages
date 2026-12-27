@@ -89,7 +89,7 @@ The 2.5D view shows the same pictures standing up:
 
 ![Gaslight Row in the 2.5D view.](shots/slant.webp)
 
-In the 3D view you can turn the map. Buildings are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you, and so do town walls.
+In the 3D view you can turn the map. Buildings and town walls are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you.
 
 ![A town in Gaslight Row in the 3D view, seen from a corner.](shots/solid.webp)
 
@@ -111,6 +111,8 @@ Besides `seance`, `laboratory`, `museum` and `observatory`, it has the usual roo
 
 | Word | What it draws |
 |---|---|
+| `waiting-room` | A ticket window under an arch, and an iron bench |
+| `mews` | Horses in stalls, and harness on the wall |
 | `detective` | A board of clues, an armchair and a violin |
 | `apothecary` | Drawers, bottles and scales |
 | `relic-vault` | Sealed relics and a ritual circle |
@@ -119,6 +121,12 @@ Besides `seance`, `laboratory`, `museum` and `observatory`, it has the usual roo
 `classroom`, `stage` and `armoury` work in this set too. On a painted map, two places by two of `relic-vault`, `club` and `stage` make a larger picture.
 
 ![Rooms of this setting in Gaslight Row Indoors.](shots/inside.webp)
+
+### Rooms for the places in town
+
+The word for a place in town also works for the room inside it. In this set `home`, `school`, `station`, `stable`, `mill`, `tower`, `laboratory`, `restaurant`, `warehouse`, `factory` and `police` each draw a furnished room.
+
+![Rooms for the places in a town in Gaslight Row.](shots/town-rooms.webp)
 
 ![Gaslight Row Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -233,15 +241,15 @@ In `gaslight-row-indoors`:
 | `bath` | bath, bathroom, washroom, laundry |
 | `library` | library, archive, reading-room |
 | `study` | study, office |
-| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
-| `dining` | dining, dining-room, banquet |
-| `cellar` | cellar, vault, basement, storage, storeroom |
+| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room, home |
+| `dining` | dining, dining-room, banquet, restaurant, cafe |
+| `cellar` | cellar, vault, basement, storage, storeroom, warehouse, cave |
 | `prison` | prison, jail, cell, brig |
 | `shop` | shop, store, market |
 | `inn` | inn, tavern, bar, pub, hotel, saloon |
 | `temple` | temple, chapel, church, shrine |
-| `smithy` | smithy, workshop, forge, blacksmith |
-| `barracks` | barracks, bunkroom, dormitory, guard, garrison |
+| `smithy` | smithy, workshop, forge, blacksmith, factory, mill, works |
+| `barracks` | barracks, bunkroom, dormitory, guard, garrison, fire-station |
 | `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
@@ -249,14 +257,16 @@ In `gaslight-row-indoors`:
 | `seance` | seance, ritual, occult |
 | `laboratory` | laboratory, lab, morgue |
 | `museum` | museum, exhibit, trophy-room |
-| `observatory` | observatory, astronomy |
-| `detective` | detective, consulting-room, investigation, evidence |
+| `observatory` | observatory, astronomy, tower, lighthouse |
+| `detective` | detective, consulting-room, investigation, evidence, police |
 | `apothecary` | apothecary, herbalist, pharmacy, chemist |
 | `vault` | occult-vault, relic-vault, ritual-vault, crypt |
 | `club-room` | club, clubroom, billiard-room, games-room |
-| `classroom` | classroom, schoolroom, lecture-hall |
-| `stage` | stage, theatre, auditorium, playhouse |
+| `classroom` | classroom, schoolroom, lecture-hall, school |
+| `stage` | stage, theatre, auditorium, playhouse, arena, music-hall |
 | `armoury` | armoury, armory, gunsmith, weapon-room |
+| `waiting-room` | waiting-room, station, terminus, ticket-office, underground |
+| `mews` | stable, stables, mews |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

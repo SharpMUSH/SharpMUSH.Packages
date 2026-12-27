@@ -90,7 +90,7 @@ The 2.5D view shows the same pictures standing up:
 
 ![Rustwater in the 2.5D view.](shots/slant.webp)
 
-In the 3D view you can turn the map. Buildings are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you, and so do town walls.
+In the 3D view you can turn the map. Buildings and town walls are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you.
 
 ![A town in Rustwater in the 3D view, seen from a corner.](shots/solid.webp)
 
@@ -112,6 +112,8 @@ Besides `police`, `interrogation`, `evidence`, `locker-room` and `boiler`, it ha
 
 | Word | What it draws |
 |---|---|
+| `waiting-room` | A departure board, a ticket machine and seats |
+| `gym` | A boxing ring, a punching bag and weights |
 | `wrecked` | A torn mattress and rubble |
 | `canteen` | Counters and trays |
 | `dance-floor` | Speakers and coloured lights |
@@ -123,6 +125,12 @@ Besides `police`, `interrogation`, `evidence`, `locker-room` and `boiler`, it ha
 `classroom`, `stage` and `armoury` work in this set too. On a painted map, two places by two of `cargo` and `stage` make a larger picture.
 
 ![Rooms of this setting in Rustwater Indoors.](shots/inside.webp)
+
+### Rooms for the places in town
+
+The word for a place in town also works for the room inside it. In this set `home`, `school`, `station`, `tower`, `healer`, `restaurant`, `warehouse`, `factory` and `police` each draw a furnished room.
+
+![Rooms for the places in a town in Rustwater.](shots/town-rooms.webp)
 
 ![Rustwater Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -231,7 +239,7 @@ In `rustwater-indoors`:
 | `bath` | bath, bathroom, washroom, laundry |
 | `library` | library, archive, reading-room |
 | `study` | study, office, bureau |
-| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
+| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room, home, apartments |
 | `dining` | dining, dining-room, banquet |
 | `cellar` | cellar, vault, basement, storage, storeroom, underground |
 | `prison` | prison, jail, cell, brig, lockup |
@@ -239,25 +247,27 @@ In `rustwater-indoors`:
 | `inn` | inn, tavern, bar, pub, hotel, saloon |
 | `temple` | temple, chapel, church, shrine |
 | `smithy` | smithy, workshop, forge, blacksmith |
-| `barracks` | barracks, bunkroom, dormitory, guard, garrison, locker-room |
-| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
+| `barracks` | barracks, bunkroom, dormitory, guard, garrison, locker-room, fire-station |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay, healer |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `police` | police, precinct, squad-room, watch |
 | `interrogation` | interrogation, questioning |
 | `evidence` | evidence, archive-room, records |
-| `boiler` | boiler, boiler-room, engine-room, machinery |
-| `wrecked` | wrecked, ruin, squat, abandoned |
+| `boiler` | boiler, boiler-room, engine-room, machinery, factory, works, power-station |
+| `wrecked` | wrecked, ruin, squat, abandoned, slum, shanty, shacks |
 | `cafeteria` | cafeteria, canteen, restaurant, mess, diner |
 | `dance-floor` | nightclub, club, dance-floor, disco |
-| `morgue` | morgue, mortuary, autopsy |
-| `control` | control, radio-room, command, studio |
-| `cargo` | cargo, container, warehouse, freight, storage-bay |
+| `morgue` | morgue, mortuary, autopsy, laboratory |
+| `control` | control, radio-room, command, studio, tower, mast, radio |
+| `cargo` | cargo, container, warehouse, freight, storage-bay, crane, terminal |
 | `union` | union, meeting, assembly, party-office |
-| `classroom` | classroom, schoolroom, lecture-hall |
+| `classroom` | classroom, schoolroom, lecture-hall, school |
 | `stage` | stage, theatre, auditorium, playhouse |
 | `armoury` | armoury, armory, gunsmith, weapon-room |
+| `waiting-room` | waiting-room, station, bus-station, ticket-office |
+| `gym` | gym, boxing-hall, arena, boxing-ring |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

@@ -89,7 +89,7 @@ The 2.5D view shows the same pictures standing up:
 
 ![Lamplight Bay in the 2.5D view.](shots/slant.webp)
 
-In the 3D view you can turn the map. Buildings are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you, and so do town walls.
+In the 3D view you can turn the map. Buildings and town walls are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you.
 
 ![A town in Lamplight Bay in the 3D view, seen from a corner.](shots/solid.webp)
 
@@ -111,6 +111,9 @@ Besides `boat-shed`, `net-store`, `chart-room` and `lamp-room`, it has the usual
 
 | Word | What it draws |
 |---|---|
+| `waiting-room` | The ferry ticket office and a round bench |
+| `barn` | Sheep in pens, and bales of hay |
+| `mill-room` | Millstones, a gear wheel and sacks of flour |
 | `wheelhouse` | A ship's wheel and charts |
 | `radio-room` | A radio set and a globe |
 | `fish-market` | Fish on ice, crates and a scale |
@@ -120,6 +123,12 @@ Besides `boat-shed`, `net-store`, `chart-room` and `lamp-room`, it has the usual
 `classroom` and `stage` work in this set too. On a painted map, two places by two of `whale-hall` and `stage` make a larger picture.
 
 ![Rooms of this setting in Lamplight Bay Indoors.](shots/inside.webp)
+
+### Rooms for the places in town
+
+The word for a place in town also works for the room inside it. In this set `home`, `school`, `station`, `stable`, `mill`, `tower`, `laboratory`, `healer`, `restaurant`, `warehouse`, `factory` and `police` each draw a furnished room.
+
+![Rooms for the places in a town in Lamplight Bay.](shots/town-rooms.webp)
 
 ![Lamplight Bay Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -226,17 +235,17 @@ In `lamplight-bay-indoors`:
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bath` | bath, bathroom, washroom, laundry |
 | `library` | library, archive, reading-room |
-| `study` | study, office, chart-room |
-| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
+| `study` | study, office, chart-room, police, harbour-office |
+| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room, home |
 | `dining` | dining, dining-room, banquet |
-| `cellar` | cellar, vault, basement, storage, storeroom |
+| `cellar` | cellar, vault, basement, storage, storeroom, warehouse, cave, underground |
 | `prison` | prison, jail, cell, brig |
-| `shop` | shop, store, market |
+| `shop` | shop, store, market, tearoom |
 | `inn` | inn, tavern, bar, pub, hotel, saloon |
 | `temple` | temple, chapel, church, shrine |
 | `smithy` | smithy, workshop, forge, blacksmith |
-| `barracks` | barracks, bunkroom, dormitory, guard, garrison, crew |
-| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
+| `barracks` | barracks, bunkroom, dormitory, guard, garrison, crew, fire-station, lifeboat-station, coastguard |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay, healer |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
@@ -245,11 +254,14 @@ In `lamplight-bay-indoors`:
 | `lamp-room` | lamp-room, lighthouse, tower |
 | `cafe` | cafe, restaurant, diner, coffee-house |
 | `bridge` | bridge, wheelhouse, control, command |
-| `radio-room` | radio-room, radio, wireless, weather-room |
+| `radio-room` | radio-room, radio, wireless, weather-room, laboratory, weather-station |
 | `museum` | museum, exhibit, whale-hall |
-| `fish-hall` | fish-market, cannery, market-hall |
-| `classroom` | classroom, schoolroom, lecture-hall |
-| `stage` | stage, theatre, auditorium, playhouse |
+| `fish-hall` | fish-market, cannery, market-hall, factory |
+| `classroom` | classroom, schoolroom, lecture-hall, school |
+| `stage` | stage, theatre, auditorium, playhouse, arena, fairground |
+| `waiting-room` | waiting-room, station, ferry-terminal, ticket-office |
+| `barn` | stable, stables, barn, sheep-pen |
+| `mill-room` | mill, windmill, mill-room |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

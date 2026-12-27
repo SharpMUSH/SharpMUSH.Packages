@@ -89,7 +89,7 @@ The 2.5D view shows the same pictures standing up:
 
 ![Rosemere in the 2.5D view.](shots/slant.webp)
 
-In the 3D view you can turn the map. Buildings are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you, and so do town walls.
+In the 3D view you can turn the map. Buildings and town walls are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you.
 
 ![A town in Rosemere in the 3D view, seen from a corner.](shots/solid.webp)
 
@@ -111,6 +111,11 @@ Besides `ballroom`, `conservatory`, `tea-room` and `dressing`, it has the usual 
 
 | Word | What it draws |
 |---|---|
+| `waiting-room` | A ticket booth with a pink roof, and a bench with heart backs |
+| `stable` | White horses, and saddles on a rail |
+| `mill-room` | A water wheel, millstones and sacks of flour |
+| `perfumery` | A copper still and shelves of bottles |
+| `smithy` | A forge under an arch, and an anvil |
 | `bridal-suite` | A screen, a canopy bed and roses |
 | `art-gallery` | Paintings and a statue |
 | `restaurant` | Laid tables and a cake trolley |
@@ -119,6 +124,12 @@ Besides `ballroom`, `conservatory`, `tea-room` and `dressing`, it has the usual 
 `classroom` and `stage` work in this set too. On a painted map, two places by two of `stage` make a larger picture.
 
 ![Rooms of this setting in Rosemere Indoors.](shots/inside.webp)
+
+### Rooms for the places in town
+
+The word for a place in town also works for the room inside it. In this set `home`, `school`, `station`, `stable`, `mill`, `tower`, `laboratory`, `healer`, `restaurant`, `factory` and `police` each draw a furnished room.
+
+![Rooms for the places in a town in Rosemere.](shots/town-rooms.webp)
 
 ![Rosemere Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -231,29 +242,34 @@ In `rosemere-indoors`:
 | `kitchen` | kitchen, scullery, pantry, galley |
 | `bath` | bath, bathroom, washroom, laundry |
 | `library` | library, archive, reading-room |
-| `study` | study, office |
-| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
+| `study` | study, office, police |
+| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room, home |
 | `dining` | dining, dining-room, banquet |
-| `cellar` | cellar, vault, basement, storage, storeroom |
+| `cellar` | cellar, vault, basement, storage, storeroom, warehouse, vineyard, winery, cave |
 | `prison` | prison, jail, cell, brig |
 | `shop` | shop, store, market |
 | `inn` | inn, tavern, bar, pub, hotel, saloon |
 | `temple` | temple, chapel, church, shrine |
-| `barracks` | barracks, bunkroom, dormitory, guard, garrison |
-| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
+| `barracks` | barracks, bunkroom, dormitory, guard, garrison, fire-station |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay, healer, apothecary |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
-| `ballroom` | ballroom, music, music-room, dance |
+| `ballroom` | ballroom, music, music-room, dance, gala |
 | `tea-room` | tea-room, cafe, bakery |
 | `dressing` | dressing, dressing-room, boudoir, tailor |
 | `glasshouse` | conservatory, greenhouse, winter-garden, florist |
 | `bridal` | bridal-suite, honeymoon, suite, royal-bedroom |
 | `picture-room` | museum, art-gallery, picture-room, exhibit |
 | `restaurant` | restaurant, bistro, terrace-dining |
-| `writing-room` | writing-room, letters, correspondence |
-| `classroom` | classroom, schoolroom, lecture-hall |
-| `stage` | stage, theatre, auditorium, playhouse |
+| `writing-room` | writing-room, letters, correspondence, tower, rose-tower |
+| `classroom` | classroom, schoolroom, lecture-hall, school |
+| `stage` | stage, theatre, auditorium, playhouse, arena, opera |
+| `waiting-room` | waiting-room, station, halt, ticket-office |
+| `stable` | stable, stables, mews |
+| `mill-room` | mill, watermill, mill-room |
+| `perfumery` | perfumery, laboratory, factory, still-room |
+| `smithy` | smithy, forge, blacksmith, workshop |
 | `foyer` | hall, foyer, lobby, gallery, entrance-hall |
 
 Ways: `drive` (path, road, trail, drive); `runner` (path, road, trail, drive).

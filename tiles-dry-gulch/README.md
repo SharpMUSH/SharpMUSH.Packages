@@ -90,7 +90,7 @@ The 2.5D view shows the same pictures standing up:
 
 ![Dry Gulch in the 2.5D view.](shots/slant.webp)
 
-In the 3D view you can turn the map. Buildings are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you, and so do town walls.
+In the 3D view you can turn the map. Buildings and town walls are solid there, with sides and a back. Trees, rocks and boats stay flat and turn towards you.
 
 ![A town in Dry Gulch in the 3D view, seen from a corner.](shots/solid.webp)
 
@@ -112,6 +112,7 @@ Besides `saloon`, `sheriff` and `stable`, it has the usual rooms, such as `bedro
 
 | Word | What it draws |
 |---|---|
+| `waiting-room` | A ticket window with a clock, and a bench |
 | `bank` | A vault door and a teller's window |
 | `telegraph` | A printing press and a telegraph key |
 | `mine` | Ore carts and a shaft |
@@ -120,6 +121,12 @@ Besides `saloon`, `sheriff` and `stable`, it has the usual rooms, such as `bedro
 `classroom`, `stage` and `armoury` work in this set too. On a painted map, two places by two of `stage` make a larger picture.
 
 ![Rooms of this setting in Dry Gulch Indoors.](shots/inside.webp)
+
+### Rooms for the places in town
+
+The word for a place in town also works for the room inside it. In this set `home`, `school`, `station`, `stable`, `mill`, `laboratory`, `healer`, `restaurant`, `warehouse`, `factory` and `police` each draw a furnished room.
+
+![Rooms for the places in a town in Dry Gulch.](shots/town-rooms.webp)
 
 ![Dry Gulch Indoors in the 2.5D view.](shots/indoors-slant.webp)
 
@@ -232,28 +239,29 @@ In `dry-gulch-indoors`:
 | `bath` | bath, bathroom, washroom, laundry |
 | `library` | library, archive, reading-room |
 | `study` | study, office, police, sheriff |
-| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room |
-| `dining` | dining, dining-room, banquet |
-| `cellar` | cellar, vault, basement, storage, storeroom |
+| `parlour` | parlour, parlor, lounge, drawing-room, sitting-room, common-room, home, ranch, homestead |
+| `dining` | dining, dining-room, banquet, restaurant, cookhouse |
+| `cellar` | cellar, vault, basement, storage, storeroom, warehouse, trading-post |
 | `prison` | prison, jail, cell, brig |
 | `shop` | shop, store, market |
 | `inn` | inn, tavern, bar, pub, hotel, saloon |
 | `temple` | temple, chapel, church, shrine |
-| `barracks` | barracks, bunkroom, dormitory, guard, garrison |
-| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay |
+| `barracks` | barracks, bunkroom, dormitory, guard, garrison, fire-station |
+| `infirmary` | infirmary, clinic, hospital, surgery, ward, medbay, doctor, healer, barber |
 | `stable` | stable, stables, barn, livery |
 | `hearth` | hearth, fireplace, smoking-room |
 | `stairs` | stairs, staircase, stairway, stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
-| `forge` | smithy, workshop, forge, blacksmith |
+| `forge` | smithy, workshop, forge, blacksmith, laboratory, assay-office, factory, mill |
 | `dirt` | dirt, mine-floor |
 | `bank-hall` | bank, treasury, counting-house |
 | `telegraph` | telegraph, newspaper, press, post-office |
 | `mine` | mine, tunnel, shaft, diggings |
 | `undertaker` | undertaker, funeral-parlour, mortuary, morgue |
-| `classroom` | classroom, schoolroom, lecture-hall |
-| `stage` | stage, theatre, auditorium, playhouse |
+| `classroom` | classroom, schoolroom, lecture-hall, school |
+| `stage` | stage, theatre, auditorium, playhouse, arena, dance-hall |
 | `armoury` | armoury, armory, gunsmith, weapon-room |
-| `foyer` | hall, foyer, lobby, gallery, entrance-hall |
+| `waiting-room` | waiting-room, station, depot, ticket-office |
+| `foyer` | hall, foyer, lobby, gallery, entrance-hall, courthouse |
 
 Ways: `trail` (path, road, trail, drive); `runner` (path, road, trail, drive).
