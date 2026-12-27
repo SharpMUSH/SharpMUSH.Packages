@@ -67,6 +67,20 @@ A room with an exit to another level gets stairs up or down in the style of the 
 
 The new room also has to be on the map, as any other room does. An upper floor hides only what is under its own rooms. Everywhere else, the map shows the floor below.
 
+## Hills and cliffs
+
+High ground has cliffs in the set's own stone, and a road up to it slopes through a gap in them. In **Edit map**, select places on a painted map and set **Ground height** under **Selection**. In the game:
+
+```
+@world/data/merge Westmarch/14,4={"render":{"height":2}}
+```
+
+## Make a whole town
+
+On the **Make** tab, **Edit map** can make a whole town of rooms. It starts with the kind of town that suits the tile set, and every outdoor set has a picture for each special building of that kind. Encore District gets a modern town, Data Land a neon district, and the other three a market town.
+
+![A town that Edit map made, drawn with Encore District.](shots/made-town.webp)
+
 ## Maps of indoor rooms
 
 An indoor set draws floors, walls and furniture. On a map of rooms, the type of the room chooses its floor and furniture, an exit becomes a doorway, and the set draws the walls:
@@ -127,7 +141,7 @@ Large on four places: `moon-clock`, `palace`, `wheel`, `school`, `dark-castle`.
 | `moon-clock` | clock, clocktower, tower, spire, monument |
 | `palace` | castle, palace, fort, keep, hall, manor, government |
 | `wheel` | fairground, funfair, amusement, carnival, wheel |
-| `shops` | shop, store, market, shops, bakery, inn, tavern, bar |
+| `shops` | shop, store, market, shops, bakery |
 | `carousel` | carousel, park, playground |
 | `fountain` | fountain, well, wishing-well |
 | `school` | school, academy, library, archive, university |
@@ -141,6 +155,10 @@ Large on four places: `moon-clock`, `palace`, `wheel`, `school`, `dark-castle`.
 | `dark-castle` | lair, dark-castle, nightmare, fortress, stronghold, prison, jail, dungeon |
 | `cafe` | cafe, patisserie, restaurant, tea-room, diner |
 | `shrine` | shrine, temple |
+| `inn` | inn, tavern, bar, pub, hotel |
+| `smithy` | smithy, forge, blacksmith, workshop |
+| `stable` | stable, stables |
+| `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, rampart |
@@ -313,19 +331,19 @@ Large on four places: `station`, `dome`, `open-stage`.
 | `shrine` | shrine, temple |
 | `station` | station, train, train-station, subway, tram, railway |
 | `practice` | dance, practice, practice-room, gym, dojo, training, barracks |
-| `dome` | arena, dome, stadium, hall, castle, fort, palace, keep |
+| `dome` | arena, dome, stadium, castle, fort, palace, keep |
 | `open-stage` | stage, concert, open-air, festival, bandstand |
 | `hotel` | hotel, inn, tower |
 | `live-house` | club, tavern, bar, pub, nightclub, live-house |
 | `shops` | shop, store, market, shops, cafe |
-| `studio` | studio, recording, school, academy, laboratory, government |
+| `studio` | studio, recording, laboratory |
 | `theatre` | theatre, theater, cinema, library, museum, opera |
 | `ticket-booth` | ticket-booth, booth, kiosk, stall, gate |
 | `stalls` | stalls, fair, bazaar |
 | `screen` | screen, billboard, sign, statue, monument |
 | `fountain` | fountain, well, park |
 | `crowd` | crowd, audience, fans |
-| `hall` | church, chapel, wedding |
+| `wedding-hall` | church, chapel, wedding, wedding-hall |
 | `boat` | boat, boats, ship, harbour, harbor, dock, pier |
 | `lamp` | lamp, lamps, banner, banners |
 | `vending` | vending, vending-machine |
@@ -334,6 +352,13 @@ Large on four places: `station`, `dome`, `open-stage`.
 | `corner-store` | corner-store, convenience-store, corner-shop |
 | `karaoke` | karaoke, arcade, games |
 | `crossing` | crossing, crosswalk, zebra-crossing |
+| `town-hall` | town-hall, hall, government, city-hall |
+| `school` | school, academy, university, college |
+| `hospital` | hospital, clinic, infirmary |
+| `police` | police, police-station |
+| `fire-station` | fire-station |
+| `restaurant` | restaurant, diner |
+| `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, barrier, fence |
@@ -388,7 +413,7 @@ Large on four places: `arena-ring`, `coliseum`, `fortress`, `ship`, `round-tower
 | `crater` | crater, ruins, ruin |
 | `split-rock` | boulder, split-rock, landmark, statue, monument |
 | `gate` | gate, entrance, portal |
-| `shops` | shop, store, market, shops, smithy, forge, cafe |
+| `shops` | shop, store, market, shops, cafe |
 | `medic` | clinic, hospital, infirmary, camp, tent |
 | `temple` | temple, shrine, church, library |
 | `fortress` | fortress, lair, hideout, prison, stronghold |
@@ -403,6 +428,9 @@ Large on four places: `arena-ring`, `coliseum`, `fortress`, `ship`, `round-tower
 | `bathhouse` | bathhouse, hot-spring, bath, baths |
 | `dungeon-gate` | dungeon, cave, cavern, mine, underground |
 | `great-tree` | great-tree, giant-tree, ancient-tree, sacred-tree |
+| `smithy` | smithy, forge, blacksmith, workshop |
+| `stable` | stable, stables |
+| `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, palisade, stockade |
@@ -511,12 +539,12 @@ Large on four places: `lodge`, `paddock`, `match-hall`.
 | `lodge` | lodge, castle, hall, government, fort, palace, keep, town-hall |
 | `lookout` | lookout, tower, spire, watchtower, lighthouse |
 | `paddock` | paddock, pen, corral, ranch |
-| `hatchery` | hatchery, nursery, temple, church, shrine, chapel |
+| `hatchery` | hatchery, nursery |
 | `nests` | nest, nests, eggs |
 | `burrows` | burrow, burrows, den, warren |
 | `berries` | berries, orchard, berry-orchard, grove |
 | `tents` | camp, tent, tents, campsite |
-| `supply` | shop, store, market, shops, supply, tavern, inn, bar |
+| `supply` | shop, store, market, shops, supply |
 | `animal-doctor` | clinic, hospital, infirmary, animal-doctor |
 | `field-station` | laboratory, library, school, academy, field-station, observatory |
 | `stable` | stable, stables, barn |
@@ -533,6 +561,10 @@ Large on four places: `lodge`, `paddock`, `match-hall`.
 | `ferry` | ferry, harbour, harbor, dock, pier |
 | `museum` | museum, fossils |
 | `wind-power` | power-station, wind-power, windmill, mill, factory, energy |
+| `inn` | inn, tavern, bar, pub, hotel |
+| `smithy` | smithy, forge, blacksmith, workshop |
+| `temple` | temple, church, chapel, shrine |
+| `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, palisade, stockade |
@@ -640,7 +672,7 @@ Large on four places: `data-core`, `dark-server`.
 | `server-towers` | server, tower, spire, skyscraper, watchtower, lighthouse |
 | `portal` | portal, gate, gates, temple, church, shrine, chapel |
 | `antenna` | antenna, laboratory, school, academy, relay, observatory |
-| `shops` | shop, store, market, shops, tavern, inn, bar, cafe |
+| `shops` | shop, store, market, shops, tavern, inn, bar |
 | `repair` | clinic, hospital, infirmary, repair |
 | `quarantine` | prison, quarantine, jail, dungeon |
 | `arena` | arena, ring, training, stadium, dojo, theatre |
@@ -654,6 +686,12 @@ Large on four places: `data-core`, `dark-server`.
 | `archive` | archive, library, museum, memory |
 | `dark-server` | lair, dark-server, fortress, barracks, stronghold |
 | `data-train` | station, train, train-station, railway, tram |
+| `office` | office, offices, bank |
+| `nightclub` | nightclub, club, casino |
+| `restaurant` | restaurant, diner, cafe |
+| `garage` | garage |
+| `police` | police, police-station |
+| `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, firewall, barrier |

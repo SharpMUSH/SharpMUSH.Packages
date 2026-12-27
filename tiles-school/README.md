@@ -63,6 +63,22 @@ A room with an exit to another level gets stairs up or down in the style of the 
 
 The new room also has to be on the map, as any other room does. An upper floor hides only what is under its own rooms. Everywhere else, the map shows the floor below.
 
+## Hills and cliffs
+
+High ground has cliffs in the set's own stone, and a road up to it slopes through a gap in them. In **Edit map**, select places on a painted map and set **Ground height** under **Selection**. In the game:
+
+```
+@world/data/merge Westmarch/14,4={"render":{"height":2}}
+```
+
+![A hill with a road up to it, drawn with Rose Academy.](shots/hills.webp)
+
+## Make a whole town
+
+On the **Make** tab, **Edit map** can make a whole town of rooms. It starts with the kind of town that suits the tile set, and every outdoor set has a picture for each special building of that kind. These three sets get a modern town, with a town hall, a school, a hospital, a police station, a fire station, a restaurant and a station.
+
+![A town that Edit map made, drawn with Seaside School.](shots/made-town.webp)
+
 ## Maps of indoor rooms
 
 An indoor set draws floors, walls and furniture. On a map of rooms, the type of the room chooses its floor and furniture, an exit becomes a doorway, and the set draws the walls:
@@ -120,7 +136,7 @@ Large on four places: `academy`, `clock-tower`, `theatre`, `manor`.
 | `house-north` | house-north |
 | `house-east` | house-east |
 | `house-west` | house-west |
-| `academy` | school, academy, university, hall, palace, government, castle, fort, keep |
+| `academy` | school, academy, university, palace, castle, fort, keep |
 | `dormitory` | dormitory, dorm, bedroom, quarters, inn, hotel |
 | `chapel` | temple, church, shrine, chapel, cathedral |
 | `greenhouse` | greenhouse, conservatory, orangery |
@@ -141,6 +157,11 @@ Large on four places: `academy`, `clock-tower`, `theatre`, `manor`.
 | `dress-shop` | dress-shop, boutique, tailor |
 | `manor` | manor, mansion, villa, estate |
 | `station` | station, train, train-station, railway |
+| `town-hall` | town-hall, hall, government, city-hall |
+| `hospital` | hospital, clinic, infirmary |
+| `police` | police, police-station |
+| `fire-station` | fire-station |
+| `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, rampart |
@@ -246,8 +267,8 @@ Large on four places: `school`, `pool`, `sports-field`.
 | `house-north` | house-north |
 | `house-east` | house-east |
 | `house-west` | house-west |
-| `school` | school, academy, university, government, castle, fort, palace, keep |
-| `gym-hall` | gym, gymnasium, sports-hall, barracks, training, hall |
+| `school` | school, academy, university, castle, fort, palace, keep |
+| `gym-hall` | gym, gymnasium, sports-hall, barracks, training |
 | `pool` | pool, swimming-pool |
 | `lighthouse` | lighthouse, tower, spire, watchtower |
 | `beach-huts` | beach-hut, beach-huts, resort |
@@ -273,6 +294,10 @@ Large on four places: `school`, `pool`, `sports-field`.
 | `bathhouse` | bathhouse, public-bath, bath, baths, hot-spring |
 | `stalls` | festival, stalls, fair, bazaar |
 | `corner-store` | corner-store, convenience-store, corner-shop |
+| `town-hall` | town-hall, hall, government, city-hall |
+| `police` | police, police-station |
+| `fire-station` | fire-station |
+| `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, rampart |
@@ -391,12 +416,12 @@ Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`, `velodro
 | `pool` | pool, swimming-pool, bath, baths |
 | `ice-rink` | ice-rink, rink, ice, skating |
 | `skate-park` | skate-park, playground, ramp |
-| `gym` | gym, gymnasium, sports-hall, training, hall |
+| `gym` | gym, gymnasium, sports-hall, training |
 | `clubhouse` | clubhouse, tavern, bar |
 | `stands` | stands, bleachers, crowd, audience |
 | `scoreboard` | scoreboard, sign, board |
 | `floodlight` | floodlight, floodlights, tower, spire, watchtower |
-| `shops` | shop, store, market, shops, cafe, diner |
+| `shops` | shop, store, market, shops, cafe |
 | `gates` | gate, gates, entrance, ticket-booth, turnstile |
 | `trophy` | trophy, statue, monument, museum |
 | `fountain` | fountain, well |
@@ -410,6 +435,12 @@ Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`, `velodro
 | `velodrome` | velodrome, cycling, cycling-track |
 | `climbing-wall` | climbing, climbing-wall |
 | `school` | school, academy, library, university |
+| `town-hall` | town-hall, hall, government, city-hall |
+| `police` | police, police-station |
+| `fire-station` | fire-station |
+| `restaurant` | restaurant, diner |
+| `station` | station, train, train-station, railway, tram |
+| `graveyard` | graveyard, cemetery, graves |
 | `steps-up` | stairs-up, upstairs |
 | `steps-down` | stairs-down, downstairs |
 | `town-wall` | wall, town-wall, barrier, fence |
