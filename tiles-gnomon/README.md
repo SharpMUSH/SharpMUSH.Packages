@@ -2,7 +2,7 @@
 
 # Gnomon Tiles
 
-Six pixel tile sets for World maps. They draw one land in six ages, and each has a sundial as large as a hill, so the same landmark can stand on every map while the world around it changes.
+Six pixel tile sets for World maps. They draw one land in six ages, and each has a sundial as large as a hill, so the same landmark can stand on every map while the world around it changes. They are made for the Overworld scale, where one place is a stretch of country.
 
 To use a set, open a map on the World map page, choose **Edit map**, pick the set under **Tile set** in the map's settings, and apply. In the game, name the set on the map:
 
@@ -30,7 +30,39 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=inn
 ```
 
+The houses between the rooms face their street. In the Coral and Lantern Ages they are round and look much the same from every side.
+
 All six have the palette `night`, in which windows, lamps and fires light up.
+
+## Towns with walls
+
+Every set has a town wall of its own: shells and lime, stone, brick and iron, plates cut from wrecks, stone with lanterns, or a clipped hedge.
+
+![A walled town in each of the six ages.](shots/towns.webp)
+
+On a painted map, paint `wall` round the town. The wall turns its own corners, with a tower at each. A road up to two places wide that crosses the wall gets a gate. Paint `gatehouse` or `wall-tower` to choose the place yourself.
+
+On a map of rooms, make the room at the edge of the town a gatehouse, and the wall goes round the whole town:
+
+```
+&MAP`LANDMARK here=gatehouse
+```
+
+In the High Gardens the town ends in the open sky, so the wall stands only at the gates.
+
+## Streets
+
+The `ENVIRONMENT` attribute of an exit chooses its street: `alley` for a narrow one, `avenue` for a wide one. Without it, the street is of middle width. On a painted map, paint `road`, `alley` or `avenue`. Each becomes a bridge over water.
+
+```
+&ENVIRONMENT east=avenue
+```
+
+## In 3D
+
+The houses of the Orchard, Brass and Salt Ages and the High Gardens are solid in the 2.5D and 3D views, with walls on every side. So are the market stalls of the Orchard Age and the foundries of the Brass Age. Round houses, tents, castles, town walls and the sundial are pictures, as trees are.
+
+![A village of the Orchard Age in the 3D view, turned to one side.](shots/solid.webp)
 
 ## Coral Age
 
@@ -64,8 +96,11 @@ For a sky effect: Sky rays, Spores.
 | `turtle` | turtle, boat, boats, ship, harbour, port, dock, docks, pier |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Orchard Age
 
@@ -104,8 +139,14 @@ For a sky effect: Gulls, Petals.
 | `boat` | boat, boats, ship, harbour, turtle, port, dock, docks, pier |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Brass Age
 
@@ -146,8 +187,14 @@ For a sky effect: Crows, Airships.
 | `steamer` | boat, boats, ship, harbour, turtle, port, dock, docks, pier |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 
-Ways: `rail` (road, path, trail, rail, railway); `span` (road, path, trail, rail, railway); `trestle` (bridge).
+Ways: `rail` (road, path, trail, rail, railway); `span` (road, path, trail, rail, railway); `trestle` (bridge); `lane` (lane, cobbles); `lane-bridge` (lane, cobbles); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Salt Age
 
@@ -186,8 +233,14 @@ For a sky effect: Kites, Blown salt.
 | `gnomon` | gnomon, sundial, monument |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `ruts` (road, path, trail); `track` (track, bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `ruts` (road, path, trail); `track` (track, bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Lantern Age
 
@@ -225,8 +278,11 @@ For a sky effect: Sky drakes, Motes of light.
 | `boat` | boat, boats, ship, harbour, turtle, port, dock, docks, pier |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## High Gardens
 
@@ -263,5 +319,11 @@ For a sky effect: Herons, Petals.
 | `island` | island, islands |
 | `islet` | islet, islets |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `town-wall` | wall, town-wall, rampart, palisade |
+| `gatehouse` | gatehouse, city-gate, gate |
+| `wall-tower` | wall-tower, turret, watchtower |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
