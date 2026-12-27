@@ -182,9 +182,9 @@ Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (
 
 ## Lantern Inn
 
-An old inn at night, of dark timber, with lanterns that burn blue. It has round wooden baths, straw mats, folding screens, a stage, a night market and a haunted room.
+An old inn at night, of dark timber, with lanterns that burn blue. It has an iron bath over a fire, beds under white nets, a shadow theatre, a night market and a haunted room. Only this set has a `candle-circle`, a `well`, a `doll-room`, a `mask-room`, a `shoe-room` and a `clock-room`.
 
-![The dark rooms of an inn, with a round bath, a small stage, market stalls and a haunted room.](shots/lantern-inn.webp)
+![The dark rooms of an inn, with an iron bath, a shadow theatre, market stalls and a haunted room.](shots/lantern-inn.webp)
 
 At night:
 
@@ -223,6 +223,12 @@ Sky effects: Blue flames (`wisps`).
 | `theatre` | stage, theatre, theater, playhouse, opera |
 | `night-market` | night-market, market, shop, store, bazaar, festival |
 | `haunted` | haunted-room, attic, abandoned-room, ghost-room |
+| `candle-ring` | story-room, candle-circle, seance |
+| `indoor-well` | well, well-room, haunted-well |
+| `dolls` | doll-room, dolls, toy-room |
+| `shoes` | cloakroom, shoe-room, changing-room |
+| `clock` | clock-room, clock |
+| `masks` | mask-room, masks, dressing-room |
 | `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
@@ -363,7 +369,7 @@ Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (
 
 ## Cedar Hall
 
-A shrine and its guest house in cedar wood, with red doorways, paper screens and straw mats. It has an altar under a thick straw rope, a stage for dances, a treasury, a practice hall and an indoor hot spring.
+A shrine and its guest house in cedar wood, with red doorways, paper screens and straw mats. It has an altar under a thick straw rope, a stage for dances, a treasury, a practice hall and an indoor hot spring. Only this set has a `portable-shrine`, a `bell-rope`, `fortunes`, `wishes`, a `sake-store` and a `drum-room`.
 
 ![Rooms off a wooden hall: an altar under a straw rope, a stage, a kitchen, a hot spring and a practice hall.](shots/cedar-hall.webp)
 
@@ -405,6 +411,12 @@ Sky effects: Falling leaves (`leaves`).
 | `treasury` | treasury, treasure-hall, treasure-room, museum |
 | `dojo` | dojo, training-hall, armoury, armory, barracks |
 | `hot-spring` | hot-spring, onsen, spring-bath, spa |
+| `carried-shrine` | portable-shrine, festival-store, procession-store |
+| `bell-rope` | offering-hall, prayer-hall, bell-rope |
+| `fortunes` | fortune-room, fortunes, oracle |
+| `wish-boards` | wishing-room, wishes, votive-hall |
+| `sake-casks` | sake-store, brewery, offering-casks |
+| `flame-drum` | drum-room, music-room, sacred-dance |
 | `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
@@ -543,7 +555,7 @@ Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (
 
 ## Paper Rooms
 
-A scholar's house painted in black ink on pale paper, with red for cushions, seals and umbrellas. The study has brushes and half-finished paintings, and there is a music room and a hall for meditation.
+A scholar's house painted in black ink on pale paper, with red for cushions, seals and umbrellas. The study has brushes and half-finished paintings, and there is a music room and a hall for meditation. Only this set has a `brush-room`, a `bonsai-room`, a `sand-tray`, a `drying-room`, a `print-room` and a `stone-basin`.
 
 ![Rooms painted in ink: a study, bookshelves, a music room, a shrine and a hall for meditation.](shots/paper-rooms.webp)
 
@@ -584,6 +596,12 @@ Sky effects: Drifting mist (`drift`).
 | `wall` | rock, mountain, wall |
 | `music` | music-room, music, theatre, theater, stage |
 | `meditation` | meditation-hall, meditation, monastery, dojo, training-hall |
+| `great-brush` | calligraphy-hall, calligraphy, brush-room |
+| `bonsai` | bonsai-room, bonsai, sunroom |
+| `sand-tray` | sand-tray, contemplation, zen-room |
+| `drying-sheets` | drying-room, paper-store, paper-mill |
+| `woodblocks` | print-room, print-shop, workshop |
+| `stone-basin` | wash-place, stone-basin, spring-room |
 | `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.

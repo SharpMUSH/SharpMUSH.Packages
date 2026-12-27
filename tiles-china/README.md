@@ -178,7 +178,7 @@ Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (
 
 ## Inner Court
 
-The halls and private rooms of a palace: round gates, red pillars, a gold throne before a carved screen, curtained beds and shelves of porcelain. It also has an opera stage, a tea house and a room for watching the stars.
+The halls and private rooms of a palace: round gates, red pillars, a gold throne before a carved screen, curtained beds and shelves of porcelain. It also has an opera stage, a tea house and a room for watching the stars. Only this set has a `bell-hall`, a `dressing-room`, a `bridal-hall`, an `embroidery-room`, a `lotus-room` and a `jade-room`.
 
 ![Palace rooms with a gold throne, shelves of porcelain, an opera stage, a tea house and a brass globe of the stars.](shots/inner-court.webp)
 
@@ -219,6 +219,12 @@ Sky effects: Petals (`petals`).
 | `theatre` | opera, stage, theatre, theater, opera-stage, playhouse |
 | `teahouse` | teahouse, tea-house, tavern, inn, restaurant, shop |
 | `observatory` | observatory, star-tower, laboratory |
+| `bronze-chimes` | music-room, chimes, bell-hall |
+| `vanity` | dressing-room, powder-room, wardrobe |
+| `bridal-chair` | bridal-hall, wedding-hall, sedan-chair |
+| `embroidery` | sewing-room, embroidery-room, weaving-room |
+| `lotus-bowl` | lotus-room, conservatory, winter-garden |
+| `jade-mountain` | jade-room, gift-room, museum |
 | `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
@@ -364,7 +370,7 @@ Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (
 
 ## War Hall
 
-The inside of a fortress, of stone and heavy timber: a map table with the pieces of three armies, weapon racks, bunks, store rooms and cells. It also has the commander's tent, a treasury and the deck of a warship.
+The inside of a fortress, of stone and heavy timber: a map table with the pieces of three armies, weapon racks, bunks, store rooms and cells. It also has the commander's tent, a treasury and the deck of a warship. Only this set has a `forge`, a `war-drum`, a `siege-store`, a `chariot-house`, a `tack-room` and an `oath-hall`.
 
 ![Stone rooms with a painted map on a table, a rack of spears, armour, a treasure chest, a tent and a cell.](shots/war-hall.webp)
 
@@ -408,6 +414,12 @@ Sky effects: Embers (`embers`).
 | `tent` | tent, command-tent, camp, field-camp |
 | `deck` | deck, ship, ship-deck, boat, galley, bridge-deck |
 | `treasury` | treasury, treasure-room, treasure-hall, spoils |
+| `forge` | forge, smithy, weapon-smith, workshop |
+| `war-drum` | drum-room, war-drum, signal-room |
+| `great-crossbow` | siege-store, siege-room, artillery |
+| `chariot` | chariot-house, coach-house, carriage-house |
+| `saddles` | tack-room, saddlery, stable |
+| `oath-table` | oath-hall, sworn-hall, banner-room |
 | `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.

@@ -197,7 +197,7 @@ Ways: `road` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (
 
 ## City Rooms
 
-Flats, shops, offices, classrooms, bars and arcades of a city today, with a karaoke room, a ramen shop, a train and a station platform.
+Flats, shops, offices, classrooms, bars and arcades of a city today, with a karaoke room, a ramen shop, a train and a station platform. Only this set has a `claw-machine`, `capsule-toys`, a `photo-booth`, a `piano`, a `sushi-bar` and a `capsule-hotel`.
 
 ![Rooms off a bright hall: a ramen shop, a classroom, an office, a karaoke room, a living room, a bathroom and a train.](shots/city-rooms.webp)
 
@@ -245,6 +245,12 @@ Sky effects: Dust in the light (`dust`).
 | `platform` | platform, train-platform, subway, metro, subway-station |
 | `karaoke` | karaoke, karaoke-room, nightclub, club, stage, theatre, theater |
 | `ramen` | ramen-shop, ramen-bar, noodle-bar, izakaya, food-court |
+| `claw-machine` | claw-machine, prize-corner, amusements |
+| `capsule-toys` | capsule-toys, toy-shop, toy-room |
+| `photo-booth` | photo-booth, photo-studio, studio |
+| `piano` | music-room, piano, practice-room |
+| `sushi-belt` | sushi-bar, sushi, conveyor-restaurant |
+| `sleeping-pods` | capsule-hotel, sleeping-pods, dormitory |
 | `steps-down` | stairs-down, downstairs |
 
 Ways: `gravel` (path, road, trail, drive). A road that crosses water becomes a bridge.
