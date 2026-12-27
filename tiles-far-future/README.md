@@ -57,7 +57,7 @@ On a painted map, paint the wall with the type `wall`. A road that crosses it ge
 
 ## Buildings in 3D
 
-The buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins and domes are flat pictures that always face you.
+The buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins, domes, cranes and lattice towers are flat pictures that always face you.
 
 ![A Storm Road city in the 3D view, seen from two sides.](shots/turned.webp)
 
@@ -84,11 +84,11 @@ Large pictures: `facility`, `castle`, `conveyor`, `substation`, `proving-pit`.
 | `snow` | snow, snowfield |
 | `scar` | swamp, crater, blast, crystal |
 | `forest` | forest, wood, woods, jungle |
-| `farmland` | farmland, farm, crops |
+| `farmland` | farmland, farm, crops, greenhouse |
 | `hills` | hills, hill, highland |
 | `rock` | mountain, mountains, peak |
 | `crag` | rock, cliff, cliffs, stone |
-| `ruins` | ruins, ruin, rubble |
+| `ruins` | ruins, ruin, rubble, scrapyard |
 | `paving` | street, city, paving, square, plaza |
 | `home` | home, house, building, village, settlement |
 | `town` | town |
@@ -100,21 +100,23 @@ Large pictures: `facility`, `castle`, `conveyor`, `substation`, `proving-pit`.
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer |
 | `monument` | temple, shrine, church, monument |
 | `mast` | mast, pylon, cables |
 | `crane` | crane, construction |
 | `lab` | laboratory, lab, clinic |
-| `silo` | silo, silos, storage |
+| `silo` | silo, silos, storage, warehouse |
 | `dock` | harbour, harbor, port, dock |
 | `shaft` | cave, cavern, mine, underground, shaft |
 | `haulers` | hauler, haulers, truck, convoy |
 | `barge` | boat, boats, ship, ships |
-| `works-site` | facility, complex, plant |
+| `works-site` | facility, complex, plant, airport, spaceport |
 | `containment` | castle, containment, fortress, fort, base |
 | `conveyor` | conveyor, quarry, refinery |
-| `relay` | tower, relay, antenna |
+| `relay` | tower, relay, antenna, outpost |
 | `flowers` | flowers, wildflowers |
-| `bushes` | bushes, shrubs, undergrowth |
+| `bushes` | bushes, shrubs, undergrowth, garden, park |
 | `substation` | substation, power, power-station, reactor |
 | `gunworks` | proving-pit, great-gun, artillery |
 | `house-north` | house-north |
@@ -151,11 +153,11 @@ Large pictures: `castle`, `landship`, `gate`, `freight`, `power`, `slum`, `cryst
 | `snow` | snow, snowfield, tundra, ice |
 | `scar` | swamp, crater, blast, crystal, lava |
 | `forest` | forest, wood, woods, jungle |
-| `farmland` | farmland, farm, crops |
+| `farmland` | farmland, farm, crops, greenhouse |
 | `hills` | hills, hill, highland |
 | `rock` | mountain, mountains, peak |
 | `crag` | rock, cliff, cliffs, stone |
-| `ruins` | ruins, ruin, rubble |
+| `ruins` | ruins, ruin, rubble, scrapyard |
 | `paving` | street, city, paving, square, plaza |
 | `home` | home, house, building, village, settlement |
 | `town` | town |
@@ -167,6 +169,7 @@ Large pictures: `castle`, `landship`, `gate`, `freight`, `power`, `slum`, `cryst
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `office` | office, offices, bank |
 | `bell-hall` | temple, shrine, church, monument |
 | `mast` | mast, pylon, cables |
 | `crane` | crane, construction |
@@ -177,13 +180,13 @@ Large pictures: `castle`, `landship`, `gate`, `freight`, `power`, `slum`, `cryst
 | `vans` | truck, van, convoy, vehicle |
 | `barge` | boat, boats, ship, ships |
 | `rolling-city` | castle, fortress, fort, base, capital |
-| `landship` | landship, carrier, transport |
-| `checkpoint` | gate, checkpoint, border |
+| `landship` | landship, carrier, transport, airport, spaceport |
+| `checkpoint` | gate, checkpoint, border, outpost, bunker |
 | `freight-yard` | freight, depot, warehouse, containers |
 | `power-works` | power, reactor, refinery, quarry |
 | `signal-tower` | tower, relay, antenna |
 | `flowers` | flowers, wildflowers |
-| `bushes` | bushes, shrubs, undergrowth |
+| `bushes` | bushes, shrubs, undergrowth, garden, park |
 | `slum` | slum, slums, shanty-town, undercity |
 | `crystalfall` | crystal-field, meteor, impact |
 | `house-north` | house-north |
@@ -220,9 +223,9 @@ Large pictures: `castle`, `teal-base`, `arena`, `capture-point`, `reactor`, `vau
 | `rock` | mountain, mountains, peak, mesa |
 | `crag` | rock, cliff, cliffs, stone |
 | `flowers` | flowers, wildflowers, heath |
-| `bushes` | bushes, shrubs, undergrowth |
-| `farmland` | farmland, farm, crops |
-| `ruins` | ruins, ruin, rubble |
+| `bushes` | bushes, shrubs, undergrowth, garden, park |
+| `farmland` | farmland, farm, crops, greenhouse |
+| `ruins` | ruins, ruin, rubble, scrapyard |
 | `paving` | street, city, paving, square, plaza |
 | `home` | home, house, building, village, settlement |
 | `town` | town |
@@ -234,15 +237,18 @@ Large pictures: `castle`, `teal-base`, `arena`, `capture-point`, `reactor`, `vau
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
-| `crates` | crates, containers, cargo, supplies |
-| `cover` | cover, barricade, walls |
+| `laboratory` | laboratory, lab, science |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
+| `crates` | crates, containers, cargo, supplies, warehouse |
+| `cover` | cover, barricade, walls, bunker |
 | `chapel` | temple, shrine, church, monument |
-| `perch` | tower, watchtower, perch |
+| `perch` | tower, watchtower, perch, outpost |
 | `tunnel` | cave, cavern, mine, underground, tunnel |
 | `dock` | harbour, harbor, port, dock |
 | `jump` | jump-pad, launch-pad, booster |
 | `ramp` | ramp, stairs, high-ground |
-| `dropship` | dropship, airship, landing-pad |
+| `dropship` | dropship, airship, landing-pad, airport, spaceport |
 | `buggy` | buggy, car, vehicle |
 | `boat` | boat, boats, ship, ships |
 | `red-base` | castle, fortress, fort, base, red-base |
@@ -290,7 +296,7 @@ Large pictures: `library`, `colossus`, `fairground`, `bunker`.
 | `marsh` | swamp, marsh, bog |
 | `ruinfloor` | wasteland, badlands, barren, rubble |
 | `farmland` | farmland, farm, crops |
-| `ruins` | ruins, ruin |
+| `ruins` | ruins, ruin, scrapyard |
 | `towers` | old-city, skyscraper, downtown |
 | `paving` | street, city, paving, square, plaza |
 | `home` | home, house, building, village, settlement |
@@ -303,17 +309,19 @@ Large pictures: `library`, `colossus`, `fairground`, `bunker`.
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
 | `chapel` | temple, shrine, church, chapel |
 | `observatory` | observatory, dome |
 | `camp` | camp, settlement-camp, outpost |
 | `dock` | harbour, harbor, port, dock |
 | `cellar` | cave, cavern, mine, underground, vault |
-| `garden` | garden, park |
+| `garden` | garden, park, greenhouse |
 | `wagon` | wagon, cart, truck |
 | `boat` | boat, boats, ship, ships |
 | `keepers` | machine, machines, robot, android |
 | `archive` | library, archive, great-library, castle, fortress |
-| `colossus` | colossus, giant-machine, crystal |
+| `colossus` | colossus, giant-machine |
 | `spire` | tower, record-tower, lighthouse |
 | `fairground` | fairground, fair, amusement-park |
 | `bunker` | bunker, shelter, hideout |
@@ -354,13 +362,13 @@ Large pictures: `engine`, `castle`, `colossus`, `sky-shrine`, `strider`.
 | `rock` | mountain, mountains, peak |
 | `crag` | rock, cliff, cliffs, stone |
 | `flowers` | flowers, wildflowers, heath |
-| `bushes` | bushes, shrubs, undergrowth |
+| `bushes` | bushes, shrubs, undergrowth, garden, park |
 | `marsh` | swamp, marsh, bog |
 | `waste` | wasteland, badlands, barren, lava |
 | `floor` | temple-floor, courtyard, floor |
-| `farmland` | farmland, farm, crops |
-| `ruins` | ruins, ruin, rubble |
-| `menhirs` | standing-stones, stones, menhir |
+| `farmland` | farmland, farm, crops, greenhouse |
+| `ruins` | ruins, ruin, rubble, scrapyard |
+| `menhirs` | standing-stones, stones, menhir, graveyard |
 | `crystals` | crystal, crystals |
 | `paving` | street, city, paving, square, plaza |
 | `home` | home, house, building, village, settlement |
@@ -373,12 +381,15 @@ Large pictures: `engine`, `castle`, `colossus`, `sky-shrine`, `strider`.
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
 | `chapel` | church, chapel |
 | `camp` | camp, outpost |
 | `dig` | dig, excavation, mine |
 | `dock` | harbour, harbor, port, dock |
 | `stair` | cave, cavern, underground, vault |
-| `gate` | gate, portal |
+| `gate` | gate, portal, airport, spaceport |
 | `wagon` | wagon, cart |
 | `boat` | boat, boats, ship, ships |
 | `beetles` | machine, machines, automaton, robot |
@@ -418,12 +429,12 @@ Large pictures: `castle`, `wind-hall`, `cistern`, `canyon-town`, `crawler`, `bon
 | `pan` | tundra, salt, saltpan, barren |
 | `white` | snow, ice, gypsum |
 | `red` | badlands, lava, crystal |
-| `scrub` | grass, scrub, meadow, pasture, grassland, steppe |
-| `oasis` | forest, wood, jungle, oasis, swamp, garden |
+| `scrub` | grass, scrub, meadow, pasture, grassland, steppe, flowers, bushes |
+| `oasis` | forest, wood, jungle, oasis, swamp, garden, park |
 | `farmland` | farmland, farm, crops |
 | `rock` | mountain, mountains, peak, mesa |
 | `crag` | rock, cliff, cliffs, stone |
-| `ruins` | ruins, ruin, wreck |
+| `ruins` | ruins, ruin, wreck, scrapyard |
 | `paving` | street, city, paving, square, plaza |
 | `home` | home, house, building, village, settlement |
 | `town` | town |
@@ -435,10 +446,13 @@ Large pictures: `castle`, `wind-hall`, `cistern`, `canyon-town`, `crawler`, `bon
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
 | `temple` | temple, shrine, church |
-| `watch` | tower, watchtower, lighthouse |
+| `watch` | tower, watchtower, lighthouse, outpost |
 | `dock` | harbour, harbor, port, dock |
-| `port` | spaceport, landing-pad |
+| `port` | spaceport, landing-pad, airport |
 | `cavemouth` | cave, cavern, mine, underground |
 | `tents` | camp, tents, caravan |
 | `skiffs` | boat, boats, ship, ships, skiff |
@@ -448,7 +462,7 @@ Large pictures: `castle`, `wind-hall`, `cistern`, `canyon-town`, `crawler`, `bon
 | `canyon` | canyon-town, canyon |
 | `crawler` | crawler, harvester, machine |
 | `bones` | bones, skeleton, graveyard |
-| `dewtraps` | dew-traps, water-farm, stillworks |
+| `dewtraps` | dew-traps, water-farm, stillworks, greenhouse |
 | `house-north` | house-north |
 | `house-east` | house-east |
 | `house-west` | house-west |
@@ -492,12 +506,12 @@ Large pictures: `radar`, `planet`, `castle`, `flagship`, `carrier`, `shipyard`, 
 | `rocks` | hills, hill, rock, asteroids, asteroid-belt, belt, cliff, cliffs |
 | `great-rock` | mountain, mountains, asteroid, great-asteroid, peak |
 | `ices` | crystal, comets, glacier |
-| `debris` | ruins, ruin, debris, wreck, battlefield, graveyard, cemetery |
+| `debris` | ruins, ruin, debris, wreck, battlefield, graveyard, cemetery, scrapyard |
 | `mines` | minefield, mines |
 | `citadel` | castle, fortress, fort, base, starbase |
 | `stations` | town, village, settlement, home, house, building, station, colony, outpost, habitat |
 | `beacon` | tower, lighthouse, beacon, watchtower |
-| `farm` | farm-station, garden, park |
+| `farm` | farm-station, garden, park, greenhouse, flowers, bushes |
 | `relay` | relay, antenna, monument |
 | `shop` | shop, store, market, depot, trade-station |
 | `inn` | inn, tavern, bar, hotel |
@@ -508,7 +522,7 @@ Large pictures: `radar`, `planet`, `castle`, `flagship`, `carrier`, `shipyard`, 
 | `barracks` | barracks, garrison, battery |
 | `hangar` | stable, hangar, garage |
 | `prison` | prison, jail, dungeon |
-| `dock` | harbour, harbor, port, dock, docks |
+| `dock` | harbour, harbor, port, dock, docks, airport, spaceport |
 | `gate` | gate, jumpgate, portal |
 | `camp` | camp, rally-point |
 | `shaft` | cave, cavern, mine, underground |

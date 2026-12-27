@@ -43,9 +43,9 @@ All the sets have these types, and each draws them with furniture of its own. Ea
 | `floor` | corridor, passage, room, hall, plaza, street, deck, concourse, side-door |
 | `soft` | quarters, cabin, bedroom, home, dormitory |
 | `study` | office, study, registry |
-| `clean` | medbay, infirmary, hospital, clinic |
+| `clean` | medbay, infirmary, hospital, clinic, healer |
 | `machine` | workshop, engineering, engine, maintenance, industrial, smithy, garage-floor |
-| `garden` | garden, farm, hydroponics, park, arboretum |
+| `garden` | garden, farm, hydroponics, park, arboretum, field, forest, flowers, bushes |
 | `carpet` | foyer, observation |
 | `tiled` | tiled-floor |
 | `grating` | service, loading |
@@ -58,7 +58,7 @@ All the sets have these types, and each draws them with furniture of its own. Ea
 | `command` | command, bridge, control, operations, throne, castle, government, headquarters |
 | `power` | power, reactor, core |
 | `hangar` | hangar, bay, garage, landing |
-| `assembly` | assembly, council, auditorium, theatre, court |
+| `assembly` | assembly, council, auditorium, theatre, court, stage |
 | `cargo` | cargo, storage, warehouse, hold |
 | `mess` | mess, restaurant, cafe, dining, canteen |
 | `bar` | bar, inn, tavern, shop, market, club |

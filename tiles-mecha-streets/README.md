@@ -36,7 +36,7 @@ Each set has three styles: one for homes, one for places such as `inn`, `shop` a
 
 An exit to a room on another level of the map is drawn as stairs, inside and outside.
 
-The buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins and domes are flat pictures that always face you.
+The buildings are solid in the 2.5D and 3D views, so when you turn a 3D map you see their sides and backs. Plants, rocks, robots, ruins, domes, cranes and lattice towers are flat pictures that always face you.
 
 Outside, use `street`, `plaza` or a type of land such as `field` for the terrain. An exit can be an `alley` or an `avenue`:
 
@@ -72,14 +72,14 @@ Palettes: Night, Ashfall.
 | `sand` | beach, sand, shore |
 | `mud` | swamp, marsh, bog, mud |
 | `grass` | field, grass, plains, plain, grassland, meadow, pasture |
-| `farmland` | farmland, farm, crops |
+| `farmland` | farmland, farm, crops, greenhouse |
 | `hills` | hills, hill, highland |
 | `forest` | forest, wood, woods, jungle |
 | `wasteland` | wasteland, badlands, battlefield, barren, desert |
 | `tundra` | tundra, snow, ice, snowfield |
 | `rock` | mountain, mountains, peak |
 | `crag` | rock, cliff, cliffs, stone |
-| `wreckage` | ruins, ruin, wreck, wrecks |
+| `wreckage` | ruins, ruin, wreck, wrecks, scrapyard |
 | `mine` | cave, cavern, mine, underground, bunker |
 | `paving` | street, city, paving, square, plaza |
 | `home` | home, house, building, village, settlement |
@@ -92,18 +92,21 @@ Palettes: Night, Ashfall.
 | `barracks` | barracks, garrison, armoury, headquarters |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
 | `temple` | temple, church, shrine, chapel |
 | `tower` | tower, watchtower, beacon |
 | `harbour` | harbour, harbor, port, dock, docks |
 | `depot` | depot, supplies, cargo |
-| `pad` | landing-pad, helipad, airfield |
+| `pad` | landing-pad, helipad, airfield, airport |
 | `walker` | walker, walkers, mech, mechs, robot |
-| `fort` | castle, fort, fortress, stronghold, base |
+| `fort` | castle, fort, fortress, stronghold, base, outpost |
 | `bays` | mech-bay, hangar, bays |
 | `foundry` | steelworks, refinery, industry |
 | `barge` | boat, boats, ship, ships |
 | `flowers` | flowers, wildflowers, heath |
-| `bushes` | bushes, shrubs, undergrowth |
+| `bushes` | bushes, shrubs, undergrowth, garden, park |
 | `arena` | arena, coliseum, fighting-pit |
 | `lander` | dropship, lander, spaceport |
 | `yard` | yard, clutter |
@@ -136,9 +139,9 @@ Palettes: Night, Sunset.
 | `rock` | mountain, mountains, peak |
 | `crag` | rock, cliff, cliffs, stone |
 | `flowers` | flowers, wildflowers, heath |
-| `bushes` | bushes, shrubs, undergrowth |
+| `bushes` | bushes, shrubs, undergrowth, garden, park |
 | `jungle` | jungle, swamp, rainforest |
-| `farmland` | farmland, farm, crops |
+| `farmland` | farmland, farm, crops, greenhouse |
 | `desert` | desert, dunes |
 | `tundra` | tundra, snow, ice |
 | `ash` | wasteland, badlands, barren |
@@ -155,6 +158,8 @@ Palettes: Night, Sunset.
 | `barracks` | barracks, garrison, armoury, headquarters |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
 | `temple` | temple, shrine, church |
 | `watch` | tower, lighthouse, beacon |
 | `dock` | harbour, harbor, port, dock |
@@ -162,10 +167,10 @@ Palettes: Night, Sunset.
 | `rocket` | launchpad, spaceport, rocket |
 | `robots` | robot, robots, titan, mech |
 | `beasts` | monster, machine-beast |
-| `ruins` | ruins, ruin, rubble |
+| `ruins` | ruins, ruin, rubble, scrapyard |
 | `institute` | institute, laboratory, lab |
 | `hangar` | castle, base, hangar, fortress, fort |
-| `carrier` | battleship, airship, flagship |
+| `carrier` | battleship, airship, flagship, airport |
 | `boat` | boat, boats, ship, ships |
 | `seabase` | sea-base, undersea-base, water-base |
 | `yard` | yard, clutter |
@@ -198,14 +203,14 @@ Palettes: Night, War room.
 | `rock` | mountain, mountains, peak |
 | `crag` | rock, cliff, cliffs, stone |
 | `flowers` | flowers, wildflowers, heath |
-| `bushes` | bushes, shrubs, undergrowth |
+| `bushes` | bushes, shrubs, undergrowth, garden, park |
 | `jungle` | jungle, rainforest, swamp |
-| `farmland` | farmland, farm, crops |
+| `farmland` | farmland, farm, crops, greenhouse |
 | `desert` | desert, dunes |
 | `snow` | tundra, snow, ice, snowfield |
 | `taiga` | taiga, pines |
 | `trench` | wasteland, battlefield, front, barren, trench |
-| `ruins` | ruins, ruin, wreck |
+| `ruins` | ruins, ruin, wreck, scrapyard |
 | `paving` | street, city, paving, square, plaza |
 | `home` | home, house, building, village, settlement |
 | `town` | town |
@@ -217,12 +222,13 @@ Palettes: Night, War room.
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `hospital` | hospital, healer, clinic |
 | `chapel` | temple, shrine, church, chapel |
 | `watch` | tower, watchtower, radar |
 | `dock` | harbour, harbor, port, dock, naval-base |
 | `minehead` | cave, cavern, mine, underground |
 | `bunkers` | bunker, bunkers |
-| `border` | border, checkpoint, frontier |
+| `border` | border, checkpoint, frontier, outpost |
 | `airfield` | airfield, airbase, airport |
 | `launch` | launchpad, spaceport, rocket |
 | `suits` | suit, suits, robot, mech |
@@ -230,7 +236,7 @@ Palettes: Night, War room.
 | `boat` | boat, boats, ship, ships |
 | `bastion` | castle, base, fortress, fort, headquarters |
 | `arsenal` | arsenal, hangar, suit-works |
-| `parliament` | parliament, assembly, embassy |
+| `parliament` | parliament, assembly, embassy, office |
 | `yard` | yard, clutter |
 | `lamps` | lamp, streetlamp, lantern |
 | `town-wall` | wall, town-wall, rampart, palisade |
@@ -263,10 +269,10 @@ Palettes: Night, Evening mirrors.
 | `rock` | mountain, mountains, peak, terrace |
 | `crag` | rock, cliff, cliffs, stone |
 | `flowers` | flowers, wildflowers, heath |
-| `bushes` | bushes, shrubs, undergrowth |
-| `farmland` | farmland, farm, crops |
+| `bushes` | bushes, shrubs, undergrowth, garden, park |
+| `farmland` | farmland, farm, crops, greenhouse |
 | `scar` | wasteland, badlands, barren, breach, lava |
-| `wrecks` | ruins, ruin, wreck |
+| `wrecks` | ruins, ruin, wreck, scrapyard |
 | `paving` | street, city, paving, square, plaza |
 | `home` | home, house, building, village, settlement |
 | `town` | town |
@@ -278,12 +284,15 @@ Palettes: Night, Evening mirrors.
 | `barracks` | barracks, garrison, armoury, headquarters |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
 | `chapel` | temple, shrine, church, chapel |
 | `pylon` | tower, light-tower, beacon |
-| `dock` | harbour, harbor, port, dock |
+| `dock` | harbour, harbor, port, dock, boat, boats, ship, ships |
 | `hatch` | cave, cavern, mine, underground, airlock |
-| `tram` | tram, train |
-| `trucks` | truck, trucks, cargo |
+| `tram` | tram, train, station |
+| `trucks` | truck, trucks, cargo, warehouse |
 | `suits` | suit, suits, robot, mech |
 | `arsenal` | arsenal, hangar, suit-works |
 | `fort` | castle, base, fortress, fort, keep |
@@ -313,7 +322,7 @@ Palettes: Night.
 | `space` | space, void, vacuum, field, grass, plains, plain, water, sea, lake, air, sky, beach, sand |
 | `hull` | hull, rock, stone, hills, hill, wasteland, desert |
 | `grating` | grating, catwalk, floor |
-| `turf` | garden, park, forest, woods, meadow, farmland, farm, crops |
+| `turf` | garden, park, forest, woods, meadow, farmland, farm, crops, greenhouse |
 | `paving` | street, city, paving, square, plaza, deck, dock-deck |
 | `home` | home, house, building, village, settlement |
 | `town` | town |
@@ -325,11 +334,14 @@ Palettes: Night.
 | `barracks` | barracks, garrison, armoury |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
+| `laboratory` | laboratory, lab, science |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
 | `temple` | temple, shrine, church, chapel |
 | `command` | castle, fort, fortress, tower, command, control-tower |
 | `berth` | berth, ship, ships, boat, flagship |
 | `berth-two` | warship, cruiser, frigate |
-| `shuttles` | shuttle, landing-pad, hangar |
+| `shuttles` | shuttle, landing-pad, hangar, airport, spaceport |
 | `freight` | freight, cargo, containers, warehouse |
 | `crane` | crane, port, dock, docks, harbour, harbor, pier |
 | `mast` | mast, relay, antenna, beacon |
@@ -337,7 +349,7 @@ Palettes: Night.
 | `lock` | airlock, lock, cave, tunnel, mine, underground |
 | `panel` | solar-panel, solar-station |
 | `planting` | fountain, monument, flowers, bushes |
-| `pod` | escape-pod, pod, wreck, ruins |
+| `pod` | escape-pod, pod, wreck, ruins, scrapyard |
 | `suits` | suits, suit, robot, mech |
 | `yard` | yard, clutter |
 | `lamps` | lamp, streetlamp, lantern |
@@ -387,14 +399,17 @@ Palettes: Night, Earthlight.
 | `barracks` | barracks, garrison, armoury, castle, fort, fortress, base, headquarters |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
-| `garden` | forest, wood, jungle, garden, park, garden-dome |
+| `laboratory` | laboratory, lab, science |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
+| `garden` | forest, wood, jungle, garden, park, garden-dome, greenhouse, flowers, bushes |
 | `chapel` | temple, shrine, church, chapel |
 | `mast` | tower, antenna, relay |
 | `solar` | solar-farm, power-station |
 | `dock` | harbour, harbor, port, dock |
-| `port` | spaceport, launchpad, shuttle |
+| `port` | spaceport, launchpad, shuttle, airport, ship, ships, boat, boats |
 | `shaft` | cave, cavern, mine, underground |
-| `landers` | ruins, ruin, wreck, old-lander |
+| `landers` | ruins, ruin, wreck, old-lander, scrapyard |
 | `frames` | frame, frames, robot, mech |
 | `rover` | rover, rovers, buggy, wagon |
 | `harvester` | harvester, machine |
@@ -443,18 +458,21 @@ Palettes: Night, Giantrise.
 | `barracks` | barracks, garrison, armoury, castle, fort, fortress, base, headquarters |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
-| `garden` | forest, wood, jungle, garden, gardens, park |
-| `glasshouse` | farmland, farm, crops, pasture |
+| `laboratory` | laboratory, lab, science |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
+| `garden` | forest, wood, jungle, garden, gardens, park, flowers, bushes |
+| `glasshouse` | farmland, farm, crops, pasture, greenhouse |
 | `chapel` | temple, shrine, church, chapel |
 | `mast` | tower, antenna, relay |
-| `dock` | harbour, harbor, port, dock |
+| `dock` | harbour, harbor, port, dock, boat, boats, ship, ships |
 | `drill` | drill, refinery, mine |
 | `minehead` | cave, cavern, underground |
-| `wrecks` | ruins, ruin, wreck |
+| `wrecks` | ruins, ruin, wreck, scrapyard |
 | `frames` | frame, frames, robot, mech |
 | `rover` | rover, rovers, buggy |
 | `hangar` | hangar, frame-hangar |
-| `rail` | launchpad, spaceport, launch-rail |
+| `rail` | launchpad, spaceport, launch-rail, airport |
 | `yard` | yard, clutter |
 | `lamps` | lamp, streetlamp, lantern |
 | `town-wall` | wall, town-wall, rampart, palisade |
@@ -482,7 +500,7 @@ Palettes: Night, Dust storm.
 | `dust` | desert, dunes, beach, sand, shore |
 | `dark` | badlands, lava, crystal |
 | `ice` | ice, tundra, snow |
-| `moss` | swamp, marsh, moss, meadow |
+| `moss` | swamp, marsh, moss, meadow, flowers, bushes |
 | `farmland` | farmland, farm, crops, pasture |
 | `hills` | hills, hill, highland |
 | `craters` | crater, craters |
@@ -499,15 +517,18 @@ Palettes: Night, Dust storm.
 | `barracks` | barracks, garrison, armoury, castle, fort, fortress, base, headquarters |
 | `garage` | stable, stables, garage |
 | `prison` | prison, jail, gaol |
-| `garden` | forest, wood, jungle, garden, park |
+| `laboratory` | laboratory, lab, science |
+| `office` | office, offices, bank |
+| `hospital` | hospital, healer, clinic |
+| `garden` | forest, wood, jungle, garden, park, greenhouse |
 | `chapel` | temple, shrine, church, chapel |
 | `mast` | tower, antenna, relay |
-| `dock` | harbour, harbor, port, dock |
+| `dock` | harbour, harbor, port, dock, boat, boats, ship, ships |
 | `minehead` | cave, cavern, mine, underground |
-| `hulks` | ruins, ruin, wreck |
+| `hulks` | ruins, ruin, wreck, scrapyard |
 | `frames` | frame, frames, robot, mech |
 | `rover` | rover, rovers, buggy |
-| `shuttle` | spaceport, launchpad, shuttle |
+| `shuttle` | spaceport, launchpad, shuttle, airport |
 | `hangar` | hangar, frame-hangar |
 | `yard` | yard, clutter |
 | `lamps` | lamp, streetlamp, lantern |
