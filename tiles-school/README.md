@@ -32,6 +32,27 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=school
 ```
 
+## Streets, town walls and buildings
+
+An exit's `ENVIRONMENT` chooses the street it is drawn as on an outdoor map: `alley` for a narrow one, `avenue` for a wide one.
+
+```
+&ENVIRONMENT east=avenue
+```
+
+Each outdoor set has a town wall with towers and gates in its own style. On a painted map, paint `wall`; a road that crosses the wall gets a gate. On a map of rooms, a room with the landmark `gatehouse` puts a wall round the whole town:
+
+```
+&MAP`LANDMARK here=gatehouse
+```
+
+Rooms with the terrain `inside` that exits join become one building with a roof. The roof opens when the player goes in, and the indoor set of the same theme draws the rooms. A landmark says what each room is:
+
+```
+&ENVIRONMENT here=inside
+&MAP`LANDMARK here=library
+```
+
 ## Maps of indoor rooms
 
 An indoor set draws floors, walls and furniture. On a map of rooms, the type of the room chooses its floor and furniture, an exit becomes a doorway, and the set draws the walls:
@@ -47,7 +68,7 @@ One map can have outdoor and indoor levels. Name the set for a level on the map,
 &MAP`LEVEL`1`TILES Westmarch=tiles-school/rose-halls
 ```
 
-On a painted map, paint `wall` round a room and leave a gap for its doorway.
+On a painted map of indoor rooms, paint `wall` round a room and leave a gap for its doorway.
 
 ## Night and effects
 
@@ -55,7 +76,7 @@ All the sets have the palette `night`, in which windows and lamps light up. Each
 
 ## Rose Academy
 
-A boarding school in cream stone with sea-green roofs, among rose beds, a hedge maze and blossom trees.
+A boarding school in cream stone with sea-green roofs, among rose beds, a hedge maze and blossom trees. The town beside it has a clock tower, an opera house, a dress shop, a manor and a station.
 
 ![Rose Academy by day.](shots/rose-academy.webp)
 
@@ -63,11 +84,15 @@ At night:
 
 ![Rose Academy at night, with lit windows.](shots/rose-academy-night.webp)
 
+A walled town made of rooms and exits:
+
+![A walled town drawn with Rose Academy.](shots/rose-academy-more.webp)
+
 Palettes: Night, After school, Manga page.
 
 For the effect **In the air**: Petals, Butterflies.
 
-Large on four places: `academy`.
+Large on four places: `academy`, `clock-tower`, `theatre`, `manor`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -82,12 +107,15 @@ Large on four places: `academy`.
 | `bushes` | bushes, shrubs, undergrowth, hedge |
 | `paving` | city, street, square, plaza, paving, floor |
 | `houses` | town, village, settlement, home, house, houses, cottage, residential, apartments |
-| `academy` | school, academy, university, hall, palace, manor, government, castle, fort, keep |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
+| `academy` | school, academy, university, hall, palace, government, castle, fort, keep |
 | `dormitory` | dormitory, dorm, bedroom, quarters, inn, hotel |
 | `chapel` | temple, church, shrine, chapel, cathedral |
 | `greenhouse` | greenhouse, conservatory, orangery |
 | `library` | library, archive, study, museum |
-| `music-hall` | theatre, theater, music-hall, ballroom, concert, opera |
+| `music-hall` | music-hall, ballroom, concert |
 | `tea-house` | shop, store, market, shops, cafe, tavern, bar, bakery |
 | `tea-terrace` | terrace, tea, picnic |
 | `gazebo` | gazebo, pavilion, park, bandstand |
@@ -98,12 +126,20 @@ Large on four places: `academy`.
 | `stable` | stable, stables |
 | `rowboat` | boat, boats, harbour, harbor, dock, pier |
 | `lamp` | lamp, lamps |
+| `clock-tower` | tower, clocktower, clock-tower, clock, spire |
+| `theatre` | theatre, theater, opera, stage |
+| `dress-shop` | dress-shop, boutique, tailor |
+| `manor` | manor, mansion, villa, estate |
+| `station` | station, train, train-station, railway |
+| `town-wall` | wall, town-wall, rampart |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Rose Halls
 
-The rooms of the boarding school: classrooms, a ballroom with a grand piano, a music room, a tea room, a library, an art room, a chapel and bedrooms.
+The rooms of the boarding school: classrooms, a ballroom with a grand piano, a music room, a tea room, a library, an art room, a chapel and bedrooms. It also has a student council room, a dining hall, a stage and a dressing room.
 
 ![Rose Halls by day.](shots/rose-halls.webp)
 
@@ -111,11 +147,15 @@ At night:
 
 ![Rose Halls at night, with lit windows.](shots/rose-halls-night.webp)
 
+More rooms:
+
+![More rooms drawn with Rose Halls.](shots/rose-halls-more.webp)
+
 Palettes: Evening, Autumn term.
 
 For the effect **In the air**: Rose petals.
 
-Large on four places: `ballroom`, `stairs`.
+Large on four places: `ballroom`, `stairs`, `council`, `stage`, `dining`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -123,7 +163,7 @@ Large on four places: `ballroom`, `stairs`.
 | `flowers` | flowers, flowerbed, farmland, farm |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
-| `floor` | hall, hallway, corridor, passage, room, inside, floor, lobby, foyer, gallery |
+| `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer, gallery |
 | `oak` | classroom-floor |
 | `parquet` | parquet |
 | `rose` | carpet |
@@ -131,9 +171,9 @@ Large on four places: `ballroom`, `stairs`.
 | `tiles` | tiles |
 | `flags` | stone-floor |
 | `classroom` | classroom, school, academy, lecture, lesson |
-| `ballroom` | ballroom, dance, dancing, stage, throne, castle, palace, fort, keep |
-| `music` | music, music-room, concert, theatre, theater |
-| `salon` | lounge, parlour, parlor, tea-room, salon, cafe, common-room, dining, dining-room, inn, tavern |
+| `ballroom` | ballroom, dance, dancing, throne, castle, palace, fort, keep |
+| `music` | music, music-room, concert |
+| `salon` | lounge, parlour, parlor, tea-room, salon, cafe, common-room, inn, tavern |
 | `library` | library, archive, study, records |
 | `art` | art, art-room, studio, workshop, smithy, forge |
 | `chapel` | temple, chapel, church, shrine |
@@ -141,13 +181,16 @@ Large on four places: `ballroom`, `stairs`.
 | `kitchen` | kitchen, scullery, pantry |
 | `bath` | bath, bathroom, washroom |
 | `infirmary` | infirmary, hospital, clinic |
-| `office` | office, headmistress, government, council |
+| `office` | office, headmistress, government |
 | `greenhouse` | greenhouse, conservatory, rose-house |
 | `cellar` | cellar, vault, storage, basement |
 | `prison` | prison, jail, cell, detention |
 | `stairs` | stairs, staircase, stairway |
+| `council` | council, student-council, meeting, council-room |
+| `dressing` | dressing-room, wardrobe, boutique, dress-shop, shop, store |
+| `stage` | stage, theatre, theater, backstage, opera |
+| `dining` | dining, dining-room, dining-hall, banquet, canteen |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
 | `wall` | rock, mountain, wall |
@@ -156,13 +199,17 @@ Ways: `path` (path, road, trail, street).
 
 ## Seaside School
 
-A small town on a warm coast. The school has a pool and a sports field, and the beach has huts, parasols and a lighthouse.
+A small town on a warm coast. The school has a pool and a sports field, and the beach has huts, parasols and a lighthouse. A shrine, a small railway station, a public bath and a corner shop are in the town.
 
 ![Seaside School by day.](shots/seaside-school.webp)
 
 At night:
 
 ![Seaside School at night, with lit windows.](shots/seaside-school-night.webp)
+
+A walled town made of rooms and exits:
+
+![A walled town drawn with Seaside School.](shots/seaside-school-more.webp)
 
 Palettes: Night, Summer evening, Rainy day.
 
@@ -183,9 +230,12 @@ Large on four places: `school`, `pool`, `sports-field`.
 | `bushes` | bushes, shrubs, undergrowth, hedge |
 | `paving` | city, street, square, plaza, paving, floor |
 | `houses` | town, village, settlement, home, house, houses, cottage, residential, apartments |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `school` | school, academy, university, government, castle, fort, palace, keep |
 | `gym-hall` | gym, gymnasium, sports-hall, barracks, training, hall |
-| `pool` | pool, swimming-pool, bath, baths |
+| `pool` | pool, swimming-pool |
 | `lighthouse` | lighthouse, tower, spire, watchtower |
 | `beach-huts` | beach-hut, beach-huts, resort |
 | `parasols` | parasol, parasols, sunbathing |
@@ -194,23 +244,31 @@ Large on four places: `school`, `pool`, `sports-field`.
 | `cafe` | cafe, tavern, inn, bar, restaurant, diner, hotel |
 | `kiosk` | kiosk, stall, ice-cream, booth |
 | `bus` | bus, car, cars, vehicle |
-| `bus-stop` | bus-stop, station, stop |
+| `bus-stop` | bus-stop, stop |
 | `playground` | playground, park, swings |
 | `sports-field` | playing-field, sports-field, arena, stadium, track |
 | `clinic` | clinic, hospital, infirmary, surgery |
 | `library` | library, museum, archive, theatre, prison |
-| `chapel` | temple, church, shrine, chapel |
+| `chapel` | church, chapel |
 | `allotment` | allotment, orchard, greenhouse, vegetable-garden |
 | `fountain` | fountain, well, statue, monument |
 | `boats` | boat, boats, ship, harbour, harbor, dock |
 | `pier` | pier, jetty |
 | `lamp` | lamp, lamps |
+| `hill-shrine` | shrine, hill-shrine, temple |
+| `railway` | station, train, train-station, railway, tram |
+| `bathhouse` | bathhouse, public-bath, bath, baths, hot-spring |
+| `stalls` | festival, stalls, fair, bazaar |
+| `corner-store` | corner-store, convenience-store, corner-shop |
+| `town-wall` | wall, town-wall, rampart |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Seaside Rooms
 
-The rooms of a small-town school, with classrooms, shoe lockers, a gym, a science room and a pool, and those of the homes and the corner shop near it.
+The rooms of a small-town school, with classrooms, shoe lockers, a gym, a science room, a pool, a student council room and a rooftop. It also draws homes, a corner shop and a public bath.
 
 ![Seaside Rooms by day.](shots/seaside-rooms.webp)
 
@@ -218,11 +276,15 @@ At night:
 
 ![Seaside Rooms at night, with lit windows.](shots/seaside-rooms-night.webp)
 
+More rooms:
+
+![More rooms drawn with Seaside Rooms.](shots/seaside-rooms-more.webp)
+
 Palettes: Evening, After school.
 
 For the effect **In the air**: Chalk dust.
 
-Large on four places: `pool`.
+Large on four places: `pool`, `bathhouse`, `council`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -230,7 +292,7 @@ Large on four places: `pool`.
 | `flowers` | flowers, flowerbed, farmland, farm |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
-| `floor` | hall, hallway, corridor, passage, room, inside, floor, lobby, foyer |
+| `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer |
 | `class` | classroom-floor |
 | `lino` | lino |
 | `straw` | tatami |
@@ -241,22 +303,27 @@ Large on four places: `pool`.
 | `entry` | shoe-lockers, entry, genkan, cloakroom |
 | `science` | science, science-room, laboratory, lab, workshop, smithy, forge |
 | `gym` | gym, training, practice, barracks, stadium, sports |
-| `club` | club, club-room, council, office, study, government, art, music |
+| `club` | club, club-room, office, study, government, art, music |
 | `infirmary` | infirmary, hospital, clinic, nurse |
 | `canteen` | canteen, cafeteria, dining, dining-room, cafe, restaurant, inn, tavern |
 | `living` | lounge, parlour, parlor, living-room, home, house, common-room |
 | `bedroom` | bedroom, quarters, dormitory, dorm |
 | `kitchen` | kitchen, scullery, pantry |
 | `bath` | bath, bathroom, washroom |
-| `shop` | shop, store, market, corner-shop, bakery |
+| `shop` | shop, store, market, bakery |
 | `library` | library, archive, records |
 | `shrine` | temple, shrine, chapel, church |
 | `storage` | cellar, vault, storage, warehouse, basement |
 | `pool` | pool, swimming, swimming-pool |
 | `prison` | prison, jail, cell, detention |
 | `stairs` | stairs, staircase, stairway |
+| `stones` | bath-tiles |
+| `bathhouse` | bathhouse, public-bath, baths, hot-spring |
+| `corner-store` | convenience-store, corner-store, corner-shop, supermarket |
+| `roof` | roof-floor |
+| `rooftop` | rooftop, roof, terrace, balcony |
+| `council` | council, student-council, meeting, council-room |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
 | `wall` | rock, mountain, wall |
@@ -265,7 +332,7 @@ Ways: `path` (path, road, trail, street).
 
 ## Sports Park
 
-A stadium, pitches, courts, a running track and a pool on striped mown grass.
+A stadium, pitches, courts, a running track and a pool on striped mown grass. It also has a dojo, a velodrome, a climbing wall, a training inn and a school.
 
 ![Sports Park by day.](shots/sports-park.webp)
 
@@ -273,11 +340,15 @@ At night:
 
 ![Sports Park at night, with lit windows.](shots/sports-park-night.webp)
 
+A walled town made of rooms and exits:
+
+![A walled town drawn with Sports Park.](shots/sports-park-more.webp)
+
 Palettes: Night, Evening match, Winter games.
 
 For the effect **In the air**: Streamers.
 
-Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`.
+Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`, `velodrome`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -292,6 +363,9 @@ Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`.
 | `bushes` | bushes, shrubs, undergrowth, hedge |
 | `paving` | city, street, square, plaza, paving, floor |
 | `houses` | town, village, settlement, home, house, houses, cottage, residential, apartments |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `stadium` | stadium, arena, coliseum, castle, fort, palace, keep |
 | `ball-park` | baseball, ball-park, diamond |
 | `pitch` | football, soccer, pitch, playing-field, field-of-play |
@@ -301,8 +375,8 @@ Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`.
 | `pool` | pool, swimming-pool, bath, baths |
 | `ice-rink` | ice-rink, rink, ice, skating |
 | `skate-park` | skate-park, playground, ramp |
-| `gym` | gym, gymnasium, sports-hall, training, dojo, barracks, hall |
-| `clubhouse` | clubhouse, tavern, inn, bar, hotel, library, school, academy |
+| `gym` | gym, gymnasium, sports-hall, training, hall |
+| `clubhouse` | clubhouse, tavern, bar |
 | `stands` | stands, bleachers, crowd, audience |
 | `scoreboard` | scoreboard, sign, board |
 | `floodlight` | floodlight, floodlights, tower, spire, watchtower |
@@ -315,12 +389,20 @@ Large on four places: `stadium`, `ball-park`, `pitch`, `track`, `pool`.
 | `parking` | parking, car, cars, garage |
 | `rowers` | boat, boats, ship, harbour, harbor, dock, pier, rowing |
 | `lamp` | lamp, lamps |
+| `dojo` | dojo, martial-arts, barracks |
+| `training-inn` | training-inn, training-camp, inn, hotel, dormitory, camp |
+| `velodrome` | velodrome, cycling, cycling-track |
+| `climbing-wall` | climbing, climbing-wall |
+| `school` | school, academy, library, university |
+| `town-wall` | wall, town-wall, barrier, fence |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Sports Hall
 
-The rooms of a sports hall: a basketball court, stands, a pool, a weights room, a gymnastics room, a dojo, locker rooms, a trophy room and a snack bar.
+The rooms of a sports hall: a basketball court, stands, a pool, a weights room, a gymnastics room, a dojo, locker rooms, a trophy room and a snack bar. It also has a boxing ring, table tennis, a tactics room and a press room.
 
 ![Sports Hall by day.](shots/sports-hall.webp)
 
@@ -328,11 +410,15 @@ At night:
 
 ![Sports Hall at night, with lit windows.](shots/sports-hall-night.webp)
 
+More rooms:
+
+![More rooms drawn with Sports Hall.](shots/sports-hall-more.webp)
+
 Palettes: Evening, Cup final.
 
 For the effect **In the air**: Streamers.
 
-Large on four places: `basketball`, `pool`.
+Large on four places: `basketball`, `pool`, `boxing`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -340,7 +426,7 @@ Large on four places: `basketball`, `pool`.
 | `flowers` | flowers, flowerbed, farmland, farm |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
-| `floor` | hall, hallway, corridor, passage, room, inside, floor, lobby, foyer |
+| `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer |
 | `court` | court-floor |
 | `blue` | blue-court |
 | `rubber` | rubber |
@@ -349,25 +435,29 @@ Large on four places: `basketball`, `pool`.
 | `carpet` | carpet |
 | `grey` | stone-floor |
 | `basketball` | gym, basketball, court, hall-of-sport, stadium, arena, coliseum |
-| `volleyball` | volleyball, badminton, tennis, table-tennis, games-room |
+| `volleyball` | volleyball, badminton, tennis |
 | `weights` | weights, weight-room, training, practice, fitness, barracks |
 | `pool` | pool, swimming, swimming-pool |
-| `dojo` | dojo, judo, martial-arts, boxing, duel |
+| `dojo` | dojo, judo, martial-arts |
 | `gymnastics` | gymnastics, dance, dancing, cheer, stage |
 | `lockers` | locker-room, lockers, changing-room, dressing-room, wardrobe |
 | `showers` | bath, bathroom, washroom, showers |
 | `physio` | infirmary, hospital, clinic, physio, first-aid |
 | `stands` | audience, crowd, seats, stands, spectators |
 | `trophies` | trophy-room, trophies, museum, hall-of-fame, temple, shrine, chapel, church |
-| `office` | office, coach, study, meeting, government, school, classroom, academy, library, archive |
+| `office` | office, coach, study, government, library, archive |
 | `canteen` | canteen, cafe, snack-bar, restaurant, dining, inn, tavern, shop, store, market, lounge |
 | `kitchen` | kitchen, scullery, pantry |
 | `bedroom` | bedroom, quarters, dormitory, dorm |
 | `storage` | cellar, vault, storage, equipment, warehouse, smithy, workshop |
 | `prison` | prison, jail, cell |
 | `stairs` | stairs, staircase, stairway |
+| `boxing` | boxing, boxing-ring, ring, duel |
+| `table-tennis` | table-tennis, games-room, ping-pong |
+| `tactics` | tactics, tactics-room, meeting, meeting-room, briefing |
+| `press` | press, press-room, interview, broadcast |
+| `classroom` | classroom, school, academy, lecture |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
 | `wall` | rock, mountain, wall |

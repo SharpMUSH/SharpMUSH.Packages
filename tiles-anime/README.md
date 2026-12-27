@@ -36,6 +36,27 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=school
 ```
 
+## Streets, town walls and buildings
+
+An exit's `ENVIRONMENT` chooses the street it is drawn as on an outdoor map: `alley` for a narrow one, `avenue` for a wide one.
+
+```
+&ENVIRONMENT east=avenue
+```
+
+Each outdoor set has a town wall with towers and gates in its own style. On a painted map, paint `wall`; a road that crosses the wall gets a gate. On a map of rooms, a room with the landmark `gatehouse` puts a wall round the whole town:
+
+```
+&MAP`LANDMARK here=gatehouse
+```
+
+Rooms with the terrain `inside` that exits join become one building with a roof. The roof opens when the player goes in, and the indoor set of the same theme draws the rooms. A landmark says what each room is:
+
+```
+&ENVIRONMENT here=inside
+&MAP`LANDMARK here=library
+```
+
 ## Maps of indoor rooms
 
 An indoor set draws floors, walls and furniture. On a map of rooms, the type of the room chooses its floor and furniture, an exit becomes a doorway, and the set draws the walls:
@@ -51,7 +72,7 @@ One map can have outdoor and indoor levels. Name the set for a level on the map,
 &MAP`LEVEL`1`TILES Westmarch=tiles-anime/moonlight-palace
 ```
 
-On a painted map, paint `wall` round a room and leave a gap for its doorway.
+On a painted map of indoor rooms, paint `wall` round a room and leave a gap for its doorway.
 
 ## Night and effects
 
@@ -59,7 +80,7 @@ All the sets have the palette `night`, in which windows and lamps light up. Each
 
 ## Ribbon City
 
-A pastel town by a lilac sea, with a moon clock, a palace, a Ferris wheel and shops shaped like cakes.
+A pastel town by a lilac sea, with a moon clock, a palace, a Ferris wheel, shops shaped like cakes, a broadcast tower and the dark castle of the villains.
 
 ![Ribbon City by day.](shots/ribbon-city.webp)
 
@@ -67,11 +88,15 @@ At night:
 
 ![Ribbon City at night, with lit windows.](shots/ribbon-city-night.webp)
 
+A walled town made of rooms and exits:
+
+![A walled town drawn with Ribbon City.](shots/ribbon-city-more.webp)
+
 Palettes: Night, Sunset.
 
 For the effect **In the air**: Hearts and petals, Falling stars.
 
-Large on four places: `moon-clock`, `palace`, `wheel`, `school`.
+Large on four places: `moon-clock`, `palace`, `wheel`, `school`, `dark-castle`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -86,25 +111,35 @@ Large on four places: `moon-clock`, `palace`, `wheel`, `school`.
 | `bushes` | bushes, shrubs, undergrowth, hedge |
 | `paving` | city, street, square, plaza, paving, floor |
 | `houses` | town, village, settlement, home, house, houses, cottage, residential, apartments |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `moon-clock` | clock, clocktower, tower, spire, monument |
 | `palace` | castle, palace, fort, keep, hall, manor, government |
 | `wheel` | fairground, funfair, amusement, carnival, wheel |
-| `shops` | shop, store, market, shops, bakery, cafe, inn, tavern, bar |
+| `shops` | shop, store, market, shops, bakery, inn, tavern, bar |
 | `carousel` | carousel, park, playground |
 | `fountain` | fountain, well, wishing-well |
 | `school` | school, academy, library, archive, university |
-| `observatory` | observatory, planetarium, laboratory |
-| `moon-gate` | gate, portal, temple, church, shrine, chapel |
+| `observatory` | observatory, planetarium |
+| `moon-gate` | gate, portal, church, chapel |
 | `crystals` | crystal, crystals |
 | `swan` | boat, boats, ship, harbour, harbor, dock, pier |
 | `lamp` | lamp, lamps |
 | `balloons` | balloon, balloons, sky, air |
+| `broadcast-tower` | broadcast-tower, antenna, radio, television, laboratory |
+| `dark-castle` | lair, dark-castle, nightmare, fortress, stronghold, prison, jail, dungeon |
+| `cafe` | cafe, patisserie, restaurant, tea-room, diner |
+| `shrine` | shrine, temple |
+| `town-wall` | wall, town-wall, rampart |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Moonlight Palace
 
-The rooms of a palace: a throne room, a ballroom, a hall of mirrors, a sweet shop and the secret base below.
+The rooms of a palace: a throne room, a ballroom, a hall of mirrors, a sweet shop and the secret base below. It also has classrooms, a stage, a rooftop and the villains' throne room.
 
 ![Moonlight Palace by day.](shots/moonlight-palace.webp)
 
@@ -112,11 +147,15 @@ At night:
 
 ![Moonlight Palace at night, with lit windows.](shots/moonlight-palace-night.webp)
 
+More rooms:
+
+![More rooms drawn with Moonlight Palace.](shots/moonlight-palace-more.webp)
+
 Palettes: Evening, Eclipse.
 
 For the effect **In the air**: Stars and hearts.
 
-Large on four places: `throne`, `stairs`.
+Large on four places: `throne`, `stairs`, `lair`, `stage`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -124,7 +163,7 @@ Large on four places: `throne`, `stairs`.
 | `flowers` | flowers, flowerbed, farmland, farm |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
-| `floor` | hall, hallway, corridor, passage, room, inside, floor, lobby, foyer |
+| `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer |
 | `rose` | carpet |
 | `lilac` | plush |
 | `candy` | tiles |
@@ -133,7 +172,7 @@ Large on four places: `throne`, `stairs`.
 | `parquet` | parquet |
 | `stone` | flags |
 | `throne` | throne, throne-room, castle, palace, keep, fort |
-| `ballroom` | ballroom, dance, dancing, stage, concert |
+| `ballroom` | ballroom, dance, dancing |
 | `parlour` | parlour, parlor, lounge, sitting-room, drawing-room, tea-room |
 | `mirror` | mirror, transformation, portal, dressing-room, wardrobe |
 | `base` | control, command, observatory, laboratory, lab, base, workshop, smithy, forge |
@@ -142,12 +181,17 @@ Large on four places: `throne`, `stairs`.
 | `kitchen` | kitchen, scullery, pantry |
 | `bedroom` | bedroom, quarters, dormitory, dorm, nursery |
 | `bath` | bath, bathroom, washroom |
-| `library` | library, archive, study, school, classroom, academy, office |
+| `library` | library, archive, study, office |
 | `treasury` | cellar, vault, treasury, storage |
 | `prison` | prison, jail, cell, tower |
 | `stairs` | stairs, staircase, stairway |
+| `classroom` | classroom, school, academy, lecture |
+| `shadow` | shadow-floor |
+| `lair` | lair, dark-throne, nightmare, fortress, dungeon |
+| `stage` | stage, concert, theatre, show |
+| `terrace` | terrace |
+| `rooftop` | rooftop, roof, balcony |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
 | `wall` | rock, mountain, wall |
@@ -156,7 +200,7 @@ Ways: `path` (path, road, trail, street).
 
 ## Encore Hall
 
-The inside of a concert arena: the stage, the audience, practice rooms with mirrors, dressing rooms, a recording studio, offices and the flat where the group lives.
+The inside of a concert arena: the stage, the audience, practice rooms with mirrors, dressing rooms, a recording studio, offices and the flat where the group lives. It also has a theatre, a fan meeting, karaoke rooms and a press room.
 
 ![Encore Hall by day.](shots/encore-hall.webp)
 
@@ -164,17 +208,21 @@ At night:
 
 ![Encore Hall at night, with lit windows.](shots/encore-hall-night.webp)
 
+More rooms:
+
+![More rooms drawn with Encore Hall.](shots/encore-hall-more.webp)
+
 Palettes: Show time, Lights down.
 
 For the effect **In the air**: Confetti.
 
-Large on four places: `stage`, `meeting`.
+Large on four places: `stage`, `meeting`, `theatre`.
 
 | Drawn as | Terrain types |
 |---|---|
 | `plaza` | plaza, outside, city, town, garden, park, grass |
 | `forest` | forest, wood, woods, trees |
-| `floor` | hall, hallway, corridor, passage, room, inside, floor, lobby, foyer, backstage |
+| `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer, backstage |
 | `lino` | gallery |
 | `maple` | studio-floor |
 | `dark` | arena-floor |
@@ -182,12 +230,12 @@ Large on four places: `stage`, `meeting`.
 | `straw` | tatami |
 | `grey` | concrete |
 | `audience` | audience, crowd, seats, stands, fans |
-| `stage` | stage, concert, show, arena, stadium, theatre, theater |
+| `stage` | stage, concert, show, arena, stadium |
 | `control` | control, control-room, sound-booth, lighting |
 | `practice` | practice, practice-room, rehearsal, dance, dance-studio, training, gym |
 | `dressing` | dressing-room, dressing, makeup, wardrobe, costume |
 | `studio` | studio, recording, recording-studio, music-room, booth |
-| `broadcast` | broadcast, television, tv-studio, press, interview |
+| `broadcast` | broadcast, television, tv-studio |
 | `office` | office, agency, study, work, government, reception |
 | `meeting` | meeting, meeting-room, conference |
 | `lounge` | lounge, green-room, break-room, common-room, canteen, cafe, waiting-room |
@@ -199,8 +247,12 @@ Large on four places: `stage`, `meeting`.
 | `storage` | cellar, vault, storage, basement, warehouse |
 | `archive` | library, archive, records |
 | `stairs` | stairs, staircase, stairway, lift, elevator |
+| `fans` | fan-meeting, handshake, autograph, signing |
+| `karaoke` | karaoke, arcade, party |
+| `classroom` | classroom, school, academy, lecture |
+| `theatre` | theatre, theater, opera |
+| `press` | press, press-room, interview, conference-room |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
 | `wall` | rock, mountain, wall |
@@ -209,13 +261,17 @@ Ways: `path` (path, road, trail, street).
 
 ## Encore District
 
-The modern Japanese city round the arena, with blocks of flats, a raised railway station, a dance school, small shops, a shrine and bright screens.
+The modern Japanese city round the arena, with blocks of flats, a raised railway station, a dance school, small shops, a shrine and bright screens. The group's agency, a television station, a karaoke house and a big street crossing are there too.
 
 ![Encore District by day.](shots/encore-district.webp)
 
 At night:
 
 ![Encore District at night, with lit windows.](shots/encore-district-night.webp)
+
+A walled town made of rooms and exits:
+
+![A walled town drawn with Encore District.](shots/encore-district-more.webp)
 
 Palettes: Night, Evening before the show, Last song.
 
@@ -236,16 +292,19 @@ Large on four places: `station`, `dome`, `open-stage`.
 | `bushes` | bushes, shrubs, undergrowth, hedge |
 | `paving` | city, street, square, plaza, paving, floor |
 | `houses` | town, village, settlement, home, house, houses, cottage, residential |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `flats` | apartments, flats, dormitory, city-block |
 | `shrine` | shrine, temple |
 | `station` | station, train, train-station, subway, tram, railway |
 | `practice` | dance, practice, practice-room, gym, dojo, training, barracks |
 | `dome` | arena, dome, stadium, hall, castle, fort, palace, keep |
 | `open-stage` | stage, concert, open-air, festival, bandstand |
-| `hotel` | hotel, inn, tower, skyscraper |
+| `hotel` | hotel, inn, tower |
 | `live-house` | club, tavern, bar, pub, nightclub, live-house |
 | `shops` | shop, store, market, shops, cafe |
-| `studio` | studio, recording, office, school, academy, laboratory, government |
+| `studio` | studio, recording, school, academy, laboratory, government |
 | `theatre` | theatre, theater, cinema, library, museum, opera |
 | `ticket-booth` | ticket-booth, booth, kiosk, stall, gate |
 | `stalls` | stalls, fair, bazaar |
@@ -256,12 +315,20 @@ Large on four places: `station`, `dome`, `open-stage`.
 | `boat` | boat, boats, ship, harbour, harbor, dock, pier |
 | `lamp` | lamp, lamps, banner, banners |
 | `vending` | vending, vending-machine |
+| `broadcaster` | broadcast, broadcast-tower, antenna, television, radio |
+| `agency` | agency, office, skyscraper |
+| `corner-store` | corner-store, convenience-store, corner-shop |
+| `karaoke` | karaoke, arcade, games |
+| `crossing` | crossing, crosswalk, zebra-crossing |
+| `town-wall` | wall, town-wall, barrier, fence |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Tournament Lands
 
-Bright adventure country. It has a coliseum, a ring, a dojo, a guild, a village leader's round tower, a floating island, a sailing ship, orange cliffs and a dark fortress.
+Bright adventure country. It has a coliseum, a ring, a dojo, a guild, a village leader's round tower, a floating island, a sailing ship, orange cliffs and a dark fortress. It also has a hot-spring bathhouse, a noodle stand, a dungeon gate and a giant tree.
 
 ![Tournament Lands by day.](shots/tournament-lands.webp)
 
@@ -269,11 +336,15 @@ At night:
 
 ![Tournament Lands at night, with lit windows.](shots/tournament-lands-night.webp)
 
+A walled town made of rooms and exits:
+
+![A walled town drawn with Tournament Lands.](shots/tournament-lands-more.webp)
+
 Palettes: Night, Showdown at sunset, Final round.
 
 For the effect **In the air**: Leaves, Sparks of energy.
 
-Large on four places: `arena-ring`, `coliseum`, `fortress`, `ship`, `round-tower`.
+Large on four places: `arena-ring`, `coliseum`, `fortress`, `ship`, `round-tower`, `great-tree`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -288,6 +359,9 @@ Large on four places: `arena-ring`, `coliseum`, `fortress`, `ship`, `round-tower
 | `bushes` | bushes, shrubs, undergrowth, hedge |
 | `paving` | city, street, square, plaza, paving, floor |
 | `houses` | town, village, settlement, home, house, houses, cottage, residential, apartments |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `arena-ring` | arena, ring, battle, battlefield, duel |
 | `coliseum` | coliseum, stadium, castle, fort, keep |
 | `dojo` | dojo, school, academy, training, barracks, gym |
@@ -298,23 +372,30 @@ Large on four places: `arena-ring`, `coliseum`, `fortress`, `ship`, `round-tower
 | `crater` | crater, ruins, ruin |
 | `split-rock` | boulder, split-rock, landmark, statue, monument |
 | `gate` | gate, entrance, portal |
-| `shops` | shop, store, market, shops, smithy, forge, cafe, restaurant |
+| `shops` | shop, store, market, shops, smithy, forge, cafe |
 | `medic` | clinic, hospital, infirmary, camp, tent |
 | `temple` | temple, shrine, church, library |
 | `fortress` | fortress, lair, hideout, prison, stronghold |
 | `scoreboard` | scoreboard, sign, board |
 | `ship` | boat, boats, ship, harbour, harbor, dock, pier |
 | `round-tower` | council, government, hall, office, town-hall, palace |
-| `guild` | guild, tavern, inn, club, pub |
+| `guild` | guild, tavern, inn, club |
 | `floating-isle` | floating-island, sky-island, hermitage, summit |
 | `crystal` | crystal, power, energy, magic, fountain, well |
 | `banner` | banner, banners, lamp, lamps |
+| `noodle-stand` | noodle-stand, restaurant, diner, pub, stall |
+| `bathhouse` | bathhouse, hot-spring, bath, baths |
+| `dungeon-gate` | dungeon, cave, cavern, mine, underground |
+| `great-tree` | great-tree, giant-tree, ancient-tree, sacred-tree |
+| `town-wall` | wall, town-wall, palisade, stockade |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Fighters' Hall
 
-The rooms of a fighting school and its arena: a dojo, a ring with stands, a guild room, a noodle kitchen, a scroll library, an infirmary and a throne room.
+The rooms of a fighting school and its arena: a dojo, a ring with stands, a guild room, a noodle kitchen, a scroll library, an infirmary and a throne room. It also has a council room, a treasure room and a ship's cabin.
 
 ![Fighters' Hall by day.](shots/fighters-hall.webp)
 
@@ -322,11 +403,15 @@ At night:
 
 ![Fighters' Hall at night, with lit windows.](shots/fighters-hall-night.webp)
 
+More rooms:
+
+![More rooms drawn with Fighters' Hall.](shots/fighters-hall-more.webp)
+
 Palettes: Evening, Final battle.
 
 For the effect **In the air**: Sparks.
 
-Large on four places: `arena`, `throne`, `stairs`.
+Large on four places: `arena`, `throne`, `stairs`, `council`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -334,7 +419,7 @@ Large on four places: `arena`, `throne`, `stairs`.
 | `flowers` | flowers, flowerbed, farmland, farm |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
-| `floor` | hall, hallway, corridor, passage, room, inside, floor, lobby, foyer |
+| `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer |
 | `mat` | mat |
 | `red` | carpet |
 | `slabs` | arena-floor |
@@ -349,16 +434,19 @@ Large on four places: `arena`, `throne`, `stairs`.
 | `school` | classroom, school, academy, lecture |
 | `library` | library, archive, study, records |
 | `shrine` | temple, shrine, chapel, church, meditation |
-| `bedroom` | bedroom, quarters, dormitory, dorm, cabin |
+| `bedroom` | bedroom, quarters, dormitory, dorm |
 | `infirmary` | infirmary, hospital, clinic, healing |
 | `bath` | bath, bathroom, washroom, hot-spring |
-| `store` | cellar, vault, storage, armoury, armory, basement |
+| `store` | cellar, storage, armoury, armory, basement |
 | `shop` | shop, store, market, smithy, forge, workshop |
 | `throne` | throne, throne-room, castle, fort, fortress, keep, stronghold, lair, palace |
 | `prison` | prison, jail, cell, brig, dungeon-cell |
 | `stairs` | stairs, staircase, stairway |
+| `deck` | deck |
+| `cabin` | cabin, ship, ship-cabin, below-deck |
+| `council` | council, council-chamber, war-room, meeting, government, office |
+| `treasure` | vault, treasury, treasure, treasure-room |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
 | `wall` | rock, mountain, wall |
@@ -367,7 +455,7 @@ Ways: `path` (path, road, trail, street).
 
 ## Ranger Country
 
-Sunny country with tall grass, nests and paddocks, and the lodge, lookout and hatchery of the rangers who work there.
+Sunny country with tall grass, nests and paddocks, and the lodge, lookout and hatchery of the rangers who work there. Its towns have a match hall, a fossil museum, wind turbines and a ferry.
 
 ![Ranger Country by day.](shots/ranger-country.webp)
 
@@ -375,11 +463,15 @@ At night:
 
 ![Ranger Country at night, with lit windows.](shots/ranger-country-night.webp)
 
+A walled town made of rooms and exits:
+
+![A walled town drawn with Ranger Country.](shots/ranger-country-more.webp)
+
 Palettes: Night, Late sun, Morning mist.
 
 For the effect **In the air**: Floating seeds, Dragonflies.
 
-Large on four places: `lodge`, `paddock`.
+Large on four places: `lodge`, `paddock`, `match-hall`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -394,6 +486,9 @@ Large on four places: `lodge`, `paddock`.
 | `bushes` | bushes, shrubs, undergrowth, hedge |
 | `paving` | city, street, square, plaza, paving, floor |
 | `houses` | town, village, settlement, home, house, houses, cottage, residential, apartments |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `lodge` | lodge, castle, hall, government, fort, palace, keep, town-hall |
 | `lookout` | lookout, tower, spire, watchtower, lighthouse |
 | `paddock` | paddock, pen, corral, ranch |
@@ -404,23 +499,30 @@ Large on four places: `lodge`, `paddock`.
 | `tents` | camp, tent, tents, campsite |
 | `supply` | shop, store, market, shops, supply, tavern, inn, bar |
 | `animal-doctor` | clinic, hospital, infirmary, animal-doctor |
-| `field-station` | laboratory, library, school, academy, field-station, observatory, museum |
+| `field-station` | laboratory, library, school, academy, field-station, observatory |
 | `stable` | stable, stables, barn |
-| `training-ring` | arena, training, training-ground, barracks, ring, practice |
+| `training-ring` | training, training-ground, barracks, ring, practice |
 | `hot-spring` | hot-spring, spring, bath, baths, fountain, well |
 | `cave` | cave, cavern, grotto, mine, dungeon, prison |
 | `old-stones` | ruins, ruin, monument, statue, standing-stones |
 | `gate` | gate, gates, entrance |
 | `signpost` | signpost, sign, notice-board |
 | `tall-grass` | tall-grass, long-grass, reeds, savanna |
-| `boat` | boat, boats, ship, harbour, harbor, dock, pier |
+| `boat` | boat, boats, ship |
 | `lamp` | lamp, lamps, lantern |
+| `match-hall` | arena, match-hall, stadium, coliseum, tournament |
+| `ferry` | ferry, harbour, harbor, dock, pier |
+| `museum` | museum, fossils |
+| `wind-power` | power-station, wind-power, windmill, mill, factory, energy |
+| `town-wall` | wall, town-wall, palisade, stockade |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Ranger Lodge
 
-The rooms of the rangers' lodge: a fireside, a hatchery with incubators, pens, a clinic, a map room, a supply shop and a greenhouse.
+The rooms of the rangers' lodge: a fireside, a hatchery with incubators, pens, a clinic, a map room, a supply shop and a greenhouse. It also has a match court, a laboratory, a fossil hall and classrooms.
 
 ![Ranger Lodge by day.](shots/ranger-lodge.webp)
 
@@ -428,9 +530,15 @@ At night:
 
 ![Ranger Lodge at night, with lit windows.](shots/ranger-lodge-night.webp)
 
+More rooms:
+
+![More rooms drawn with Ranger Lodge.](shots/ranger-lodge-more.webp)
+
 Palettes: Evening, Sunset.
 
 For the effect **In the air**: Dust and seeds.
+
+Large on four places: `court`, `museum`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -438,7 +546,7 @@ For the effect **In the air**: Dust and seeds.
 | `flowers` | flowers, flowerbed, farmland, farm |
 | `forest` | forest, wood, woods, trees |
 | `pond` | water, pond, river, lake, sea |
-| `floor` | hall, hallway, corridor, passage, room, inside, floor, lobby, foyer |
+| `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer |
 | `rug` | rug |
 | `straw` | straw |
 | `clean` | clinic-floor |
@@ -449,7 +557,7 @@ For the effect **In the air**: Dust and seeds.
 | `hatchery` | hatchery, nursery, nest, incubator |
 | `pens` | stable, stables, pens, kennel, paddock, barn |
 | `clinic` | clinic, infirmary, hospital, healing |
-| `station` | control, command, map-room, study, office, library, archive, school, classroom |
+| `station` | control, command, map-room, study, office, library, archive |
 | `supplies` | shop, store, market, gear, supplies, smithy, workshop, forge |
 | `storage` | cellar, vault, storage, basement, warehouse |
 | `greenhouse` | greenhouse, conservatory, berry-garden, planters |
@@ -458,8 +566,12 @@ For the effect **In the air**: Dust and seeds.
 | `bath` | bath, bathroom, washroom |
 | `stairs` | stairs, staircase, stairway |
 | `cage` | prison, jail, cell, cage |
+| `turf` | turf |
+| `court` | arena, court, match-court, training, duel, stadium |
+| `laboratory` | laboratory, lab, science |
+| `museum` | museum, fossils, exhibition, gallery-hall |
+| `classroom` | classroom, school, academy, lecture |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
 | `wall` | rock, mountain, wall |
@@ -468,7 +580,7 @@ Ways: `path` (path, road, trail, street).
 
 ## Data Land
 
-A country made of data. The ground is made of small blocks, the trees are cubes, and code runs down the rivers.
+A country made of data. The ground is made of small blocks, the trees are cubes, and code runs down the rivers. It has a works, an archive, a train station and a dark server where a virus lives.
 
 ![Data Land by day.](shots/data-land.webp)
 
@@ -476,11 +588,15 @@ At night:
 
 ![Data Land at night, with lit windows.](shots/data-land-night.webp)
 
+A walled town made of rooms and exits:
+
+![A walled town drawn with Data Land.](shots/data-land-more.webp)
+
 Palettes: Night, Amber screen, System error.
 
 For the effect **In the air**: Loose bits.
 
-Large on four places: `data-core`.
+Large on four places: `data-core`, `dark-server`.
 
 | Drawn as | Terrain types |
 |---|---|
@@ -495,12 +611,14 @@ Large on four places: `data-core`.
 | `bushes` | bushes, shrubs, undergrowth, hedge |
 | `paving` | city, street, square, plaza, paving, floor |
 | `houses` | town, village, settlement, home, house, houses, cottage, residential, apartments |
+| `house-north` | house-north |
+| `house-east` | house-east |
+| `house-west` | house-west |
 | `data-core` | castle, palace, fort, keep, government, core, data-core, hall |
-| `server-towers` | server, tower, spire, skyscraper, watchtower, lighthouse, archive, library |
+| `server-towers` | server, tower, spire, skyscraper, watchtower, lighthouse |
 | `portal` | portal, gate, gates, temple, church, shrine, chapel |
-| `firewall` | firewall, fortress, barracks, stronghold, wall |
 | `antenna` | antenna, laboratory, school, academy, relay, observatory |
-| `shops` | shop, store, market, shops, tavern, inn, bar, cafe, smithy, forge |
+| `shops` | shop, store, market, shops, tavern, inn, bar, cafe |
 | `repair` | clinic, hospital, infirmary, repair |
 | `quarantine` | prison, quarantine, jail, dungeon |
 | `arena` | arena, ring, training, stadium, dojo, theatre |
@@ -510,12 +628,19 @@ Large on four places: `data-core`.
 | `data-farm` | data-farm, orchard, greenhouse |
 | `boat` | boat, boats, ship, harbour, harbor, dock, pier |
 | `lamp` | lamp, lamps |
+| `works` | factory, works, workshop, smithy, forge, foundry |
+| `archive` | archive, library, museum, memory |
+| `dark-server` | lair, dark-server, fortress, barracks, stronghold |
+| `data-train` | station, train, train-station, railway, tram |
+| `town-wall` | wall, town-wall, firewall, barrier |
+| `gatehouse` | gatehouse, city-gate |
+| `wall-tower` | wall-tower, turret |
 
-Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge).
+Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
 ## Server Halls
 
-The rooms inside a computer: rows of servers, a core, terminals, an archive, a gateway, a quarantine room and a repair shop.
+The rooms inside a computer: rows of servers, a core, terminals, an archive, a gateway, a quarantine room and a repair shop. It also has a home, a duelling floor, classrooms and the virus's throne room.
 
 ![Server Halls by day.](shots/server-halls.webp)
 
@@ -523,23 +648,27 @@ At night:
 
 ![Server Halls at night, with lit windows.](shots/server-halls-night.webp)
 
+More rooms:
+
+![More rooms drawn with Server Halls.](shots/server-halls-more.webp)
+
 Palettes: Low power, Virus alert.
 
 For the effect **In the air**: Loose data.
 
-Large on four places: `core`.
+Large on four places: `core`, `pit`, `lair`.
 
 | Drawn as | Terrain types |
 |---|---|
 | `grid` | grid, garden, grass, field, park, outside, air, space, void |
-| `floor` | hall, hallway, corridor, passage, room, inside, floor, lobby, foyer, metal |
+| `floor` | hall, side-door, hallway, corridor, passage, room, inside, floor, lobby, foyer, metal |
 | `bright` | bright-floor |
 | `warm` | warm-floor |
 | `pink` | pink-floor |
 | `dark` | dark-floor |
 | `servers` | server, servers, server-room, engine, machine, workshop, smithy, forge |
 | `core` | core, reactor, power, temple, shrine, church, throne, castle, palace |
-| `terminals` | control, command, terminal, terminals, office, study, bridge, school, classroom |
+| `terminals` | control, command, terminal, terminals, office, bridge |
 | `gateway` | portal, teleporter, gateway, lift, elevator |
 | `archive` | library, archive, records, memory |
 | `storage` | cellar, vault, storage, warehouse, cargo, recycle-bin |
@@ -548,10 +677,14 @@ Large on four places: `core`.
 | `mess` | kitchen, scullery, dining, canteen, cafe, tavern, bar |
 | `repair` | infirmary, hospital, clinic, repair, bath, bathroom |
 | `shop` | shop, store, market, exchange |
-| `garden` | greenhouse, conservatory, flowers, planters, lounge, common-room |
+| `garden` | greenhouse, conservatory, flowers, planters, common-room |
 | `stairs` | stairs, staircase, stairway |
+| `home` | home, house, living-room, study, lounge |
+| `pit` | arena, ring, duel, training, stadium |
+| `void` | void-floor |
+| `lair` | lair, dark-server, virus, nightmare |
+| `classroom` | classroom, school, academy, lecture |
 | `door` | door, doorway |
-| `side-door` | side-door |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
 | `wall` | rock, mountain, wall |
