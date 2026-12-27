@@ -159,7 +159,7 @@ Palettes: Night, Storm.
 | `shaft` | cave, cavern, mine, underground, shaft |
 | `vans` | truck, van, convoy, vehicle |
 | `barge` | boat, boats, ship, ships |
-| `checkpoint` | gate, checkpoint, border, wall |
+| `checkpoint` | gate, checkpoint, border |
 | `freight-yard` | freight, depot, warehouse, containers |
 | `power-works` | power, reactor, refinery, quarry |
 | `signal-tower` | tower, relay, antenna |
@@ -167,7 +167,7 @@ Palettes: Night, Storm.
 | `bushes` | bushes, shrubs, undergrowth |
 | `yard` | yard, clutter |
 | `lamps` | lamp, streetlamp, lantern |
-| `town-wall` | town-wall, rampart, palisade |
+| `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate |
 | `wall-tower` | wall-tower, turret |
 | `steps-up` | stairs-up, upstairs |

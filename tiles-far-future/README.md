@@ -170,7 +170,7 @@ Large pictures: `castle`, `landship`, `gate`, `freight`, `power`, `slum`, `cryst
 | `barge` | boat, boats, ship, ships |
 | `rolling-city` | castle, fortress, fort, base, capital |
 | `landship` | landship, carrier, transport |
-| `checkpoint` | gate, checkpoint, border, wall |
+| `checkpoint` | gate, checkpoint, border |
 | `freight-yard` | freight, depot, warehouse, containers |
 | `power-works` | power, reactor, refinery, quarry |
 | `signal-tower` | tower, relay, antenna |
@@ -181,7 +181,7 @@ Large pictures: `castle`, `landship`, `gate`, `freight`, `power`, `slum`, `cryst
 | `house-north` | house-north |
 | `house-east` | house-east |
 | `house-west` | house-west |
-| `town-wall` | town-wall, rampart, palisade |
+| `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate |
 | `wall-tower` | wall-tower, turret |
 
