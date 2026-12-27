@@ -57,6 +57,10 @@ Rooms with the terrain `inside` that exits join become one building with a roof.
 &MAP`LANDMARK here=library
 ```
 
+## In 3D
+
+When you turn a map in 3D, buildings and large furniture are solid, with sides and a back. Trees, lamps and other slim things always face you.
+
 ## Stairs and floors
 
 A room with an exit to another level gets stairs up or down in the style of the set. On a compass map, an exit named `up` leads to the level above:
@@ -83,7 +87,7 @@ On the **Make** tab, **Edit map** can make a whole town of rooms. It starts with
 
 ## Maps of indoor rooms
 
-An indoor set draws floors, walls and furniture. On a map of rooms, the type of the room chooses its floor and furniture, an exit becomes a doorway, and the set draws the walls:
+An indoor set draws floors, walls and furniture. Beds, tables, shelves, doors and windows look different in each set. On a map of rooms, the type of the room chooses its floor and furniture, an exit becomes a doorway, and the set draws the walls:
 
 ```
 &ENVIRONMENT here=dressing-room
@@ -96,7 +100,7 @@ One map can have outdoor and indoor levels. Name the set for a level on the map,
 &MAP`LEVEL`1`TILES Westmarch=tiles-anime/moonlight-palace
 ```
 
-On a painted map of indoor rooms, paint `wall` round a room and leave a gap for its doorway.
+On a painted map of indoor rooms, paint `wall` round a room and leave a gap for its doorway, or paint `door` there. For the way in from outside, paint `front-door`.
 
 ## Night and effects
 
@@ -169,7 +173,7 @@ Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path
 
 ## Moonlight Palace
 
-The rooms of a palace: a throne room, a ballroom, a hall of mirrors, a sweet shop and the secret base below. It also has classrooms, a stage, a rooftop and the villains' throne room.
+The rooms of a palace: a throne room, a ballroom, a hall of mirrors, a sweet shop and the secret base below. It also has classrooms, a stage, a rooftop and the villains' throne room. No other indoor set here has its music box, wishing well, wand rack, moon swing, star tree or ribbon loom.
 
 ![Moonlight Palace by day.](shots/moonlight-palace.webp)
 
@@ -222,6 +226,12 @@ Large on four places: `throne`, `stairs`, `lair`, `stage`.
 | `stage` | stage, concert, theatre, show |
 | `terrace` | terrace |
 | `rooftop` | rooftop, roof, balcony |
+| `music-box` | music-box, jewel-box |
+| `star-well` | wishing-well, star-well |
+| `wand-rack` | wand-room, wand-rack |
+| `moon-swing` | moon-swing, swing |
+| `star-tree` | star-tree, wish-tree |
+| `ribbon-loom` | ribbon-loom, weaving, sewing-room |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
@@ -231,7 +241,7 @@ Ways: `path` (path, road, trail, street).
 
 ## Encore Hall
 
-The inside of a concert arena: the stage, the audience, practice rooms with mirrors, dressing rooms, a recording studio, offices and the flat where the group lives. It also has a theatre, a fan meeting, karaoke rooms and a press room.
+The inside of a concert arena: the stage, the audience, practice rooms with mirrors, dressing rooms, a recording studio, offices and the flat where the group lives. It also has a theatre, a fan meeting, karaoke rooms and a press room. No other indoor set here has its claw machine, dance machine, confetti cannon, light sticks, stage lift or photo booth.
 
 ![Encore Hall by day.](shots/encore-hall.webp)
 
@@ -284,6 +294,12 @@ Large on four places: `stage`, `meeting`, `theatre`.
 | `classroom` | classroom, school, academy, lecture |
 | `theatre` | theatre, theater, opera |
 | `press` | press, press-room, interview, conference-room |
+| `claw-machine` | claw-machine, prize-machine, game-corner |
+| `dance-machine` | dance-machine, dance-game |
+| `confetti-cannon` | confetti, confetti-cannon, stage-effects |
+| `light-sticks` | light-sticks, light-stick-stand |
+| `stage-lift` | stage-lift, under-stage |
+| `photo-booth` | photo-booth, photo-corner |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
@@ -441,7 +457,7 @@ Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path
 
 ## Fighters' Hall
 
-The rooms of a fighting school and its arena: a dojo, a ring with stands, a guild room, a noodle kitchen, a scroll library, an infirmary and a throne room. It also has a council room, a treasure room and a ship's cabin.
+The rooms of a fighting school and its arena: a dojo, a ring with stands, a guild room, a noodle kitchen, a scroll library, an infirmary and a throne room. It also has a council room, a treasure room and a ship's cabin. No other indoor set here has its gong, split boulder, strength tower, tournament board, giant gourd or aura ring.
 
 ![Fighters' Hall by day.](shots/fighters-hall.webp)
 
@@ -493,6 +509,12 @@ Large on four places: `arena`, `throne`, `stairs`, `council`.
 | `cabin` | cabin, ship, ship-cabin, below-deck |
 | `council` | council, council-chamber, war-room, meeting, government, office |
 | `treasure` | vault, treasury, treasure, treasure-room |
+| `gong` | gong, gong-hall, challenge |
+| `trial-boulder` | trial-boulder, trial, boulder |
+| `strength-tower` | strength-test, strength-tower |
+| `bracket` | bracket, fight-card, sign-up |
+| `giant-gourd` | giant-gourd, master, hermit |
+| `aura-ring` | aura-ring, aura-chamber, power-chamber |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
@@ -575,7 +597,7 @@ Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path
 
 ## Ranger Lodge
 
-The rooms of the rangers' lodge: a fireside, a hatchery with incubators, pens, a clinic, a map room, a supply shop and a greenhouse. It also has a match court, a laboratory, a fossil hall and classrooms.
+The rooms of the rangers' lodge: a fireside, a hatchery with incubators, pens, a clinic, a map room, a supply shop and a greenhouse. It also has a match court, a laboratory, a fossil hall and classrooms. No other indoor set here has its canoes, fishing rods, weather station, climbing wall, cooking pot or track casts.
 
 ![Ranger Lodge by day.](shots/ranger-lodge.webp)
 
@@ -625,6 +647,12 @@ Large on four places: `court`, `museum`.
 | `laboratory` | laboratory, lab, science |
 | `museum` | museum, fossils, exhibition, gallery-hall |
 | `classroom` | classroom, school, academy, lecture |
+| `canoes` | canoes, boat-room, boathouse |
+| `rods` | fishing-rods, tackle-room, fishing |
+| `weather` | weather-station, weather |
+| `climbing` | climbing-wall, climbing |
+| `cauldron` | campfire, camp-kitchen, stew |
+| `track-casts` | tracks, track-room, field-study |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
@@ -702,7 +730,7 @@ Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path
 
 ## Server Halls
 
-The rooms inside a computer: rows of servers, a core, terminals, an archive, a gateway, a quarantine room and a repair shop. It also has a home, a duelling floor, classrooms and the virus's throne room.
+The rooms inside a computer: rows of servers, a core, terminals, an archive, a gateway, a quarantine room and a repair shop. It also has a home, a duelling floor, classrooms and the virus's throne room. No other indoor set here has its loading ring, giant pointer, tape reels, data fall, giant keys or shield.
 
 ![Server Halls by day.](shots/server-halls.webp)
 
@@ -747,6 +775,12 @@ Large on four places: `core`, `pit`, `lair`.
 | `void` | void-floor |
 | `lair` | lair, dark-server, virus, nightmare |
 | `classroom` | classroom, school, academy, lecture |
+| `loading-ring` | loading, waiting-room, buffer |
+| `pointer` | pointer, welcome, front-desk |
+| `tape-reels` | tape-room, tapes, backups |
+| `data-fall` | data-stream, data-fall |
+| `key-seats` | keys, key-seats, chat-room |
+| `shield` | antivirus, shield, guard-post |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |

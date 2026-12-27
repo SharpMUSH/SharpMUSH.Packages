@@ -53,6 +53,10 @@ Rooms with the terrain `inside` that exits join become one building with a roof.
 &MAP`LANDMARK here=library
 ```
 
+## In 3D
+
+When you turn a map in 3D, buildings and large furniture are solid, with sides and a back. Trees, lamps and other slim things always face you.
+
 ## Stairs and floors
 
 A room with an exit to another level gets stairs up or down in the style of the set. On a compass map, an exit named `up` leads to the level above:
@@ -81,7 +85,7 @@ On the **Make** tab, **Edit map** can make a whole town of rooms. It starts with
 
 ## Maps of indoor rooms
 
-An indoor set draws floors, walls and furniture. On a map of rooms, the type of the room chooses its floor and furniture, an exit becomes a doorway, and the set draws the walls:
+An indoor set draws floors, walls and furniture. Beds, tables, shelves, doors and windows look different in each set. On a map of rooms, the type of the room chooses its floor and furniture, an exit becomes a doorway, and the set draws the walls:
 
 ```
 &ENVIRONMENT here=classroom
@@ -94,7 +98,7 @@ One map can have outdoor and indoor levels. Name the set for a level on the map,
 &MAP`LEVEL`1`TILES Westmarch=tiles-school/rose-halls
 ```
 
-On a painted map of indoor rooms, paint `wall` round a room and leave a gap for its doorway.
+On a painted map of indoor rooms, paint `wall` round a room and leave a gap for its doorway, or paint `door` there. For the way in from outside, paint `front-door`.
 
 ## Night and effects
 
@@ -172,7 +176,7 @@ Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path
 
 ## Rose Halls
 
-The rooms of the boarding school: classrooms, a ballroom with a grand piano, a music room, a tea room, a library, an art room, a chapel and bedrooms. It also has a student council room, a dining hall, a stage and a dressing room.
+The rooms of the boarding school: classrooms, a ballroom with a grand piano, a music room, a tea room, a library, an art room, a chapel and bedrooms. It also has a student council room, a dining hall, a stage and a dressing room. No other indoor set here has its fencing foils, gramophone, doll house, portrait, tea trolley or bird cage.
 
 ![Rose Halls by day.](shots/rose-halls.webp)
 
@@ -224,6 +228,12 @@ Large on four places: `ballroom`, `stairs`, `council`, `stage`, `dining`.
 | `dressing` | dressing-room, wardrobe, boutique, dress-shop, shop, store |
 | `stage` | stage, theatre, theater, backstage, opera |
 | `dining` | dining, dining-room, dining-hall, banquet, canteen |
+| `foils` | fencing, fencing-hall, duel, salle |
+| `gramophone` | gramophone, record-room |
+| `doll-house` | doll-house, playroom, nursery |
+| `portrait` | portrait, portrait-hall, founder |
+| `tea-trolley` | tea-trolley, cake-trolley |
+| `bird-cage` | bird-cage, birdcage, winter-garden |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
@@ -308,7 +318,7 @@ Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path
 
 ## Seaside Rooms
 
-The rooms of a small-town school, with classrooms, shoe lockers, a gym, a science room, a pool, a student council room and a rooftop. It also draws homes, a corner shop and a public bath.
+The rooms of a small-town school, with classrooms, shoe lockers, a gym, a science room, a pool, a student council room and a rooftop. It also draws homes, a corner shop and a public bath. No other indoor set here has its surfboards, electric fan, shaved-ice stall, fish tank, bicycle or broom cupboard.
 
 ![Seaside Rooms by day.](shots/seaside-rooms.webp)
 
@@ -364,6 +374,12 @@ Large on four places: `pool`, `bathhouse`, `council`.
 | `roof` | roof-floor |
 | `rooftop` | rooftop, roof, terrace, balcony |
 | `council` | council, student-council, meeting, council-room |
+| `surfboards` | surfboards, surf-club, beach-hut |
+| `fan` | electric-fan, summer-room |
+| `shaved-ice` | shaved-ice, beach-stall, festival-stall |
+| `fish-tank` | aquarium, fish-tank |
+| `bicycle` | bicycle, bicycle-shed, bike-shed |
+| `brooms` | broom-cupboard, cleaning, janitor |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
@@ -451,7 +467,7 @@ Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path
 
 ## Sports Hall
 
-The rooms of a sports hall: a basketball court, stands, a pool, a weights room, a gymnastics room, a dojo, locker rooms, a trophy room and a snack bar. It also has a boxing ring, table tennis, a tactics room and a press room.
+The rooms of a sports hall: a basketball court, stands, a pool, a weights room, a gymnastics room, a dojo, locker rooms, a trophy room and a snack bar. It also has a boxing ring, table tennis, a tactics room and a press room. No other indoor set here has its podium, archery target, starting blocks, drinks stand, games flame or hurdles.
 
 ![Sports Hall by day.](shots/sports-hall.webp)
 
@@ -507,6 +523,12 @@ Large on four places: `basketball`, `pool`, `boxing`.
 | `tactics` | tactics, tactics-room, meeting, meeting-room, briefing |
 | `press` | press, press-room, interview, broadcast |
 | `classroom` | classroom, school, academy, lecture |
+| `podium` | podium, medals, prize-giving |
+| `archery` | archery, archery-range, target |
+| `starting-blocks` | starting-blocks, running-track, sprint |
+| `drinks` | drinks, drinks-stand, water-station |
+| `games-flame` | games-flame, torch, opening-ceremony |
+| `hurdles` | hurdles, athletics |
 | `door` | door, doorway |
 | `front-door` | front-door, entrance, porch, gate |
 | `window` | window |
