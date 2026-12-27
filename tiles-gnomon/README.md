@@ -40,7 +40,7 @@ Every set has a town wall of its own: shells and lime, stone, brick and iron, pl
 
 ![A walled town in each of the six ages.](shots/towns.webp)
 
-On a painted map, paint `wall` round the town. The wall turns its own corners, with a tower at each. A road up to two places wide that crosses the wall gets a gate. Paint `gatehouse` or `wall-tower` to choose the place yourself.
+On a painted map, paint `wall` round the town. The wall turns its own corners, with a tower at each, and it can also run at a slant: paint the places corner to corner. A road up to two places wide that crosses the wall gets a gate, and a river up to three places wide gets an arch with bars. Paint the river after the wall. Paint `gatehouse` or `wall-tower` to choose the place yourself.
 
 On a map of rooms, make the room at the edge of the town a gatehouse, and the wall goes round the whole town:
 
@@ -49,6 +49,12 @@ On a map of rooms, make the room at the edge of the town a gatehouse, and the wa
 ```
 
 In the High Gardens the town ends in the open sky, so the wall stands only at the gates.
+
+## Buildings and wet ground
+
+Every set has these in its own style: `library`, `barracks`, `stable`, `prison`, `market`, `mill`, `camp`, `ruins`, `graveyard` and `cave`. Fields (`farmland`) are rows of the crops of that age. A `swamp` is dark ground with pools and reeds, and people can walk on it.
+
+On a map of rooms, rooms side by side with the same large building, such as `castle` or `temple`, are drawn as one building. Where an exit leads up or down, the room has stairs.
 
 ## Streets
 
@@ -60,7 +66,7 @@ The `ENVIRONMENT` attribute of an exit chooses its street: `alley` for a narrow 
 
 ## In 3D
 
-The houses of the Orchard, Brass and Salt Ages and the High Gardens are solid in the 2.5D and 3D views, with walls on every side. So are the market stalls of the Orchard Age and the foundries of the Brass Age. Round houses, tents, castles, town walls and the sundial are pictures, as trees are.
+The houses of the Orchard, Brass and Salt Ages and the High Gardens are solid in the 2.5D and 3D views, with walls on every side. So are the market stalls of the Orchard Age, the foundries of the Brass Age, and the barracks and stables of all but the Coral and Salt Ages. Round houses, tents, castles and the sundial are pictures that face you, as trees are.
 
 ![A village of the Orchard Age in the 3D view, turned to one side.](shots/solid.webp)
 
@@ -79,7 +85,7 @@ For a sky effect: Sky rays, Spores.
 | `water` | water, sea, ocean, river, lake, stream, pond |
 | `reef` | reef, shoal, shallows, coral |
 | `sand` | sand, beach, shore, desert, dunes |
-| `grass` | grass, plains, plain, field, grassland, meadow, farm, pasture, farmland, wheat, crops |
+| `grass` | grass, plains, plain, field, grassland, meadow |
 | `hills` | hill, hills, highland, mound |
 | `forest` | forest, wood, woods, jungle, mushrooms, rainforest, mushroom |
 | `village` | village, hamlet, settlement, home, house, houses, cottage, residential, apartments, building |
@@ -87,7 +93,7 @@ For a sky effect: Sky rays, Spores.
 | `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
 | `paving` | city, paving, plaza, square, street, floor |
-| `town` | town, shop, inn, tavern, shops, store, market, marketplace, bar, pub, hotel |
+| `town` | town, shop, inn, tavern, shops, store, bar, pub, hotel |
 | `pearl` | temple, shrine, church, oracle, pearl, chapel |
 | `lamps` | lamp, lamps |
 | `volcano` | volcano, crater |
@@ -96,9 +102,23 @@ For a sky effect: Sky rays, Spores.
 | `turtle` | turtle, boat, boats, ship, harbour, port, dock, docks, pier |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `soil` | farm, farmland, crops, wheat, pasture |
+| `marsh` | swamp, marsh, bog, fen, mire, wetland |
+| `windmill` | mill, windmill |
+| `stalls` | market, marketplace |
+| `library` | library, archive, study, school, academy |
+| `barracks` | barracks, guard, garrison, outpost |
+| `stable` | stable, stables |
+| `prison` | prison, jail, dungeon |
+| `camp` | camp, campsite, tents |
+| `ruins` | ruins, ruin, rubble |
+| `graves` | graveyard, cemetery, graves, tomb |
+| `cave` | cave, cavern, underground, tunnel |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -139,9 +159,20 @@ For a sky effect: Gulls, Petals.
 | `boat` | boat, boats, ship, harbour, turtle, port, dock, docks, pier |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `marsh` | swamp, marsh, bog, fen, mire, wetland |
+| `library` | library, archive, study, school, academy |
+| `barracks` | barracks, guard, garrison, outpost |
+| `stable` | stable, stables |
+| `prison` | prison, jail, dungeon |
+| `camp` | camp, campsite, tents |
+| `ruins` | ruins, ruin, rubble |
+| `graves` | graveyard, cemetery, graves, tomb |
+| `cave` | cave, cavern, underground, tunnel |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `house-north` | house-north |
 | `house-east` | house-east |
 | `house-west` | house-west |
@@ -166,9 +197,10 @@ For a sky effect: Crows, Airships.
 |---|---|
 | `water` | water, sea, ocean, river, lake, canal, stream, pond |
 | `sand` | sand, beach, shore, desert, dunes |
-| `grass` | grass, plains, plain, field, grassland, meadow, farm, crops, pasture, farmland, wheat |
+| `grass` | grass, plains, plain, field, grassland, meadow |
 | `hills` | hill, hills, highland |
-| `forest` | forest, wood, woods, orchard, jungle, rainforest |
+| `forest` | forest, wood, woods, jungle, rainforest |
+| `orchard` | orchard, blossom, grove |
 | `plateau` | plateau, bluff, tableland |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
 | `village` | village, hamlet, settlement |
@@ -180,16 +212,28 @@ For a sky effect: Crows, Airships.
 | `mast` | mast, airdock, lighthouse, beacon, tower, spire |
 | `airship` | airship, airships |
 | `lamps` | lamp, lamps |
-| `crates` | crates, cargo, market, marketplace |
+| `crates` | crates, cargo |
 | `town` | town |
 | `exchange` | castle, palace, hall, keep, temple, shrine, church, chapel, town-hall, manor, government, fort, fortress, stronghold, base |
 | `gnomon` | gnomon, sundial, monument |
 | `steamer` | boat, boats, ship, harbour, turtle, port, dock, docks, pier |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `soil` | farm, farmland, crops, wheat, pasture |
+| `marsh` | swamp, marsh, bog, fen, mire, wetland |
+| `stalls` | market, marketplace |
+| `library` | library, archive, study, school, academy |
+| `barracks` | barracks, guard, garrison, outpost |
+| `stable` | stable, stables |
+| `prison` | prison, jail, dungeon |
+| `camp` | camp, campsite, tents |
+| `ruins` | ruins, ruin, rubble |
+| `graves` | graveyard, cemetery, graves, tomb |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `house-north` | house-north |
 | `house-east` | house-east |
 | `house-west` | house-west |
@@ -211,7 +255,7 @@ For a sky effect: Kites, Blown salt.
 | `salt` | salt, flats, sea, ocean |
 | `brine` | water, brine, river, lake, pool, stream, pond |
 | `dust` | sand, beach, shore, desert, dunes |
-| `scrub` | grass, plains, plain, field, grassland, meadow, scrub, farm, crops, pasture, farmland, wheat, wasteland, badlands, barren, waste |
+| `scrub` | grass, plains, plain, field, grassland, meadow, scrub, wasteland, badlands, barren, waste |
 | `hills` | hill, hills, highland |
 | `thorns` | forest, wood, woods, orchard, jungle, rainforest |
 | `plateau` | plateau, bluff, tableland |
@@ -220,7 +264,7 @@ For a sky effect: Kites, Blown salt.
 | `paving` | city, paving, plaza, square, street, floor |
 | `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, building, shops, store, bar, pub, hotel |
 | `market` | market, marketplace, bazaar, cargo |
-| `spring` | spring, well, fountain, mill, windmill |
+| `spring` | spring, well, fountain |
 | `ruins` | ruin, ruins, rubble |
 | `beacon` | beacon, lighthouse, mast, tower, spire |
 | `lamps` | lamp, lamps, torch |
@@ -233,9 +277,20 @@ For a sky effect: Kites, Blown salt.
 | `gnomon` | gnomon, sundial, monument |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `soil` | farm, farmland, crops, wheat, pasture |
+| `marsh` | swamp, marsh, bog, fen, mire, wetland |
+| `windmill` | mill, windmill |
+| `library` | library, archive, study, school, academy |
+| `barracks` | barracks, guard, garrison, outpost |
+| `stable` | stable, stables |
+| `prison` | prison, jail, dungeon |
+| `graves` | graveyard, cemetery, graves, tomb |
+| `cave` | cave, cavern, underground, tunnel |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `house-north` | house-north |
 | `house-east` | house-east |
 | `house-west` | house-west |
@@ -256,7 +311,7 @@ For a sky effect: Sky drakes, Motes of light.
 |---|---|
 | `water` | water, sea, ocean, river, lake, canal, stream, pond |
 | `sand` | sand, beach, shore, desert, dunes |
-| `grass` | grass, plains, plain, field, grassland, farm, crops, pasture, farmland, wheat |
+| `grass` | grass, plains, plain, field, grassland |
 | `glade` | meadow, garden, orchard |
 | `hills` | hill, hills, highland |
 | `forest` | forest, wood, woods, jungle, rainforest |
@@ -266,8 +321,8 @@ For a sky effect: Sky drakes, Motes of light.
 | `paving` | city, paving, plaza, square, street, floor |
 | `house` | house, home, shop, inn, tavern, houses, cottage, residential, apartments, building, shops, store, bar, pub, hotel |
 | `fountain` | fountain, well |
-| `crystals` | crystal, crystals, mill, windmill |
-| `ruins` | ruin, ruins, wreck, market, rubble, marketplace |
+| `crystals` | crystal, crystals |
+| `ruins` | ruin, ruins, wreck, rubble |
 | `sunken` | sunken, drowned |
 | `spire` | lighthouse, beacon, mast, temple, shrine, church, chapel, tower, spire |
 | `lamps` | lamp, lamps |
@@ -278,9 +333,22 @@ For a sky effect: Sky drakes, Motes of light.
 | `boat` | boat, boats, ship, harbour, turtle, port, dock, docks, pier |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `soil` | farm, farmland, crops, wheat, pasture |
+| `marsh` | swamp, marsh, bog, fen, mire, wetland |
+| `windmill` | mill, windmill |
+| `stalls` | market, marketplace |
+| `library` | library, archive, study, school, academy |
+| `barracks` | barracks, guard, garrison, outpost |
+| `stable` | stable, stables |
+| `prison` | prison, jail, dungeon |
+| `camp` | camp, campsite, tents |
+| `graves` | graveyard, cemetery, graves, tomb |
+| `cave` | cave, cavern, underground, tunnel |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 
 Ways: `road` (road, path, trail); `lane` (road, path, trail); `span` (road, path, trail); `bridge` (bridge); `alley` (alley); `avenue` (avenue, boulevard); `alley-bridge` (alley); `avenue-bridge` (avenue, boulevard).
 
@@ -301,7 +369,7 @@ For a sky effect: Herons, Petals.
 | `water` | lake, river, pond, stream, pool, waterfall |
 | `sand` | sand, beach, shore, desert, dunes |
 | `grass` | grass, plains, plain, field, grassland |
-| `flowers` | meadow, flowers, garden, farm, crops, pasture, farmland, wheat |
+| `flowers` | meadow, flowers, garden |
 | `hills` | hill, hills, highland |
 | `forest` | forest, wood, woods, orchard, jungle, rainforest |
 | `rock` | mountain, mountains, rock, peak, stone, cliff, cliffs |
@@ -319,9 +387,22 @@ For a sky effect: Herons, Petals.
 | `island` | island, islands |
 | `islet` | islet, islets |
 | `bushes` | bushes, shrubs, undergrowth, heathland |
+| `soil` | farm, farmland, crops, wheat, pasture |
+| `marsh` | swamp, marsh, bog, fen, mire, wetland |
+| `windmill` | mill, windmill |
+| `library` | library, archive, study, school, academy |
+| `barracks` | barracks, guard, garrison, outpost |
+| `stable` | stable, stables |
+| `prison` | prison, jail, dungeon |
+| `camp` | camp, campsite, tents |
+| `ruins` | ruins, ruin, rubble |
+| `graves` | graveyard, cemetery, graves, tomb |
+| `cave` | cave, cavern, underground, tunnel |
 | `town-wall` | wall, town-wall, rampart, palisade |
 | `gatehouse` | gatehouse, city-gate, gate |
 | `wall-tower` | wall-tower, turret, watchtower |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `house-north` | house-north |
 | `house-east` | house-east |
 | `house-west` | house-west |
