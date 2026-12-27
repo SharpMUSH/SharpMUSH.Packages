@@ -31,6 +31,8 @@ Rooms side by side that have the same use and are joined by an exit become one l
 
 Every set draws the same common rooms, among them `kitchen`, `bedroom`, `bath`, `library`, `study`, `shop`, `inn`, `smithy`, `temple`, `throne`, `dining`, `stairs`, `barracks`, `prison`, `crypt`, `laboratory` and `stable`. Each has a few of its own as well, and the tables below list them all.
 
+An exit up or down is drawn as stairs in its room.
+
 In all sets but Wyrm Hold, the building has windows and stands on open ground. A room with the terrain `outside` gets a path to a front door when an exit joins it to a room north of it. Wyrm Hold is underground, with rock on every side.
 
 On a painted map, `throne`, `dining` and `stairs` have a large picture, which appears where four places in a square have that type.
@@ -85,6 +87,7 @@ For a sky effect: Glass dust, Falling stars.
 | `dining` | dining, dining-room, banquet, ballroom, feast |
 | `throne` | throne, court, castle, fort, fortress, keep, stronghold, base |
 | `stairs` | stairs, staircase, stairway |
+| `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
 | `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
@@ -143,6 +146,7 @@ For a sky effect: Motes of light.
 | `stairs` | stairs, staircase, stairway |
 | `heart` | crystal, crystals, heart, sanctum, power, landmark |
 | `council` | council, war-room, map-room, planetarium |
+| `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
 | `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
@@ -201,6 +205,7 @@ For a sky effect: Gulls.
 | `stairs` | stairs, staircase, stairway |
 | `map-table` | map-room, council, war-room, camp |
 | `trap` | trap, pit, danger |
+| `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
 | `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
@@ -255,6 +260,7 @@ For a sky effect: Dust.
 | `stairs` | stairs, staircase, stairway |
 | `lair` | dragon, dragons, lair, den, roost, weyr, wyrm, wyvern, monster |
 | `nest` | nest, nests, hatchery, eggs |
+| `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
 | `side-door` | side-door |
 | `wall` | wall, rock, mountain, stone, cliff |
@@ -307,6 +313,7 @@ For a sky effect: Stray magic, Owls.
 | `throne` | throne, court, castle, fort, fortress, keep, stronghold, base |
 | `stairs` | stairs, staircase, stairway |
 | `circle` | circle, rune, runes, portal, summoning, magic |
+| `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
 | `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
@@ -365,6 +372,7 @@ For a sky effect: Ash.
 | `dining` | dining, dining-room, banquet, ballroom, feast |
 | `throne` | throne, court, castle, fort, fortress, keep, stronghold, base |
 | `stairs` | stairs, staircase, stairway |
+| `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
 | `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
@@ -419,6 +427,7 @@ For a sky effect: Dust in the light, Crows.
 | `stairs` | stairs, staircase, stairway |
 | `mews` | mews, aviary, falconry |
 | `council` | council, war-room, map-room |
+| `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
 | `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |
@@ -480,6 +489,7 @@ For a sky effect: Green motes.
 | `stairs` | stairs, staircase, stairway |
 | `reactor` | reactor, engine, boiler, power, generator, factory, industrial, tank, plant |
 | `lift` | lift, elevator, shaft |
+| `steps-down` | stairs-down, downstairs |
 | `door` | door, doorway, gate |
 | `side-door` | side-door |
 | `front-door` | front-door, entrance, porch |

@@ -34,6 +34,8 @@ On a map of rooms, set the terrain and what stands in the room:
 &MAP`LANDMARK here=inn
 ```
 
+An exit up or down is drawn as stairs beside its room.
+
 Each set has a companion for the rooms inside its buildings, in the package [Quest Rooms](../tiles-quest-rooms/).
 
 Every set has the palette `night`, in which windows, lamps and fires light up, and at least one more.
@@ -97,6 +99,8 @@ For a sky effect: Glass dust, Falling stars.
 | `carousel` | carousel, funfair, fairground, carnival, circus |
 | `clock-tower` | clock-tower, clock, clocktower |
 | `sky-stair` | sky-stair, stairs, stairway, staircase |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
@@ -157,6 +161,8 @@ For a sky effect: White birds, Motes of light.
 | `skyport` | skyport, airship, airships, airfield, airport |
 | `arena` | arena, colosseum, coliseum, amphitheatre, battle-arena |
 | `wayshrine` | wayshrine, altar, sanctum, sacred-ground |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
@@ -224,6 +230,8 @@ For a sky effect: Gulls.
 | `wizard-tower` | wizard-tower, mage-tower, wizard, mage, sorcerer |
 | `lair` | lair, hoard, den, monster-den, treasure |
 | `guildhall` | guildhall, guild, adventurers-guild, quest-board |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
@@ -284,6 +292,8 @@ For a sky effect: Dragons, Dust.
 | `hatching-ground` | hatching-ground, amphitheatre, arena, hatching-sands |
 | `paddock` | paddock, herd, herds, livestock, ranch |
 | `cliffhold` | cliffhold, cliff-dwellings, hold, eyrie, weyrs |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
@@ -347,6 +357,8 @@ For a sky effect: Owls, Stray magic.
 | `playing-field` | playing-field, pitch, stadium, sports-ground, field-day |
 | `menagerie` | menagerie, creatures, creature-pens, paddock, beasts |
 | `clock-tower` | clock-tower, clock, clocktower |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
@@ -408,6 +420,8 @@ For a sky effect: Crows, Ash.
 | `belfry` | belfry, bell-tower, bell, campanile |
 | `great-tree` | great-tree, hollow-tree, dead-tree, old-tree |
 | `gibbet` | gibbet, gallows, cages, execution-ground |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
@@ -469,6 +483,8 @@ For a sky effect: Crows, Snow.
 | `windmill` | windmill, mill, granary, miller |
 | `old-tree` | old-tree, great-tree, sacred-grove, grove |
 | `watchtower` | watchtower, lookout, outpost, border-fort, beacon |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
@@ -532,6 +548,8 @@ For a sky effect: Green motes, Soot.
 | `helipad` | helipad, airfield, airport, aircraft, landing-pad, skyport |
 | `scrapyard` | scrapyard, junkyard, dump, salvage |
 | `playhouse` | playhouse, theatre, theater, nightclub, casino, cinema |
+| `steps-up` | stairs-up, upstairs |
+| `steps-down` | stairs-down, downstairs |
 | `flowers` | flowers, flowerbed, wildflowers, heath |
 | `bushes` | bushes, shrubs, undergrowth, heathland, scrub |
 
