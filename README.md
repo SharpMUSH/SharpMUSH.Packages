@@ -23,7 +23,7 @@ back if you change your mind.
   them as a map of steps in the portal, staff approve them, and the rolls come from whichever sheet the game uses.
 - **Things to do on the grid.** Ninefold, a card game for two on a three-by-three board; Radio, frequencies players
   tune in to and speak on; verse and canon details for scenes; and roll tables for the GM.
-- **Tiles for your maps.** Pixel tile sets that draw a World map to suit your game, from whole lands to the streets and rooms of a town: mecha battlefields, colonies, the Moon and Mars, desert worlds and more.
+- **Tiles for your maps.** Pixel tile sets that draw a World map to suit your game, from whole lands to the streets and rooms of a town: mecha battlefields, colonies, the Moon and Mars, desert worlds, one land in six ages and more.
 - **A look for the portal.** Themes staff pick for the whole game, or players pick for themselves.
 - **Sound packs** for the notification sounds in Play and the client.
 
@@ -94,21 +94,22 @@ package's README, pictures included.
 <td align="center" valign="top" width="33%"><a href="theme-chronicle/"><img src="theme-chronicle/shots/cover.webp" alt="Chronicle" width="100%" /><br><img src="theme-chronicle/logo.svg" alt="" width="24" /> <b>Chronicle</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-gnomon/"><img src="tiles-gnomon/shots/cover.webp" alt="Gnomon Tiles" width="100%" /><br><img src="tiles-gnomon/logo.svg" alt="" width="24" /> <b>Gnomon Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-mecha/"><img src="tiles-mecha/shots/cover.webp" alt="Mecha Tiles" width="100%" /><br><img src="tiles-mecha/logo.svg" alt="" width="24" /> <b>Mecha Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-mecha-rooms/"><img src="tiles-mecha-rooms/shots/cover.webp" alt="Mecha Room Tiles" width="100%" /><br><img src="tiles-mecha-rooms/logo.svg" alt="" width="24" /> <b>Mecha Room Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-mecha-streets/"><img src="tiles-mecha-streets/shots/cover.webp" alt="Mecha Street Tiles" width="100%" /><br><img src="tiles-mecha-streets/logo.svg" alt="" width="24" /> <b>Mecha Street Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-mecha-streets/"><img src="tiles-mecha-streets/shots/cover.webp" alt="Mecha Street Tiles" width="100%" /><br><img src="tiles-mecha-streets/logo.svg" alt="" width="24" /> <b>Mecha Street Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-far-future/"><img src="tiles-far-future/shots/cover.webp" alt="Far Future Tiles" width="100%" /><br><img src="tiles-far-future/logo.svg" alt="" width="24" /> <b>Far Future Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-far-future-rooms/"><img src="tiles-far-future-rooms/shots/cover.webp" alt="Far Future Room Tiles" width="100%" /><br><img src="tiles-far-future-rooms/logo.svg" alt="" width="24" /> <b>Far Future Room Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-far-future-streets/"><img src="tiles-far-future-streets/shots/cover.webp" alt="Far Future Street Tiles" width="100%" /><br><img src="tiles-far-future-streets/logo.svg" alt="" width="24" /> <b>Far Future Street Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-far-future-streets/"><img src="tiles-far-future-streets/shots/cover.webp" alt="Far Future Street Tiles" width="100%" /><br><img src="tiles-far-future-streets/logo.svg" alt="" width="24" /> <b>Far Future Street Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-kenney-interface/"><img src="sounds-kenney-interface/shots/interface.webp" alt="Kenney Interface Sounds" width="100%" /><br><b>Kenney Interface Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-freesound-notifications/"><img src="sounds-freesound-notifications/shots/picker.webp" alt="Freesound Notification Sounds" width="100%" /><br><b>Freesound Notification Sounds</b></a></td>
-<td align="center" valign="top" width="33%"><a href="sounds-sharpmush-notifications/"><img src="sounds-sharpmush-notifications/shots/picker.webp" alt="SharpMUSH Notification Sounds" width="100%" /><br><b>SharpMUSH Notification Sounds</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="sounds-sharpmush-notifications/"><img src="sounds-sharpmush-notifications/shots/picker.webp" alt="SharpMUSH Notification Sounds" width="100%" /><br><b>SharpMUSH Notification Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-sharpie/"><img src="sounds-sharpie/shots/picker.webp" alt="Sharpie Sounds" width="100%" /><br><b>Sharpie Sounds</b></a></td>
 </tr>
 </table>
@@ -120,7 +121,7 @@ Grouped by the `category` and `subcategory` each `package.yaml` declares. Add-on
 that join a package to `+help`, `+config`, `+app`, scenes, the portal or Duties; install them beside it.
 
 <!-- packages-table:begin (generated by tools/readme-packages-table.py) -->
-**107 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (6) · [Sounds](#sounds) (4)
+**108 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (7) · [Sounds](#sounds) (4)
 
 ### Game System
 
@@ -219,6 +220,7 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 
 | Package | Version | What it does |
 |---|---|---|
+| <img src="tiles-gnomon/logo.svg" alt="" width="20" /> [Gnomon Tiles](tiles-gnomon/)<br><sub>`tiles-gnomon`</sub> | 1.0.0 | Six pixel tile sets that draw one land in six ages: Coral Age, Orchard Age, Brass Age, Salt Age, Lantern Age and High Gardens. Every set draws a sundial as large as a hill, so a map can keep its landmark while the age around it changes. |
 | <img src="tiles-mecha/logo.svg" alt="" width="20" /> [Mecha Tiles](tiles-mecha/)<br><sub>`tiles-mecha`</sub> | 1.0.0 | Eight pixel tile sets for mecha games: a war-torn frontier, a bay of giant robots, an Earth of rival countries, the inside of a space colony, stations in orbit, the Moon, an ice moon and Mars. |
 | <img src="tiles-mecha-rooms/logo.svg" alt="" width="20" /> [Mecha Room Tiles](tiles-mecha-rooms/)<br><sub>`tiles-mecha-rooms`</sub> | 1.0.0 | Indoor tile sets that match the eight sets of Mecha Tiles: robot hangars, command rooms, quarters, workshops, clinics and more, seen from above. |
 | <img src="tiles-mecha-streets/logo.svg" alt="" width="20" /> [Mecha Street Tiles](tiles-mecha-streets/)<br><sub>`tiles-mecha-streets`</sub> | 1.0.0 | The towns of Mecha Tiles seen close up, in eight tile sets: streets, yards and docks, with buildings whose roofs lift when you walk in. |
