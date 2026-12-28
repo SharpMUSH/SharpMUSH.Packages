@@ -1,7 +1,7 @@
 format: "1.28"
 package: radio
 title: "Radio"
-version: 1.10.1
+version: 1.11.0
 authors: [SharpMUSH]
 description: "Radio: +radio frequencies players tune in to, speak on and recall, with moderators, admins and their own locks. Built on @feed: the engine keeps each frequency's lines and listeners; this package keeps the names, lists and rules."
 license: MIT
@@ -466,10 +466,13 @@ objects:
       # /create <name>[=<category>]: whoever passes DATA`LOCK`ADMIN, and the creator is its first admin.
       INC`CREATE: |-
         @assert u({{radio}}/FUN`CAN`CREATE,%#)=@pemit %#=notice(RADIO,Only a radio admin can create frequencies.,error); @include {{radio}}/INC`NEED`FREENAME; think setq(frequency_id,inc(get({{radio}}/DATA`COUNTER))); &DATA`COUNTER {{radio}}=%q<frequency_id>; &DATA`FREQUENCY`%q<frequency_id>`NAME {{radio}}=%q<cmd_left>; &DATA`FREQUENCY`%q<frequency_id>`CATEGORY {{radio}}=%q<cmd_right>; &DATA`FREQUENCY`%q<frequency_id>`LIST`ADMIN {{radio}}=objid(%#); @pemit %#=notice(RADIO,Created %q<cmd_left>. +radio/join %q<cmd_left> tunes in.,ok)
-      # %q<cmd_left> as a new name: letters, digits, spaces, . and -, no longer than NAME-LENGTH, and no frequency
-      # has it.
+      # %q<cmd_left> as a new name.
       INC`NEED`FREENAME: |-
-        think setq(name_length,u({{radio}}/FUN`CONFIG,NAME-LENGTH)); @assert cand(lte(strlen(%q<cmd_left>),%q<name_length>),regmatch(%q<cmd_left>,^\[A-Za-z0-9\]\[A-Za-z0-9 .-\]*$))=@pemit %#=notice(RADIO,A frequency's name is up to %q<name_length> letters%, digits%, spaces%, dots and dashes.,warn); @assert not(words(squish(iter(u({{radio}}/FUN`IDS),if(strmatch(get({{radio}}/DATA`FREQUENCY`%i0`NAME),%q<cmd_left>),%i0)))))=@pemit %#=notice(RADIO,There is a frequency called %q<cmd_left> already.,warn)
+        think setq(name_error,u({{radio}}/FUN`CHECK`NAME,%q<cmd_left>)); @assert not(strlen(%q<name_error>))=@pemit %#=notice(RADIO,%q<name_error>,warn)
+      # %0 a name for a frequency: nothing when it can be one, else why not. A name has letters, digits, spaces, . and -,
+      # is no longer than NAME-LENGTH, and no other frequency has it.
+      FUN`CHECK`NAME: |-
+        setq(name_length,u({{radio}}/FUN`CONFIG,NAME-LENGTH))[cond(not(cand(lte(strlen(%0),%q<name_length>),regmatch(%0,^\[A-Za-z0-9\]\[A-Za-z0-9 .-\]*$))),A frequency's name is up to %q<name_length> letters%, digits%, spaces%, dots and dashes.,words(squish(iter(u({{radio}}/FUN`IDS),if(strmatch(u({{radio}}/FUN`NAME,%i0),%0),%i0)))),There is a frequency called %0 already.)]
       INC`RENAME: |-
         @include {{radio}}/INC`NEED`ADMIN; think setqm(old_name,u({{radio}}/FUN`NAME,%q<frequency_id>),
         cmd_left,%q<cmd_right>); @include {{radio}}/INC`NEED`FREENAME; &DATA`FREQUENCY`%q<frequency_id>`NAME {{radio}}=%q<cmd_left>; @pemit %#=notice(RADIO,%q<old_name> is called %q<cmd_left> now.,ok)
@@ -491,6 +494,40 @@ objects:
       INC`OPTIONS: |-
         think setqm(option_name,lcstr(after(%q<cmd_left>,/)),
         cmd_left,before(%q<cmd_left>,/)); @include {{radio}}/INC`NEED`ADMIN; @assert member(keep age length,%q<option_name>)=@pemit %#=notice(RADIO,+radio/options <frequency>/keep=<lines>%, /age=<30d> or /length=<characters>. Nothing after = puts back the default.,warn); @feed/set radio/%q<frequency_id>/[switch(%q<option_name>,keep,max_messages,age,max_age,max_length)]=%q<cmd_right>; @pemit %#=notice(RADIO,[u({{radio}}/FUN`NAME,%q<frequency_id>)]: %q<option_name> is [firstof(%q<cmd_right>,the default)].,ok)
+
+      # ---- for other packages ------------------------------------------------------
+      # INC`API` routines are run from an admin object, with @trigger/inline/nobreak/spoof/args on this object. They
+      # don't check who asked, so the caller does. A frequency is its id throughout.
+      # INC`API`CREATE=name,<name>,category,<category>,admin,<player>: a new frequency. Its first admin is the player, or
+      # nobody. Sets radio_frequency to its id, and radio_error to nothing, or to why there is none.
+      INC`API`CREATE: |-
+        think setqm(radio_frequency,,
+        radio_error,u({{radio}}/FUN`CHECK`NAME,trim(%<name>))); @break strlen(%q<radio_error>); @assert u({{radio}}/FUN`ROOM,5)={think setq(radio_error,The radio has no room for another frequency.)}; think setq(radio_frequency,inc(get({{radio}}/DATA`COUNTER))); &DATA`COUNTER {{radio}}=%q<radio_frequency>; &DATA`FREQUENCY`%q<radio_frequency>`NAME {{radio}}=trim(%<name>); @if strlen(%<category>)={&DATA`FREQUENCY`%q<radio_frequency>`CATEGORY {{radio}}=%<category>}; @if strlen(%<admin>)={&DATA`FREQUENCY`%q<radio_frequency>`LIST`ADMIN {{radio}}=objid(%<admin>)}
+      # INC`API`LOCK=frequency,<id>,talk,<lock>,moderate,<lock>: sets each lock that is given; the lock default puts back
+      # the radio's own. Then whoever may no longer tune in to the frequency is tuned out.
+      INC`API`LOCK: |-
+        @assert strlen(u({{radio}}/FUN`NAME,%<frequency>)); @if strmatch(%<talk>,default)={&DATA`FREQUENCY`%<frequency>`LOCK`TALK {{radio}}},{@if strlen(%<talk>)={&DATA`FREQUENCY`%<frequency>`LOCK`TALK {{radio}}=%<talk>}}; @if strmatch(%<moderate>,default)={&DATA`FREQUENCY`%<frequency>`LOCK`MODERATE {{radio}}},{@if strlen(%<moderate>)={&DATA`FREQUENCY`%<frequency>`LOCK`MODERATE {{radio}}=%<moderate>}}; @dolist/inline feedwho(radio/%<frequency>)={@if not(u({{radio}}/FUN`CAN`JOIN,%<frequency>,##))={@feed/leave radio/%<frequency>=##}}
+      # INC`API`TUNEIN=frequency,<id>,player,<player> tunes a player in who may be, and INC`API`TUNEOUT tunes them out.
+      INC`API`TUNEIN: |-
+        @assert cand(strlen(u({{radio}}/FUN`NAME,%<frequency>)),not(feedmember(radio/%<frequency>,%<player>)),u({{radio}}/FUN`CAN`JOIN,%<frequency>,%<player>)); @feed/join radio/%<frequency>=%<player>
+      INC`API`TUNEOUT: |-
+        @assert feedmember(radio/%<frequency>,%<player>); @feed/leave radio/%<frequency>=%<player>
+      # u(Radio/FUN`API`FREQUENCIES): every frequency's id, or with a player those they are tuned in to.
+      FUN`API`FREQUENCIES: |-
+        if(strlen(%0),u({{radio}}/FUN`JOINED,%0),u({{radio}}/FUN`IDS))
+      # u(Radio/FUN`API`FIND,<name>): the id of the frequency with that name, or nothing. It finds frequencies the player
+      # asking may not tune in to.
+      FUN`API`FIND: |-
+        first(squish(iter(u({{radio}}/FUN`IDS),if(strmatch(u({{radio}}/FUN`NAME,%i0),trim(%0)),%i0))))
+      # u(Radio/FUN`API`NAME,<id>): its name.
+      FUN`API`NAME: |-
+        u({{radio}}/FUN`NAME,%0)
+      # u(Radio/FUN`API`LOCK,<id>,<talk|moderate|admin>): the lock set on it, or nothing when it has the radio's own.
+      FUN`API`LOCK: |-
+        get({{radio}}/DATA`FREQUENCY`%0`LOCK`[ucstr(%1)])
+      # u(Radio/FUN`API`CANJOIN,<id>,<player>): 1 when the player may tune in to it.
+      FUN`API`CANJOIN: |-
+        u({{radio}}/FUN`CAN`JOIN,%0,%1)
 
       # ---- lifecycle ------------------------------------------------------------
       # A player's gags end when they disconnect. The radio sits in the master room, so this runs for everyone.

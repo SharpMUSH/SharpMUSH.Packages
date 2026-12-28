@@ -1,0 +1,150 @@
+format: "1.28"
+package: groups-radio
+title: "Groups: radio"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Gives groups their own radio frequencies: +group/frequency makes a frequency only the group's members can tune in to and speak on, moderated by the ranks with the moderate power."
+license: MIT
+homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
+keywords: [groups, radio, factions, feed, bridge]
+category: Community
+bridge: true
+requires_server: ">=1.3.1"
+
+# A bridge: groups keeps who is in a group and what they may do, and radio keeps frequencies and their locks. Neither
+# knows the other. This package adds +group/frequency and +group/nofrequency, tunes members in when they join and out
+# when they leave, and puts a group's frequencies on its +group screen. Uninstalling it takes those away; the
+# frequencies keep their locks.
+depends:
+  - package: groups
+    version: ">=1.0"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/groups/
+      branch: main
+  - package: radio
+    version: ">=1.11"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH.Packages
+      path: radio/
+      branch: main
+
+contributes:
+  - slot: groups/switches
+    object: group_radio
+    attribute: SWITCH
+  - slot: groups/card
+    object: group_radio
+    attribute: CARD`FREQUENCIES
+  - slot: groups/on-join
+    object: group_radio
+    attribute: ON`JOIN
+  - slot: groups/on-leave
+    object: group_radio
+    attribute: ON`LEAVE
+  - slot: groups/on-delete
+    object: group_radio
+    attribute: ON`DELETE
+  - slot: groups/topics
+    object: group_radio_help
+    attribute: TOPICS
+
+objects:
+  # Admin because it changes frequencies, which the Radio object keeps.
+  - ref: group_radio
+    type: thing
+    name: Group Radio
+    location: "{{groups/groups}}"
+    privilege: admin
+    flags: [NO_COMMAND]
+    attributes:
+      SWITCH: |-
+        The +group switches this package adds, one leaf each.
+      # +group/frequency <group>=<frequency>. Groups has checked the player and set group_key, cmd_right_side and
+      # cmd_has_equals.
+      SWITCH`FREQUENCY:
+        value: |-
+          @assert strlen(%q<cmd_right_side>)=@pemit %#=notice(GROUPS,+group/frequency <group>=<frequency>.,warn); think setqm(radio_error,,
+          radio_frequency,u({{radio/radio}}/FUN`API`FIND,%q<cmd_right_side>)); think setq(frequency_found,strlen(%q<radio_frequency>)); @assert cor(not(%q<frequency_found>),cand(u({{groups/groups}}/FUN`API`STAFF,%#),permission(%#,softcode.radio.admin)))=@pemit %#=notice(GROUPS,Permission denied. There is a frequency called that already. Giving it to a group needs the softcode.groups.admin and softcode.radio.admin permissions.,error); @if not(%q<frequency_found>)={@trigger/inline/nobreak/spoof/args {{radio/radio}}/INC`API`CREATE=name,%q<cmd_right_side>,category,u({{groups/groups}}/FUN`API`NAME,%q<group_key>),admin,}; @assert strlen(%q<radio_frequency>)=@pemit %#=notice(GROUPS,%q<radio_error>,warn); @include/args %!/INC`CLAIM=frequency,%q<radio_frequency>,group,%q<group_key>; @pemit %#=notice(GROUPS,u({{radio/radio}}/FUN`API`NAME,%q<radio_frequency>) is [if(%q<frequency_found>,a radio frequency only for,a new radio frequency%, only for)] members of [u({{groups/groups}}/FUN`API`NAME,%q<group_key>)]. They are tuned in%, and those with the moderate power moderate it.,ok)
+        flags: [cmdsyntax]
+      # +group/nofrequency <group>=<frequency>: the frequency and what was said on it stay, for radio staff.
+      SWITCH`NOFREQUENCY:
+        value: |-
+          think setq(radio_frequency,u({{radio/radio}}/FUN`API`FIND,%q<cmd_right_side>)); @assert cand(strlen(%q<radio_frequency>),member(u(%!/FUN`FREQUENCIES,%q<group_key>),%q<radio_frequency>))=@pemit %#=notice(GROUPS,u({{groups/groups}}/FUN`API`NAME,%q<group_key>) has no frequency '%q<cmd_right_side>'.,warn); @include/args %!/INC`RELEASE=frequency,%q<radio_frequency>; @pemit %#=notice(GROUPS,u({{radio/radio}}/FUN`API`NAME,%q<radio_frequency>) is no longer a frequency of [u({{groups/groups}}/FUN`API`NAME,%q<group_key>)]. Its members are tuned out%, and only radio staff can tune in until its lock is changed with +radio/lock.,ok)
+        flags: [cmdsyntax]
+      # Locks frequency %<frequency> to group %<group>, tunes out whoever may not hear it, and tunes the members in.
+      # Radio moderators keep moderating it, as they do every frequency.
+      INC`CLAIM:
+        value: |-
+          @trigger/inline/nobreak/spoof/args {{radio/radio}}/INC`API`LOCK=frequency,%<frequency>,talk,u({{groups/groups}}/FUN`API`LOCK,%<group>,members),moderate,u({{groups/groups}}/FUN`API`LOCK,%<group>,moderators)|role^wizard|perm^softcode.radio.moderate; @dolist/inline u({{groups/groups}}/FUN`API`MEMBERS,%<group>)={@trigger/inline/nobreak/spoof/args {{radio/radio}}/INC`API`TUNEIN=frequency,%<frequency>,player,##}
+        flags: [cmdsyntax]
+      # Locks frequency %<frequency> to radio staff.
+      INC`RELEASE:
+        value: |-
+          @trigger/inline/nobreak/spoof/args {{radio/radio}}/INC`API`LOCK=frequency,%<frequency>,talk,perm^softcode.radio.admin,moderate,default
+        flags: [cmdsyntax]
+      # %0 a group: the ids of the frequencies whose talk lock names its role, so one a radio admin locks to the role by
+      # hand counts too.
+      FUN`FREQUENCIES:
+        value: |-
+          filterbool(%!/FUN`IS`FOR,u({{radio/radio}}/FUN`API`FREQUENCIES),,,%0)
+        flags: [funsyntax]
+      FUN`IS`FOR:
+        value: |-
+          regmatchi(u({{radio/radio}}/FUN`API`LOCK,%0,talk),role%\^group-%1%(%[^a-z0-9_-%]|$%))
+        flags: [funsyntax]
+      # %0 frequency ids: their names, as in "Bridge and Engine Room".
+      FUN`NAMES:
+        value: |-
+          itemize(iter(%0,u({{radio/radio}}/FUN`API`NAME,%i0),,|),|)
+        flags: [funsyntax]
+      # The line on a group's screen: %0 the group.
+      CARD`FREQUENCIES:
+        value: |-
+          Radio|[itemize(iter(u(%!/FUN`FREQUENCIES,%0),cmdlink(u({{radio/radio}}/FUN`API`NAME,%i0),+radio/recall [u({{radio/radio}}/FUN`API`NAME,%i0)]),,~),~)]
+        flags: [funsyntax]
+      # A character joined %<group>: tuned in to its frequencies. The ids are kept first, to say which.
+      ON`JOIN:
+        value: |-
+          think setq(new_frequencies,squish(iter(u(%!/FUN`FREQUENCIES,%<group>),if(not(member(u({{radio/radio}}/FUN`API`FREQUENCIES,%<player>),%i0)),%i0)))); @assert words(%q<new_frequencies>); @dolist/inline %q<new_frequencies>={@trigger/inline/nobreak/spoof/args {{radio/radio}}/INC`API`TUNEIN=frequency,##,player,%<player>}; @pemit %<player>=notice(GROUPS,You are tuned in to the radio frequency [u(%!/FUN`NAMES,%q<new_frequencies>)]. +radio <frequency>=<message> speaks on it.)
+        flags: [cmdsyntax]
+      # A character left %<group>: tuned out of its frequencies, except one they may hear for another reason.
+      ON`LEAVE:
+        value: |-
+          think setq(old_frequencies,squish(iter(setinter(u(%!/FUN`FREQUENCIES,%<group>),u({{radio/radio}}/FUN`API`FREQUENCIES,%<player>)),if(not(u({{radio/radio}}/FUN`API`CANJOIN,%i0,%<player>)),%i0)))); @assert words(%q<old_frequencies>); @dolist/inline %q<old_frequencies>={@trigger/inline/nobreak/spoof/args {{radio/radio}}/INC`API`TUNEOUT=frequency,##,player,%<player>}; @pemit %<player>=notice(GROUPS,You are tuned out of the radio frequency [u(%!/FUN`NAMES,%q<old_frequencies>)].)
+        flags: [cmdsyntax]
+      # A group is deleted: %<group>.
+      ON`DELETE:
+        value: |-
+          @dolist/inline u(%!/FUN`FREQUENCIES,%<group>)={@include/args/nobreak %!/INC`RELEASE=frequency,##}
+        flags: [cmdsyntax]
+
+  # The +help topic, listed under +help groups. Evaluated, so brackets, parentheses and percent signs are escaped.
+  - ref: group_radio_help
+    type: thing
+    name: Group Radio Help
+    location: "{{group_radio}}"
+    attributes:
+      TOPICS: |-
+        {{group_radio_help}}
+      HELP: |-
+        Topics this package adds to the groups help.
+      HELP`GROUPS`RADIO: |-
+        A group's radio frequency is one only its members and group staff can tune in to, hear and speak on. Members are tuned in when they join the group and tuned out when they leave. Members with the `moderate` power moderate it. Radio admins and moderators can use it too, as they can every frequency.
+
+        - `+group/frequency <group>=<frequency>` makes a frequency for the group.
+        - `+group/nofrequency <group>=<frequency>` takes a frequency away from the group. What was said on it stays, and only radio admins and moderators can tune in until somebody changes its lock with `+radio/lock`.
+
+        Group staff can do this for every group. So can members with the `manage` power, if `+config groups/leader-channels` is on. Staff who are both group staff and radio admins can also name a frequency that exists: it is locked to the group, and whoever may not hear it is tuned out.
+
+        ## Example
+
+        ```
+        > +group/frequency navy=Navy Ops
+        \[GROUPS\] Done: Navy Ops is a new radio frequency, only for members of Navy. They are tuned in, and those with the moderate power moderate it.
+        > +radio navy ops=All ships, report.
+        ```
+
+        Output: every member who is connected hears the message, and `+group navy` shows the frequency to its members.
+
+        A frequency belongs to a group because its talk lock names the group's role, so one locked by hand with `+radio/lock <frequency>/talk=role^group-navy` works the same way. When a group is deleted, its frequencies stay for radio staff.

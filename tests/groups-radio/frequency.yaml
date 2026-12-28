@@ -1,0 +1,59 @@
+# With groups-radio, a group's frequency is only for its members: joining the group tunes them in, leaving tunes them
+# out, a rank with the moderate power moderates it, and deleting the group leaves it to radio staff.
+install: [groups, radio, groups-radio]
+cleanup: ["@feed/undefine radio"]
+players:
+  staff: { roles: [groups-admin, radio-admin] }
+  lead:
+  tom:
+  ann:
+unique: [said, after]
+steps:
+  - as: staff
+    run: "+group/create Harbour Watch=${lead.name}"
+    sees: is a group now
+  - as: staff
+    run: "+group/frequency Harbour Watch=Watch Room"
+    sees: "is a new radio frequency, only for members of Harbour Watch"
+  - as: lead
+    run: "+group harbourwatch"
+    sees: "Watch Room"
+    because: the group's screen lists its frequency
+  - as: ann
+    run: "+radio/join Watch Room"
+    sees: You may not tune in
+  - as: staff
+    run: "+group/add harbourwatch/${tom.name}"
+    sees: You added
+  - as: tom
+    run: "+radio Watch Room=${said}"
+  - heard: lead
+    containing: ${said}
+    count: 1
+    because: the leader was tuned in when the frequency was made
+  - heard: ann
+    containing: ${said}
+    lines: []
+    because: ann is not in the group
+  - as: tom
+    run: "+radio/restrict Watch Room=${lead.name}/5m"
+    sees: Only a moderator
+  - as: lead
+    run: "+radio/restrict Watch Room=${tom.name}/5m"
+    sees: may not speak on
+    because: rank 1 has the moderate power
+  - as: tom
+    run: "+group/leave Harbour Watch"
+    sees: You left
+  - as: lead
+    run: "+radio Watch Room=${after}"
+  - heard: tom
+    containing: ${after}
+    lines: []
+    because: leaving the group tuned tom out
+  - as: staff
+    run: "+group/delete Harbour Watch=confirm"
+  - as: lead
+    run: "+radio/join Watch Room"
+    sees: You may not tune in
+    because: the frequency stays, for radio staff only
