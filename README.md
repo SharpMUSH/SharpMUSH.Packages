@@ -32,6 +32,7 @@ back if you change your mind.
   for its indoor rooms.
   Forty-five more are for science fiction and giant robots. They draw fifteen places, each as a whole land, up close
   and indoors: battlefields, a space colony, the Moon, Mars, a desert planet and more.
+  Fourteen more draw seven cartoon and retro worlds, outdoors and indoors, from a printed comic to a neon coast.
 - **A look for the portal.** Themes staff pick for the whole game, or players pick for themselves.
 - **Sound packs** for the notification sounds in Play and the client.
 
@@ -102,46 +103,48 @@ package's README, pictures included.
 <td align="center" valign="top" width="33%"><a href="theme-chronicle/"><img src="theme-chronicle/shots/cover.webp" alt="Chronicle" width="100%" /><br><img src="theme-chronicle/logo.svg" alt="" width="24" /> <b>Chronicle</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-cartoon/"><img src="tiles-cartoon/shots/cover.webp" alt="Cartoon Tiles" width="100%" /><br><img src="tiles-cartoon/logo.svg" alt="" width="24" /> <b>Cartoon Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-retro/"><img src="tiles-retro/shots/cover.webp" alt="Retro Tiles" width="100%" /><br><img src="tiles-retro/logo.svg" alt="" width="24" /> <b>Retro Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-gnomon/"><img src="tiles-gnomon/shots/cover.webp" alt="Gnomon Tiles" width="100%" /><br><img src="tiles-gnomon/logo.svg" alt="" width="24" /> <b>Gnomon Tiles</b></a></td>
+</tr>
+<tr>
 <td align="center" valign="top" width="33%"><a href="tiles-dry-gulch/"><img src="tiles-dry-gulch/shots/cover.webp" alt="Dry Gulch Tiles" width="100%" /><br><img src="tiles-dry-gulch/logo.svg" alt="" width="24" /> <b>Dry Gulch Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-black-spires/"><img src="tiles-black-spires/shots/cover.webp" alt="Black Spires Tiles" width="100%" /><br><img src="tiles-black-spires/logo.svg" alt="" width="24" /> <b>Black Spires Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-gaslight-row/"><img src="tiles-gaslight-row/shots/cover.webp" alt="Gaslight Row Tiles" width="100%" /><br><img src="tiles-gaslight-row/logo.svg" alt="" width="24" /> <b>Gaslight Row Tiles</b></a></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><a href="tiles-gaslight-row/"><img src="tiles-gaslight-row/shots/cover.webp" alt="Gaslight Row Tiles" width="100%" /><br><img src="tiles-gaslight-row/logo.svg" alt="" width="24" /> <b>Gaslight Row Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-lamplight-bay/"><img src="tiles-lamplight-bay/shots/cover.webp" alt="Lamplight Bay Tiles" width="100%" /><br><img src="tiles-lamplight-bay/logo.svg" alt="" width="24" /> <b>Lamplight Bay Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-rosemere/"><img src="tiles-rosemere/shots/cover.webp" alt="Rosemere Tiles" width="100%" /><br><img src="tiles-rosemere/logo.svg" alt="" width="24" /> <b>Rosemere Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-quiet-heights/"><img src="tiles-quiet-heights/shots/cover.webp" alt="Quiet Heights Tiles" width="100%" /><br><img src="tiles-quiet-heights/logo.svg" alt="" width="24" /> <b>Quiet Heights Tiles</b></a></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><a href="tiles-quiet-heights/"><img src="tiles-quiet-heights/shots/cover.webp" alt="Quiet Heights Tiles" width="100%" /><br><img src="tiles-quiet-heights/logo.svg" alt="" width="24" /> <b>Quiet Heights Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-rustwater/"><img src="tiles-rustwater/shots/cover.webp" alt="Rustwater Tiles" width="100%" /><br><img src="tiles-rustwater/logo.svg" alt="" width="24" /> <b>Rustwater Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-anime/"><img src="tiles-anime/shots/cover.webp" alt="Anime Tiles" width="100%" /><br><img src="tiles-anime/logo.svg" alt="" width="24" /> <b>Anime Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-school/"><img src="tiles-school/shots/cover.webp" alt="School Life Tiles" width="100%" /><br><img src="tiles-school/logo.svg" alt="" width="24" /> <b>School Life Tiles</b></a></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><a href="tiles-school/"><img src="tiles-school/shots/cover.webp" alt="School Life Tiles" width="100%" /><br><img src="tiles-school/logo.svg" alt="" width="24" /> <b>School Life Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-japan/"><img src="tiles-japan/shots/cover.webp" alt="Japan Tiles" width="100%" /><br><img src="tiles-japan/logo.svg" alt="" width="24" /> <b>Japan Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-modern-japan/"><img src="tiles-modern-japan/shots/cover.webp" alt="Modern Japan Tiles" width="100%" /><br><img src="tiles-modern-japan/logo.svg" alt="" width="24" /> <b>Modern Japan Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-china/"><img src="tiles-china/shots/cover.webp" alt="China Tiles" width="100%" /><br><img src="tiles-china/logo.svg" alt="" width="24" /> <b>China Tiles</b></a></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><a href="tiles-china/"><img src="tiles-china/shots/cover.webp" alt="China Tiles" width="100%" /><br><img src="tiles-china/logo.svg" alt="" width="24" /> <b>China Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-quest/"><img src="tiles-quest/shots/cover.webp" alt="Quest Tiles" width="100%" /><br><img src="tiles-quest/logo.svg" alt="" width="24" /> <b>Quest Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-quest-rooms/"><img src="tiles-quest-rooms/shots/cover.webp" alt="Quest Rooms" width="100%" /><br><img src="tiles-quest-rooms/logo.svg" alt="" width="24" /> <b>Quest Rooms</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-mecha/"><img src="tiles-mecha/shots/cover.webp" alt="Mecha Tiles" width="100%" /><br><img src="tiles-mecha/logo.svg" alt="" width="24" /> <b>Mecha Tiles</b></a></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><a href="tiles-mecha/"><img src="tiles-mecha/shots/cover.webp" alt="Mecha Tiles" width="100%" /><br><img src="tiles-mecha/logo.svg" alt="" width="24" /> <b>Mecha Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-mecha-rooms/"><img src="tiles-mecha-rooms/shots/cover.webp" alt="Mecha Room Tiles" width="100%" /><br><img src="tiles-mecha-rooms/logo.svg" alt="" width="24" /> <b>Mecha Room Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-mecha-streets/"><img src="tiles-mecha-streets/shots/cover.webp" alt="Mecha Street Tiles" width="100%" /><br><img src="tiles-mecha-streets/logo.svg" alt="" width="24" /> <b>Mecha Street Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-far-future/"><img src="tiles-far-future/shots/cover.webp" alt="Far Future Tiles" width="100%" /><br><img src="tiles-far-future/logo.svg" alt="" width="24" /> <b>Far Future Tiles</b></a></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><a href="tiles-far-future/"><img src="tiles-far-future/shots/cover.webp" alt="Far Future Tiles" width="100%" /><br><img src="tiles-far-future/logo.svg" alt="" width="24" /> <b>Far Future Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-far-future-rooms/"><img src="tiles-far-future-rooms/shots/cover.webp" alt="Far Future Room Tiles" width="100%" /><br><img src="tiles-far-future-rooms/logo.svg" alt="" width="24" /> <b>Far Future Room Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-far-future-streets/"><img src="tiles-far-future-streets/shots/cover.webp" alt="Far Future Street Tiles" width="100%" /><br><img src="tiles-far-future-streets/logo.svg" alt="" width="24" /> <b>Far Future Street Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="sounds-kenney-interface/"><img src="sounds-kenney-interface/shots/interface.webp" alt="Kenney Interface Sounds" width="100%" /><br><b>Kenney Interface Sounds</b></a></td>
 </tr>
 <tr>
-<td align="center" valign="top" width="33%"><a href="sounds-kenney-interface/"><img src="sounds-kenney-interface/shots/interface.webp" alt="Kenney Interface Sounds" width="100%" /><br><b>Kenney Interface Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-freesound-notifications/"><img src="sounds-freesound-notifications/shots/picker.webp" alt="Freesound Notification Sounds" width="100%" /><br><b>Freesound Notification Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-sharpmush-notifications/"><img src="sounds-sharpmush-notifications/shots/picker.webp" alt="SharpMUSH Notification Sounds" width="100%" /><br><b>SharpMUSH Notification Sounds</b></a></td>
-</tr>
-<tr>
 <td align="center" valign="top" width="33%"><a href="sounds-sharpie/"><img src="sounds-sharpie/shots/picker.webp" alt="Sharpie Sounds" width="100%" /><br><b>Sharpie Sounds</b></a></td>
 </tr>
 </table>
@@ -153,7 +156,7 @@ Grouped by the `category` and `subcategory` each `package.yaml` declares. Add-on
 that join a package to `+help`, `+config`, `+app`, scenes, the portal or Duties; install them beside it.
 
 <!-- packages-table:begin (generated by tools/readme-packages-table.py) -->
-**122 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (21) · [Sounds](#sounds) (4)
+**124 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (23) · [Sounds](#sounds) (4)
 
 ### Game System
 
@@ -252,6 +255,8 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 
 | Package | Version | What it does |
 |---|---|---|
+| <img src="tiles-cartoon/logo.svg" alt="" width="20" /> [Cartoon Tiles](tiles-cartoon/)<br><sub>`tiles-cartoon`</sub> | 1.0.0 | Three worlds drawn like cartoons, each with a set for outdoors and one for indoors: Comic City in ink and printed dots, Silver Screen in the black and white of early film cartoons, and Star Kingdom in the bright colours of 1980s adventure cartoons. |
+| <img src="tiles-retro/logo.svg" alt="" width="20" /> [Retro Tiles](tiles-retro/)<br><sub>`tiles-retro`</sub> | 1.0.0 | Four worlds for retro and night-time looks, each with a set for outdoors and one for indoors: Sunset Coast with neon signs and palms, Light Grid in glowing lines, Midnight City with its lit towers, and Sixteen Colours in the style of early home computer games. |
 | <img src="tiles-gnomon/logo.svg" alt="" width="20" /> [Gnomon Tiles](tiles-gnomon/)<br><sub>`tiles-gnomon`</sub> | 1.0.0 | Six pixel tile sets that draw one land in six ages: Coral Age, Orchard Age, Brass Age, Salt Age, Lantern Age and High Gardens. Every set draws a sundial as large as a hill, so a map can keep its landmark while the age around it changes. |
 | <img src="tiles-dry-gulch/logo.svg" alt="" width="20" /> [Dry Gulch Tiles](tiles-dry-gulch/)<br><sub>`tiles-dry-gulch`</sub> | 1.0.0 | A timber town in mesa country, with a railway depot, a stamp mill, a rodeo and a fort, and a second set for indoors: a saloon, a bank, a jail and a mine. |
 | <img src="tiles-black-spires/logo.svg" alt="" width="20" /> [Black Spires Tiles](tiles-black-spires/)<br><sub>`tiles-black-spires`</sub> | 1.0.0 | A dark modern city of black spires, with a hospital, a theatre and an elevated railway, and a second set for indoors: a club, a crypt, a museum and a metro platform. |
