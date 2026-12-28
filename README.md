@@ -23,7 +23,13 @@ back if you change your mind.
   them as a map of steps in the portal, staff approve them, and the rolls come from whichever sheet the game uses.
 - **Things to do on the grid.** Ninefold, a card game for two on a three-by-three board; Radio, frequencies players
   tune in to and speak on; verse and canon details for scenes; and roll tables for the GM.
-- **Tiles for your maps.** Pixel tile sets that draw a World map to suit your game's theme, from an inked chart to gardens in the sky.
+- **Tiles for your maps.** Six pixel tile sets that draw a World map in six ages, from coral reefs to gardens in the sky.
+  Seven more go with a theme: a Western town, a gothic city, a gaslit one, a fishing harbour, a rose garden by a lake,
+  a mountain sanctuary and a rusting port.
+  Sixteen more draw anime settings and school life, with a set for outdoors and one for indoor rooms in each theme.
+  Eighteen more draw old and modern Japan and historical China.
+  Sixteen more draw fantasy worlds, from a stained glass realm to a land of castles: eight outdoors, each with a set
+  for its indoor rooms.
 - **A look for the portal.** Themes staff pick for the whole game, or players pick for themselves.
 - **Sound packs** for the notification sounds in Play and the client.
 
@@ -95,6 +101,26 @@ package's README, pictures included.
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="tiles-gnomon/"><img src="tiles-gnomon/shots/cover.webp" alt="Gnomon Tiles" width="100%" /><br><img src="tiles-gnomon/logo.svg" alt="" width="24" /> <b>Gnomon Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-dry-gulch/"><img src="tiles-dry-gulch/shots/cover.webp" alt="Dry Gulch Tiles" width="100%" /><br><img src="tiles-dry-gulch/logo.svg" alt="" width="24" /> <b>Dry Gulch Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-black-spires/"><img src="tiles-black-spires/shots/cover.webp" alt="Black Spires Tiles" width="100%" /><br><img src="tiles-black-spires/logo.svg" alt="" width="24" /> <b>Black Spires Tiles</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="tiles-gaslight-row/"><img src="tiles-gaslight-row/shots/cover.webp" alt="Gaslight Row Tiles" width="100%" /><br><img src="tiles-gaslight-row/logo.svg" alt="" width="24" /> <b>Gaslight Row Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-lamplight-bay/"><img src="tiles-lamplight-bay/shots/cover.webp" alt="Lamplight Bay Tiles" width="100%" /><br><img src="tiles-lamplight-bay/logo.svg" alt="" width="24" /> <b>Lamplight Bay Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-rosemere/"><img src="tiles-rosemere/shots/cover.webp" alt="Rosemere Tiles" width="100%" /><br><img src="tiles-rosemere/logo.svg" alt="" width="24" /> <b>Rosemere Tiles</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="tiles-quiet-heights/"><img src="tiles-quiet-heights/shots/cover.webp" alt="Quiet Heights Tiles" width="100%" /><br><img src="tiles-quiet-heights/logo.svg" alt="" width="24" /> <b>Quiet Heights Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-rustwater/"><img src="tiles-rustwater/shots/cover.webp" alt="Rustwater Tiles" width="100%" /><br><img src="tiles-rustwater/logo.svg" alt="" width="24" /> <b>Rustwater Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-anime/"><img src="tiles-anime/shots/cover.webp" alt="Anime Tiles" width="100%" /><br><img src="tiles-anime/logo.svg" alt="" width="24" /> <b>Anime Tiles</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="tiles-school/"><img src="tiles-school/shots/cover.webp" alt="School Life Tiles" width="100%" /><br><img src="tiles-school/logo.svg" alt="" width="24" /> <b>School Life Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-japan/"><img src="tiles-japan/shots/cover.webp" alt="Japan Tiles" width="100%" /><br><img src="tiles-japan/logo.svg" alt="" width="24" /> <b>Japan Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-modern-japan/"><img src="tiles-modern-japan/shots/cover.webp" alt="Modern Japan Tiles" width="100%" /><br><img src="tiles-modern-japan/logo.svg" alt="" width="24" /> <b>Modern Japan Tiles</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="tiles-china/"><img src="tiles-china/shots/cover.webp" alt="China Tiles" width="100%" /><br><img src="tiles-china/logo.svg" alt="" width="24" /> <b>China Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-quest/"><img src="tiles-quest/shots/cover.webp" alt="Quest Tiles" width="100%" /><br><img src="tiles-quest/logo.svg" alt="" width="24" /> <b>Quest Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-quest-rooms/"><img src="tiles-quest-rooms/shots/cover.webp" alt="Quest Rooms" width="100%" /><br><img src="tiles-quest-rooms/logo.svg" alt="" width="24" /> <b>Quest Rooms</b></a></td>
 </tr>
@@ -115,7 +141,7 @@ Grouped by the `category` and `subcategory` each `package.yaml` declares. Add-on
 that join a package to `+help`, `+config`, `+app`, scenes, the portal or Duties; install them beside it.
 
 <!-- packages-table:begin (generated by tools/readme-packages-table.py) -->
-**104 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (3) · [Sounds](#sounds) (4)
+**116 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (15) · [Sounds](#sounds) (4)
 
 ### Game System
 
@@ -215,6 +241,18 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 | Package | Version | What it does |
 |---|---|---|
 | <img src="tiles-gnomon/logo.svg" alt="" width="20" /> [Gnomon Tiles](tiles-gnomon/)<br><sub>`tiles-gnomon`</sub> | 1.0.0 | Six pixel tile sets that draw one land in six ages: Coral Age, Orchard Age, Brass Age, Salt Age, Lantern Age and High Gardens. Every set draws a sundial as large as a hill, so a map can keep its landmark while the age around it changes. |
+| <img src="tiles-dry-gulch/logo.svg" alt="" width="20" /> [Dry Gulch Tiles](tiles-dry-gulch/)<br><sub>`tiles-dry-gulch`</sub> | 1.0.0 | A timber town in mesa country, with a railway depot, a stamp mill, a rodeo and a fort, and a second set for indoors: a saloon, a bank, a jail and a mine. |
+| <img src="tiles-black-spires/logo.svg" alt="" width="20" /> [Black Spires Tiles](tiles-black-spires/)<br><sub>`tiles-black-spires`</sub> | 1.0.0 | A dark modern city of black spires, with a hospital, a theatre and an elevated railway, and a second set for indoors: a club, a crypt, a museum and a metro platform. |
+| <img src="tiles-gaslight-row/logo.svg" alt="" width="20" /> [Gaslight Row Tiles](tiles-gaslight-row/)<br><sub>`tiles-gaslight-row`</sub> | 1.0.0 | A foggy city of brick terraces, with a railway terminus, a hospital and a private club, and a second set for indoors: a seance room, a laboratory and a detective's rooms. |
+| <img src="tiles-lamplight-bay/logo.svg" alt="" width="20" /> [Lamplight Bay Tiles](tiles-lamplight-bay/)<br><sub>`tiles-lamplight-bay`</sub> | 1.0.0 | A small fishing harbour with a ferry terminal, a fish market and a fairground, and a second set for indoors: a tavern, a ship's bridge, a cafe and a whale museum. |
+| <img src="tiles-rosemere/logo.svg" alt="" width="20" /> [Rosemere Tiles](tiles-rosemere/)<br><sub>`tiles-rosemere`</sub> | 1.0.0 | A lakeside town of pastel houses, with a wedding arch, an orangery and a vineyard, and a second set for indoors: a ballroom, a restaurant, a bridal room and a tea room. |
+| <img src="tiles-quiet-heights/logo.svg" alt="" width="20" /> [Quiet Heights Tiles](tiles-quiet-heights/)<br><sub>`tiles-quiet-heights`</sub> | 1.0.0 | A mountain valley of ivory halls, with a bath house, a windmill and a great tree, and a second set for indoors: a meditation hall, a shrine, a bell room and a cave. |
+| <img src="tiles-rustwater/logo.svg" alt="" width="20" /> [Rustwater Tiles](tiles-rustwater/)<br><sub>`tiles-rustwater`</sub> | 1.0.0 | A painted harbour quarter gone to rust, with a cinema, a clinic and a scrapyard, and a second set for indoors: a police station, a morgue, a dance floor and a wrecked flat. |
+| <img src="tiles-anime/logo.svg" alt="" width="20" /> [Anime Tiles](tiles-anime/)<br><sub>`tiles-anime`</sub> | 1.0.0 | Ten pixel tile sets for World maps in anime settings. The themes Magical Girl, Idol, Shonen, Wild Tamer and Data Partner each get one set for outdoors and one for indoor rooms. |
+| <img src="tiles-school/logo.svg" alt="" width="20" /> [School Life Tiles](tiles-school/)<br><sub>`tiles-school`</sub> | 1.0.0 | Six pixel tile sets for World maps of school life. The themes Shojo, Slice of Life and Sports each get one set for outdoors and one for indoor rooms. |
+| <img src="tiles-japan/logo.svg" alt="" width="20" /> [Japan Tiles](tiles-japan/)<br><sub>`tiles-japan`</sub> | 1.0.0 | Tile sets for World maps from the myth and history of Japan: a dark country of spirits, a shrine mountain, and a land painted in black ink. Each comes as a whole country, as the streets of one town, and as the rooms inside its houses. |
+| <img src="tiles-modern-japan/logo.svg" alt="" width="20" /> [Modern Japan Tiles](tiles-modern-japan/)<br><sub>`tiles-modern-japan`</sub> | 1.0.0 | Tile sets for World maps from the cities of Japan today: a whole city by the sea with its trains and towers, one neighbourhood street by street, and the flats, shops and stations inside. |
+| <img src="tiles-china/logo.svg" alt="" width="20" /> [China Tiles](tiles-china/)<br><sub>`tiles-china`</sub> | 1.0.0 | Tile sets for World maps from China's history: a palace city of red walls and gold roofs, and the war camps of three rival armies. Each comes as a whole country, as the streets of one town, and as the rooms inside. |
 | <img src="tiles-quest/logo.svg" alt="" width="20" /> [Quest Tiles](tiles-quest/)<br><sub>`tiles-quest`</sub> | 1.0.0 | Eight pixel tile sets for fantasy worlds: stained glass among the stars, cold crystal country, an ink and watercolour map, dragon cliffs, a school of magic, ashen ruins, a land of castles, and a dark industrial city. |
 | <img src="tiles-quest-rooms/logo.svg" alt="" width="20" /> [Quest Rooms](tiles-quest-rooms/)<br><sub>`tiles-quest-rooms`</sub> | 1.0.0 | Eight pixel tile sets for the inside of buildings in fantasy worlds: glass rooms among the stars, a crystal palace, an inked floor plan, halls cut in rock, a school of magic, cold ruined halls, a castle, and a works of steel and pipes. |
 
