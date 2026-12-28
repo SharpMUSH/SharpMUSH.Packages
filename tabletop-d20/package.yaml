@@ -42,6 +42,9 @@ contributes:
   - slot: tabletop/action
     object: rules
     attribute: FN`ACTION
+  - slot: tabletop/conditions
+    object: rules
+    attribute: FN`CONDITIONS
   - slot: sheet-d20/changes
     object: rules
     attribute: ON`CHANGE`TABLETOP
@@ -88,21 +91,42 @@ objects:
           if(hasattr(%!,FUN`SYSTEM`%<act>),u(%!/FUN`SYSTEM`%<act>,%<token>))
         flags: [funsyntax]
       DATA`TEMPLATE`TOKEN: |-
-        {"bars":[{"name":"HP","value":0,"max":0}],"conditions":[]}
+        {"bars":[{"name":"HP","value":0,"max":0,"tone":"green","steps":"1 5","command":""}],"conditions":[]}
       # %0 the token. Hit points and conditions: from the encounter when the token is in one, else from the character's sheet.
       FUN`SYSTEM`TOKEN:
         value: |-
-          setqm(st_at,u(%!/FUN`FIND,%0),st_who,tabletop(%0,character))[setq(st_data,if(words(%q<st_at>),u({{sheet-d20/sheet}}/API`COMBATANT,first(%q<st_at>),last(%q<st_at>)),if(cand(strlen(%q<st_who>),u({{sheet-d20/sheet}}/API`HAS,%q<st_who>)),u({{sheet-d20/sheet}}/API`HP,%q<st_who>))))][if(strlen(%q<st_data>),json_mod(json_fill(v(DATA`TEMPLATE`TOKEN),/bars/0/value,json_query(%q<st_data>,extract,$.hp),/bars/0/max,json_query(%q<st_data>,extract,$.hpmax)),patch,json(object,conditions,json_array(iter(json_query(%q<st_data>,extract,$.conditions),json(string,u(%!/FUN`CONDITION,%i0)),%b,|),|))))]
+          setqm(st_at,u(%!/FUN`FIND,%0),st_who,tabletop(%0,character))[setq(st_data,if(words(%q<st_at>),u({{sheet-d20/sheet}}/API`COMBATANT,first(%q<st_at>),last(%q<st_at>)),if(cand(strlen(%q<st_who>),u({{sheet-d20/sheet}}/API`HAS,%q<st_who>)),u({{sheet-d20/sheet}}/API`HP,%q<st_who>))))][if(strlen(%q<st_data>),json_mod(json_fill(v(DATA`TEMPLATE`TOKEN),/bars/0/value,json_query(%q<st_data>,extract,$.hp),/bars/0/max,json_query(%q<st_data>,extract,$.hpmax),/bars/0/command,u(%!/FUN`HPCOMMAND,firstof(last(%q<st_at>),P))),patch,json(object,conditions,json_array(iter(json_query(%q<st_data>,extract,$.conditions),u(%!/FUN`CONDITION,%i0),%b,|),|))))]
         flags: [funsyntax]
-      # %0 <name>:<rounds left>, or <name>:-: "Prone" or "Prone 2".
+      # %0 a token in an encounter: what its hit point buttons type, with <change> the amount. A foe's are the
+      # encounter's, a character's their sheet's or their copy's.
+      FUN`HPCOMMAND:
+        value: |-
+          +[if(strmatch(%0,F*),foe,sheet)]/%[if%(gt%(<change>%,0%)%,heal%,damage%)%] <token>=%[abs%(<change>%)%]
+        flags: [funsyntax]
+      # %0 <name>:<rounds left>, or <name>:-: "Prone", with the rounds it has left when it is pointed at.
       FUN`CONDITION:
         value: |-
-          [capstr(edit(first(%0,:),-,%b))][if(isint(last(%0,:)),%b[last(%0,:)])]
+          json(object,name,json(string,capstr(edit(first(%0,:),-,%b))),hint,json(string,if(isint(last(%0,:)),Rounds left: [last(%0,:)])))
         flags: [funsyntax]
       # %0 the token. Its place in the turn order: its initiative in the encounter, else 1d20 and Dexterity.
       FUN`SYSTEM`ORDER:
         value: |-
           setqm(so_at,u(%!/FUN`FIND,%0),so_who,tabletop(%0,character))[setq(so_init,if(words(%q<so_at>),json_query(u({{sheet-d20/sheet}}/API`COMBATANT,first(%q<so_at>),last(%q<so_at>)),extract,$.initiative)))][if(isnum(%q<so_init>),%q<so_init>,if(strlen(%q<so_who>),add(die(1,20),u({{sheet-d20/sheet}}/API`RATING,%q<so_who>,dex))))]
+        flags: [funsyntax]
+
+      # ---- the conditions on a token's menu ------------------------------------------
+      DATA`CONDITIONS: |-
+        [{"name":"Blinded","icon":"blindfold"},{"name":"Charmed","icon":"charm"},{"name":"Deafened","icon":"hearing-disabled"},{"name":"Frightened","icon":"terror"},{"name":"Grappled","icon":"grab"},{"name":"Incapacitated","icon":"broken-shield"},{"name":"Invisible","icon":"invisible"},{"name":"Paralyzed","icon":"frozen-body"},{"name":"Petrified","icon":"stone-bust"},{"name":"Poisoned","icon":"poison-bottle","tone":"green"},{"name":"Prone","icon":"falling"},{"name":"Restrained","icon":"manacles"},{"name":"Stunned","icon":"knocked-out-stars","tone":"yellow"},{"name":"Unconscious","icon":"sleepy","tone":"red"}]
+      # %1 a condition of the list: the same, given with the encounter's command.
+      FUN`GIVE:
+        value: |-
+          json_mod(%1,patch,json(object,command,json(string,+encounter/condition <token>=%[if%(<state>%,%,!%)%]%b[lcstr(json_query(%1,extract,$.name))])))
+        flags: [funsyntax]
+      # %<tabletop> and %<stage>. On a stage that goes with an encounter each is given with +encounter/condition, which
+      # counts its rounds. On any other the tabletop keeps them.
+      FN`CONDITIONS:
+        value: |-
+          if(member(tabletop-d20 #-1,firstof(tabletop(%<tabletop>,system),#-1)),if(cand(strlen(%<stage>),strlen(u(%!/FUN`ENC,%<stage>))),json_array(json_map(%!/FUN`GIVE,v(DATA`CONDITIONS),|),|),v(DATA`CONDITIONS)))
         flags: [funsyntax]
 
       # ---- buttons -------------------------------------------------------------------
