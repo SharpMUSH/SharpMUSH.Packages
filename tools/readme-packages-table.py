@@ -40,6 +40,7 @@ CATEGORIES = {
 	"Games": "Games to play inside the game.",
 	"Themes": "Portal themes: a look for the whole site, chosen by staff for the game or by each player for themselves.",
 	"Theme Styles": "Style packs: more choices for the theme editor's style settings, such as cursors and motions, for any theme to pick.",
+	"Tile Maps": "Pictures for World maps: a set draws the land and the rooms of a map in its own style.",
 	"Sounds": "Sound packs for the notification sounds players pick in Play and the client.",
 }
 UNCATEGORISED = "More packages"
