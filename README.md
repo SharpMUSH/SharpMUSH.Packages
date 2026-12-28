@@ -26,7 +26,13 @@ back if you change your mind.
 - **Tiles for your maps.** Six pixel tile sets that draw a World map in six ages, from coral reefs to gardens in the sky.
   Seven more go with a theme: a Western town, a gothic city, a gaslit one, a fishing harbour, a rose garden by a lake,
   a mountain sanctuary and a rusting port.
-  Seven cartoon and retro worlds, from a printed comic to a neon coast, have a set for outdoors and one for indoors.
+  Sixteen more draw anime settings and school life, with a set for outdoors and one for indoor rooms in each theme.
+  Eighteen more draw old and modern Japan and historical China.
+  Sixteen more draw fantasy worlds, from a stained glass realm to a land of castles: eight outdoors, each with a set
+  for its indoor rooms.
+  Forty-five more are for science fiction and giant robots. They draw fifteen places, each as a whole land, up close
+  and indoors: battlefields, a space colony, the Moon, Mars, a desert planet and more.
+  Fourteen more draw seven cartoon and retro worlds, outdoors and indoors, from a printed comic to a neon coast.
 - **A look for the portal.** Themes staff pick for the whole game, or players pick for themselves.
 - **Sound packs** for the notification sounds in Play and the client.
 
@@ -113,10 +119,31 @@ package's README, pictures included.
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="tiles-rustwater/"><img src="tiles-rustwater/shots/cover.webp" alt="Rustwater Tiles" width="100%" /><br><img src="tiles-rustwater/logo.svg" alt="" width="24" /> <b>Rustwater Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="sounds-kenney-interface/"><img src="sounds-kenney-interface/shots/interface.webp" alt="Kenney Interface Sounds" width="100%" /><br><b>Kenney Interface Sounds</b></a></td>
-<td align="center" valign="top" width="33%"><a href="sounds-freesound-notifications/"><img src="sounds-freesound-notifications/shots/picker.webp" alt="Freesound Notification Sounds" width="100%" /><br><b>Freesound Notification Sounds</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-anime/"><img src="tiles-anime/shots/cover.webp" alt="Anime Tiles" width="100%" /><br><img src="tiles-anime/logo.svg" alt="" width="24" /> <b>Anime Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-school/"><img src="tiles-school/shots/cover.webp" alt="School Life Tiles" width="100%" /><br><img src="tiles-school/logo.svg" alt="" width="24" /> <b>School Life Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-japan/"><img src="tiles-japan/shots/cover.webp" alt="Japan Tiles" width="100%" /><br><img src="tiles-japan/logo.svg" alt="" width="24" /> <b>Japan Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-modern-japan/"><img src="tiles-modern-japan/shots/cover.webp" alt="Modern Japan Tiles" width="100%" /><br><img src="tiles-modern-japan/logo.svg" alt="" width="24" /> <b>Modern Japan Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-china/"><img src="tiles-china/shots/cover.webp" alt="China Tiles" width="100%" /><br><img src="tiles-china/logo.svg" alt="" width="24" /> <b>China Tiles</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="tiles-quest/"><img src="tiles-quest/shots/cover.webp" alt="Quest Tiles" width="100%" /><br><img src="tiles-quest/logo.svg" alt="" width="24" /> <b>Quest Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-quest-rooms/"><img src="tiles-quest-rooms/shots/cover.webp" alt="Quest Rooms" width="100%" /><br><img src="tiles-quest-rooms/logo.svg" alt="" width="24" /> <b>Quest Rooms</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-mecha/"><img src="tiles-mecha/shots/cover.webp" alt="Mecha Tiles" width="100%" /><br><img src="tiles-mecha/logo.svg" alt="" width="24" /> <b>Mecha Tiles</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="tiles-mecha-rooms/"><img src="tiles-mecha-rooms/shots/cover.webp" alt="Mecha Room Tiles" width="100%" /><br><img src="tiles-mecha-rooms/logo.svg" alt="" width="24" /> <b>Mecha Room Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-mecha-streets/"><img src="tiles-mecha-streets/shots/cover.webp" alt="Mecha Street Tiles" width="100%" /><br><img src="tiles-mecha-streets/logo.svg" alt="" width="24" /> <b>Mecha Street Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-far-future/"><img src="tiles-far-future/shots/cover.webp" alt="Far Future Tiles" width="100%" /><br><img src="tiles-far-future/logo.svg" alt="" width="24" /> <b>Far Future Tiles</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="tiles-far-future-rooms/"><img src="tiles-far-future-rooms/shots/cover.webp" alt="Far Future Room Tiles" width="100%" /><br><img src="tiles-far-future-rooms/logo.svg" alt="" width="24" /> <b>Far Future Room Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-far-future-streets/"><img src="tiles-far-future-streets/shots/cover.webp" alt="Far Future Street Tiles" width="100%" /><br><img src="tiles-far-future-streets/logo.svg" alt="" width="24" /> <b>Far Future Street Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="sounds-kenney-interface/"><img src="sounds-kenney-interface/shots/interface.webp" alt="Kenney Interface Sounds" width="100%" /><br><b>Kenney Interface Sounds</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="sounds-freesound-notifications/"><img src="sounds-freesound-notifications/shots/picker.webp" alt="Freesound Notification Sounds" width="100%" /><br><b>Freesound Notification Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-sharpmush-notifications/"><img src="sounds-sharpmush-notifications/shots/picker.webp" alt="SharpMUSH Notification Sounds" width="100%" /><br><b>SharpMUSH Notification Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-sharpie/"><img src="sounds-sharpie/shots/picker.webp" alt="Sharpie Sounds" width="100%" /><br><b>Sharpie Sounds</b></a></td>
 </tr>
@@ -129,7 +156,7 @@ Grouped by the `category` and `subcategory` each `package.yaml` declares. Add-on
 that join a package to `+help`, `+config`, `+app`, scenes, the portal or Duties; install them beside it.
 
 <!-- packages-table:begin (generated by tools/readme-packages-table.py) -->
-**111 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (10) · [Sounds](#sounds) (4)
+**124 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (23) · [Sounds](#sounds) (4)
 
 ### Game System
 
@@ -238,6 +265,19 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 | <img src="tiles-rosemere/logo.svg" alt="" width="20" /> [Rosemere Tiles](tiles-rosemere/)<br><sub>`tiles-rosemere`</sub> | 1.0.0 | A lakeside town of pastel houses, with a wedding arch, an orangery and a vineyard, and a second set for indoors: a ballroom, a restaurant, a bridal room and a tea room. |
 | <img src="tiles-quiet-heights/logo.svg" alt="" width="20" /> [Quiet Heights Tiles](tiles-quiet-heights/)<br><sub>`tiles-quiet-heights`</sub> | 1.0.0 | A mountain valley of ivory halls, with a bath house, a windmill and a great tree, and a second set for indoors: a meditation hall, a shrine, a bell room and a cave. |
 | <img src="tiles-rustwater/logo.svg" alt="" width="20" /> [Rustwater Tiles](tiles-rustwater/)<br><sub>`tiles-rustwater`</sub> | 1.0.0 | A painted harbour quarter gone to rust, with a cinema, a clinic and a scrapyard, and a second set for indoors: a police station, a morgue, a dance floor and a wrecked flat. |
+| <img src="tiles-anime/logo.svg" alt="" width="20" /> [Anime Tiles](tiles-anime/)<br><sub>`tiles-anime`</sub> | 1.0.0 | Ten pixel tile sets for World maps in anime settings. The themes Magical Girl, Idol, Shonen, Wild Tamer and Data Partner each get one set for outdoors and one for indoor rooms. |
+| <img src="tiles-school/logo.svg" alt="" width="20" /> [School Life Tiles](tiles-school/)<br><sub>`tiles-school`</sub> | 1.0.0 | Six pixel tile sets for World maps of school life. The themes Shojo, Slice of Life and Sports each get one set for outdoors and one for indoor rooms. |
+| <img src="tiles-japan/logo.svg" alt="" width="20" /> [Japan Tiles](tiles-japan/)<br><sub>`tiles-japan`</sub> | 1.0.0 | Tile sets for World maps from the myth and history of Japan: a dark country of spirits, a shrine mountain, and a land painted in black ink. Each comes as a whole country, as the streets of one town, and as the rooms inside its houses. |
+| <img src="tiles-modern-japan/logo.svg" alt="" width="20" /> [Modern Japan Tiles](tiles-modern-japan/)<br><sub>`tiles-modern-japan`</sub> | 1.0.0 | Tile sets for World maps from the cities of Japan today: a whole city by the sea with its trains and towers, one neighbourhood street by street, and the flats, shops and stations inside. |
+| <img src="tiles-china/logo.svg" alt="" width="20" /> [China Tiles](tiles-china/)<br><sub>`tiles-china`</sub> | 1.0.0 | Tile sets for World maps from China's history: a palace city of red walls and gold roofs, and the war camps of three rival armies. Each comes as a whole country, as the streets of one town, and as the rooms inside. |
+| <img src="tiles-quest/logo.svg" alt="" width="20" /> [Quest Tiles](tiles-quest/)<br><sub>`tiles-quest`</sub> | 1.0.0 | Eight pixel tile sets for fantasy worlds: stained glass among the stars, cold crystal country, an ink and watercolour map, dragon cliffs, a school of magic, ashen ruins, a land of castles, and a dark industrial city. |
+| <img src="tiles-quest-rooms/logo.svg" alt="" width="20" /> [Quest Rooms](tiles-quest-rooms/)<br><sub>`tiles-quest-rooms`</sub> | 1.0.0 | Eight pixel tile sets for the inside of buildings in fantasy worlds: glass rooms among the stars, a crystal palace, an inked floor plan, halls cut in rock, a school of magic, cold ruined halls, a castle, and a works of steel and pipes. |
+| <img src="tiles-mecha/logo.svg" alt="" width="20" /> [Mecha Tiles](tiles-mecha/)<br><sub>`tiles-mecha`</sub> | 1.0.0 | Eight pixel tile sets for mecha games: a war-torn frontier, a bay of giant robots, an Earth of rival countries, the inside of a space colony, stations in orbit, the Moon, an ice moon and Mars. |
+| <img src="tiles-mecha-rooms/logo.svg" alt="" width="20" /> [Mecha Room Tiles](tiles-mecha-rooms/)<br><sub>`tiles-mecha-rooms`</sub> | 1.0.0 | Indoor tile sets that match the eight sets of Mecha Tiles: robot hangars, command rooms, quarters, workshops, clinics and more, seen from above. |
+| <img src="tiles-mecha-streets/logo.svg" alt="" width="20" /> [Mecha Street Tiles](tiles-mecha-streets/)<br><sub>`tiles-mecha-streets`</sub> | 1.0.0 | The towns of Mecha Tiles seen close up, in eight tile sets: streets, yards and docks, with buildings whose roofs lift when you walk in. |
+| <img src="tiles-far-future/logo.svg" alt="" width="20" /> [Far Future Tiles](tiles-far-future/)<br><sub>`tiles-far-future`</sub> | 1.0.0 | Seven pixel tile sets for science fiction: an industrial frontier, a storm-swept plain with moving cities, battlegrounds for two teams, an overgrown city, ruins with glowing machines, a desert planet and a warship's chart table. |
+| <img src="tiles-far-future-rooms/logo.svg" alt="" width="20" /> [Far Future Room Tiles](tiles-far-future-rooms/)<br><sub>`tiles-far-future-rooms`</sub> | 1.0.0 | Indoor tile sets that match the seven sets of Far Future Tiles: command rooms, stone halls, clinics, libraries, workshops, quarters and more, seen from above. |
+| <img src="tiles-far-future-streets/logo.svg" alt="" width="20" /> [Far Future Street Tiles](tiles-far-future-streets/)<br><sub>`tiles-far-future-streets`</sub> | 1.0.0 | The towns of Far Future Tiles seen close up, in seven tile sets: streets, camps and docks, with buildings whose roofs lift when you walk in. |
 
 ### Sounds
 
