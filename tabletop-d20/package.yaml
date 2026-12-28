@@ -47,9 +47,10 @@ contributes:
     attribute: ON`CHANGE`TABLETOP
 
 objects:
-  # Admin because the sheet's API is on an admin object, and because it passes turns on tabletops that others run.
+  # Admin because the sheet's API is on an admin object, and because @tabletop is a wizard's command.
   #
-  # Trees: FN` what the tabletop asks, ON` what the sheet tells, INC` commands, FUN` reads, DATA` settings.
+  # Trees: FN` what the tabletop asks, ON` what the sheet tells, INC` commands, FUN` reads, DATA` settings. A stage or
+  # a token is its full address, 5/2 or 5/2/7. What the tabletop asks and tells comes by name: %<act>, %<stage>, %<token>.
   - ref: rules
     type: thing
     name: Tabletop D20 Rules
@@ -63,56 +64,56 @@ objects:
         str dex
 
       # ---- who a token is in an encounter --------------------------------------------
-      # %0 a tabletop: the encounter its storyteller runs or plays in, or nothing.
+      # %0 a stage: the encounter its storyteller runs or plays in, or nothing.
       FUN`ENC:
         value: |-
           u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,tabletop(%0,storyteller))
         flags: [funsyntax]
-      # %0 a tabletop, %1 a token: <encounter> <its token there>, or nothing. A character's token is the character;
-      # any other is the foe with the same name.
+      # %0 a token: <encounter> <its token there>, or nothing. A character's token is the character; any other is the
+      # foe with the same name.
       FUN`FIND:
         value: |-
-          setqm(fi_who,tabletoken(%0,%1,character),fi_n,u(%!/FUN`ENC,%0))[setq(fi_n,firstof(%q<fi_n>,if(strlen(%q<fi_who>),u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,%q<fi_who>))))][if(strlen(%q<fi_n>),[setq(fi_t,u({{sheet-d20/sheet}}/API`COMBATANT`FIND,%q<fi_n>,firstof(%q<fi_who>,tabletoken(%0,%1,name))))][if(strlen(%q<fi_t>),%q<fi_n> %q<fi_t>)])]
+          setqm(fi_who,tabletop(%0,character),fi_n,u(%!/FUN`ENC,tabletop(%0,stage)))[setq(fi_n,firstof(%q<fi_n>,if(strlen(%q<fi_who>),u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,%q<fi_who>))))][if(strlen(%q<fi_n>),[setq(fi_t,u({{sheet-d20/sheet}}/API`COMBATANT`FIND,%q<fi_n>,firstof(%q<fi_who>,tabletop(%0,name))))][if(strlen(%q<fi_t>),%q<fi_n> %q<fi_t>)])]
         flags: [funsyntax]
-      # %0 a tabletop, %1 a token in the encounter: its number on the tabletop, or nothing.
+      # %0 a stage, %1 a token in the encounter, %2 who runs the stage and so sees all of it: its token on the stage,
+      # or nothing.
       FUN`BACK:
         value: |-
-          first(squish(iter(tabletop(%0,order),if(not(comp(last(u(%!/FUN`FIND,%0,%i0)),%1)),%i0))))
+          first(squish(iter(tabletop(%0,order,%2),if(not(comp(last(u(%!/FUN`FIND,%i0)),%1)),%i0))))
         flags: [funsyntax]
 
       # ---- the tabletop's questions --------------------------------------------------
-      # %0 the question, %1 the tabletop, %2 the token.
       FN`SYSTEM:
         value: |-
-          if(hasattr(%!,FUN`SYSTEM`%0),u(%!/FUN`SYSTEM`%0,%1,%2))
+          if(hasattr(%!,FUN`SYSTEM`%<act>),u(%!/FUN`SYSTEM`%<act>,%<token>))
         flags: [funsyntax]
       DATA`TEMPLATE`TOKEN: |-
         {"bars":[{"name":"HP","value":0,"max":0}],"conditions":[]}
-      # Hit points and conditions: from the encounter when the token is in one, else from the character's sheet.
+      # %0 the token. Hit points and conditions: from the encounter when the token is in one, else from the character's sheet.
       FUN`SYSTEM`TOKEN:
         value: |-
-          setqm(st_at,u(%!/FUN`FIND,%0,%1),st_who,tabletoken(%0,%1,character))[setq(st_data,if(words(%q<st_at>),u({{sheet-d20/sheet}}/API`COMBATANT,first(%q<st_at>),last(%q<st_at>)),if(cand(strlen(%q<st_who>),u({{sheet-d20/sheet}}/API`HAS,%q<st_who>)),u({{sheet-d20/sheet}}/API`HP,%q<st_who>))))][if(strlen(%q<st_data>),json_mod(json_fill(v(DATA`TEMPLATE`TOKEN),/bars/0/value,json_query(%q<st_data>,extract,$.hp),/bars/0/max,json_query(%q<st_data>,extract,$.hpmax)),patch,json(object,conditions,json_array(iter(json_query(%q<st_data>,extract,$.conditions),json(string,u(%!/FUN`CONDITION,%i0)),%b,|),|))))]
+          setqm(st_at,u(%!/FUN`FIND,%0),st_who,tabletop(%0,character))[setq(st_data,if(words(%q<st_at>),u({{sheet-d20/sheet}}/API`COMBATANT,first(%q<st_at>),last(%q<st_at>)),if(cand(strlen(%q<st_who>),u({{sheet-d20/sheet}}/API`HAS,%q<st_who>)),u({{sheet-d20/sheet}}/API`HP,%q<st_who>))))][if(strlen(%q<st_data>),json_mod(json_fill(v(DATA`TEMPLATE`TOKEN),/bars/0/value,json_query(%q<st_data>,extract,$.hp),/bars/0/max,json_query(%q<st_data>,extract,$.hpmax)),patch,json(object,conditions,json_array(iter(json_query(%q<st_data>,extract,$.conditions),json(string,u(%!/FUN`CONDITION,%i0)),%b,|),|))))]
         flags: [funsyntax]
       # %0 <name>:<rounds left>, or <name>:-: "Prone" or "Prone 2".
       FUN`CONDITION:
         value: |-
           [capstr(edit(first(%0,:),-,%b))][if(isint(last(%0,:)),%b[last(%0,:)])]
         flags: [funsyntax]
-      # A token's place in the turn order: its initiative in the encounter, else 1d20 and Dexterity.
+      # %0 the token. Its place in the turn order: its initiative in the encounter, else 1d20 and Dexterity.
       FUN`SYSTEM`ORDER:
         value: |-
-          setqm(so_at,u(%!/FUN`FIND,%0,%1),so_who,tabletoken(%0,%1,character))[setq(so_init,if(words(%q<so_at>),json_query(u({{sheet-d20/sheet}}/API`COMBATANT,first(%q<so_at>),last(%q<so_at>)),extract,$.initiative)))][if(isnum(%q<so_init>),%q<so_init>,if(strlen(%q<so_who>),add(die(1,20),u({{sheet-d20/sheet}}/API`RATING,%q<so_who>,dex))))]
+          setqm(so_at,u(%!/FUN`FIND,%0),so_who,tabletop(%0,character))[setq(so_init,if(words(%q<so_at>),json_query(u({{sheet-d20/sheet}}/API`COMBATANT,first(%q<so_at>),last(%q<so_at>)),extract,$.initiative)))][if(isnum(%q<so_init>),%q<so_init>,if(strlen(%q<so_who>),add(die(1,20),u({{sheet-d20/sheet}}/API`RATING,%q<so_who>,dex))))]
         flags: [funsyntax]
 
       # ---- buttons -------------------------------------------------------------------
       DATA`TEMPLATE`ACTION: |-
         {"label":"","command":"","icon":"","hint":"","target":1}
-      # %0 the tabletop, %1 the token, %# who chose it: a character's attacks against a foe of the encounter, a foe's
+      # %<token>, and %# who chose it: a character's attacks against a foe of the encounter, a foe's
       # own attack. +check rolls for whoever types it, and both commands use the encounter that person plays in or
       # runs, so there is no button when that is somebody else's sheet or another encounter.
       FN`ACTION:
         value: |-
-          setq(ac_at,u(%!/FUN`FIND,%0,%1))[if(words(%q<ac_at>),if(strmatch(last(%q<ac_at>),P*),if(cand(not(comp(tabletoken(%0,%1,character),objid(%#))),not(comp(u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,%#),first(%q<ac_at>)))),json_array(iter(v(DATA`ATTACKS),u(%!/FUN`ACTION`ATTACK,%i0),%b,|),|)),if(not(comp(u({{sheet-d20/sheet}}/API`ENCOUNTER`RUN,%#),first(%q<ac_at>))),json_array(json_fill(v(DATA`TEMPLATE`ACTION),/label,Attack,/command,+foe/attack <token>=<targets>,/icon,crossed-swords,/hint,Rolls this foe's attack at its target.),|))))]
+          setq(ac_at,u(%!/FUN`FIND,%<token>))[if(words(%q<ac_at>),if(strmatch(last(%q<ac_at>),P*),if(cand(not(comp(%<character>,%:)),not(comp(u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,%#),first(%q<ac_at>)))),json_array(iter(v(DATA`ATTACKS),u(%!/FUN`ACTION`ATTACK,%i0),%b,|),|)),if(not(comp(u({{sheet-d20/sheet}}/API`ENCOUNTER`RUN,%#),first(%q<ac_at>))),json_array(json_fill(v(DATA`TEMPLATE`ACTION),/label,Attack,/command,+foe/attack <token>=<targets>,/icon,crossed-swords,/hint,Rolls this foe's attack at its target.),|))))]
         flags: [funsyntax]
       # %0 a trait key.
       FUN`ACTION`ATTACK:
@@ -121,20 +122,25 @@ objects:
         flags: [funsyntax]
 
       # ---- turns ---------------------------------------------------------------------
-      # %0 what happened, %1 the tabletop, %2 the token. A token's turn begins: the encounter's turn goes to it too.
+      # A token's turn begins: the encounter's turn goes to it too.
       ON`EVENT:
         value: |-
-          @assert strmatch(%0,turn); think setq(ev_at,u(%!/FUN`FIND,%1,%2)); @assert words(%q<ev_at>); think null(u({{sheet-d20/sheet}}/API`COMBATANT`TURN,first(%q<ev_at>),last(%q<ev_at>)))
+          @assert strmatch(%<act>,turn); think setq(ev_at,u(%!/FUN`FIND,%<token>)); @assert words(%q<ev_at>); think null(u({{sheet-d20/sheet}}/API`COMBATANT`TURN,first(%q<ev_at>),last(%q<ev_at>)))
         flags: [cmdsyntax]
       # %0 +sheet, +encounter or +foe, %1 its switch, %2 the encounter whose turn it moved: the tabletops of whoever
-      # typed it show what changed, and when it moved their encounter's turn on, theirs goes to the same token. Only
-      # then: a token that isn't in the encounter keeps its turn while others are hurt.
+      # typed it show what changed, and the stages that go with an encounter whose turn moved on give theirs to the same
+      # token. Only then: a token that isn't in the encounter keeps its turn while others are hurt.
       ON`CHANGE`TABLETOP:
         value: |-
-          @dolist/inline tabletops(%#)={@tabletop/refresh %i0; @if strlen(%2)={@include/args %!/INC`FOLLOW=on,%i0,enc,%2}}
+          @dolist/inline tabletops(%#)={@tabletop/refresh/quiet %i0; @if strlen(%2)={@include/args %!/INC`FOLLOW=game,%i0,enc,%2}}
         flags: [cmdsyntax]
-      # %<on> a tabletop, %<enc> the encounter whose turn moved.
+      # %<game> a tabletop, %<enc> the encounter whose turn moved.
       INC`FOLLOW:
         value: |-
-          think setqm(fo_n,u(%!/FUN`ENC,%<on>),fo_now,tabletop(%<on>,turn)); @assert cand(not(comp(%q<fo_n>,%<enc>)),strlen(%q<fo_now>)); think setq(fo_token,u(%!/FUN`BACK,%<on>,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%q<fo_n>),extract,$.turn))); @assert cand(strlen(%q<fo_token>),comp(%q<fo_token>,%q<fo_now>)); @tabletop/next %<on>=%q<fo_token>
+          @dolist/inline tabletopstages(%<game>,first(tabletop(%<game>,storytellers)))={@include/args %!/INC`FOLLOW`STAGE=stage,%i0,enc,%<enc>,runs,tabletop(%i0,storyteller,first(tabletop(%<game>,storytellers)))}
+        flags: [cmdsyntax]
+      # %<stage>, %<runs> who runs it, and %<enc>.
+      INC`FOLLOW`STAGE:
+        value: |-
+          think setqm(fo_n,u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,%<runs>),fo_now,tabletop(%<stage>,turn,%<runs>)); @assert cand(not(comp(%q<fo_n>,%<enc>)),strlen(%q<fo_now>)); think setq(fo_token,u(%!/FUN`BACK,%<stage>,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%q<fo_n>),extract,$.turn),%<runs>)); @assert cand(strlen(%q<fo_token>),comp(%q<fo_token>,%q<fo_now>)); @tabletop/turn/quiet %q<fo_token>=%#
         flags: [cmdsyntax]

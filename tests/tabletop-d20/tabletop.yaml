@@ -14,17 +14,24 @@ steps:
   - as: gm
     run: "@world/paint/rows ${land}/0,4=f:floor|fffff/fffff/fffff/fffff/fffff"
   - as: gm
-    run: "@tabletop/new ${land}=${map}"
+    run: "+tabletop/new ${map}"
     sees: ["${map} is tabletop "]
-  - eval: tabletops(${land})
+  - eval: tabletops(${gm})
     capture: table
+  - as: gm
+    run: "+tabletop/stage ${land}=Hall"
+    sees: ["This is stage ${table}/1."]
+  - as: gm
+    run: "+tabletop/member ${ann.name}"
+  - as: gm
+    run: "+tabletop/go Hall"
 
   # The sheet gives a token its hit points without an encounter.
   - as: ann
     run: +sheet/set con=15
   - as: gm
-    run: "@token/add ${table}/*${ann.name}=0,0"
-  - eval: "[setq(b,json_query(tabletoken(${table},${ann.name}),extract,$.bars%[0%]))][json_query(%qb,extract,$.name)] [gt(json_query(%qb,extract,$.value),0)] [eq(json_query(%qb,extract,$.value),json_query(%qb,extract,$.max))]"
+    run: "+tabletop/add *${ann.name}=0,0"
+  - eval: "[setq(b,json_query(tabletop(${table}/1/1,json),extract,$.bars%[0%]))][json_query(%qb,extract,$.name)] [gt(json_query(%qb,extract,$.value),0)] [eq(json_query(%qb,extract,$.value),json_query(%qb,extract,$.max))]"
     is: HP 1 1
 
   # In an encounter, the copy and the foes give them, and the initiative orders the turns.
@@ -35,29 +42,29 @@ steps:
   - as: gm
     run: +foe/add goblin
   - as: gm
-    run: "@token/add ${table}/Goblin 1=4,4"
+    run: "+tabletop/add Goblin 1=4,4"
   # Before anybody has an initiative as well.
-  - eval: "[setq(b,json_query(tabletoken(${table},${ann.name}),extract,$.bars%[0%]))][json_query(%qb,extract,$.name)] [gt(json_query(%qb,extract,$.value),0)] [eq(json_query(%qb,extract,$.value),json_query(%qb,extract,$.max))]"
+  - eval: "[setq(b,json_query(tabletop(${table}/1/1,json),extract,$.bars%[0%]))][json_query(%qb,extract,$.name)] [gt(json_query(%qb,extract,$.value),0)] [eq(json_query(%qb,extract,$.value),json_query(%qb,extract,$.max))]"
     is: HP 1 1
-  - eval: "[json_query(tabletoken(${table},Goblin 1),extract,$.bars%[0%].value)]/[json_query(tabletoken(${table},Goblin 1),extract,$.bars%[0%].max)]"
+  - eval: "[json_query(tabletop(${table}/1/2,json),extract,$.bars%[0%].value)]/[json_query(tabletop(${table}/1/2,json),extract,$.bars%[0%].max)]"
     is: 7/7
   - as: gm
     run: +encounter/initiative
     sees: Round 1
   - as: gm
-    run: "@tabletop/turns ${table}"
+    run: "+tabletop/turns"
     sees: Round 1.
   - as: gm
     run: +foe/damage goblin=2
     sees: takes 2 damage
   - as: gm
     run: +encounter/condition goblin=prone 3
-  - eval: "[json_query(tabletoken(${table},Goblin 1),extract,$.bars%[0%].value)] [json_query(tabletoken(${table},Goblin 1),extract,$.conditions%[0%].name)]"
+  - eval: "[json_query(tabletop(${table}/1/2,json),extract,$.bars%[0%].value)] [json_query(tabletop(${table}/1/2,json),extract,$.conditions%[0%].name)]"
     is: 5 Prone 3
 
-  # @tabletop/next moves the encounter, and +encounter/next the tabletop.
+  # The tabletop's turn moves the encounter, and +encounter/next the tabletop.
   - as: gm
-    run: "@tabletop/next ${table}=Goblin 1"
+    run: "+tabletop/turn Goblin 1"
   - as: ann
     run: +encounter/order
     sees: Goblin
@@ -67,22 +74,20 @@ steps:
   - as: gm
     run: +encounter/next
     sees: "${ann.name}'s turn"
-  - as: gm
-    run: "@tabletop ${table}"
-  - eval: tabletoken(${table},tabletop(${table},turn),name)
+  - eval: tabletop(tabletop(${table}/1,turn))
     is: ${ann.name}
     because: the tabletop follows the encounter
 
   # Buttons.
-  - eval: "[setq(a,tabletoken(${table},${ann.name},id))][setq(g,tabletoken(${table},Goblin 1,id))]%qa %qg"
-    is: 1 2
+  - eval: "[tabletop(${table}/1/1)]|[tabletop(${table}/1/2)]"
+    is: "${ann.name}|Goblin 1"
   # Something that asks for the buttons as the tabletop does: %# is whoever chose the token.
   - eval: create(${asker})
     capture: askobj
   - god: "@tel ${askobj}=loc(${ann})"
   - god: "@set ${askobj}=wizard"
   - god: "@set ${askobj}=!no_command"
-  - god: "&ASK ${askobj}=$+buttons:@pemit %#=buttons |[u(${object:tabletop-d20/rules}/FN`ACTION,${table},1)]|[u(${object:tabletop-d20/rules}/FN`ACTION,${table},2)]|"
+  - god: "&ASK ${askobj}=$+buttons:@pemit %#=buttons |[uargs(${object:tabletop-d20/rules}/FN`ACTION,token,${table}/1/1,character,objid(${ann}))]|[uargs(${object:tabletop-d20/rules}/FN`ACTION,token,${table}/1/2,character,)]|"
   - as: ann
     run: +buttons
     sees: ["buttons |[", "Attack (Strength)", "+check str=<targets>", "]||"]
@@ -94,23 +99,23 @@ steps:
 
   # A command that is refused leaves the turn of a token outside the encounter alone.
   - as: gm
-    run: "@token/add ${table}/Statue=2,2"
+    run: "+tabletop/add Statue=2,2"
   - as: gm
-    run: "@token/set ${table}/Statue=order:1"
+    run: "+tabletop/set Statue/order=1"
   - as: gm
-    run: "@tabletop/next ${table}=Statue"
+    run: "+tabletop/turn Statue"
   - as: gm
     run: +encounter/next 999999
     sees: There is no encounter 999999.
-  - eval: tabletoken(${table},tabletop(${table},turn),name)
+  - eval: tabletop(tabletop(${table}/1,turn))
     is: Statue
   - as: gm
     run: +encounter/next
-  - eval: tabletoken(${table},tabletop(${table},turn),name)
+  - eval: tabletop(tabletop(${table}/1,turn))
     is: Goblin 1
     because: the tabletop follows the encounter again
   - as: gm
-    run: "@tabletop/end ${table}"
+    run: "+tabletop/end ${table}"
   - as: gm
     run: +encounter/end
   - god: "@nuke ${askobj}"
