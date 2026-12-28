@@ -1,0 +1,139 @@
+format: "1.28"
+package: tabletop-d20
+title: "Tabletop: d20 sheet"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Plays the d20 sheet on a tabletop: tokens show hit points and conditions from the sheet or the running encounter, turns follow the encounter's initiative, and tokens get attack buttons that roll +check and +foe/attack."
+license: MIT
+homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
+keywords: [tabletop, d20, sheet, encounter, initiative, bridge]
+category: Game System
+subcategory: D20
+bridge: true
+requires_server: ">=1.3"
+verified_server: "1.3"
+
+# The tabletop's functions and commands are the Tabletop plugin's, which comes with the server.
+plugins: [tabletop]
+
+# A bridge: the tabletop keeps tokens and turns and knows no rules, and the sheet keeps hit points, encounters and
+# initiative and knows no map. This package answers the tabletop's questions from the sheet, and passes each one's turns
+# to the other.
+depends:
+  - package: tabletop
+    version: ">=1.0 <2.0"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/tabletop/
+      branch: main
+  - package: sheet-d20
+    version: ">=2.6 <3.0"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH.Packages
+      path: sheet-d20/
+      branch: main
+
+contributes:
+  - slot: tabletop/system
+    object: rules
+    attribute: FN`SYSTEM
+  - slot: tabletop/event
+    object: rules
+    attribute: ON`EVENT
+  - slot: tabletop/action
+    object: rules
+    attribute: FN`ACTION
+  - slot: sheet-d20/changes
+    object: rules
+    attribute: ON`CHANGE`TABLETOP
+
+objects:
+  # Admin because the sheet's API is on an admin object, and because it passes turns on tabletops that others run.
+  #
+  # Trees: FN` what the tabletop asks, ON` what the sheet tells, INC` commands, FUN` reads, DATA` settings.
+  - ref: rules
+    type: thing
+    name: Tabletop D20 Rules
+    location: "{{sheet-d20/sheet}}"
+    flags: [no_command]
+    privilege: admin
+    attributes:
+      # The abilities a character's token attacks with, as the sheet's trait keys. Each is a button that rolls
+      # +check <ability>=<target>.
+      DATA`ATTACKS: |-
+        str dex
+
+      # ---- who a token is in an encounter --------------------------------------------
+      # %0 a tabletop: the encounter its storyteller runs or plays in, or nothing.
+      FUN`ENC:
+        value: |-
+          u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,tabletop(%0,storyteller))
+        flags: [funsyntax]
+      # %0 a tabletop, %1 a token: <encounter> <its token there>, or nothing. A character's token is the character;
+      # any other is the foe with the same name.
+      FUN`FIND:
+        value: |-
+          setqm(fi_who,tabletoken(%0,%1,character),fi_n,u(%!/FUN`ENC,%0))[setq(fi_n,firstof(%q<fi_n>,if(strlen(%q<fi_who>),u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,%q<fi_who>))))][if(strlen(%q<fi_n>),[setq(fi_t,u({{sheet-d20/sheet}}/API`COMBATANT`FIND,%q<fi_n>,firstof(%q<fi_who>,tabletoken(%0,%1,name))))][if(strlen(%q<fi_t>),%q<fi_n> %q<fi_t>)])]
+        flags: [funsyntax]
+      # %0 a tabletop, %1 a token in the encounter: its number on the tabletop, or nothing.
+      FUN`BACK:
+        value: |-
+          first(squish(iter(tabletop(%0,order),if(not(comp(last(u(%!/FUN`FIND,%0,%i0)),%1)),%i0))))
+        flags: [funsyntax]
+
+      # ---- the tabletop's questions --------------------------------------------------
+      # %0 the question, %1 the tabletop, %2 the token.
+      FN`SYSTEM:
+        value: |-
+          if(hasattr(%!,FUN`SYSTEM`%0),u(%!/FUN`SYSTEM`%0,%1,%2))
+        flags: [funsyntax]
+      DATA`TEMPLATE`TOKEN: |-
+        {"bars":[{"name":"HP","value":0,"max":0}],"conditions":[]}
+      # Hit points and conditions: from the encounter when the token is in one, else from the character's sheet.
+      FUN`SYSTEM`TOKEN:
+        value: |-
+          setqm(st_at,u(%!/FUN`FIND,%0,%1),st_who,tabletoken(%0,%1,character))[setq(st_data,if(words(%q<st_at>),u({{sheet-d20/sheet}}/API`COMBATANT,first(%q<st_at>),last(%q<st_at>)),if(cand(strlen(%q<st_who>),u({{sheet-d20/sheet}}/API`HAS,%q<st_who>)),u({{sheet-d20/sheet}}/API`HP,%q<st_who>))))][if(strlen(%q<st_data>),json_mod(json_fill(v(DATA`TEMPLATE`TOKEN),/bars/0/value,json_query(%q<st_data>,extract,$.hp),/bars/0/max,json_query(%q<st_data>,extract,$.hpmax)),patch,json(object,conditions,json_array(iter(json_query(%q<st_data>,extract,$.conditions),json(string,u(%!/FUN`CONDITION,%i0)),%b,|),|))))]
+        flags: [funsyntax]
+      # %0 <name>:<rounds left>, or <name>:-: "Prone" or "Prone 2".
+      FUN`CONDITION:
+        value: |-
+          [capstr(edit(first(%0,:),-,%b))][if(isint(last(%0,:)),%b[last(%0,:)])]
+        flags: [funsyntax]
+      # A token's place in the turn order: its initiative in the encounter, else 1d20 and Dexterity.
+      FUN`SYSTEM`ORDER:
+        value: |-
+          setqm(so_at,u(%!/FUN`FIND,%0,%1),so_who,tabletoken(%0,%1,character))[setq(so_init,if(words(%q<so_at>),json_query(u({{sheet-d20/sheet}}/API`COMBATANT,first(%q<so_at>),last(%q<so_at>)),extract,$.initiative)))][if(isnum(%q<so_init>),%q<so_init>,if(strlen(%q<so_who>),add(die(1,20),u({{sheet-d20/sheet}}/API`RATING,%q<so_who>,dex))))]
+        flags: [funsyntax]
+
+      # ---- buttons -------------------------------------------------------------------
+      DATA`TEMPLATE`ACTION: |-
+        {"label":"","command":"","icon":"","hint":"","target":1}
+      # %0 the tabletop, %1 the token: a character's attacks against a foe of the encounter, a foe's own attack.
+      FN`ACTION:
+        value: |-
+          setq(ac_at,u(%!/FUN`FIND,%0,%1))[if(words(%q<ac_at>),if(strmatch(last(%q<ac_at>),P*),json_array(iter(v(DATA`ATTACKS),u(%!/FUN`ACTION`ATTACK,%i0),%b,|),|),json_array(json_fill(v(DATA`TEMPLATE`ACTION),/label,Attack,/command,+foe/attack <token>=<targets>,/icon,crossed-swords,/hint,Rolls this foe's attack at its target.),|)))]
+        flags: [funsyntax]
+      # %0 a trait key.
+      FUN`ACTION`ATTACK:
+        value: |-
+          json_fill(v(DATA`TEMPLATE`ACTION),/label,Attack %([u({{sheet-d20/sheet}}/API`LABEL,%0)]%),/command,+check %0=<targets>,/icon,crossed-swords,/hint,Rolls +check %0 against the target's armor class.)
+        flags: [funsyntax]
+
+      # ---- turns ---------------------------------------------------------------------
+      # %0 what happened, %1 the tabletop, %2 the token. A token's turn begins: the encounter's turn goes to it too.
+      ON`EVENT:
+        value: |-
+          @assert strmatch(%0,turn); think setq(ev_at,u(%!/FUN`FIND,%1,%2)); @assert words(%q<ev_at>); think null(u({{sheet-d20/sheet}}/API`COMBATANT`TURN,first(%q<ev_at>),last(%q<ev_at>)))
+        flags: [cmdsyntax]
+      # %0 +sheet, +encounter or +foe, %1 its switch: the tabletops of whoever typed it show what changed, and when it
+      # moved the encounter's turn on, theirs goes to the same token. Only then: a token that isn't in the encounter
+      # keeps its turn while others are hurt.
+      ON`CHANGE`TABLETOP:
+        value: |-
+          @dolist/inline tabletops(%#)={@tabletop/refresh %i0; @if cand(strmatch(%0,encounter),member(next initiative,%1))={@include/args %!/INC`FOLLOW=on,%i0}}
+        flags: [cmdsyntax]
+      # %<on> a tabletop.
+      INC`FOLLOW:
+        value: |-
+          think setqm(fo_n,u(%!/FUN`ENC,%<on>),fo_now,tabletop(%<on>,turn)); @assert cand(strlen(%q<fo_n>),strlen(%q<fo_now>)); think setq(fo_token,u(%!/FUN`BACK,%<on>,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%q<fo_n>),extract,$.turn))); @assert cand(strlen(%q<fo_token>),comp(%q<fo_token>,%q<fo_now>)); @tabletop/next %<on>=%q<fo_token>
+        flags: [cmdsyntax]

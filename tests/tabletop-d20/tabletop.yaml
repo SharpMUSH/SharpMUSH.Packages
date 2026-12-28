@@ -1,0 +1,78 @@
+# The d20 sheet on a tabletop: tokens show the encounter's hit points and conditions, the turn moves on both sides
+# whichever command passes it, and tokens get attack buttons.
+install: [world-map, tabletop, sheet-d20, tabletop-d20]
+players:
+  gm: { room: crypt, roles: [d20-sheet-keeper] }
+  ann: { room: crypt }
+unique: [map]
+steps:
+  - eval: create(${map})
+    capture: land
+  - god: "@chown ${land}=${gm}"
+  - as: gm
+    run: "@world/create ${land}"
+  - as: gm
+    run: "@world/paint/rows ${land}/0,4=f:floor|fffff/fffff/fffff/fffff/fffff"
+  - as: gm
+    run: "@tabletop/new ${land}=${map}"
+    sees: ["${map} is tabletop "]
+  - eval: tabletops(${land})
+    capture: table
+
+  # The sheet gives a token its hit points without an encounter.
+  - as: ann
+    run: +sheet/set con=15
+  - as: gm
+    run: "@token/add ${table}/*${ann.name}=0,0"
+  - eval: json_query(tabletoken(${table},${ann.name}),extract,$.bars%[0%].name)
+    is: HP
+
+  # In an encounter, the copy and the foes give them, and the initiative orders the turns.
+  - as: gm
+    run: +encounter/start ${map}
+  - as: ann
+    run: +encounter/join
+  - as: gm
+    run: +foe/add goblin
+  - as: gm
+    run: "@token/add ${table}/Goblin 1=4,4"
+  - as: gm
+    run: +encounter/initiative
+    sees: Round 1
+  - as: gm
+    run: "@tabletop/turns ${table}"
+    sees: Round 1.
+  - as: gm
+    run: +foe/damage goblin=2
+    sees: takes 2 damage
+  - as: gm
+    run: +encounter/condition goblin=prone 3
+  - eval: "[json_query(tabletoken(${table},Goblin 1),extract,$.bars%[0%].value)] [json_query(tabletoken(${table},Goblin 1),extract,$.conditions%[0%].name)]"
+    is: 5 Prone 3
+
+  # @tabletop/next moves the encounter, and +encounter/next the tabletop.
+  - as: gm
+    run: "@tabletop/next ${table}=Goblin 1"
+  - as: ann
+    run: +encounter/order
+    sees: Goblin
+  - eval: "after(json_query(u(${object:sheet-d20/sheet}/API`ENCOUNTER,u(${object:sheet-d20/sheet}/API`ENCOUNTER`OF,${gm})),extract,$.turn),F)"
+    is: "1"
+    because: the encounter's turn is the first foe's too
+  - as: gm
+    run: +encounter/next
+    sees: "${ann.name}'s turn"
+  - as: gm
+    run: "@tabletop ${table}"
+  - eval: tabletoken(${table},tabletop(${table},turn),name)
+    is: ${ann.name}
+    because: the tabletop follows the encounter
+
+  # Buttons.
+  - eval: u(${object:tabletop-d20/rules}/FN`ACTION,${table},tabletop(${table},turn))
+    sees: ["Attack (Strength)", "+check str=<targets>"]
+  - as: gm
+    run: "@tabletop/end ${table}"
+  - as: gm
+    run: +encounter/end
+cleanup: ["@nuke ${land}"]

@@ -1,0 +1,20 @@
+# Tabletop: d20 sheet
+
+Plays the [`sheet-d20`](../sheet-d20/) sheet on a tabletop, the games with tokens on the World map that come with
+SharpMUSH (the `tabletop` package). A bridge between the two.
+
+- **Hit points and conditions.** A character's token shows the hit points on their sheet, or on their copy in an
+  encounter once they are in one. Any other token is the foe of the encounter with the same name: call it `Goblin 1`,
+  as `+foe` does. Conditions show with the rounds they have left.
+- **Turns.** `@tabletop/turns` puts tokens in the encounter's initiative order. A token outside the encounter rolls
+  1d20 plus Dexterity, or 1d20 without a sheet. After that `@tabletop/next`, `@token/done` and `+encounter/next` all
+  pass the same turn: whichever is used, the other follows, and conditions count down once.
+- **Buttons.** In an encounter, a character's token has **Attack (Strength)** and **Attack (Dexterity)**, which roll
+  `+check` against its target's armor class. A foe's token has **Attack**, which rolls `+foe/attack`.
+
+A tabletop goes with the encounter its storyteller runs or plays in, in the room they stand in.
+
+`` DATA`ATTACKS `` on **Tabletop D20 Rules** lists the traits characters attack with, `str dex` at first.
+
+A bar or a condition set by hand with `@token/bar` or `@token/condition` shows in place of the sheet's one of the same
+name.

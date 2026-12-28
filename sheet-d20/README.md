@@ -28,6 +28,7 @@ Depends on nothing. Bridges add the rest:
 | [`sheet-d20-config`](../sheet-d20-config/) | the settings and the trait table in `+config d20` |
 | [`sheet-d20-chargen`](../sheet-d20-chargen/) | ties sheet changes to the player's `+app` application |
 | [`duties-d20`](../duties-d20/) | a Duties roll provider called `d20` |
+| [`tabletop-d20`](../tabletop-d20/) | tokens with hit points, conditions, initiative and attacks on a tabletop |
 | [`d20-wiki`](../d20-wiki/) | wiki pages on playing, making a character, advancing and encounters |
 
 Every sheet package answers `+sheet` and `+check`, and the ones with encounters `+encounter`. Install
@@ -186,7 +187,8 @@ label, with `AC`, `HP`, `INIT`, `ATTACK`, `DAMAGE`, `LEVEL` and `NOTES` beneath.
 Every sheet package (`sheet-d20`, `sheet-fate`, and the ones that follow) has the same `API` tree on
 its sheet object, so a bridge such as a Duties provider is written the same way for each. The
 attributes are VISUAL on an admin object, so only code at least that privileged calls them
-(`safer_ufun`). They read the sheet itself, never an encounter's copy, and roll; only `API`COIN` and `API`GEAR` write.
+(`safer_ufun`). All but the encounter ones below read the sheet itself, never an encounter's copy, and roll; only
+`API`COIN`, `API`GEAR` and ``API`COMBATANT`TURN`` write.
 
 | Attribute | Arguments | Returns |
 |---|---|---|
@@ -202,6 +204,18 @@ attributes are VISUAL on an admin object, so only code at least that privileged 
 | `` API`COIN `` | character, amount, reason | adds coin (less than 0 takes it), returns the new total; a write, logged |
 | `` API`GEAR `` | character, item, amount, reason | adds that many of an item, returns how many now; a write, logged |
 | `` API`CHECK `` | named: `roller`, `trait`, `modifier`, `target`, `dice` (`1d20`, `2d20kh`, `2d20kl`) | `{"tier","total","natural","target","margin","label","text","roll","formula"}`, the roll kept with `roll(...,record)` |
+| `` API`HP `` | character | `{"hp","hpmax"}`, their hit points now |
+
+`sheet-d20` also has these for encounters. Whoever is in one is a token: `P39` for the character #39, `F2` for the
+second foe added.
+
+| Attribute | Arguments | Returns |
+|---|---|---|
+| `` API`ENCOUNTER`OF `` | character | the encounter they play in now, else the one they run here |
+| `` API`ENCOUNTER `` | encounter | `{"n","title","room","gm","round","turn","order","tokens"}`; `order` and `tokens` are space lists |
+| `` API`COMBATANT `` | encounter, token | `{"token","name","character","hp","hpmax","initiative","conditions"}`; a condition is `prone:2`, with the rounds left, or `prone:-` |
+| `` API`COMBATANT`FIND `` | encounter, a character or a foe's full name | its token |
+| `` API`COMBATANT`TURN `` | encounter, token | passes the turn to that token and counts its conditions down, without telling the room; returns the conditions that ran out |
 
 ## What a bridge may set
 
@@ -210,3 +224,6 @@ On the **D20 Sheet** object:
 - `` HINT`<message> `` adds a line to one of the sheet's messages (`SWITCHES`, `FOOTER`, `CHARGEN`).
 - `` GATE`EDIT `` (`%0` the player) gives a reason a player may not change their own sheet now, or nothing.
 - `` ALLOW`VIEW`<name> `` (`%0` who asks, `%1` whose sheet) lets more people read a sheet.
+
+The slot `changes` runs a package's softcode after a `+sheet`, `+encounter` or `+foe` command with a switch: `%#` typed
+it, `%0` is the command and `%1` the switch.
