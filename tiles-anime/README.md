@@ -73,11 +73,13 @@ The new room also has to be on the map, as any other room does. An upper floor h
 
 ## Hills and cliffs
 
-High ground has cliffs in the set's own stone, and a road up to it slopes through a gap in them. In **Edit map**, select places on a painted map and set **Ground height** under **Selection**. In the game:
+High ground has cliffs in the set's own stone, and a road up to it slopes through a gap in them. On a painted map, the **Land** tab of **Edit map** paints heights. In the game, this sets the height of all places from 13,3 to 18,6:
 
 ```
-@world/data/merge Westmarch/14,4={"render":{"height":2}}
+@world/paint/height Westmarch/13,3:18,6=2
 ```
+
+A river that comes to a cliff falls down it. A road over a valley at least 2 lower than the road runs on a high bridge.
 
 ## Make a whole town
 
