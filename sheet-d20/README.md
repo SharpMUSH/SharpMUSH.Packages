@@ -138,7 +138,8 @@ else the last one joined. Anywhere else the sheet applies. An encounter lasts un
 days; `/end` drops every copy, and `/keep` first writes one character's damage, coin and gear back to their
 sheet. Nothing one encounter does touches another, or the sheet.
 
-The Duties provider and every `API`` function always use the sheet itself.
+The Duties provider and the `API`` functions always use the sheet itself, except ``API`ENCOUNTER``,
+``API`COMBATANT`` and the functions below them, which read or change an encounter.
 
 ## Foes and turns
 
