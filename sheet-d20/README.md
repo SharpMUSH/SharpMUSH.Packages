@@ -226,4 +226,4 @@ On the **D20 Sheet** object:
 - `` ALLOW`VIEW`<name> `` (`%0` who asks, `%1` whose sheet) lets more people read a sheet.
 
 The slot `changes` runs a package's softcode after a `+sheet`, `+encounter` or `+foe` command with a switch: `%#` typed
-it, `%0` is the command and `%1` the switch.
+it, `%0` is the command, `%1` the switch and `%2` the encounter whose turn the command moved, if it moved one.

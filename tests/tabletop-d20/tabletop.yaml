@@ -4,7 +4,7 @@ install: [world-map, tabletop, sheet-d20, tabletop-d20]
 players:
   gm: { room: crypt, roles: [d20-sheet-keeper] }
   ann: { room: crypt }
-unique: [map]
+unique: [map, asker]
 steps:
   - eval: create(${map})
     capture: land
@@ -24,8 +24,8 @@ steps:
     run: +sheet/set con=15
   - as: gm
     run: "@token/add ${table}/*${ann.name}=0,0"
-  - eval: json_query(tabletoken(${table},${ann.name}),extract,$.bars%[0%].name)
-    is: HP
+  - eval: "[setq(b,json_query(tabletoken(${table},${ann.name}),extract,$.bars%[0%]))][json_query(%qb,extract,$.name)] [gt(json_query(%qb,extract,$.value),0)] [eq(json_query(%qb,extract,$.value),json_query(%qb,extract,$.max))]"
+    is: HP 1 1
 
   # In an encounter, the copy and the foes give them, and the initiative orders the turns.
   - as: gm
@@ -37,8 +37,10 @@ steps:
   - as: gm
     run: "@token/add ${table}/Goblin 1=4,4"
   # Before anybody has an initiative as well.
-  - eval: json_query(tabletoken(${table},${ann.name}),extract,$.bars%[0%].name)/[json_query(tabletoken(${table},Goblin 1),extract,$.bars%[0%].name)]
-    is: HP/HP
+  - eval: "[setq(b,json_query(tabletoken(${table},${ann.name}),extract,$.bars%[0%]))][json_query(%qb,extract,$.name)] [gt(json_query(%qb,extract,$.value),0)]"
+    is: HP 1
+  - eval: "[json_query(tabletoken(${table},Goblin 1),extract,$.bars%[0%].value)]/[json_query(tabletoken(${table},Goblin 1),extract,$.bars%[0%].max)]"
+    is: 7/7
   - as: gm
     run: +encounter/initiative
     sees: Round 1
@@ -72,10 +74,44 @@ steps:
     because: the tabletop follows the encounter
 
   # Buttons.
-  - eval: u(${object:tabletop-d20/rules}/FN`ACTION,${table},tabletop(${table},turn))
-    sees: ["Attack (Strength)", "+check str=<targets>"]
+  - eval: "[setq(a,tabletoken(${table},${ann.name},id))][setq(g,tabletoken(${table},Goblin 1,id))]%qa %qg"
+    is: 1 2
+  # Something that asks for the buttons as the tabletop does: %# is whoever chose the token.
+  - eval: create(${asker})
+    capture: askobj
+  - god: "@tel ${askobj}=loc(${ann})"
+  - god: "@set ${askobj}=wizard"
+  - god: "@set ${askobj}=!no_command"
+  - god: "&ASK ${askobj}=$+buttons:@pemit %#=buttons |[u(${object:tabletop-d20/rules}/FN`ACTION,${table},1)]|[u(${object:tabletop-d20/rules}/FN`ACTION,${table},2)]|"
+  - as: ann
+    run: +buttons
+    sees: ["buttons |[", "Attack (Strength)", "+check str=<targets>", "]||"]
+    because: ann rolls for Ann and not for the goblin
+  - as: gm
+    run: +buttons
+    sees: ["buttons ||[", "+foe/attack <token>=<targets>"]
+    because: +check would roll the storyteller's own sheet
+
+  # A command that is refused leaves the turn of a token outside the encounter alone.
+  - as: gm
+    run: "@token/add ${table}/Statue=2,2"
+  - as: gm
+    run: "@token/set ${table}/Statue=order:1"
+  - as: gm
+    run: "@tabletop/next ${table}=Statue"
+  - as: gm
+    run: +encounter/next 999999
+    sees: There is no encounter 999999.
+  - eval: tabletoken(${table},tabletop(${table},turn),name)
+    is: Statue
+  - as: gm
+    run: +encounter/next
+  - eval: tabletoken(${table},tabletop(${table},turn),name)
+    is: Goblin 1
+    because: the tabletop follows the encounter again
   - as: gm
     run: "@tabletop/end ${table}"
   - as: gm
     run: +encounter/end
+  - god: "@nuke ${askobj}"
 cleanup: ["@nuke ${land}"]

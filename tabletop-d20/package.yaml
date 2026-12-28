@@ -107,10 +107,12 @@ objects:
       # ---- buttons -------------------------------------------------------------------
       DATA`TEMPLATE`ACTION: |-
         {"label":"","command":"","icon":"","hint":"","target":1}
-      # %0 the tabletop, %1 the token: a character's attacks against a foe of the encounter, a foe's own attack.
+      # %0 the tabletop, %1 the token, %# who chose it: a character's attacks against a foe of the encounter, a foe's
+      # own attack. +check rolls for whoever types it, and both commands use the encounter that person plays in or
+      # runs, so there is no button when that is somebody else's sheet or another encounter.
       FN`ACTION:
         value: |-
-          setq(ac_at,u(%!/FUN`FIND,%0,%1))[if(words(%q<ac_at>),if(strmatch(last(%q<ac_at>),P*),json_array(iter(v(DATA`ATTACKS),u(%!/FUN`ACTION`ATTACK,%i0),%b,|),|),json_array(json_fill(v(DATA`TEMPLATE`ACTION),/label,Attack,/command,+foe/attack <token>=<targets>,/icon,crossed-swords,/hint,Rolls this foe's attack at its target.),|)))]
+          setq(ac_at,u(%!/FUN`FIND,%0,%1))[if(words(%q<ac_at>),if(strmatch(last(%q<ac_at>),P*),if(cand(not(comp(tabletoken(%0,%1,character),objid(%#))),not(comp(u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,%#),first(%q<ac_at>)))),json_array(iter(v(DATA`ATTACKS),u(%!/FUN`ACTION`ATTACK,%i0),%b,|),|)),if(not(comp(u({{sheet-d20/sheet}}/API`ENCOUNTER`RUN,%#),first(%q<ac_at>))),json_array(json_fill(v(DATA`TEMPLATE`ACTION),/label,Attack,/command,+foe/attack <token>=<targets>,/icon,crossed-swords,/hint,Rolls this foe's attack at its target.),|))))]
         flags: [funsyntax]
       # %0 a trait key.
       FUN`ACTION`ATTACK:
@@ -124,15 +126,15 @@ objects:
         value: |-
           @assert strmatch(%0,turn); think setq(ev_at,u(%!/FUN`FIND,%1,%2)); @assert words(%q<ev_at>); think null(u({{sheet-d20/sheet}}/API`COMBATANT`TURN,first(%q<ev_at>),last(%q<ev_at>)))
         flags: [cmdsyntax]
-      # %0 +sheet, +encounter or +foe, %1 its switch: the tabletops of whoever typed it show what changed, and when it
-      # moved the encounter's turn on, theirs goes to the same token. Only then: a token that isn't in the encounter
-      # keeps its turn while others are hurt.
+      # %0 +sheet, +encounter or +foe, %1 its switch, %2 the encounter whose turn it moved: the tabletops of whoever
+      # typed it show what changed, and when it moved their encounter's turn on, theirs goes to the same token. Only
+      # then: a token that isn't in the encounter keeps its turn while others are hurt.
       ON`CHANGE`TABLETOP:
         value: |-
-          @dolist/inline tabletops(%#)={@tabletop/refresh %i0; @if cand(strmatch(%0,encounter),member(next initiative,%1))={@include/args %!/INC`FOLLOW=on,%i0}}
+          @dolist/inline tabletops(%#)={@tabletop/refresh %i0; @if strlen(%2)={@include/args %!/INC`FOLLOW=on,%i0,enc,%2}}
         flags: [cmdsyntax]
-      # %<on> a tabletop.
+      # %<on> a tabletop, %<enc> the encounter whose turn moved.
       INC`FOLLOW:
         value: |-
-          think setqm(fo_n,u(%!/FUN`ENC,%<on>),fo_now,tabletop(%<on>,turn)); @assert cand(strlen(%q<fo_n>),strlen(%q<fo_now>)); think setq(fo_token,u(%!/FUN`BACK,%<on>,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%q<fo_n>),extract,$.turn))); @assert cand(strlen(%q<fo_token>),comp(%q<fo_token>,%q<fo_now>)); @tabletop/next %<on>=%q<fo_token>
+          think setqm(fo_n,u(%!/FUN`ENC,%<on>),fo_now,tabletop(%<on>,turn)); @assert cand(not(comp(%q<fo_n>,%<enc>)),strlen(%q<fo_now>)); think setq(fo_token,u(%!/FUN`BACK,%<on>,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%q<fo_n>),extract,$.turn))); @assert cand(strlen(%q<fo_token>),comp(%q<fo_token>,%q<fo_now>)); @tabletop/next %<on>=%q<fo_token>
         flags: [cmdsyntax]

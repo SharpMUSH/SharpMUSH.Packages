@@ -64,7 +64,7 @@ slots:
     since: 2.6.0
     object: sheet
     attribute: SLOT`CHANGES
-    description: "A +sheet, +encounter or +foe command with a switch is over, so hit points, conditions or turns may have changed. The contribution is an ON`CHANGE`<NAME> attribute, triggered with %# who typed it, %0 the command (sheet, encounter or foe) and %1 its switch. A command that was refused runs it too."
+    description: "A +sheet, +encounter or +foe command with a switch is over, so hit points, conditions or turns may have changed. The contribution is an ON`CHANGE`<NAME> attribute, triggered with %# who typed it, %0 the command (sheet, encounter or foe), %1 its switch and %2 the encounter whose turn it moved, or nothing. A command that was refused runs it too, without %2."
 
 objects:
   # The command object, in the master room. Admin because it adds the commands (@command/add, @hook),
@@ -648,7 +648,7 @@ objects:
       # What fills the slot changes hears of it last, so it reads what the command left behind.
       INC`COMMAND`RUN:
         value: |-
-          @assert hastype(%#,player)=@pemit %#=notice(SHEET,Only players have a sheet.,warn); think u(%!/FUN`COMMAND`PARSE,%<word>,%<table>,%<switches>,%<argument>); @assert cor(strmatch(%<table>,CHECK),lte(words(%q<cmd_switch_list>),1))=@pemit %#=notice(SHEET,Use one switch at a time.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(SHEET,+%q<cmd_word> has no /%q<cmd_switch> switch.[u(%!/FUN`HINT,SWITCHES,%q<cmd_word>)],warn); @include/nobreak %!/INC`%q<cmd_route>; @if cand(strlen(%q<cmd_switch>),not(strmatch(%<table>,CHECK)))={@dolist/inline v(SLOT`CHANGES)={@trigger/spoof %i0=%q<cmd_word>,%q<cmd_switch>}}
+          @assert hastype(%#,player)=@pemit %#=notice(SHEET,Only players have a sheet.,warn); think u(%!/FUN`COMMAND`PARSE,%<word>,%<table>,%<switches>,%<argument>); @assert cor(strmatch(%<table>,CHECK),lte(words(%q<cmd_switch_list>),1))=@pemit %#=notice(SHEET,Use one switch at a time.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(SHEET,+%q<cmd_word> has no /%q<cmd_switch> switch.[u(%!/FUN`HINT,SWITCHES,%q<cmd_word>)],warn); @include/nobreak %!/INC`%q<cmd_route>; @if cand(strlen(%q<cmd_switch>),not(strmatch(%<table>,CHECK)))={@dolist/inline v(SLOT`CHANGES)={@trigger/spoof %i0=%q<cmd_word>,%q<cmd_switch>,%q<enc_turned>}}
         flags: [cmdsyntax]
       # %0 the word, %1 its route table, %2 the switches and %3 the argument, as typed. Sets cmd_word,
       # cmd_switch_list, cmd_switch (the first), cmd_argument, cmd_has_equals, cmd_left_side and
@@ -663,6 +663,7 @@ objects:
           cmd_left_side,trim(before(%3,=)),
           cmd_right_side,trim(after(%3,=)),
           cmd_route,u(%!/FUN`COMMAND`ROUTE,%1),
+          enc_turned,,
           viewer_objid,objid(%#),
           viewer_keeper,u(%!/FUN`PERM`KEEPER,%#))
         flags: [funsyntax]
@@ -1052,12 +1053,12 @@ objects:
       # more and puts them in the order.
       INC`ENCOUNTER`INITIATIVE:
         value: |-
-          @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_left_side>,from,u(%!/FUN`ENC`HERE,%#),verb,initiative; @include %!/INC`NEED`GM; @break %q<cmd_has_equals>={@include %!/INC`ENCOUNTER`INITIATIVE`ONE}; @include %!/INC`ENCOUNTER`INITIATIVE`ROLL; &ENC`%q<enc_n>`ORDER {{encounters}}=%q<init_all>; &ENC`%q<enc_n>`TURN {{encounters}}=1; &ENC`%q<enc_n>`ROUND {{encounters}}=1; @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,Initiative in [u(%!/FUN`ENC`NAME,%q<enc_n>)]: [itemize(iter(%q<init_all>,[u(%!/FUN`TOKEN`NAME,%q<enc_n>,first(%i0,~))] [last(%i0,~)],%b,|),|)]. Round 1: [tone(strong,u(%!/FUN`TOKEN`NAME,%q<enc_n>,first(first(%q<init_all>),~)))]'s turn.)
+          @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_left_side>,from,u(%!/FUN`ENC`HERE,%#),verb,initiative; @include %!/INC`NEED`GM; @break %q<cmd_has_equals>={@include %!/INC`ENCOUNTER`INITIATIVE`ONE}; @include %!/INC`ENCOUNTER`INITIATIVE`ROLL; &ENC`%q<enc_n>`ORDER {{encounters}}=%q<init_all>; &ENC`%q<enc_n>`TURN {{encounters}}=1; &ENC`%q<enc_n>`ROUND {{encounters}}=1; think setq(enc_turned,%q<enc_n>); @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,Initiative in [u(%!/FUN`ENC`NAME,%q<enc_n>)]: [itemize(iter(%q<init_all>,[u(%!/FUN`TOKEN`NAME,%q<enc_n>,first(%i0,~))] [last(%i0,~)],%b,|),|)]. Round 1: [tone(strong,u(%!/FUN`TOKEN`NAME,%q<enc_n>,first(first(%q<init_all>),~)))]'s turn.)
         flags: [cmdsyntax]
       # +encounter/initiative <encounter>=<name>: rolls one token's initiative and puts it in the order.
       INC`ENCOUNTER`INITIATIVE`ONE:
         value: |-
-          @include/args %!/INC`NEED`TOKEN=typed,%q<cmd_right_side>; think setq(init_one,u(%!/FUN`INIT`ROLL,%q<enc_n>,%q<enc_token>)); &ENC`%q<enc_n>`ORDER {{encounters}}=[u(%!/FUN`INIT`SORT,[iter(get({{encounters}}/ENC`%q<enc_n>`ORDER),if(comp(first(%i0,~),%q<enc_token>),%i0))] %q<init_one>)]; @if not(get({{encounters}}/ENC`%q<enc_n>`ROUND))={&ENC`%q<enc_n>`ROUND {{encounters}}=1; &ENC`%q<enc_n>`TURN {{encounters}}=1}; @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,[u(%!/FUN`TOKEN`NAME,%q<enc_n>,%q<enc_token>)] rolls initiative: [last(%q<init_one>,~)].)
+          @include/args %!/INC`NEED`TOKEN=typed,%q<cmd_right_side>; think setqm(init_one,u(%!/FUN`INIT`ROLL,%q<enc_n>,%q<enc_token>),init_had,first(extract(get({{encounters}}/ENC`%q<enc_n>`ORDER),get({{encounters}}/ENC`%q<enc_n>`TURN),1),~)); &ENC`%q<enc_n>`ORDER {{encounters}}=[u(%!/FUN`INIT`SORT,[iter(get({{encounters}}/ENC`%q<enc_n>`ORDER),if(comp(first(%i0,~),%q<enc_token>),%i0))] %q<init_one>)]; @if not(get({{encounters}}/ENC`%q<enc_n>`ROUND))={&ENC`%q<enc_n>`ROUND {{encounters}}=1; &ENC`%q<enc_n>`TURN {{encounters}}=1}; think if(comp(first(extract(get({{encounters}}/ENC`%q<enc_n>`ORDER),get({{encounters}}/ENC`%q<enc_n>`TURN),1),~),%q<init_had>),setq(enc_turned,%q<enc_n>)); @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,[u(%!/FUN`TOKEN`NAME,%q<enc_n>,%q<enc_token>)] rolls initiative: [last(%q<init_one>,~)].)
         flags: [cmdsyntax]
       # Rolls initiative for every member and every foe still up, sorted, into init_all.
       INC`ENCOUNTER`INITIATIVE`ROLL:
@@ -1080,7 +1081,7 @@ objects:
       # Moves the turn and round on, and ticks the conditions of the token whose turn it is.
       INC`ENCOUNTER`NEXT`ADVANCE:
         value: |-
-          think setqm(next_round,add(get({{encounters}}/ENC`%q<enc_n>`ROUND),lte(%q<next_turn>,get({{encounters}}/ENC`%q<enc_n>`TURN))),next_token,first(extract(%q<next_order>,%q<next_turn>,1),~)); &ENC`%q<enc_n>`TURN {{encounters}}=%q<next_turn>; &ENC`%q<enc_n>`ROUND {{encounters}}=%q<next_round>; think setq(next_ended,u(%!/FUN`COND`TICK,%q<enc_n>,%q<next_token>))
+          think setqm(next_round,add(get({{encounters}}/ENC`%q<enc_n>`ROUND),lte(%q<next_turn>,get({{encounters}}/ENC`%q<enc_n>`TURN))),next_token,first(extract(%q<next_order>,%q<next_turn>,1),~)); &ENC`%q<enc_n>`TURN {{encounters}}=%q<next_turn>; &ENC`%q<enc_n>`ROUND {{encounters}}=%q<next_round>; think setqm(enc_turned,%q<enc_n>,next_ended,u(%!/FUN`COND`TICK,%q<enc_n>,%q<next_token>))
         flags: [cmdsyntax]
       # +encounter/order [<n>]: the round, the order and whose turn it is.
       INC`ENCOUNTER`ORDER:
@@ -1775,7 +1776,12 @@ objects:
       # %0 someone: the encounter they play in now, else the one they run here, or nothing.
       API`ENCOUNTER`OF:
         value: |-
-          setqm(eo_n,u(%!/FUN`ENC`ACTIVE,%0),eo_foe,u(%!/FUN`FOE`ENC,%0))[cond(strlen(%q<eo_n>),%q<eo_n>,cand(isint(%q<eo_foe>),u(%!/FUN`ENC`GM,%0,%q<eo_foe>)),%q<eo_foe>)]
+          setq(eo_n,u(%!/FUN`ENC`ACTIVE,%0))[if(strlen(%q<eo_n>),%q<eo_n>,u(%!/API`ENCOUNTER`RUN,%0))]
+        flags: [VISUAL]
+      # %0 someone: the encounter they run here, which their +foe commands use, or nothing.
+      API`ENCOUNTER`RUN:
+        value: |-
+          setq(er_n,u(%!/FUN`FOE`ENC,%0))[if(cand(isint(%q<er_n>),u(%!/FUN`ENC`GM,%0,%q<er_n>)),%q<er_n>)]
         flags: [VISUAL]
       DATA`TEMPLATE`API`ENCOUNTER: |-
         {"n":null,"title":"","room":"","gm":"","round":0,"turn":"","order":"","tokens":""}

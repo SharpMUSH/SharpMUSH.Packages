@@ -11,6 +11,7 @@ SharpMUSH (the `tabletop` package). A bridge between the two.
   pass the same turn: whichever is used, the other follows, and conditions count down once.
 - **Buttons.** In an encounter, a character's token has **Attack (Strength)** and **Attack (Dexterity)**, which roll
   `+check` against its target's armor class. A foe's token has **Attack**, which rolls `+foe/attack`.
+  Players have buttons on their own token, and whoever runs the encounter on the foes'.
 
 A tabletop goes with the encounter its storyteller runs or plays in, in the room they stand in.
 
