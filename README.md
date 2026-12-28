@@ -23,7 +23,11 @@ back if you change your mind.
   them as a map of steps in the portal, staff approve them, and the rolls come from whichever sheet the game uses.
 - **Things to do on the grid.** Ninefold, a card game for two on a three-by-three board; Radio, frequencies players
   tune in to and speak on; verse and canon details for scenes; and roll tables for the GM.
-- **Tiles for your maps.** Pixel tile sets that draw a World map to suit your game, from whole lands to the streets and rooms of a town: mecha battlefields, colonies, the Moon and Mars, desert worlds, one land in six ages and more.
+- **Tiles for your maps.** Six pixel tile sets that draw a World map in six ages, from coral reefs to gardens in the sky.
+  Seven more go with a theme: a Western town, a gothic city, a gaslit one, a fishing harbour, a rose garden by a lake,
+  a mountain sanctuary and a rusting port.
+  Fifteen more are for science fiction and giant robots, with lands, streets and rooms: battlefields, space colonies,
+  the Moon and Mars, desert worlds and more.
 - **A look for the portal.** Themes staff pick for the whole game, or players pick for themselves.
 - **Sound packs** for the notification sounds in Play and the client.
 
@@ -95,20 +99,31 @@ package's README, pictures included.
 </tr>
 <tr>
 <td align="center" valign="top" width="33%"><a href="tiles-gnomon/"><img src="tiles-gnomon/shots/cover.webp" alt="Gnomon Tiles" width="100%" /><br><img src="tiles-gnomon/logo.svg" alt="" width="24" /> <b>Gnomon Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-mecha/"><img src="tiles-mecha/shots/cover.webp" alt="Mecha Tiles" width="100%" /><br><img src="tiles-mecha/logo.svg" alt="" width="24" /> <b>Mecha Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-mecha-rooms/"><img src="tiles-mecha-rooms/shots/cover.webp" alt="Mecha Room Tiles" width="100%" /><br><img src="tiles-mecha-rooms/logo.svg" alt="" width="24" /> <b>Mecha Room Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-dry-gulch/"><img src="tiles-dry-gulch/shots/cover.webp" alt="Dry Gulch Tiles" width="100%" /><br><img src="tiles-dry-gulch/logo.svg" alt="" width="24" /> <b>Dry Gulch Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-black-spires/"><img src="tiles-black-spires/shots/cover.webp" alt="Black Spires Tiles" width="100%" /><br><img src="tiles-black-spires/logo.svg" alt="" width="24" /> <b>Black Spires Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-gaslight-row/"><img src="tiles-gaslight-row/shots/cover.webp" alt="Gaslight Row Tiles" width="100%" /><br><img src="tiles-gaslight-row/logo.svg" alt="" width="24" /> <b>Gaslight Row Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-lamplight-bay/"><img src="tiles-lamplight-bay/shots/cover.webp" alt="Lamplight Bay Tiles" width="100%" /><br><img src="tiles-lamplight-bay/logo.svg" alt="" width="24" /> <b>Lamplight Bay Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-rosemere/"><img src="tiles-rosemere/shots/cover.webp" alt="Rosemere Tiles" width="100%" /><br><img src="tiles-rosemere/logo.svg" alt="" width="24" /> <b>Rosemere Tiles</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="tiles-quiet-heights/"><img src="tiles-quiet-heights/shots/cover.webp" alt="Quiet Heights Tiles" width="100%" /><br><img src="tiles-quiet-heights/logo.svg" alt="" width="24" /> <b>Quiet Heights Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-rustwater/"><img src="tiles-rustwater/shots/cover.webp" alt="Rustwater Tiles" width="100%" /><br><img src="tiles-rustwater/logo.svg" alt="" width="24" /> <b>Rustwater Tiles</b></a></td>
+<td align="center" valign="top" width="33%"><a href="tiles-mecha/"><img src="tiles-mecha/shots/cover.webp" alt="Mecha Tiles" width="100%" /><br><img src="tiles-mecha/logo.svg" alt="" width="24" /> <b>Mecha Tiles</b></a></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="33%"><a href="tiles-mecha-rooms/"><img src="tiles-mecha-rooms/shots/cover.webp" alt="Mecha Room Tiles" width="100%" /><br><img src="tiles-mecha-rooms/logo.svg" alt="" width="24" /> <b>Mecha Room Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-mecha-streets/"><img src="tiles-mecha-streets/shots/cover.webp" alt="Mecha Street Tiles" width="100%" /><br><img src="tiles-mecha-streets/logo.svg" alt="" width="24" /> <b>Mecha Street Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-far-future/"><img src="tiles-far-future/shots/cover.webp" alt="Far Future Tiles" width="100%" /><br><img src="tiles-far-future/logo.svg" alt="" width="24" /> <b>Far Future Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-far-future-rooms/"><img src="tiles-far-future-rooms/shots/cover.webp" alt="Far Future Room Tiles" width="100%" /><br><img src="tiles-far-future-rooms/logo.svg" alt="" width="24" /> <b>Far Future Room Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-far-future-rooms/"><img src="tiles-far-future-rooms/shots/cover.webp" alt="Far Future Room Tiles" width="100%" /><br><img src="tiles-far-future-rooms/logo.svg" alt="" width="24" /> <b>Far Future Room Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-far-future-streets/"><img src="tiles-far-future-streets/shots/cover.webp" alt="Far Future Street Tiles" width="100%" /><br><img src="tiles-far-future-streets/logo.svg" alt="" width="24" /> <b>Far Future Street Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-kenney-interface/"><img src="sounds-kenney-interface/shots/interface.webp" alt="Kenney Interface Sounds" width="100%" /><br><b>Kenney Interface Sounds</b></a></td>
-<td align="center" valign="top" width="33%"><a href="sounds-freesound-notifications/"><img src="sounds-freesound-notifications/shots/picker.webp" alt="Freesound Notification Sounds" width="100%" /><br><b>Freesound Notification Sounds</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="sounds-freesound-notifications/"><img src="sounds-freesound-notifications/shots/picker.webp" alt="Freesound Notification Sounds" width="100%" /><br><b>Freesound Notification Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-sharpmush-notifications/"><img src="sounds-sharpmush-notifications/shots/picker.webp" alt="SharpMUSH Notification Sounds" width="100%" /><br><b>SharpMUSH Notification Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-sharpie/"><img src="sounds-sharpie/shots/picker.webp" alt="Sharpie Sounds" width="100%" /><br><b>Sharpie Sounds</b></a></td>
 </tr>
@@ -121,7 +136,7 @@ Grouped by the `category` and `subcategory` each `package.yaml` declares. Add-on
 that join a package to `+help`, `+config`, `+app`, scenes, the portal or Duties; install them beside it.
 
 <!-- packages-table:begin (generated by tools/readme-packages-table.py) -->
-**108 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (7) · [Sounds](#sounds) (4)
+**115 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (14) · [Sounds](#sounds) (4)
 
 ### Game System
 
@@ -221,6 +236,13 @@ Pictures for World maps: a set draws the land and the rooms of a map in its own 
 | Package | Version | What it does |
 |---|---|---|
 | <img src="tiles-gnomon/logo.svg" alt="" width="20" /> [Gnomon Tiles](tiles-gnomon/)<br><sub>`tiles-gnomon`</sub> | 1.0.0 | Six pixel tile sets that draw one land in six ages: Coral Age, Orchard Age, Brass Age, Salt Age, Lantern Age and High Gardens. Every set draws a sundial as large as a hill, so a map can keep its landmark while the age around it changes. |
+| <img src="tiles-dry-gulch/logo.svg" alt="" width="20" /> [Dry Gulch Tiles](tiles-dry-gulch/)<br><sub>`tiles-dry-gulch`</sub> | 1.0.0 | A timber town in mesa country, with a railway depot, a stamp mill, a rodeo and a fort, and a second set for indoors: a saloon, a bank, a jail and a mine. |
+| <img src="tiles-black-spires/logo.svg" alt="" width="20" /> [Black Spires Tiles](tiles-black-spires/)<br><sub>`tiles-black-spires`</sub> | 1.0.0 | A dark modern city of black spires, with a hospital, a theatre and an elevated railway, and a second set for indoors: a club, a crypt, a museum and a metro platform. |
+| <img src="tiles-gaslight-row/logo.svg" alt="" width="20" /> [Gaslight Row Tiles](tiles-gaslight-row/)<br><sub>`tiles-gaslight-row`</sub> | 1.0.0 | A foggy city of brick terraces, with a railway terminus, a hospital and a private club, and a second set for indoors: a seance room, a laboratory and a detective's rooms. |
+| <img src="tiles-lamplight-bay/logo.svg" alt="" width="20" /> [Lamplight Bay Tiles](tiles-lamplight-bay/)<br><sub>`tiles-lamplight-bay`</sub> | 1.0.0 | A small fishing harbour with a ferry terminal, a fish market and a fairground, and a second set for indoors: a tavern, a ship's bridge, a cafe and a whale museum. |
+| <img src="tiles-rosemere/logo.svg" alt="" width="20" /> [Rosemere Tiles](tiles-rosemere/)<br><sub>`tiles-rosemere`</sub> | 1.0.0 | A lakeside town of pastel houses, with a wedding arch, an orangery and a vineyard, and a second set for indoors: a ballroom, a restaurant, a bridal room and a tea room. |
+| <img src="tiles-quiet-heights/logo.svg" alt="" width="20" /> [Quiet Heights Tiles](tiles-quiet-heights/)<br><sub>`tiles-quiet-heights`</sub> | 1.0.0 | A mountain valley of ivory halls, with a bath house, a windmill and a great tree, and a second set for indoors: a meditation hall, a shrine, a bell room and a cave. |
+| <img src="tiles-rustwater/logo.svg" alt="" width="20" /> [Rustwater Tiles](tiles-rustwater/)<br><sub>`tiles-rustwater`</sub> | 1.0.0 | A painted harbour quarter gone to rust, with a cinema, a clinic and a scrapyard, and a second set for indoors: a police station, a morgue, a dance floor and a wrecked flat. |
 | <img src="tiles-mecha/logo.svg" alt="" width="20" /> [Mecha Tiles](tiles-mecha/)<br><sub>`tiles-mecha`</sub> | 1.0.0 | Eight pixel tile sets for mecha games: a war-torn frontier, a bay of giant robots, an Earth of rival countries, the inside of a space colony, stations in orbit, the Moon, an ice moon and Mars. |
 | <img src="tiles-mecha-rooms/logo.svg" alt="" width="20" /> [Mecha Room Tiles](tiles-mecha-rooms/)<br><sub>`tiles-mecha-rooms`</sub> | 1.0.0 | Indoor tile sets that match the eight sets of Mecha Tiles: robot hangars, command rooms, quarters, workshops, clinics and more, seen from above. |
 | <img src="tiles-mecha-streets/logo.svg" alt="" width="20" /> [Mecha Street Tiles](tiles-mecha-streets/)<br><sub>`tiles-mecha-streets`</sub> | 1.0.0 | The towns of Mecha Tiles seen close up, in eight tile sets: streets, yards and docks, with buildings whose roofs lift when you walk in. |
