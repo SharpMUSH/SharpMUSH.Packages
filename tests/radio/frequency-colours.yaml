@@ -1,0 +1,57 @@
+# A frequency's admin gives it a colour. A listener's own +radio/color wins over it, and the game's setting is used when
+# neither is set.
+install: [radio, radio-help, radio-config]
+cleanup: ["@feed/undefine radio"]
+players:
+  admin: { roles: [radio-admin] }
+  ann:
+  bo:
+steps:
+  - as: admin
+    run: +radio/create Tower
+  - as: ann
+    run: +radio/join Tower
+  - as: ann
+    run: +radio/options Tower/color=success
+    sees: Only an admin of Tower can do that.
+  - eval: u(${object:radio/radio}/FUN`COLOUR,1,${ann})
+    is: info
+  - as: admin
+    run: +radio/options Tower/color=sparkly
+    sees: "Warning: 'sparkly' is not a colour. Use a theme colour such as info or success, or ansi() codes such as hg or +red."
+  - as: admin
+    run: +radio/options Tower/color=success
+    sees: Everyone who chose no colour of their own sees Tower like this now.
+  - as: admin
+    run: +radio/examine Tower
+    sees: [Colour, success]
+  - eval: u(${object:radio/radio}/FUN`COLOUR,1,${ann})
+    is: success
+  - eval: uargs(${object:radio/radio}/FUN`LINE,frequency,1,speaker,${bo},name,Bo,style,say,text,hi,reader,${ann})
+    render: html
+    sees: [tone-success, Tower]
+
+  - as: ann
+    run: +radio/colour Tower=warning
+    sees: You see Tower like this now.
+  - eval: u(${object:radio/radio}/FUN`COLOUR,1,${ann})
+    is: warning
+  - eval: u(${object:radio/radio}/FUN`COLOUR,1,${bo})
+    is: success
+    because: a player's colour is only theirs
+  - eval: uargs(${object:radio/radio}/FUN`LINE,frequency,1,speaker,${bo},name,Bo,style,say,text,hi,reader,${ann})
+    render: html
+    sees: tone-warning
+    not_sees: tone-success
+  - as: ann
+    run: +radio/color Tower=
+  - eval: u(${object:radio/radio}/FUN`COLOUR,1,${ann})
+    is: success
+
+  - as: admin
+    run: +radio/options Tower/colour=
+  - eval: u(${object:radio/radio}/FUN`COLOUR,1,${ann})
+    is: info
+  - as: admin
+    run: +radio/options Tower/size=5
+    sees: +radio/options <frequency>/color=<colour>, /keep=<lines>, /age=<30d> or /length=<characters>.

@@ -65,7 +65,7 @@ keep playing the approved revision until the draft is approved. `+help duty writ
 
 ## Reviewing
 
-`softcode.duties.review`, held by the `duty-reviewer` role: `+duty/review`, `/approve`, `/return`,
+`softcode.duties.review`, held by wizards and by the `duty-reviewer` role: `+duty/review`, `/approve`, `/return`,
 `/note`, `/retire`, `/restore`, `/roster`, `/window`, `/end`.
 
 ## Writing a sheet system
