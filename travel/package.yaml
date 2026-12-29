@@ -1,7 +1,7 @@
 format: "1.28"
 package: travel
 title: "Travel"
-version: 1.0.0
+version: 1.0.1
 authors: [SharpMUSH]
 description: "+join and +summon bring two players together once both agree, +port goes to open places, +ooc and +ic leave the game world and come back, and an idle sweep clears the grid. Staff turn each part on or off."
 license: MIT
@@ -270,7 +270,7 @@ objects:
       INC`MEET`ASK:
         value: |-
           @break cand(strmatch(%q<meet_kind>,join),v(DATA`CONFIG`PORT),not(isdbref(pmatch(%<name>))))={@include/args %!/INC`PORT`FIND=name,%<name>; @include/args %!/INC`PORT`GO=to,%q<port_to>}; @include/args %!/INC`NEED`CHARACTER=name,%<name>; @assert u(%!/FUN`ONLINE,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not connected.,warn); @break strmatch(objid(loc(%#)),objid(loc(%q<who>)))=@pemit %#=notice(TRAVEL,You are both here already.,warn); think setqm(meet_mover,if(strmatch(%q<meet_kind>,join),%:,%q<who>),
-          meet_to,if(strmatch(%q<meet_kind>,join),%q<who>,%:)); @break permission(%#,softcode.travel.staff)=@include %!/INC`MEET`MOVE; @break cand(strmatch(%q<meet_kind>,join),not(u(%!/FUN`HELD,%:)),u(%!/FUN`DIRECT,%q<who>))={&TRAVEL`ASK`[u(%!/FUN`KEY,%:)] %q<who>; @include %!/INC`MEET`MOVE}; @include %!/INC`NEED`APPROVED; @assert u(%!/FUN`APPROVED,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not approved yet.,warn); @assert u(%!/FUN`TAKES,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not taking requests.,warn); @break u(%!/FUN`HELD,%q<meet_mover>)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%q<meet_mover>),warn); @break strmatch(u(%!/FUN`ASK,%:,%q<who>),if(strmatch(%q<meet_kind>,join),summon,join))={&TRAVEL`ASK`[u(%!/FUN`KEY,%q<who>)] %#; @include %!/INC`MEET`MOVE}; @break strmatch(u(%!/FUN`ASK,%q<who>,%:),%q<meet_kind>)=@pemit %#=notice(TRAVEL,You have asked [name(%q<who>)] already. Give them a moment.,warn); &TRAVEL`ASK`[u(%!/FUN`KEY,%:)] %q<who>=%q<meet_kind> [secs()]; @pemit %#=notice(TRAVEL,if(strmatch(%q<meet_kind>,join),You asked to join [name(%q<who>)].,You asked [name(%q<who>)] to come to you.) They have [u(%!/FUN`SPAN,v(DATA`CONFIG`REQUEST-AGE))] to answer.,ok); @pemit %q<who>=notice(TRAVEL,[name(%#)] [if(strmatch(%q<meet_kind>,join),asks to join you here,asks you to come to them)]. [u(%!/FUN`LINK,+%q<meet_kind>/accept,%#)] or [u(%!/FUN`LINK,+%q<meet_kind>/decline,%#)]%, within [u(%!/FUN`SPAN,v(DATA`CONFIG`REQUEST-AGE))].,info)
+          meet_to,if(strmatch(%q<meet_kind>,join),%q<who>,%:)); @break permission(%#,softcode.travel.staff)=@include %!/INC`MEET`MOVE; @break cand(strmatch(%q<meet_kind>,join),not(u(%!/FUN`HELD,%:)),u(%!/FUN`DIRECT,%q<who>))={&TRAVEL`ASK`[u(%!/FUN`KEY,%:)] %q<who>; @include %!/INC`MEET`MOVE}; @include %!/INC`NEED`APPROVED; @assert u(%!/FUN`APPROVED,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not approved yet.,warn); @assert u(%!/FUN`TAKES,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not taking requests.,warn); @break u(%!/FUN`HELD,%q<meet_mover>)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%q<meet_mover>),warn); @break strmatch(u(%!/FUN`ASK,%:,%q<who>),if(strmatch(%q<meet_kind>,join),summon,join))={&TRAVEL`ASK`[u(%!/FUN`KEY,%q<who>)] %#; @include %!/INC`MEET`MOVE}; @break strmatch(u(%!/FUN`ASK,%q<who>,%:),%q<meet_kind>)=@pemit %#=notice(TRAVEL,You have asked [name(%q<who>)] already. Give them a moment.,warn); &TRAVEL`ASK`[u(%!/FUN`KEY,%:)] %q<who>=%q<meet_kind> [secs()]; &TRAVEL`ASKED %#=setunion(u(%!/FUN`ASKED,%:),objid(%q<who>)); @pemit %#=notice(TRAVEL,if(strmatch(%q<meet_kind>,join),You asked to join [name(%q<who>)].,You asked [name(%q<who>)] to come to you.) They have [u(%!/FUN`SPAN,v(DATA`CONFIG`REQUEST-AGE))] to answer.,ok); @pemit %q<who>=notice(TRAVEL,[name(%#)] [if(strmatch(%q<meet_kind>,join),asks to join you here,asks you to come to them)]. [u(%!/FUN`LINK,+%q<meet_kind>/accept,%#)] or [u(%!/FUN`LINK,+%q<meet_kind>/decline,%#)]%, within [u(%!/FUN`SPAN,v(DATA`CONFIG`REQUEST-AGE))].,info)
         flags: [cmdsyntax]
       # Sets who and meet_kind to the request %<name> made of the player. With no name, the only one waiting.
       INC`NEED`ASKER:
@@ -420,22 +420,24 @@ objects:
       # Sweeps now, whether or not the sweep is on.
       INC`TRAVEL`SWEEP:
         value: |-
-          think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include %!/INC`SWEEP; @pemit %#=notice(TRAVEL,if(words(%q<sweep_idlers>),Swept [itemize(iter(%q<sweep_idlers>,name(%i0),%b,|),|)].,Nobody has been idle in character for [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))].),ok)
+          think setq(sweep_idle,u(%!/FUN`IDLE)); think setq(sweep_teller,%:); @pemit %#=notice(TRAVEL,if(words(%q<sweep_idle>),Idle for [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))] or more: [words(%q<sweep_idle>)]. Those in character are moved and named here.,Nobody has been idle for [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))].),ok); @include %!/INC`SWEEP
         flags: [cmdsyntax]
 
       # ---- the idle sweep --------------------------------------------------------------------
-      # Moves everybody in sweep_idlers.
+      # Moves the characters in sweep_idle that FUN`IDLER is true for, and names each to sweep_teller, if set.
+      # Each is checked and moved in a queue entry of its own: checking a crowd in one entry passes the function limit.
       INC`SWEEP:
         value: |-
-          @dolist/inline %q<sweep_idlers>={&TRAVEL`BACK ##=objid(loc(##)); @pemit ##=notice(TRAVEL,You were idle for more than [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))]%, so you were moved from [name(loc(##))]. +ic takes you back.,info); @include/nobreak/args %!/INC`MOVE=who,##,to,u(%!/FUN`SWEEP`TO,##)}
+          @dolist %q<sweep_idle>={@assert u(%!/FUN`IDLER,##); &TRAVEL`BACK ##=objid(loc(##)); @pemit ##=notice(TRAVEL,You were idle for more than [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))]%, so you were moved from [name(loc(##))]. +ic takes you back.,info); @include/nobreak/args %!/INC`MOVE=who,##,to,u(%!/FUN`SWEEP`TO,##); @assert strlen(%q<sweep_teller>); @pemit %q<sweep_teller>=notice(TRAVEL,Swept [name(##)].,ok)}
         flags: [cmdsyntax]
       FUN`SWEEP`TO:
         value: |-
           if(isdbref(v(DATA`CONFIG`OOC-ROOM)),v(DATA`CONFIG`OOC-ROOM),objid(home(%0)))
         flags: [funsyntax]
-      FUN`IDLERS:
+      # Everybody idle for long enough, wherever they are. Runs over every connected character, so it calls little.
+      FUN`IDLE:
         value: |-
-          squish(iter(lwhoid(),if(u(%!/FUN`IDLER,%i0),%i0)))
+          setq(sweep_after,v(DATA`CONFIG`SWEEP-AFTER))[squish(iter(lwhoid(),if(gte(idle(%i0),%q<sweep_after>),%i0)))]
         flags: [funsyntax]
       # %0 a character: 1 when the sweep would move them. scenewhere() is the Scene plugin's: without it no room has a scene.
       FUN`IDLER:
@@ -458,7 +460,7 @@ objects:
         flags: [cmdsyntax]
       TRIG`SWEEP:
         value: |-
-          @assert v(DATA`CONFIG`SWEEP); think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include %!/INC`SWEEP
+          @assert v(DATA`CONFIG`SWEEP); think setq(sweep_idle,u(%!/FUN`IDLE)); think setq(sweep_teller,); @include %!/INC`SWEEP
         flags: [cmdsyntax]
       # +config runs this after a change. %<by> changed it, and a job belongs to a player with an account, so it is theirs.
       ACONFIG:
@@ -553,10 +555,10 @@ objects:
         value: |-
           squish(iter(lattr(%0/TRAVEL`ASK`*),if(isobjid(setr(ask_from,#[edit(last(%i0,`),_,:)])),if(strlen(u(%!/FUN`ASK,%0,%q<ask_from>)),%q<ask_from>))))
         flags: [funsyntax]
-      # %0 a character: whose answer they wait for.
+      # %0 a character: whose answer they wait for. TRAVEL`ASKED on them lists whom they asked; FUN`ASK says which still stand.
       FUN`ASKED:
         value: |-
-          squish(iter(lwhoid(%#),if(strlen(u(%!/FUN`ASK,%i0,%0)),%i0)))
+          squish(iter(setinter(get(%0/TRAVEL`ASKED),lwhoid(%#)),if(strlen(u(%!/FUN`ASK,%i0,%0)),%i0)))
         flags: [funsyntax]
       # %0 a character: 1 while connected. One the player can't see on WHO counts as not connected.
       FUN`ONLINE:
@@ -752,7 +754,7 @@ objects:
 
         ## The idle sweep
 
-        `+config travel/sweep=yes` starts it. It makes a scheduled job of yours, which runs every minute and moves whoever has been idle in an in-character room for longer than `sweep-after`. `@job/list` shows the job, and `@job/schedule` changes how often it runs. `+travel/sweep` sweeps once, right away. Staff are never moved, and neither is anybody in a running scene unless `sweep-scenes` is on.
+        `+config travel/sweep=yes` starts it. It makes a scheduled job of yours, which runs every minute and moves whoever has been idle in an in-character room for longer than `sweep-after`. `@job/list` shows the job, and `@job/schedule` changes how often it runs. `+travel/sweep` sweeps once, right away, and names everyone it moves. Staff are never moved, and neither is anybody in a running scene unless `sweep-scenes` is on.
 
         Example:
 
