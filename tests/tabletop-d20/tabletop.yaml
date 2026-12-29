@@ -4,6 +4,7 @@ install: [world-map, tabletop, sheet-d20, tabletop-d20]
 players:
   gm: { room: crypt, roles: [d20-sheet-keeper] }
   ann: { room: crypt }
+  keeper: { room: office, roles: [d20-sheet-keeper] }
 unique: [map, asker]
 steps:
   - eval: create(${map})
@@ -37,6 +38,8 @@ steps:
   # In an encounter, the copy and the foes give them, and the initiative orders the turns.
   - as: gm
     run: +encounter/start ${map}
+  - eval: u(${object:sheet-d20/sheet}/API`ENCOUNTER`OF,${gm})
+    capture: enc
   - as: ann
     run: +encounter/join
   - as: gm
@@ -63,9 +66,11 @@ steps:
     is: "5 Prone Rounds left: 3"
   # The menu's conditions and the buttons of the bar type the encounter's own commands.
   - eval: "[words(tabletop(${table}/1,conditions),|)] [json_query(tabletop(${table}/1/2,json),extract,$.conditions%[0%].command)]"
-    is: "14 +encounter/condition <token>=[if(<state>,,!)] prone"
+    is: "14 +encounter/condition ${enc}/<token>=[if(<state>,,!)] prone"
   - eval: "json_query(tabletop(${table}/1/2,json),extract,$.bars%[0%].command)"
-    is: "+foe/[if(gt(<change>,0),heal,damage)] <token>=[abs(<change>)]"
+    is: "+foe/[if(gt(<change>,0),heal,damage)] ${enc}/<token>=[abs(<change>)]"
+  - eval: "json_query(tabletop(${table}/1/1,json),extract,$.bars%[0%].command)"
+    is: "+sheet/[if(gt(<change>,0),heal,damage)] ${enc}/<token>=[abs(<change>)]"
 
   # The tabletop's turn moves the encounter, and +encounter/next the tabletop.
   - as: gm
@@ -99,7 +104,7 @@ steps:
     because: ann rolls for Ann and not for the goblin
   - as: gm
     run: +buttons
-    sees: ["buttons ||[", "+foe/attack <token>=<targets>"]
+    sees: ["buttons ||[", "+foe/attack ${enc}/<token>=<targets>"]
     because: +check would roll the storyteller's own sheet
 
   # A command that is refused leaves the turn of a token outside the encounter alone.
@@ -119,6 +124,53 @@ steps:
   - eval: tabletop(tabletop(${table}/1,turn))
     is: Goblin 1
     because: the tabletop follows the encounter again
+
+  # A sheet keeper who is not at the table changes a foe by the encounter's number, and the table shows it.
+  - as: keeper
+    run: +foe/damage ${enc}/goblin 1=1
+    sees: takes 1 damage
+  - eval: "json_query(tabletop(${table}/1/2,json),extract,$.bars%[0%].value)"
+    is: "4"
+  - as: keeper
+    run: +encounter/next ${enc}
+    sees: "${ann.name}'s turn"
+  - eval: tabletop(tabletop(${table}/1,turn))
+    is: ${ann.name}
+    because: the stage follows its encounter, whoever moves it on
+
+  # With one combatant left, each turn that comes back to them after the statue's is a new round there. The
+  # condition counts down once a turn, whichever command moved it on.
+  - as: gm
+    run: +encounter/remove ${ann.name}
+  - as: gm
+    run: "+tabletop/remove ${ann.name}"
+  - as: gm
+    run: +encounter/initiative
+    sees: Round 1
+  - as: gm
+    run: +encounter/condition goblin=stunned 9
+  - as: gm
+    run: "+tabletop/turn Goblin 1"
+  - as: gm
+    run: "+tabletop/next"
+  - eval: tabletop(tabletop(${table}/1,turn))
+    is: Statue
+  - eval: "json_query(u(${object:sheet-d20/sheet}/API`ENCOUNTER,${enc}),extract,$.round)"
+    capture: before
+  - as: gm
+    run: "+tabletop/next"
+  - eval: "[tabletop(tabletop(${table}/1,turn))] [sub(json_query(u(${object:sheet-d20/sheet}/API`ENCOUNTER,${enc}),extract,$.round),${before})]"
+    is: Goblin 1 1
+    because: the only combatant's turn came back
+  - eval: "after(grab(json_query(u(${object:sheet-d20/sheet}/API`COMBATANT,${enc},F1),extract,$.conditions),stunned:*),:)"
+    capture: left
+  - as: gm
+    run: "+tabletop/next"
+  - as: gm
+    run: +encounter/next
+  - eval: "[tabletop(tabletop(${table}/1,turn))] [sub(${left},after(grab(json_query(u(${object:sheet-d20/sheet}/API`COMBATANT,${enc},F1),extract,$.conditions),stunned:*),:))]"
+    is: Goblin 1 1
+    because: the stage's turn followed the encounter's, and is not counted again
   - as: gm
     run: "+tabletop/end ${table}"
   - as: gm

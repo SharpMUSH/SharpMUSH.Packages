@@ -68,10 +68,12 @@ Every sheet package answers `+sheet` and `+check`. Install one sheet package per
 | `+check init` | all | Dexterity + Insight with the Initiative bonus |
 | `+check/support <leader>=<attr>+<attr>` | all | A check against 10 that helps the leader's next group check |
 | `+check/group <attr>+<attr>[=<difficulty>]` | all | The leader's check: +1 for each supporter who succeeded, and the strongest of their bonds with the leader |
-| `+encounter [<n>]` | all | The battle screen of the encounter you are in, or the one here, with each member's copy |
+| `+encounter [<n>]` | all | The battle screen of your active encounter, or of the one with that number, with each member's copy |
+| `+encounter/list` | all | The encounters here and the ones you are in or run; every one for keepers |
 | `+encounter/start [<title>]` | all | A new encounter in this room, with you as its GM |
 | `+encounter/join [<n>]`, `/leave [<n>]` | all | Take part with a copy of your HP, MP, IP and status effects, or drop it |
-| `+encounter/use [<n>]` | all | Which of your encounters in this room your commands use; nothing for the last joined |
+| `+encounter/use [<n>]` | all | Make an encounter you are in or run your active one, or say which one is |
+| `+encounter/<command> <n>/...`, `+foe/<command> <n>/...`, `+sheet/<command> <n>/...` | as the command | Use encounter `<n>` for this one command |
 | `+encounter/add <name>[=<n>]` | keeper | Bring a character in |
 | `+encounter/remove`, `/keep <name>[=<n>]` | GM | Take a member out, or write their copy onto their sheet |
 | `+encounter/end [<n>]` | GM | Ends it; every copy goes |
@@ -123,9 +125,14 @@ that encounter is the one the member uses.
   keeper's `+sheet/award`, a duty's reward, a level-up's 10 experience and `+sheet/buy`. Both start at 0,
   and the total is a cache rebuilt from the ledger. Only a keeper takes one of these entries off.
 - An encounter copies a member's HP, MP, IP and status effects when they join. While the member is in
-  the room where it runs, the commands use that copy: the one `+encounter/use` picked, else the last
-  joined. Anywhere else, and for the API that Duties calls, the sheet is used. Ending an encounter
-  drops every copy, so the sheet has only what the GM kept with `/keep`.
+  the room where it runs, the commands use that copy: their active encounter's, or the last one
+  joined when that is elsewhere. Anywhere else, and for the API that Duties calls, the sheet is used.
+  Ending an encounter drops every copy, so the sheet has only what the GM kept with `/keep`.
+- Each person has one active encounter, kept on the character: the one a command without a number uses, from any
+  room. Starting or joining an encounter makes it active, and `+encounter/use <n>` picks another. When someone
+  walks into a room with an encounter they are in or run, that one is active there, unless they pick another in
+  that room. A number and a slash name another encounter for one command and change nobody's active encounter:
+  `+foe/hp 3/imp a=-5` or `+sheet/hp 3/Alice=-5`. Numbers of ended encounters are not given out again.
 - A conflict alternates the sides one creature at a time; when one side has no turns left the other
   takes the rest, and the round ends when everyone has acted. A soldier has one turn a round, an elite
   two, a champion its number. A character's action on their side's turn takes that turn; one out of turn
@@ -169,7 +176,8 @@ FABULA`AFFINITY`<TYPE>        vu rs im ab, rebuilt from the build ledger's affin
 FABULA`BENEFIT`<KEY>          for a class that gives +5 HP or MP: 1 for HP, 3 for MP, rebuilt from the benefit entries
 FABULA`SUPPORTS               the supporters of their next group check
 FABULA`ENCOUNTERS             the encounters they are in, last joined last
-FABULA`USING                  the one +encounter/use picked
+FABULA`USING                  the active encounter: the last one started, joined or picked
+FABULA`USINGROOM              the room it was started, joined or picked in
 ```
 
 `ATTR`, `RAISES`, `CLASS`, `SKILL`, `BONUS`, `AFFINITY` and `BENEFIT` are rebuilt from `LEDGER` after every change. `WALLET` moves

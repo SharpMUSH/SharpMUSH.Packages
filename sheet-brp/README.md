@@ -51,19 +51,21 @@ Every sheet package answers `+sheet` and `+check`. Install one sheet package per
 | `+sheet/coin -<n> [<reason>]` | player | Spend coin |
 | `+sheet/traits` | all | The characteristics, and the skills with their base chances |
 | `+check[/private] <skill>[+<n>\|-<n>][=<difficulty>]` | all | `Alice rolls Climb (55%, difficult, halved: 28%): 1d100[23] = 23: a success (roll 9)`; a success on a skill marks its experience check |
-| `+encounter [<n>]` | all | The encounters here and yours, or one |
-| `+encounter/start [<title>]`, `/join [<n>]`, `/leave [<n>]`, `/use <n>` | all | Start, join, leave, pick which copy you play from |
+| `+encounter [<n>]` | all | Your active encounter, or the one with that number |
+| `+encounter/list` | all | The encounters here and the ones you are in or run; every one for sheet keepers |
+| `+encounter/start [<title>]`, `/join [<n>]`, `/leave [<n>]` | all | Start one in your room and run it, take part with a copy of your sheet, or come out |
+| `+encounter/use [<n>]` | all | Make an encounter you are in or run your active one, or say which one is |
+| `+encounter/<command> <n>/...`, `+foe/<command> <n>/...`, `+sheet/<command> <n>/...` | as the command | Use encounter `<n>` for this one command |
 | `+encounter/add <name>[=<n>]`, `/remove`, `/keep`, `/end [<n>]` | its GM, keepers | Run it; `/keep` writes a copy back to the sheet |
 | `+encounter/initiative [<n>][=<name or creature>]` | its GM, keepers | Put everyone in order, by DEX highest first, or by strike rank lowest first; or one more |
 | `+encounter/next [<n>]` | its GM, keepers, whoever's turn it is | Pass the turn on, skipping creatures that are down; after the last, a new round |
 | `+encounter/order [<n>]` | all | The round, the order, hit points and conditions |
 | `+encounter/condition <name or creature>=<condition> [<rounds>]` | its GM, keepers | Mark a condition, counted down at the start of its holder's turns; `=!<condition>` takes it off |
-| `+foe [<creature>]` | all | The creatures in the encounter here, or one |
+| `+foe [<creature>]` | all | The creatures in your active encounter, or one |
 | `+foe/bestiary [<kind>]` | all | What a GM can add, or one kind |
 | `+foe/add <kind>[=<count>]`, `/remove <creature>` | its GM, keepers | Add creatures, numbered (`Wolf 1`), or take one out |
 | `+foe/attack <creature>[=<name>[/<armour>]]` | its GM, keepers | Roll its attack and, on a hit, its damage; given a member, it comes off their copy less their armour |
 | `+foe/damage <creature>=<n> [ignore]`, `/heal <creature>=<n\|all>` | its GM, keepers | Take damage off it, less its armour (none with `ignore`), or give hit points back |
-| `+foe/run <n>` | its GM, keepers | Pick which encounter your `+foe` commands use, when the room has several |
 
 Keepers (`softcode.brp.admin`, the **BRP Sheet Keeper** role) put `<name>/` before `/set` (up to 99
 and 999%, without points) and use `<name>=<n>` with `/hp`, `/pp` and `/coin`. They also have:
@@ -136,11 +138,18 @@ again from the ledgers.
 An encounter is a scene played from copies of the sheets. A room may hold several, and a character
 may be in several. A copy is taken when someone joins: their hit points, power points and coin as
 they are then, and no experience checks. While a character is in the room of an encounter they
-joined, hit points, power points, coin and the checks their rolls mark use that copy: the one `/use`
-picked, else the last one joined. Anywhere else the sheet applies. Rolls use the sheet's percentages.
-An encounter lasts until `/end`, over any number of days; `/end` drops every copy, and `/keep` first
-writes one character's hit points, power points and coin back to their sheet and adds the copy's
-checks to the sheet's. Nothing one encounter does touches another, or the sheet.
+joined, hit points, power points, coin and the checks their rolls mark use that copy: their active
+encounter's, or the last one joined when that is elsewhere. Anywhere else the sheet applies. Rolls
+use the sheet's percentages. An encounter lasts until `/end`, over any number of days; `/end` drops
+every copy, and `/keep` first writes one character's hit points, power points and coin back to their
+sheet and adds the copy's checks to the sheet's. Nothing one encounter does touches another, or the
+sheet.
+
+Each person has one active encounter, kept on the character: the one a command without a number uses, from any
+room. Starting or joining an encounter makes it active, and `+encounter/use <n>` picks another. When someone
+walks into a room with an encounter they are in or run, that one is active there, unless they pick another in
+that room. A number and a slash name another encounter for one command and change nobody's active encounter:
+`+foe 3/`, `+foe/damage 3/wolf 1=5` or `+sheet/hp 3/Alice=-5`. Numbers of ended encounters are not given out again.
 
 ## Creatures and the order of play
 
@@ -176,10 +185,11 @@ BRP`MONEYLEDGER`<n>     a coin ledger entry
 BRP`COIN                cache: coin; unset is 0
 BRP`MARKS               the skills marked for an experience check
 BRP`ENCOUNTERS          the encounters they are in, in the order they joined
-BRP`USING               the encounter /use picked
+BRP`USING               the active encounter: the last one started, joined or picked
+BRP`USINGROOM           the room it was started, joined or picked in
 ```
 
-On **BRP Encounters**: `ENC`<n>` the title, with `ROOM`, `GM`, `STARTED` and `COPY`<dbref number>`,
+On **BRP Encounters**: `NEXT` the last number given out, and `ENC`<n>` the title, with `ROOM`, `GM`, `STARTED` and `COPY`<dbref number>`,
 each member's copy, with `HP`, `PP`, `COIN` and `MARKS` beneath; `FOE`<k>`, creature `k`, a JSON object with
 `key` (its kind), `label`, `str`, `con`, `siz`, `dex`, `pow`, `hp`, `hpmax`, `armor`, `attack`, `weapon`,
 `damage`, `db` and `notes`; `ORDER` (`<token>~<DEX or strike rank>`), `ROUND` and `TURN`; and

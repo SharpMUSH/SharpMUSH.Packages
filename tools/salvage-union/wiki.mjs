@@ -363,6 +363,8 @@ const onThisGame = `This game keeps your Salvage Union pilot, mech and Union Cra
 
 A fight, a salvage run or another scene can be an encounter with its own copy of each member's sheet. \`+encounter/start [<title>]\` starts one and makes you its GM; \`+encounter/join\` takes a copy of your sheet into it. While you are in the room where it runs, your HP, AP, mech, re-rolls and uses are that copy, so an encounter that runs for days changes neither your sheet nor another scene. When it ends, only what the GM kept with \`+encounter/keep\` is on your sheet.
 
+Your active encounter is the one your commands use when you leave out the number. Starting or joining an encounter makes it active, and \`+encounter/use <n>\` picks another. To use a different one for a single command, put its number and a slash first, such as \`+encounter 3\` or \`+encounter/hit 3/raider=2\`; your active encounter does not change. \`+encounter/list\` shows the numbers.
+
 The GM adds the Core Book's NPCs, vehicles, drones, Bio-Titans and enemy mechs with \`+encounter/npc\` (\`+encounter/bestiary\` lists them) and rolls their actions on the NPC Action table with \`+encounter/act\`, which takes a hit's damage from your copy. \`+encounter/initiative\` starts each round of Group Initiative and \`+encounter/turn\` marks your turn; \`+encounter/hit\` damages an NPC.
 
 \`+encounter/salvage\` salvages what you wreck: a vehicle or drone breaks down into scrap, a mech rolls on the Mech Salvage table. Kept salvage puts scrap in the crawler's hold and parts on your mech's salvage, damaged until downtime repairs them in the Mech Bay; \`+mech/install\` fits them and \`+mech/breakdown\` turns them into scrap.

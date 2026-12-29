@@ -67,10 +67,12 @@ Depends on nothing. Bridges add the rest:
 | `+sheet/advance [[<name>/]<option> <what>[=<value>]]` | player | What there is to spend and on what, or spend one; keepers for anyone |
 | `+sheet/advances [<name>]` | all | Every award: who gave it, when, why, what is left and what it bought |
 | `+chargen [<name>]` | all | The steps of making a character, which are done, and what to do next |
-| `+encounter [<n>]` | all | The encounters in the room, or one of them |
+| `+encounter [<n>]` | all | Your active encounter, or the one with that number |
+| `+encounter/list` | all | The encounters here and the ones you are in or run; every one for keepers |
 | `+encounter/start [<title>]` | all | Begin an encounter here and run it as its GM |
 | `+encounter/join [<n>]` | player | Take part; the copy is taken now |
-| `+encounter/use <n>` | player | Which of your encounters in this room your play goes to |
+| `+encounter/use [<n>]` | all | Make an encounter you are in or run your active one, or say which one is |
+| `+encounter/<command> <n>/...`, `+sheet/<command> <n>/...` | as the command | Use encounter `<n>` for this one command |
 | `+encounter/leave [<n>]` | player | Leave; the copy is dropped |
 | `+encounter/add <name>[=<n>]` | GM | Bring in someone in the room |
 | `+encounter/remove <name>[=<n>]` | GM | Take someone out; their copy is dropped |
@@ -112,12 +114,15 @@ Keepers (`softcode.fate.admin`, the **Fate Sheet Keeper** role) put `<name>/` be
 An encounter has a number, a room and a GM: whoever started it, and every keeper. A room holds any
 number of them and a character may be in several. While a character stands in the room of an
 encounter they joined, `+sheet/stress`, `/consequence`, `/spend`, `/recover` and `+sheet` use that
-encounter's copy: the one they picked with `+encounter/use`, else the last they joined. Everywhere
-else they use the sheet. An encounter lasts until the GM ends it, across any number of days. Duties
-and every other reader of the sheet API use the sheet itself.
+encounter's copy: their active encounter's, or the last one joined when that is elsewhere.
+Everywhere else they use the sheet. An encounter lasts until the GM ends it, across any number of
+days. Duties and every other reader of the sheet API use the sheet itself.
 
-A GM's commands without a number go to the encounter picked with `+encounter/use`, else the one their
-play goes to, else the only one they run in the room.
+Each person has one active encounter, kept on the character: the one a command without a number uses, from any
+room. Starting or joining an encounter makes it active, and `+encounter/use <n>` picks another. When someone
+walks into a room with an encounter they are in or run, that one is active there, unless they pick another in
+that room. A number and a slash name another encounter for one command and change nobody's active encounter:
+`+encounter/harm 3/thug 1=2` or `+sheet/stress 3/Alice/physical=1`. Numbers of ended encounters are not given out again.
 
 Opposition is built with `+npc` and kept on **Fate Opposition**, each player's own until they share
 it; a player may keep `npcs` of them (50), a keeper any number. `+encounter/npc` copies one into the
@@ -180,7 +185,8 @@ FATE`CONSEQUENCE`<SLOT>     a consequence
 FATE`POINTS                 fate points; unset is the refresh
 FATE`REFRESH                a refresh from the ledger; unset is the game's
 FATE`ENCOUNTERS             the encounters they are in, in the order they joined
-FATE`USING                  the one +encounter/use picked
+FATE`USING                  the active encounter: the last one started, joined or picked
+FATE`USINGROOM              the room it was started, joined or picked in
 FATE`ADV`<n>                an award, with BY, AT, WHY, GAVE, USED`<m> (BY, AT, BACK) and VOID beneath
 FATE`UNSPENT`<n>            the cache of what each award has left; FATE`UNSPENT all of it
 ```

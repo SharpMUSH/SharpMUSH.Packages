@@ -54,20 +54,22 @@ one sheet package per game.
 | `+sheet/rebuild <name>` | keeper | Works their XP, coin and gear out again from their ledgers |
 | `+sheet/traits` | all | Every trait, its key, and what it adds |
 | `+check[/private][/advantage\|/disadvantage] <trait>[+<n>\|-<n>][=<DC or difficulty>]` | all | Roll 1d20 plus the trait for the room: `Alice checks Athletics: 1d20[13] + 6 = 19 vs DC 15: success (roll 13)` |
-| `+encounter [<n>]` | all | The encounters here and yours, or one |
+| `+encounter [<n>]` | all | Your active encounter, or the one with that number |
+| `+encounter/list` | all | The encounters here and the ones you are in or run; every one for sheet keepers |
 | `+encounter/start [<title>]` | all | Start one in your room and run it |
-| `+encounter/join [<n>]`, `/leave [<n>]`, `/use [<n>]` | all | Take part with a copy of your sheet, come out, or pick which copy you roll from here |
+| `+encounter/join [<n>]`, `/leave [<n>]` | all | Take part with a copy of your sheet, or come out |
+| `+encounter/use [<n>]` | all | Make an encounter you are in or run your active one, or say which one is |
+| `+encounter/<command> <n>/...`, `+foe/<command> <n>/...`, `+sheet/<command> <n>/...` | as the command | Use encounter `<n>` for this one command |
 | `+encounter/add`, `/remove`, `/keep <name>[=<n>]`, `/end [<n>]` | its GM, keeper | Bring someone in, take them out, write their copy's damage, coin and gear to their sheet, end it |
 | `+encounter/initiative [<n>][=<name or foe>]` | its GM, keeper | Roll initiative for everyone, or one more: 1d20 plus Dexterity, or a foe's initiative |
 | `+encounter/next [<n>]` | its GM, keeper, whoever's turn it is | Pass the turn on, skipping foes that are down; after the last, a new round |
 | `+encounter/order [<n>]` | all | The round, the order, hit points and conditions |
 | `+encounter/condition <name or foe>=<condition> [<rounds>]` | its GM, keeper | Mark a condition, counted down at the start of its holder's turns; `=!<condition>` takes it off |
-| `+foe [<foe>]` | all | The foes in the encounter here, or one |
+| `+foe [<foe>]` | all | The foes in your active encounter, or one |
 | `+foe/bestiary [<kind>]` | all | What a GM can add, or one kind |
 | `+foe/add <kind>[=<count>]`, `/remove <foe>` | its GM, keeper | Add foes from the bestiary, numbered (`Goblin 1`), or take one out |
 | `+foe/attack <foe>[=<name>[/<AC>]]` | its GM, keeper | Roll its attack and damage; with an AC, a hit comes off the member's copy |
 | `+foe/damage <foe>=<n>`, `/heal <foe>=<n\|all>` | its GM, keeper | Change a foe's hit points; at 0 it is down |
-| `+foe/run <n>` | its GM, keeper | Pick which encounter your `+foe` commands use, when the room has several |
 
 Keepers (`softcode.d20.admin`, the **D20 Sheet Keeper** role) put `<name>/` before the trait or item of
 `/set`, `/advance`, `/gear` and `/use`, and `<name>=` before the value of `/damage`, `/heal` and `/coin`,
@@ -133,10 +135,16 @@ its total, and a sheet ledger entry drops `D20`MERGED` until the next read. `+sh
 
 An encounter is a scene played from copies of the sheets. A room may hold several, and a character may be in
 several. A copy is taken when someone joins, from their sheet as it is then. While a character is in the room
-of an encounter they joined, `+check`, damage, healing, coin and gear use that copy: the one `/use` picked,
-else the last one joined. Anywhere else the sheet applies. An encounter lasts until `/end`, over any number of
-days; `/end` drops every copy, and `/keep` first writes one character's damage, coin and gear back to their
-sheet. Nothing one encounter does touches another, or the sheet.
+of an encounter they joined, `+check`, damage, healing, coin and gear use that copy: their active encounter's,
+or the last one joined when that is elsewhere. Anywhere else the sheet applies. An encounter lasts until
+`/end`, over any number of days; `/end` drops every copy, and `/keep` first writes one character's damage,
+coin and gear back to their sheet. Nothing one encounter does touches another, or the sheet.
+
+Each person has one active encounter, kept on the character: the one a command without a number uses, from any
+room. Starting or joining an encounter makes it active, and `+encounter/use <n>` picks another. When someone
+walks into a room with an encounter they are in or run, that one is active there, unless they pick another in
+that room. A number and a slash name another encounter for one command and change nobody's active encounter:
+`+foe 3/`, `+foe/damage 3/goblin 1=5` or `+sheet/damage 3/Alice=5`. Numbers of ended encounters are not given out again.
 
 The Duties provider and the `API`` functions always use the sheet itself, except ``API`ENCOUNTER``,
 ``API`COMBATANT`` and the functions below them, which read or change an encounter.
@@ -147,8 +155,7 @@ The GM of an encounter adds foes from the bestiary, a `+config` table of kinds (
 label, `ac`, `hp`, `init`, `attack`, `damage` (dice such as `1d6+2`), `level` and `notes`. The package ships
 thirteen, from a giant rat to a young dragon. A foe added to an encounter is a copy of its kind, numbered in
 that encounter, with its own hit points and conditions; changing the bestiary changes no foe already added.
-An encounter holds at most 30 foes. In a room with several encounters, `+foe/run <n>` picks the one
-`+foe` and `+encounter/condition` use.
+An encounter holds at most 30 foes.
 
 `+encounter/initiative` puts every member and every foe still standing in order. A condition with rounds
 counts down at the start of its holder's turn and goes at 0. `+encounter/end` drops the foes, the order and
@@ -168,10 +175,11 @@ D20`XP              cache: experience
 D20`COIN            cache: the coin
 D20`GEAR`<KEY>      cache: an item, <count>|<name>, the key its name in upper case
 D20`ENCOUNTERS      the encounters they are in, in the order they joined
-D20`USING           the encounter /use picked
+D20`USING           the active encounter: the last one started, joined or picked
+D20`USINGROOM       the room it was started, joined or picked in
 ```
 
-On **D20 Encounters**: `ENC`<n>` the title, with `ROOM`, `GM`, `STARTED` and `COPY`<dbref number>`, each
+On **D20 Encounters**: `NEXT` the last number given out, and `ENC`<n>` the title, with `ROOM`, `GM`, `STARTED` and `COPY`<dbref number>`, each
 member's copy, a JSON object with `level`, `scores` (`STR=15 DEX=14 ...`), `training` (`ATHLETICS=1 ...`),
 `hp`, `damage`, `coin`, `gear` (`<count>~<KEY>~<name>` items between `|`) and `encounter`.
 `FOE`<k>` is foe `k`, a JSON object with `key` (its kind), `label`, `ac`, `hp`, `hpmax`, `init`, `attack`, `damage`, `level`

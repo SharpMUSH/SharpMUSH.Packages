@@ -36,9 +36,9 @@ members go down. Bridges add the rest:
 | `+adversary [<name>]` | all | The library, or one adversary in full |
 | `+adversary/make <name>[/<peak>][=<new name>]` | all | Copy one into `+npc` as yours, its ratings moved to the PCs' best skill |
 | `+adversary/build <name>=<type> [tough] [<quality>] <skills>[/<peak>]` | all | Build a threat, hitter, boss or average/fair/good filler by the toolkit's recipe, skills best first |
-| `+adversary/mob <filler>[=<2 to 12>]` | GM | Bring a group of fillers into the encounter you run as one NPC |
+| `+adversary/mob <filler>[=<2 to 12>]` | GM | Bring a group of fillers into your active encounter as one NPC |
 | `+adversary/stunts` | all | Quick enemy stunts |
-| `+obstacle [<name>]` | in the encounter | The obstacles in it, or one |
+| `+obstacle [<name>]` | in the encounter | The obstacles in your active encounter, or one |
 | `+obstacle/list [<name>]` | all | The obstacle library |
 | `+obstacle/add <obstacle>[/<peak>][=<name>]` | GM | One from the library; one with a countdown starts it |
 | `+obstacle/hazard <name>=<rating>[/<weapon>]`, `/block` | GM | Make one |
@@ -54,8 +54,10 @@ members go down. Bridges add the rest:
 | `+countdown/hide <name>` | starter, keeper | Keep it to the starter and keepers; again shows it |
 | `+countdown/stop <name>` | starter, keeper | End it |
 
-GM is whoever runs the encounter, and sheet keepers (`softcode.fate.admin`). `+npc/set <npc>/type=`,
-`lock=`, `key=` and `limit=` set an NPC's type, resistance and limitation.
+GM is whoever runs the encounter, and sheet keepers (`softcode.fate.admin`). `+obstacle` (all but
+`/list`) and `+adversary/mob` use your active encounter; a number and a slash name another for one
+command, as `+obstacle 3/acid`. `+npc/set <npc>/type=`, `lock=`, `key=` and `limit=` set an NPC's
+type, resistance and limitation.
 
 ## The numbers
 
