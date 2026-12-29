@@ -1,0 +1,58 @@
+# The Fate Adversary Toolkit in an encounter: +obstacle and +adversary/mob use the active encounter from any room, and a
+# number and a slash name another one for one command and leave the active one as it is.
+install: [sheet-fate, fate-adversary-toolkit]
+players:
+  keeper: { room: office, roles: [fate-sheet-keeper] }
+  gm: { room: cave }
+  bo: { room: road }
+steps:
+  - eval: loc(${bo})
+    capture: road
+  - as: gm
+    run: +obstacle
+    sees: There is no encounter here, and you are in none. +encounter/start begins one.
+  - as: gm
+    run: +encounter/start Ambush
+  - eval: get(${gm}/FATE`USING)
+    capture: one
+  - as: bo
+    run: +encounter/start Chase
+  - eval: get(${bo}/FATE`USING)
+    capture: two
+  - as: gm
+    run: +obstacle/hazard Vat of Acid=good/4
+    sees: ["${gm.name} puts a Good (+3) Vat of Acid hazard", "into Ambush"]
+  # From the road the storyteller's commands still go to the cave, and both hear it.
+  - god: "@tel ${gm}=${road}"
+  - as: gm
+    run: +obstacle/roll vat
+    sees: Vat of Acid acts
+  # The keeper looks in on both, with no active encounter of their own.
+  - as: keeper
+    run: +obstacle ${one}/
+    sees: Vat of Acid
+  - as: keeper
+    run: +obstacle ${two}/
+    not_sees: Vat of Acid
+  - as: keeper
+    run: +encounter/use ${two}
+  - as: keeper
+    run: +obstacle/block ${one}/Rubble=fair
+    sees: ["${keeper.name} puts", "Rubble", "into Ambush"]
+  - as: keeper
+    run: +obstacle
+    not_sees: Rubble
+    because: the active encounter is still the other one
+  - as: keeper
+    run: +obstacle/remove ${one}/Rubble
+    sees: "${keeper.name} takes Rubble out of"
+  - as: bo
+    run: +obstacle/remove ${one}/vat
+    sees: "Only ${gm.name}, who runs it, and sheet keepers do that."
+  - as: keeper
+    run: +obstacle 999/
+    sees: There is no encounter 999.
+  - as: gm
+    run: +encounter/end
+  - as: bo
+    run: +encounter/end
