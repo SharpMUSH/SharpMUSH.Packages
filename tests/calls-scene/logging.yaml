@@ -1,0 +1,71 @@
+# With calls-scene, a call goes into the scene's log once, as a call and under the names people have in the scene, when
+# everyone on it has joined the scene. It stays out when somebody on it has not, when they are invited and have
+# said they will come but have not joined, and while the scene is paused.
+install: [calls, calls-help, calls-config, calls-scene]
+cleanup: ["@feed/undefine call"]
+players:
+  ann: { roles: [approved] }
+  bo: { roles: [approved] }
+  cy:
+  di: { roles: [approved] }
+unique: [scenename, inside, posed, outside, coming, joined, paused, persona]
+steps:
+  - as: ann
+    run: +call ${bo.name}=${outside}
+    sees: ${outside}
+    because: a call works with nobody in a scene
+  - as: ann
+    run: +scene/create ${scenename}
+  - eval: scenefocus(${ann})
+    capture: scene
+  - as: bo
+    run: +scene/join ${scene}
+  - as: ann
+    run: +call ${bo.name}=${inside}
+    sees: ${inside}
+  - as: bo
+    run: +scene/as ${persona}
+  - as: bo
+    run: +rcall :nods, ${posed}
+    sees: ${posed}
+  - as: ann
+    run: +call ${bo.name} ${cy.name}=${outside}
+    sees: ${outside}
+    because: cy is not in the scene, and still gets the call
+  - heard: cy
+    containing: ${outside}
+    count: 1
+  - eval: iter(sceneposes(${scene}),[scenepose(${scene},%i0,type)]:[scenepose(${scene},%i0,content)],%b,|)
+    is: 'call:(to ${bo.name}) ${ann.name} says, "${inside}"|call:(to ${ann.name}) ${persona} nods, ${posed}'
+  - as: ann
+    run: +scene/invite ${scene}=${di.name}
+  - as: di
+    run: +scene/rsvp ${scene}
+  - eval: scenemember(${scene},${di},role)
+    is: attending
+  - as: ann
+    run: +call ${di.name}=${coming}
+    sees: ${coming}
+  - eval: iter(sceneposes(${scene}),scenepose(${scene},%i0,content),%b,|)
+    not_sees: ${coming}
+    because: di has said they will come and has not joined
+  - as: di
+    run: +scene/join ${scene}
+  - as: ann
+    run: +call ${di.name}=${joined}
+  - eval: iter(sceneposes(${scene}),scenepose(${scene},%i0,content),%b,|)
+    sees: ${joined}
+  - god: "+config calls/word=COMLINK"
+  - as: ann
+    run: +scene/recall 5
+    sees: [ "<COMLINK", "${inside}" ]
+  - as: ann
+    run: +scene/pause ${scene}
+  - as: ann
+    run: +call ${bo.name}=${paused}
+    sees: ${paused}
+  - eval: iter(sceneposes(${scene}),scenepose(${scene},%i0,content),%b,|)
+    not_sees: ${paused}
+  - as: ann
+    run: +help scene calls
+    sees: +scene/hide call
