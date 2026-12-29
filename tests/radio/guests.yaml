@@ -1,0 +1,71 @@
+# Guests may not use the radio, unless they are on a frequency's members list or +config radio/guests lets them.
+install: [radio, radio-help, radio-config]
+cleanup: ["@feed/undefine radio"]
+players:
+  admin: { roles: [radio-admin] }
+  staff:
+  visitor: { roles: [guest] }
+  other: { roles: [guest] }
+steps:
+  - god: "@permission/allow ${staff}=config.admin"
+  - as: admin
+    run: +radio/create Ops
+  - as: admin
+    run: +radio/create Open
+  - as: admin
+    run: "+radio/lock Open/talk=type^player"
+
+  - as: visitor
+    run: +radio
+    sees: There are no frequencies you can tune in to.
+  - as: visitor
+    run: +radio/join Ops
+    sees: You may not tune in to Ops.
+  - as: visitor
+    run: +radio/join Open
+    sees: You may not tune in to Open.
+    because: passing a talk lock is not enough for a guest
+  - as: visitor
+    run: +radio/recall Ops
+    sees: You may not tune in to Ops.
+  - as: admin
+    run: +radio/examine Ops
+    sees: everyone but guests
+
+  - as: admin
+    run: +radio/memadd Ops=${visitor.name}
+  - as: visitor
+    run: +radio/join Ops
+    sees: You tune in to Ops.
+  - as: other
+    run: +radio/join Ops
+    sees: You may not tune in to Ops.
+
+  - as: staff
+    run: +config radio/guests=yes
+  - as: other
+    run: +radio/join Open
+    sees: You tune in to Open.
+  - as: other
+    run: +radio/alterego Open=Nightowl
+    sees: You speak on Open as Nightowl now.
+  - as: staff
+    run: +config/reset radio/guests
+
+  # An update takes out a guest who is where guests may not be, and leaves one who is on a list.
+  - god: "@trigger ${object:radio/radio}/AUPDATE"
+  - eval: feedwho(radio/2)
+    not_sees: ${other}
+  - eval: feedwho(radio/1)
+    sees: ${visitor}
+
+  # The next visitor gets the same character, so a guest who disconnects leaves everything and has no title.
+  - as: visitor
+    run: +radio/title Ops=Sgt
+    sees: Your title on Ops is now Sgt.
+  - god: "@boot ${visitor}"
+  - god: "@wait 0=think done"
+  - eval: feedwho(radio/1)
+    not_sees: ${visitor}
+  - eval: lattr(${object:radio/radio}/DATA`PLAYER`*`TITLE`*)
+    is: ""

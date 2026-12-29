@@ -16,7 +16,7 @@ verified_server: "1.4.1"
 # to list, and listens to the radio's feed kind to send each line on.
 depends:
   - package: radio
-    version: ">=1.14"
+    version: ">=1.15"
     source:
       repo: https://github.com/SharpMUSH/SharpMUSH.Packages
       path: radio/
@@ -52,20 +52,22 @@ objects:
       DATA`TEMPLATE`SOURCE: |-
         {"kind":"radio","title":"Radio","icon":"radio","commands":{"send":"+radio {channel}={text}","join":"+radio/join {channel}","leave":"+radio/leave {channel}","gag":"+radio/gag {channel}","ungag":"+radio/ungag {channel}","who":"+radio/who {channel}"},"channels":null}
       DATA`TEMPLATE`ROW: |-
-        {"key":"","name":"","joined":null,"gagged":null,"description":""}
-      # %0 the player the list is for: the frequencies they are tuned in to or may tune in to.
+        {"key":"","name":"","joined":null,"gagged":null,"description":"","as":""}
+      # %0 the player the list is for: the frequencies they are tuned in to or may tune in to. Nothing when
+      # there are none, so Play shows no Radio section.
       SOURCE`RADIO: |-
-        json_fill(v(DATA`TEMPLATE`SOURCE),/channels,json_array(iter(u(FUN`LISTED,%0),u(FUN`ROW,%i0,%0),,%r),%r))
+        if(strlen(setr(play_listed,u(FUN`LISTED,%0))),json_fill(v(DATA`TEMPLATE`SOURCE),/channels,json_array(iter(%q<play_listed>,u(FUN`ROW,%i0,%0),,%r),%r)))
       # %0 a player: the ids of the frequencies to list for them.
       FUN`LISTED: |-
         squish(iter(u({{radio/radio}}/FUN`IDS),if(cor(feedmember(radio/%i0,%0),u({{radio/radio}}/FUN`CAN`JOIN,%i0,%0)),%i0)))
-      # %0 a frequency's id, %1 the player.
+      # %0 a frequency's id, %1 the player. "as" is the name they speak under there, when it is not simply their own.
       FUN`ROW: |-
-        json_fill(v(DATA`TEMPLATE`ROW),/key,%0,/name,u({{radio/radio}}/FUN`NAME,%0),/joined,if(feedmember(radio/%0,%1),true,false),/gagged,if(feedmember(radio/%0,%1,gag),true,false),/description,get({{radio/radio}}/DATA`FREQUENCY`%0`DESC))
+        json_fill(v(DATA`TEMPLATE`ROW),/key,%0,/name,u({{radio/radio}}/FUN`NAME,%0),/joined,if(feedmember(radio/%0,%1),true,false),/gagged,if(feedmember(radio/%0,%1,gag),true,false),/description,get({{radio/radio}}/DATA`FREQUENCY`%0`DESC),/as,if(comp(setr(play_as,u({{radio/radio}}/FUN`API`SPEAKS`AS,%0,%1)),name(%1)),%q<play_as>))
       # radio/changed: %<frequency> was made or looks different (%<cause>), and %<actor> did it. The list goes again to
-      # them and to whoever is tuned in. The list shows no colours and no short names, so those send nothing.
+      # them and to whoever is tuned in. A title or an alterego goes to its own player only. The list shows no colours and no
+      # short names, so those send nothing.
       ON`CHANGED: |-
-        think if(not(member(color mycolor alias,%<cause>)),u({{$event_handler}}/FUN`API`COMM`REFRESH,setunion(%<actor>,feedwho(radio/%<frequency>))))
+        think if(not(member(color mycolor alias,%<cause>)),u({{$event_handler}}/FUN`API`COMM`REFRESH,if(member(title alterego,%<cause>),%<actor>,setunion(%<actor>,feedwho(radio/%<frequency>)))))
 
       # ---- the lines ------------------------------------------------------------
       # A line as Play shows it, from named arguments: id, key (the frequency's id), speaker, style, text, name (the
@@ -122,5 +124,7 @@ objects:
         - Open one to read what was said, see who is listening, and talk. Every line you type there is said on that frequency.
         - **Browse** lists every frequency you may tune in to, with a switch to tune in or out and a bell to gag it.
         - Right-click a row to see who is listening, gag the frequency or leave it.
+        - **New group**, under Browse, puts several frequencies and channels in one view, each in its own colour.
+        - **Hide channel and Radio messages**, in the settings above the game window, leaves channel and radio lines out of the main output. Each line stays in its own frequency's view.
 
-        A title or an alterego you set with `+radio/title` or `+radio/alterego` is used there too.
+        A title or an alterego you set with `+radio/title` or `+radio/alterego` is used there too, and the name you speak under is shown above the box you type in.

@@ -1,7 +1,7 @@
 format: "1.28"
 package: radio
 title: "Radio"
-version: 1.14.0
+version: 1.15.0
 authors: [SharpMUSH]
 description: "Radio: +radio frequencies players tune in to, speak on and recall, with moderators, admins and their own locks. Built on @feed: the engine keeps each frequency's lines and listeners; this package keeps the names, lists and rules."
 license: MIT
@@ -69,7 +69,7 @@ slots:
     since: 1.14.0
     object: radio
     attribute: SLOT`CHANGED
-    description: "Code to run when a frequency is made or looks different: %<frequency> is its id, %<cause> is create, rename, category, desc, color, lock or unlock, and %<actor> is who did it. A player's own colour and short name run it too, with the cause mycolor or alias, and concern only that player."
+    description: "Code to run when a frequency is made or looks different: %<frequency> is its id, %<cause> is create, rename, category, desc, color, lock or unlock, and %<actor> is who did it. A player's own colour, short name, title and alterego run it too, with the cause mycolor, alias, title or alterego, and concern only that player."
 
 objects:
   # The radio: the @feed kind's owner, so its attributes are the kind's tie-ins, and the command object. Admin
@@ -124,6 +124,18 @@ objects:
         Frequency colour
       DATA`CONFIG`COLOR`EXAMPLE: |-
         primary
+      DATA`CONFIG`GUESTS: |-
+        0
+      DATA`CONFIG`GUESTS`TYPE: |-
+        boolean
+      DATA`CONFIG`GUESTS`DEFAULT: |-
+        0
+      DATA`CONFIG`GUESTS`DESCRIPTION: |-
+        Whether guests may use the radio as players do. While they may not, a guest sees and joins only a frequency that has them on one of its lists.
+      DATA`CONFIG`GUESTS`LABEL: |-
+        Guests on the radio
+      DATA`CONFIG`GUESTS`EXAMPLE: |-
+        yes
       DATA`CONFIG`REAL-NAMES: |-
         0
       DATA`CONFIG`REAL-NAMES`TYPE: |-
@@ -355,9 +367,13 @@ objects:
         cor(u({{radio}}/FUN`ON,%0,%1,ADMIN),u({{radio}}/FUN`PASS,%0,%1,ADMIN))
       FUN`IS`MOD: |-
         cor(u({{radio}}/FUN`IS`ADMIN,%0,%1),u({{radio}}/FUN`ON,%0,%1,MODERATOR),u({{radio}}/FUN`PASS,%0,%1,MODERATE))
-      # Who may tune in and recall: moderators, members, and whoever passes the talk lock.
+      # Who may tune in and recall: moderators, members, and whoever passes the talk lock, which a guest does only where
+      # GUESTS lets them.
       FUN`CAN`JOIN: |-
-        cor(u({{radio}}/FUN`IS`MOD,%0,%1),u({{radio}}/FUN`ON,%0,%1,MEMBER),u({{radio}}/FUN`PASS,%0,%1,TALK))
+        cor(u({{radio}}/FUN`IS`MOD,%0,%1),u({{radio}}/FUN`ON,%0,%1,MEMBER),cand(cor(not(u({{radio}}/FUN`GUEST,%1)),get({{radio}}/DATA`CONFIG`GUESTS)),u({{radio}}/FUN`PASS,%0,%1,TALK)))
+      # %0 a player: 1 when they are a guest.
+      FUN`GUEST: |-
+        t(haspower(%0,guest))
       # Who may speak: whoever may tune in and is not restricted.
       FUN`CAN`TALK: |-
         cand(u({{radio}}/FUN`CAN`JOIN,%0,%1),not(u({{radio}}/FUN`RESTRICTED,%0,%1)))
@@ -472,9 +488,9 @@ objects:
       # /title, /alterego and /color set one of the player's own settings on a frequency; nothing after the
       # = clears it.
       INC`TITLE: |-
-        @include {{radio}}/INC`NEED`JOINED; @assert u({{radio}}/FUN`ROOM,3)=@pemit %#=notice(RADIO,There is no room to record that: an object holds at most [config(max_attrs_per_obj)] attributes.,warn); think setq(title_length,u({{radio}}/FUN`CONFIG,TITLE-LENGTH)); @assert lte(strlen(%q<cmd_right>),%q<title_length>)=@pemit %#=notice(RADIO,A title is up to %q<title_length> characters.,warn); &DATA`PLAYER`%q<viewer_key>`TITLE`%q<frequency_id> {{radio}}=%q<cmd_right>; @pemit %#=notice(RADIO,if(strlen(%q<cmd_right>),Your title on [u({{radio}}/FUN`NAME,%q<frequency_id>)] is now %q<cmd_right>.,You have no title on [u({{radio}}/FUN`NAME,%q<frequency_id>)] now.),ok)
+        @include {{radio}}/INC`NEED`JOINED; @assert u({{radio}}/FUN`ROOM,3)=@pemit %#=notice(RADIO,There is no room to record that: an object holds at most [config(max_attrs_per_obj)] attributes.,warn); think setq(title_length,u({{radio}}/FUN`CONFIG,TITLE-LENGTH)); @assert lte(strlen(%q<cmd_right>),%q<title_length>)=@pemit %#=notice(RADIO,A title is up to %q<title_length> characters.,warn); &DATA`PLAYER`%q<viewer_key>`TITLE`%q<frequency_id> {{radio}}=%q<cmd_right>; @pemit %#=notice(RADIO,if(strlen(%q<cmd_right>),Your title on [u({{radio}}/FUN`NAME,%q<frequency_id>)] is now %q<cmd_right>.,You have no title on [u({{radio}}/FUN`NAME,%q<frequency_id>)] now.),ok); @include/args {{radio}}/INC`CHANGED=cause,title
       INC`ALTEREGO: |-
-        @include {{radio}}/INC`NEED`JOINED; @assert u({{radio}}/FUN`ROOM,3)=@pemit %#=notice(RADIO,There is no room to record that: an object holds at most [config(max_attrs_per_obj)] attributes.,warn); think setq(alterego_length,u({{radio}}/FUN`CONFIG,ALTEREGO-LENGTH)); @assert cand(lte(strlen(%q<cmd_right>),%q<alterego_length>),not(strmatch(%q<cmd_right>,*/*)))=@pemit %#=notice(RADIO,An alterego is up to %q<alterego_length> characters with no /.,warn); &DATA`PLAYER`%q<viewer_key>`ALTEREGO`%q<frequency_id> {{radio}}=%q<cmd_right>; @pemit %#=notice(RADIO,if(strlen(%q<cmd_right>),You speak on [u({{radio}}/FUN`NAME,%q<frequency_id>)] as %q<cmd_right> now.[if(get({{radio}}/DATA`CONFIG`REAL-NAMES),%bListeners see your own name beside it.)],You speak on [u({{radio}}/FUN`NAME,%q<frequency_id>)] under your own name now.),ok)
+        @include {{radio}}/INC`NEED`JOINED; @assert u({{radio}}/FUN`ROOM,3)=@pemit %#=notice(RADIO,There is no room to record that: an object holds at most [config(max_attrs_per_obj)] attributes.,warn); think setq(alterego_length,u({{radio}}/FUN`CONFIG,ALTEREGO-LENGTH)); @assert cand(lte(strlen(%q<cmd_right>),%q<alterego_length>),not(strmatch(%q<cmd_right>,*/*)))=@pemit %#=notice(RADIO,An alterego is up to %q<alterego_length> characters with no /.,warn); &DATA`PLAYER`%q<viewer_key>`ALTEREGO`%q<frequency_id> {{radio}}=%q<cmd_right>; @pemit %#=notice(RADIO,if(strlen(%q<cmd_right>),You speak on [u({{radio}}/FUN`NAME,%q<frequency_id>)] as %q<cmd_right> now.[if(get({{radio}}/DATA`CONFIG`REAL-NAMES),%bListeners see your own name beside it.)],You speak on [u({{radio}}/FUN`NAME,%q<frequency_id>)] under your own name now.),ok); @include/args {{radio}}/INC`CHANGED=cause,alterego
       INC`COLOR: |-
         @include {{radio}}/INC`NEED`JOINED; @assert u({{radio}}/FUN`ROOM,3)=@pemit %#=notice(RADIO,There is no room to record that: an object holds at most [config(max_attrs_per_obj)] attributes.,warn); @include {{radio}}/INC`NEED`COLOUR; &DATA`PLAYER`%q<viewer_key>`COLOR`%q<frequency_id> {{radio}}=%q<cmd_right>; @pemit %#=notice(RADIO,You see [u({{radio}}/FUN`PAINTED,%q<frequency_id>)] like this now.,ok); @include/args {{radio}}/INC`CHANGED=cause,mycolor
       # %q<cmd_right> as a colour, or nothing.
@@ -496,7 +512,7 @@ objects:
         @include {{radio}}/INC`NEED`ANY; @assert u({{radio}}/FUN`CAN`JOIN,%q<frequency_id>,%#)=@pemit %#=notice(RADIO,You may not tune in to [u({{radio}}/FUN`NAME,%q<frequency_id>)].,error); @pemit %#=u({{radio}}/FUN`SCREEN`EXAMINE)
       # %q<frequency_id> as the reader sees it, with its locks for an admin.
       FUN`SCREEN`EXAMINE: |-
-        rule(u({{radio}}/FUN`PAINTED,%q<frequency_id>))%r[fields(,Category,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`CATEGORY),none),About,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`DESC),none),You,switch(u({{radio}}/FUN`STATE,%q<frequency_id>,%#),on,tuned in,gagged,tuned in and gagged,not tuned in),Short name,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`ALIAS`%q<frequency_id>),none),Title,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`TITLE`%q<frequency_id>),none),Alterego,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`ALTEREGO`%q<frequency_id>),none),Listening,u({{radio}}/FUN`NAMES,u({{radio}}/FUN`LISTENING,%q<frequency_id>)),Admins,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`ADMIN)),Moderators,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`MODERATOR)),Members,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`MEMBER)))][if(u({{radio}}/FUN`IS`ADMIN,%q<frequency_id>,%#),%r[fields(,Colour,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`COLOR),the default%, [u({{radio}}/FUN`CONFIG,COLOR)]),Talk lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`TALK),everyone),Moderate lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`MODERATE),get({{radio}}/DATA`LOCK`MODERATE)),Admin lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`ADMIN),get({{radio}}/DATA`LOCK`ADMIN)),Keeps,feedinfo(radio/%q<frequency_id>,max_messages) lines)])]%r[rule()]
+        rule(u({{radio}}/FUN`PAINTED,%q<frequency_id>))%r[fields(,Category,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`CATEGORY),none),About,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`DESC),none),You,switch(u({{radio}}/FUN`STATE,%q<frequency_id>,%#),on,tuned in,gagged,tuned in and gagged,not tuned in),Short name,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`ALIAS`%q<frequency_id>),none),Title,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`TITLE`%q<frequency_id>),none),Alterego,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`ALTEREGO`%q<frequency_id>),none),Listening,u({{radio}}/FUN`NAMES,u({{radio}}/FUN`LISTENING,%q<frequency_id>)),Admins,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`ADMIN)),Moderators,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`MODERATOR)),Members,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`MEMBER)))][if(u({{radio}}/FUN`IS`ADMIN,%q<frequency_id>,%#),%r[fields(,Colour,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`COLOR),the default%, [u({{radio}}/FUN`CONFIG,COLOR)]),Talk lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`TALK),if(get({{radio}}/DATA`CONFIG`GUESTS),everyone,everyone but guests)),Moderate lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`MODERATE),get({{radio}}/DATA`LOCK`MODERATE)),Admin lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`ADMIN),get({{radio}}/DATA`LOCK`ADMIN)),Keeps,feedinfo(radio/%q<frequency_id>,max_messages) lines)])]%r[rule()]
       # +radio/who <frequency>: only the names of those listening, for whoever may tune in.
       INC`WHO: |-
         @include {{radio}}/INC`NEED`ANY; @assert u({{radio}}/FUN`CAN`JOIN,%q<frequency_id>,%#)=@pemit %#=notice(RADIO,You may not tune in to [u({{radio}}/FUN`NAME,%q<frequency_id>)].,error); @pemit %#=notice(RADIO,Listening to [u({{radio}}/FUN`NAME,%q<frequency_id>)]: [u({{radio}}/FUN`NAMES,u({{radio}}/FUN`LISTENING,%q<frequency_id>))].,info)
@@ -584,23 +600,29 @@ objects:
       # line is under or their own name, and their own name beside an alterego when the game shows it.
       FUN`API`SPEAKER: |-
         u({{radio}}/FUN`SPEAKER,%0,%1,firstof(%2,name(%1)),if(strlen(%2),name(%1)))
+      # u(Radio/FUN`API`SPEAKS`AS,<id>,<player>): how the player's next line there would name them: their title, and their
+      # alterego or own name.
+      FUN`API`SPEAKS`AS: |-
+        u({{radio}}/FUN`API`SPEAKER,%0,%1,get({{radio}}/DATA`PLAYER`[u({{radio}}/FUN`KEY,%1)]`ALTEREGO`%0))
       # u(Radio/FUN`API`REALNAMES): 1 when the game shows the speaker's own name beside an alterego, else 0. While it is
       # 0, an alterego hides who is speaking.
       FUN`API`REALNAMES: |-
         t(get({{radio}}/DATA`CONFIG`REAL-NAMES))
 
       # ---- lifecycle ------------------------------------------------------------
-      # A player's gags end when they disconnect. The radio sits in the master room, so this runs for everyone.
+      # A player's gags end when they disconnect. A guest leaves every frequency, and loses their settings on them, as the
+      # next visitor gets the same character. The radio sits in the master room, so this runs for everyone.
       ADISCONNECT: |-
-        @dolist/inline feedsof(%#,radio)=@feed/ungag ##=%#
+        @break u({{radio}}/FUN`GUEST,%#)={@dolist/inline feedsof(%#,radio)=@feed/leave ##=%#; @wipe {{radio}}/DATA`PLAYER`[u({{radio}}/FUN`KEY,%#)]}; @dolist/inline feedsof(%#,radio)=@feed/ungag ##=%#
       # @command/add and @hook last until a restart, so STARTUP sets them on every boot. Defining the kind
       # again changes nothing.
       STARTUP: |-
         @feed/define radio={{radio}}; @feed/describe radio=The +radio frequencies.; @command/add +radio; @hook/override/inline/localize/clearregs +radio={{radio}},CMD`RADIO; @command/add .; @hook/override/inline/localize/clearregs .={{radio}},CMD`DOT
       AINSTALL: |-
         @teleport {{radio}}=[config(master_room)]; @trigger {{radio}}/STARTUP
+      # A guest who tuned in under an older version leaves where guests may not be.
       AUPDATE: |-
-        @trigger {{radio}}/STARTUP
+        @trigger {{radio}}/STARTUP; @dolist/inline u({{radio}}/FUN`IDS)={@dolist/inline iter(feedwho(radio/##),if(u({{radio}}/FUN`GUEST,%i0),if(not(u({{radio}}/FUN`CAN`JOIN,##,%i0)),%i0)))=@feed/leave radio/%i1=%i0}
 
   # The +help topics. A plain thing, not the admin radio: the librarian cannot u() a privileged object's
   # attributes. Bodies are evaluated, so brackets, parentheses and percent signs are escaped.
@@ -675,7 +697,7 @@ objects:
 
         ## Locks
 
-        `+radio/lock <frequency>/talk=<lock>` decides who else may tune in and speak; with no talk lock, everyone may. `/moderate` and `/admin` decide who else moderates and runs it; by default the wizard role and radio admins do, and radio moderators moderate. Being on a list always passes its lock. `+radio/unlock <frequency>/talk` puts back the default. Any lock works, such as `role^police` or `perm^softcode.radio.admin`.
+        `+radio/lock <frequency>/talk=<lock>` decides who else may tune in and speak; with no talk lock, everyone but guests may. A talk lock does not let guests in: put a guest on the members list, or let guests on the radio with `+config radio/guests=yes`. `/moderate` and `/admin` decide who else moderates and runs it; by default the wizard role and radio admins do, and radio moderators moderate. Being on a list always passes its lock. `+radio/unlock <frequency>/talk` puts back the default. Any lock works, such as `role^police` or `perm^softcode.radio.admin`.
 
         ## What it keeps
 
@@ -686,6 +708,7 @@ objects:
         Staff change how the radio works with `+config radio`, which lists its settings. `+config radio/<setting>=<value>` changes one, and `+config/reset radio/<setting>` puts back its default.
 
         - `color`: the colour of the name of a frequency that has none of its own, for a listener who chose none. `info` unless set.
+        - `guests`: whether guests may use the radio as players do. Off unless set.
         - `real-names`: whether every listener sees the speaker's own name beside an alterego, as in `Nightowl \(Mira\)`. Off unless set. It counts for lines already said too, so a recall shows who spoke them.
         - `recall`: how many lines `+radio/recall` shows when no number is given, 50 unless set.
         - `recall-max`: the most lines a player may ask `+radio/recall` for, 500 unless set.

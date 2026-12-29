@@ -6,6 +6,7 @@ players:
   admin: { roles: [radio-admin] }
   owl:
   ann:
+  visitor: { roles: [guest] }
 unique: [said]
 steps:
   - eval: first(lsearch(all,name,Radio in Play))
@@ -24,6 +25,9 @@ steps:
     run: +radio/create Vice
   - as: admin
     run: +radio/lock Vice/talk=role^radio-admin
+  - eval: strlen(u(${play}/SOURCE`RADIO,${visitor}))
+    is: "0"
+    because: a guest may not use the radio, so Play shows them no Radio section
   - as: owl
     run: +radio/join Police Band
   - as: ann
@@ -39,12 +43,18 @@ steps:
   - eval: words(u(${play}/FUN`LISTED,${admin}))
     is: "2"
 
+  - eval: json_query(u(${play}/SOURCE`RADIO,${owl}),extract,$.channels\[0\])
+    sees: '"as":""'
+    because: owl speaks under their own name
   - as: owl
     run: +radio/title Police Band=Sgt
   - as: owl
     run: +radio Police Band=${said} plain
   - as: owl
     run: +radio/alterego Police Band=Nightowl
+  - eval: json_query(u(${play}/SOURCE`RADIO,${owl}),extract,$.channels\[0\])
+    sees: '"as":"Sgt Nightowl"'
+    because: Play shows the name the next line goes out under
   - as: owl
     run: +radio Police Band=${said} masked
   - eval: first(feedrecall(radio/1,2))
@@ -63,3 +73,8 @@ steps:
     sees: ${owl}
     not_sees: ${ann}
     because: a player who gagged the frequency is not listening
+
+  # Where the game shows real names, a line shown in Play does too.
+  - god: "&DATA`CONFIG`REAL-NAMES ${radio}=1"
+  - eval: uargs(${radio}/FEED`RADIO`MESSAGE,id,${masked},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${masked},text),name,Nightowl,time,1)
+    sees: ['"from":"Sgt Nightowl (${owl.name})"', '"fromObjid"']
