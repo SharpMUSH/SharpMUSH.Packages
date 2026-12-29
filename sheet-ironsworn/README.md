@@ -56,17 +56,19 @@ Every sheet package answers `+sheet` and `+check`. Install one sheet package per
 | `+vow/mark <vow>[=<n>]` | player | Mark progress n times (1 when none); below 0 takes it off |
 | `+vow/fulfil <vow>` | player | The progress roll; a hit fulfils the vow and marks experience |
 | `+vow/forsake <vow>` | player | Take a vow off |
-| `+encounter [<n>]` | all | The encounters here and yours, or one |
-| `+encounter/start [<title>]`, `/join [<n>]`, `/leave [<n>]`, `/use <n>` | all | Start, join, leave, pick which copy you roll from |
+| `+encounter [<n>]` | all | Your active encounter, or the one with that number |
+| `+encounter/list` | all | The encounters here and the ones you are in or run; every one for sheet keepers |
+| `+encounter/start [<title>]`, `/join [<n>]`, `/leave [<n>]` | all | Start one in your room and run it, take part with a copy of your sheet, or come out |
+| `+encounter/use [<n>]` | all | Make an encounter you are in or run your active one, or say which one is |
+| `+encounter/<command> <n>/...`, `+foe/<command> <n>/...`, `+sheet/<command> <n>/...` | as the command | Use encounter `<n>` for this one command |
 | `+encounter/add <name>[=<n>]`, `/remove`, `/keep`, `/end [<n>]` | its GM, keepers | Run it; `/keep` writes a copy back to the sheet |
 | `+encounter/initiative [<name>][=yes\|no]` | members for themselves, its GM, keepers | Whether a member has the initiative or is in a bad spot |
-| `+foe [<foe>]` | all | The foes in the encounter here, or one with its features, drives and tactics |
+| `+foe [<foe>]` | all | The foes in your active encounter, or one with its features, drives and tactics |
 | `+foe/bestiary [<kind>]` | all | What a GM can add, or one kind |
 | `+foe/add <kind>[=<count>]`, `/remove <foe>` | its GM, keepers | Add foes, numbered (`Wolf 1`), or take one out |
 | `+foe/mark <foe>[=<n>]` | its members, GM, keepers | Mark progress against a foe n times by its rank; below 0 takes it off |
 | `+foe/end <foe>` | its members, GM, keepers | The progress roll to end the fight; a hit beats the foe |
 | `+foe/harm <foe>=<name>[/<harm>]` | its GM, keepers | The foe's harm, by its rank or given, off that member's copy's health |
-| `+foe/run <n>` | its GM, keepers | Pick which encounter your `+foe` commands use, when the room has several |
 
 The meter and companion switches take `+<n>`, `-<n>`, `<n>` or `reset`. Keepers
 (`softcode.ironsworn.admin`, the **Ironsworn Sheet Keeper** role) put `<name>/` before `/set`,
@@ -136,10 +138,16 @@ every cache out again from the ledgers.
 An encounter is a scene played from copies of the sheets. A room may hold several, and a character
 may be in several. A copy is taken when someone joins, from their sheet as it is then. While a
 character is in the room of an encounter they joined, `+check`, the meters and `+sheet/companion` use
-that copy: the one `/use` picked, else the last one joined. Anywhere else the sheet applies. An
-encounter lasts until `/end`, over any number of days; `/end` drops every copy, and `/keep` first
-writes one character's meters and companions' health back to their sheet. Nothing one encounter does
-touches another, or the sheet. Vows and experience stay on the sheet.
+that copy: their active encounter's, or the last one joined when that is elsewhere. Anywhere else the
+sheet applies. An encounter lasts until `/end`, over any number of days; `/end` drops every copy, and
+`/keep` first writes one character's meters and companions' health back to their sheet. Nothing one
+encounter does touches another, or the sheet. Vows and experience stay on the sheet.
+
+Each person has one active encounter, kept on the character: the one a command without a number uses, from any
+room. Starting or joining an encounter makes it active, and `+encounter/use <n>` picks another. When someone
+walks into a room with an encounter they are in or run, that one is active there, unless they pick another in
+that room. A number and a slash name another encounter for one command and change nobody's active encounter:
+`+foe 3/`, `+foe/mark 3/wolf 1` or `+sheet/health 3/Alice=-1`. Numbers of ended encounters are not given out again.
 
 ## Foes
 
@@ -169,10 +177,11 @@ IRONSWORN`XPLEDGER`<n>          an experience ledger entry
 IRONSWORN`XP                    cache: experience to spend; unset is 0
 IRONSWORN`VOW`<KEY>             a vow's name, with RANK and TICKS beneath
 IRONSWORN`ENCOUNTERS            the encounters they are in, in the order they joined
-IRONSWORN`USING                 the encounter /use picked
+IRONSWORN`USING                 the active encounter: the last one started, joined or picked
+IRONSWORN`USINGROOM             the room it was started, joined or picked in
 ```
 
-On **Ironsworn Encounters**: `ENC`<n>` the title, with `ROOM`, `GM`, `STARTED` and `COPY`<dbref
+On **Ironsworn Encounters**: `NEXT` the last number given out, and `ENC`<n>` the title, with `ROOM`, `GM`, `STARTED` and `COPY`<dbref
 number>`, each member's copy, with `STATS` (`IRON=3 HEART=2 ...`, or `none`), `ASSETS` (`HOUND=2 ...`,
 or `none`), `METER`<KEY>` and `COMPANION`<ASSET>` beneath; `INIT`<dbref number>`, 1 when that member has
 the initiative; and `FOE`<k>`, foe `k`, a JSON object with `key` (its kind), `label`, `rank`, `ticks`,

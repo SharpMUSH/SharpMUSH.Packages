@@ -51,16 +51,18 @@ Every sheet package answers `+sheet` and `+check`. Install one sheet package per
 | `+sheet/traits` | all | The actions and their attributes |
 | `+check[/private] <action>[+<n>\|-<n>][=<position>]` | all | `Alice rolls Skirmish (risky): 2d6kh1[(3), 6] = 6: a full success (roll 42)` |
 | `+check/resist <attribute>` | all | Rolls the attribute and marks 6 less the highest die in stress; two 6s clear 1 |
-| `+encounter [<n>]` | all | The encounters here and yours, or one |
-| `+encounter/start [<title>]`, `/join [<n>]`, `/leave [<n>]`, `/use <n>` | all | Start, join, leave, pick which copy you roll from |
+| `+encounter [<n>]` | all | Your active encounter, or the one with that number |
+| `+encounter/list` | all | The encounters here and the ones you are in or run; every one for sheet keepers |
+| `+encounter/start [<title>]`, `/join [<n>]`, `/leave [<n>]` | all | Start one in your room and run it, take part with a copy of your sheet, or come out |
+| `+encounter/use [<n>]` | all | Make an encounter you are in or run your active one, or say which one is |
+| `+encounter/<command> <n>/...`, `+foe/<command> <n>/...`, `+sheet/<command> <n>/...` | as the command | Use encounter `<n>` for this one command |
 | `+encounter/add <name>[=<n>]`, `/remove`, `/keep`, `/end [<n>]` | its GM, keepers | Run it; `/keep` writes a copy back to the sheet |
 | `+encounter/position <name>=<position> [<effect>]` | its GM, keepers | A member's position and effect (limited, standard or great); their `+check` with no position uses it |
-| `+foe [<threat>]` | all | The threats in the encounter here, or one |
+| `+foe [<threat>]` | all | The threats in your active encounter, or one |
 | `+foe/bestiary [<kind>]` | all | What a GM can add, or one kind |
 | `+foe/add <kind>[=<count>]`, `/remove <threat>` | its GM, keepers | Add threats, numbered (`Watch guard 1`), or take one out |
 | `+foe/tick <threat>[=<effect or n>]` | its GM, keepers | Fill its clock: limited 1, standard 2 (the default), great 3, or n segments; full, it is overcome |
 | `+foe/harm <threat>=<name>[/<level>]` | its GM, keepers | Mark its harm on a member's copy, at its level or the one given |
-| `+foe/run <n>` | its GM, keepers | Pick which encounter your `+foe` commands use, when the room has several |
 | `+clock`, `+clock <name>` | all | The game's clocks |
 | `+clock/new <name>=<segments>` | all | 4, 6, 8 or 12 segments |
 | `+clock/tick <name>[=<n>]`, `+clock/remove <name>` | who started it, keepers | Fill (or empty) segments; take it away |
@@ -126,10 +128,16 @@ its total, and a sheet ledger entry drops `FITD`MERGED` until the next read. `+s
 An encounter is a scene played from copies of the sheets. A room may hold several, and a character
 may be in several. A copy is taken when someone joins, from their sheet as it is then. While a
 character is in the room of an encounter they joined, `+check`, `+check/resist`, stress, trauma, harm
-and coin use that copy: the one `/use` picked, else the last one joined. Anywhere else the sheet
-applies. An encounter lasts until `/end`, over any number of days; `/end` drops every copy, and
-`/keep` first writes one character's stress, trauma, harm and coin back to their sheet. Nothing one
-encounter does touches another, or the sheet.
+and coin use that copy: their active encounter's, or the last one joined when that is elsewhere.
+Anywhere else the sheet applies. An encounter lasts until `/end`, over any number of days; `/end`
+drops every copy, and `/keep` first writes one character's stress, trauma, harm and coin back to
+their sheet. Nothing one encounter does touches another, or the sheet.
+
+Each person has one active encounter, kept on the character: the one a command without a number uses, from any
+room. Starting or joining an encounter makes it active, and `+encounter/use <n>` picks another. When someone
+walks into a room with an encounter they are in or run, that one is active there, unless they pick another in
+that room. A number and a slash name another encounter for one command and change nobody's active encounter:
+`+foe 3/`, `+foe/tick 3/guard 1=great` or `+sheet/stress 3/Alice=+1`. Numbers of ended encounters are not given out again.
 
 ## Threats
 
@@ -137,8 +145,7 @@ The GM of an encounter adds threats from a `+config` table of kinds (`+config fi
 `tier`, `clock` (4, 6, 8 or 12 segments), `harm` (the level it deals, 1 to 3), `harmtext` (what that harm
 is called) and `notes`. The package ships ten of its own, with no setting's names. A threat added to an
 encounter is a copy of its kind, numbered in that encounter, with its own clock, empty at first; changing
-the table changes no threat already added. An encounter holds at most 30. In a room with several
-encounters, `+foe/run <n>` picks the one `+foe` and `/position` use.
+the table changes no threat already added. An encounter holds at most 30.
 
 Effect fills a threat's clock, and a full clock overcomes it. `+foe/harm` writes the threat's harm into the
 first free slot of its level or above on the member's copy, as `+sheet/harm` does. The GM's
@@ -160,10 +167,11 @@ FITD`TRAUMA             traumas, a |-list
 FITD`HARM`<SLOT>        harm in slot 1A, 1B, 2A, 2B or 3A
 FITD`COIN               cache: coin; unset is 0
 FITD`ENCOUNTERS         the encounters they are in, in the order they joined
-FITD`USING              the encounter /use picked
+FITD`USING              the active encounter: the last one started, joined or picked
+FITD`USINGROOM          the room it was started, joined or picked in
 ```
 
-On **FitD Encounters**: `ENC`<n>` the title, with `ROOM`, `GM`, `STARTED` and `COPY`<dbref number>`,
+On **FitD Encounters**: `NEXT` the last number given out, and `ENC`<n>` the title, with `ROOM`, `GM`, `STARTED` and `COPY`<dbref number>`,
 each member's copy, with `STRESS`, `TRAUMA`, `COIN`, `HARM`<SLOT>` and `RATINGS` (`SKIRMISH=2 HUNT=1
 ...`, or `none`) beneath; `POS`<dbref number>`, a member's position and effect (`risky great`); and
 `FOE`<k>`, threat `k`, a JSON object with `key` (its kind), `label`, `tier`, `clock`, `filled`, `harm`,

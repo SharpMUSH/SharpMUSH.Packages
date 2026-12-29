@@ -4,9 +4,13 @@ happens there reaches your sheet or any other scene, however many days the encou
 
 ## Taking part
 
-- `+encounter` lists the encounters in your room and the ones you are in; `+encounter <n>` shows one.
+- `+encounter` shows your active encounter; `+encounter/list` lists the ones here and yours, with their numbers.
 - `+encounter/join <n>` takes part. `+encounter/leave <n>` comes out, and the copy is gone.
-- In more than one encounter in the same room? `+encounter/use <n>` picks which copy you roll from.
+- `+encounter/use <n>` makes another encounter your active one.
+
+Your active encounter is the one your commands use when you leave out the number. Starting or joining an
+encounter makes it active. To use a different one for a single command, put its number and a slash first, such
+as `+encounter 3` or `+foe/harm 3/goblin 1=5`; your active encounter does not change.
 
 ## Running one
 
@@ -27,7 +31,7 @@ The GM adds foes from the game's bestiary: `+foe/bestiary` lists the kinds with 
 damage, and `+foe/add goblin=3` brings in Goblin 1, Goblin 2 and Goblin 3. Each has its own hit points, and
 they all go when the encounter ends.
 
-- `+foe` lists the foes in the encounter; `+foe <foe>` shows one, with its tags.
+- `+foe` lists the foes in your active encounter; `+foe <foe>` shows one, with its tags.
 - When you deal harm, the GM takes it off with `+foe/harm <foe>=<harm>`, less the foe's armour. Harm that
   ignores armour, or pierces some of it, says so: `+foe/harm ogre 1=5 piercing 2`.
 - When a foe hurts someone, the GM rolls its damage with `+foe/deal <foe>=<name>/<armour>`, and it goes on

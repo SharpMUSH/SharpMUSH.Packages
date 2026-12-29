@@ -353,6 +353,8 @@ objects:
         ENCOUNTER`JOIN
       DATA`ROUTE`ENCOUNTER`ARG: |-
         ENCOUNTER`SHOW
+      DATA`ROUTE`ENCOUNTER`LIST: |-
+        ENCOUNTER`LIST
       DATA`ROUTE`ENCOUNTER`USE: |-
         ENCOUNTER`USE
       DATA`ROUTE`ENCOUNTER`ADD: |-
@@ -479,23 +481,31 @@ objects:
         flags: [funsyntax]
       INC`COMMAND`RUN:
         value: |-
-          @assert hastype(%#,player)=@pemit %#=notice(SHEET,Only players have a sheet.,warn); think u(%!/FUN`COMMAND`PARSE,%<word>,%<table>,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(SHEET,Use one switch at a time.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(SHEET,+%q<cmd_word> has no /%q<cmd_switch> switch.[u(%!/FUN`HINT,SWITCHES,%q<cmd_word>)],warn); @include %!/INC`%q<cmd_route>
+          @assert hastype(%#,player)=@pemit %#=notice(SHEET,Only players have a sheet.,warn); think u(%!/FUN`COMMAND`PARSE,%<word>,%<table>,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(SHEET,Use one switch at a time.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(SHEET,+%q<cmd_word> has no /%q<cmd_switch> switch.[u(%!/FUN`HINT,SWITCHES,%q<cmd_word>)],warn); @assert cor(not(strlen(%q<cmd_encounter>)),member(get({{store}}/ENC`LIST),%q<cmd_encounter>))=@pemit %#=notice(ENCOUNTER,There is no encounter %q<cmd_encounter>.,warn); @include %!/INC`%q<cmd_route>
         flags: [cmdsyntax]
       # %0 the word, %1 its route table, %2 the switches and %3 the argument, as typed. Sets cmd_word,
       # cmd_switch_list, cmd_switch, cmd_argument, cmd_has_equals, cmd_left_side and cmd_right_side around the
       # first =, cmd_route (the INC` routine to run), viewer_objid and viewer_keeper.
+      # A number and a slash before the argument name an encounter for this one command: cmd_encounter is the number,
+      # and cmd_argument what follows the slash. +encounter/hit 3/raider=2 is +encounter/hit raider=2 in encounter 3.
       FUN`COMMAND`PARSE:
         value: |-
           setqm(cmd_word,lcstr(%0),
           cmd_switch_list,lcstr(trim(edit(%2,/,%b))),
           cmd_switch,first(%q<cmd_switch_list>),
-          cmd_argument,trim(%3),
-          cmd_has_equals,strmatch(%3,*=*),
-          cmd_left_side,trim(before(%3,=)),
-          cmd_right_side,trim(after(%3,=)),
+          cmd_encounter,if(cand(u(%!/FUN`COMMAND`NUMBERED,%1),regmatch(%3,^ *%[0-9%]+ */)),trim(before(%3,/))),
+          cmd_argument,trim(if(strlen(%q<cmd_encounter>),after(%3,/),%3)),
+          cmd_has_equals,strmatch(%q<cmd_argument>,*=*),
+          cmd_left_side,trim(before(%q<cmd_argument>,=)),
+          cmd_right_side,trim(after(%q<cmd_argument>,=)),
           cmd_route,get(%!/DATA`ROUTE`%1`[if(cand(strlen(%q<cmd_switch>),not(member(private mech,%q<cmd_switch>))),ucstr(%q<cmd_switch>),if(strlen(%q<cmd_switch>),ucstr(%q<cmd_switch>),if(strlen(%q<cmd_argument>),ARG,BARE)))]),
           viewer_objid,objid(%#),
           viewer_keeper,u(%!/FUN`PERM`KEEPER,%#))
+        flags: [funsyntax]
+      # %0 the route table, after cmd_switch is set: whether this command takes an encounter's number and a slash first.
+      FUN`COMMAND`NUMBERED:
+        value: |-
+          cor(cand(strmatch(%0,ENCOUNTER),not(member(start bestiary,%q<cmd_switch>))),cand(strmatch(%0,SHEET),member(show hp ap,firstof(%q<cmd_switch>,show))),cand(strmatch(%0,MECH),member(show sp ep heat vent,firstof(%q<cmd_switch>,show))))
         flags: [funsyntax]
 
       # ---- guards -----------------------------------------------------------------
@@ -512,7 +522,12 @@ objects:
       # The same for a meter or a detail: <name>=<what> for a sheet keeper, else <what>. sheet_who and sheet_what.
       INC`NEED`WHOEQ:
         value: |-
-          @if %q<cmd_has_equals>={@include/args %!/INC`NEED`TARGET=name,%q<cmd_left_side>; think setq(sheet_what,%q<cmd_right_side>)},{think setqm(sheet_who,%q<viewer_objid>,sheet_what,%q<cmd_argument>)}; @assert strlen(%q<sheet_who>); @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only sheet keepers change another character's sheet.,error)
+          @if %q<cmd_has_equals>={@include/args %!/INC`NEED`TARGET=name,%q<cmd_left_side>; think setq(sheet_what,%q<cmd_right_side>)},{think setqm(sheet_who,%q<viewer_objid>,sheet_what,%q<cmd_argument>)}; @assert strlen(%q<sheet_who>); @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only sheet keepers change another character's sheet.,error); @include %!/INC`NEED`COPYNAMED
+        flags: [cmdsyntax]
+      # A command that names an encounter reads and changes sheet_who's copy in it, so they must be in it.
+      INC`NEED`COPYNAMED:
+        value: |-
+          @assert cor(not(strlen(%q<cmd_encounter>)),member(get({{store}}/ENC`%q<cmd_encounter>`MEMBERS),objid(%q<sheet_who>)))=@pemit %#=notice(SHEET,[name(%q<sheet_who>)] is not in [u(%!/FUN`ENC`TITLE,%q<cmd_encounter>)].,warn)
         flags: [cmdsyntax]
       # Changes only a keeper makes once a character is approved: the class.
       INC`NEED`EDITABLE:
@@ -544,7 +559,7 @@ objects:
         flags: [cmdsyntax]
       INC`SHEET`SHOW:
         value: |-
-          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @assert u(%!/FUN`PERM`VIEW,%#,%q<sheet_who>)=@pemit %#=notice(SHEET,Only [name(%q<sheet_who>)] and staff can read [poss(%q<sheet_who>)] sheet.,error); @pemit %#=u(%!/FUN`SCREEN`SHEET,%q<sheet_who>,%#); @break not(strlen(setr(show_enc,u(%!/FUN`ENC`OF,%q<sheet_who>)))); @pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is in [u(%!/FUN`ENC`TITLE,%q<show_enc>)] here: the meters and re-rolls above are its copy. The sheet itself has [u(%!/FUN`DISPLAY`COPYLINE,%q<sheet_who>,1)].)
+          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @include %!/INC`NEED`COPYNAMED; @assert u(%!/FUN`PERM`VIEW,%#,%q<sheet_who>)=@pemit %#=notice(SHEET,Only [name(%q<sheet_who>)] and staff can read [poss(%q<sheet_who>)] sheet.,error); @pemit %#=u(%!/FUN`SCREEN`SHEET,%q<sheet_who>,%#); @break not(strlen(setr(show_enc,u(%!/FUN`ENC`OF,%q<sheet_who>)))); @pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is in [u(%!/FUN`ENC`TITLE,%q<show_enc>)]: the meters and re-rolls above are its copy. The sheet itself has [u(%!/FUN`DISPLAY`COPYLINE,%q<sheet_who>,1)].)
         flags: [cmdsyntax]
       # +sheet/class [<name>/]<class>: only with no abilities learned, since the class decides the trees.
       INC`SHEET`CLASS:
@@ -688,7 +703,7 @@ objects:
       # ---- +mech ------------------------------------------------------------------
       INC`MECH`SHOW:
         value: |-
-          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @assert u(%!/FUN`PERM`VIEW,%#,%q<sheet_who>)=@pemit %#=notice(MECH,Only [name(%q<sheet_who>)] and staff can read [poss(%q<sheet_who>)] mech.,error); @include %!/INC`NEED`MECH; @assert strlen(%q<mech_chassis>); @pemit %#=u(%!/FUN`SCREEN`MECH,%q<sheet_who>,%#); @break not(strlen(setr(show_enc,u(%!/FUN`ENC`OF,%q<sheet_who>)))); @pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is in [u(%!/FUN`ENC`TITLE,%q<show_enc>)] here: the mech's meters above are its copy.)
+          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @include %!/INC`NEED`COPYNAMED; @assert u(%!/FUN`PERM`VIEW,%#,%q<sheet_who>)=@pemit %#=notice(MECH,Only [name(%q<sheet_who>)] and staff can read [poss(%q<sheet_who>)] mech.,error); @include %!/INC`NEED`MECH; @assert strlen(%q<mech_chassis>); @pemit %#=u(%!/FUN`SCREEN`MECH,%q<sheet_who>,%#); @break not(strlen(setr(show_enc,u(%!/FUN`ENC`OF,%q<sheet_who>)))); @pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is in [u(%!/FUN`ENC`TITLE,%q<show_enc>)]: the mech's meters above are its copy.)
         flags: [cmdsyntax]
       # +mech/chassis [<name>/]<chassis>: builds or rebuilds the mech on it, SP and EP full and no heat. The parts
       # stay when they fit. Before approval, Tech 1 within the starting scrap.
@@ -779,7 +794,7 @@ objects:
       # +mech/vent [<name>]: shut down for an hour; heat back to 0.
       INC`MECH`VENT:
         value: |-
-          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only sheet keepers change another character's sheet.,error); @include %!/INC`NEED`MECH; @assert strlen(%q<mech_chassis>); @include/args %!/INC`DO`SET=who,%q<sheet_who>,leaf,MECH`HEAT,value,; @remit %l=notice(MECH,tone(strong,name(%q<sheet_who>)) shuts [poss(%q<sheet_who>)] mech down for an hour to vent its heat. Heat 0/[u(%!/FUN`METER`MAX,%q<sheet_who>,HEAT)].)
+          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @include %!/INC`NEED`COPYNAMED; @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only sheet keepers change another character's sheet.,error); @include %!/INC`NEED`MECH; @assert strlen(%q<mech_chassis>); @include/args %!/INC`DO`SET=who,%q<sheet_who>,leaf,MECH`HEAT,value,; @remit %l=notice(MECH,tone(strong,name(%q<sheet_who>)) shuts [poss(%q<sheet_who>)] mech down for an hour to vent its heat. Heat 0/[u(%!/FUN`METER`MAX,%q<sheet_who>,HEAT)].)
         flags: [cmdsyntax]
       # +mech/scrap [<name>/]<tech>=+<n>|-<n>|<n>: scrap carried in the mech's cargo, one slot each.
       INC`MECH`SCRAP:
@@ -1113,19 +1128,29 @@ objects:
         flags: [funsyntax]
       # %0 a character, %1 a leaf under SALVAGE`, %2 a value or nothing to clear it.
       # ---- encounters ---------------------------------------------------------------
-      # Encounters on Salvage Union Crawler: ENC`<n> its title, with ROOM (the room it runs in), GM (who started
-      # it), MEMBERS (objids) and START, ENC`LIST the ones running and ENC`NEXT the last number used. A room may
-      # run several and a character join several; each member has a copy, ENC`<n>`C`<character number>`<leaf>,
-      # of the DATA`COPY leaves as they were when they joined. SALVAGE`ENCOUNTERS on the character lists the ones
-      # they joined, oldest first, and SALVAGE`USING the one they picked with +encounter/use. The active copy is
-      # a joined encounter in the character's room: the one picked if it is, else the last joined. Checks, meters
-      # and re-rolls read and write it; anywhere else they use the sheet. Copies last until the GM keeps or ends
-      # them, across days. sheet_live set to 1 reads and writes the sheet itself, as Duties does.
-      # %0 a character: their active encounter, or nothing.
+      # %0 a character: the encounter whose copy a command reads and changes: the one it names before a slash, else
+      # FUN`ENC`ROLLS. Nothing for the sheet itself.
       FUN`ENC`OF:
+        value: |-
+          if(cand(strlen(%q<cmd_encounter>),member(get({{store}}/ENC`%q<cmd_encounter>`MEMBERS),objid(%0))),%q<cmd_encounter>,u(%!/FUN`ENC`ROLLS,%0))
+        flags: [funsyntax]
+      # %0 a character: the encounter whose copy they play from now: one they joined in the room they are in,
+      # their pick (USING) when it is one of those, else the last joined. Nothing when none.
+      FUN`ENC`ROLLS:
         value: |-
           setqm(of_room,u(%!/FUN`ENC`NUM,loc(%0)),
           of_here,squish(iter(u(%!/FUN`ENC`JOINED,%0),if(strmatch(get({{store}}/ENC`%i0`ROOM),%q<of_room>),%i0))))[if(member(%q<of_here>,get(%0/SALVAGE`USING)),get(%0/SALVAGE`USING),last(%q<of_here>))]
+        flags: [funsyntax]
+      # %0 someone: their active encounter, which every command without a number means. It is the one they last started,
+      # joined or picked, until they come into a room with another they are in or run. Nothing when they have none.
+      FUN`ENC`FOCUS:
+        value: |-
+          setqm(focus_pick,get(%0/SALVAGE`USING),focus_room,u(%!/FUN`ENC`NUM,loc(%0)))[if(cand(strlen(%q<focus_pick>),member(get({{store}}/ENC`LIST),%q<focus_pick>),cor(member(get({{store}}/ENC`%q<focus_pick>`MEMBERS),objid(%0)),u(%!/FUN`ENC`GM,%0,%q<focus_pick>))),,setq(focus_pick,))][firstof(if(member([get({{store}}/ENC`%q<focus_pick>`ROOM)] [get(%0/SALVAGE`USINGROOM)],%q<focus_room>),%q<focus_pick>),u(%!/FUN`ENC`ROLLS,%0),last(u(%!/FUN`ENC`RUNS,%0,u(%!/FUN`ENC`HERE,%0))),%q<focus_pick>,last(u(%!/FUN`ENC`JOINED,%0)),last(u(%!/FUN`ENC`RUNS,%0,get({{store}}/ENC`LIST))))]
+        flags: [funsyntax]
+      # %0 someone, %1 encounters: the ones %0 is the GM of.
+      FUN`ENC`RUNS:
+        value: |-
+          squish(iter(%1,if(not(comp(get({{store}}/ENC`%i0`GM),objid(%0))),%i0)))
         flags: [funsyntax]
       # %0 a character: the encounters they are in, wherever they run.
       FUN`ENC`JOINED:
@@ -1142,11 +1167,16 @@ objects:
         value: |-
           setq(here_room,u(%!/FUN`ENC`NUM,loc(%0)))[squish(iter(get({{store}}/ENC`LIST),if(strmatch(get({{store}}/ENC`%i0`ROOM),%q<here_room>),%i0)))]
         flags: [funsyntax]
-      # %0 a character, %1 a number as typed or nothing: that encounter when it runs, else their active one, else
-      # the newest in their room.
+      # %0 who asks, %1 a number typed or nothing: the encounter meant. The number, else the one named before a slash,
+      # else their active one, else the only one here. Nothing when there is none, or when they must say which.
       FUN`ENC`PICK:
         value: |-
-          if(strlen(%1),if(cand(isint(%1),member(get({{store}}/ENC`LIST),%1)),%1),firstof(u(%!/FUN`ENC`OF,%0),last(u(%!/FUN`ENC`HERE,%0))))
+          if(strlen(%1),if(cand(isint(%1),member(get({{store}}/ENC`LIST),%1)),%1),firstof(%q<cmd_encounter>,u(%!/FUN`ENC`FOCUS,%0),if(eq(words(setr(pick_here,u(%!/FUN`ENC`HERE,%0))),1),%q<pick_here>)))
+        flags: [funsyntax]
+      # %0 a number typed or nothing: why FUN`ENC`PICK found no encounter for %#.
+      FUN`ENC`NOPICK:
+        value: |-
+          cond(strlen(%0),There is no encounter %0. +encounter/list lists yours and the ones here.,words(u(%!/FUN`ENC`HERE,%#)),There are several encounters here. +encounter/list shows them%, and a number and a slash name one for one command: +encounter/%q<cmd_switch> [first(u(%!/FUN`ENC`HERE,%#))]/,There is no encounter here%, and you are in none. +encounter/start %[<title>%] begins one.)
         flags: [funsyntax]
       # %0 a leaf: 1 when an encounter keeps its own copy of it.
       FUN`COPIED:
@@ -1176,12 +1206,12 @@ objects:
       # %0 a character, %1 an encounter: puts them in it with a copy of their sheet, and makes it the one they use.
       FUN`ENC`ENTER:
         value: |-
-          [null(iter(u(%!/FUN`COPY`LEAVES,%0),if(strlen(get(%0/SALVAGE`%i0)),attrib_set({{store}}/ENC`%1`C`[u(%!/FUN`ENC`NUM,%0)]`%i0,get(%0/SALVAGE`%i0)))))][null(attrib_set({{store}}/ENC`%1`MEMBERS,trim(get({{store}}/ENC`%1`MEMBERS) [objid(%0)])))][null(u(%!/FUN`DO`SET,%0,ENCOUNTERS,trim([u(%!/FUN`ENC`JOINED,%0)] %1)))][null(u(%!/FUN`DO`SET,%0,USING,%1))]
+          [null(iter(u(%!/FUN`COPY`LEAVES,%0),if(strlen(get(%0/SALVAGE`%i0)),attrib_set({{store}}/ENC`%1`C`[u(%!/FUN`ENC`NUM,%0)]`%i0,get(%0/SALVAGE`%i0)))))][null(attrib_set({{store}}/ENC`%1`MEMBERS,trim(get({{store}}/ENC`%1`MEMBERS) [objid(%0)])))][null(u(%!/FUN`DO`SET,%0,ENCOUNTERS,trim([u(%!/FUN`ENC`JOINED,%0)] %1)))]
         flags: [funsyntax]
       # %0 a character, %1 an encounter: takes them out of it, and their copy with them.
       FUN`ENC`EXIT:
         value: |-
-          [null(wipe({{store}}/ENC`%1`C`[u(%!/FUN`ENC`NUM,%0)]))][null(attrib_set({{store}}/ENC`%1`S`[u(%!/FUN`ENC`NUM,%0)]))][null(attrib_set({{store}}/ENC`%1`MEMBERS,remove(get({{store}}/ENC`%1`MEMBERS),objid(%0))))][null(u(%!/FUN`DO`SET,%0,ENCOUNTERS,remove(get(%0/SALVAGE`ENCOUNTERS),%1)))][null(if(strmatch(get(%0/SALVAGE`USING),%1),u(%!/FUN`DO`SET,%0,USING,)))]
+          [null(wipe({{store}}/ENC`%1`C`[u(%!/FUN`ENC`NUM,%0)]))][null(attrib_set({{store}}/ENC`%1`S`[u(%!/FUN`ENC`NUM,%0)]))][null(attrib_set({{store}}/ENC`%1`MEMBERS,remove(get({{store}}/ENC`%1`MEMBERS),objid(%0))))][null(u(%!/FUN`DO`SET,%0,ENCOUNTERS,remove(get(%0/SALVAGE`ENCOUNTERS),%1)))][null(if(strmatch(get(%0/SALVAGE`USING),%1),u(%!/FUN`DO`SET,%0,USING,)[u(%!/FUN`DO`SET,%0,USINGROOM,)]))]
         flags: [funsyntax]
       # %0 a character, %1 an encounter: writes their copy onto their sheet.
       FUN`ENC`KEEP:
@@ -1670,10 +1700,20 @@ objects:
         value: |-
           setq(xl_ns,u(%!/FUN`XP`NS,%0))[setq(xl_backs,squish(iter(%q<xl_ns>,if(strmatch(u(%!/FUN`XP`FIELD,%0,%i0,kind),revoke),[u(%!/FUN`XP`FIELD,%0,%i0,entry)]:%i0))))][box(if(words(%q<xl_ns>),[ldatatable(lit({"nowrap":"1|3|4","rule":""}),>#|Change|By|When,iter(%q<xl_ns>,T%i0|[if(strlen(setr(xl_back,after(first(graball(%q<xl_backs>,%i0:*)),:))),tone(muted,[u(%!/FUN`XP`TEXT,%0,%i0)] %(taken back by T%q<xl_back>%)),u(%!/FUN`XP`TEXT,%0,%i0))]|[name(u(%!/FUN`XP`FIELD,%0,%i0,by))]|[timefmt($Y-$m-$d,u(%!/FUN`XP`FIELD,%0,%i0,at))],,%*<^>),%*<^>)]%r[rule()]%r[tone(muted,[name(%0)] has [u(%!/API`METER,%0,TP)] TP. A #<n> is the +sheet/ledger entry a spend paid for. Staff take one back with +sheet/revoke [name(%0)]/T<n>.)],tone(muted,No Training Points yet.)),[name(%0)]'s Training Points)]
         flags: [funsyntax]
-      # %0 an encounter: its members and their copies.
+      # %0 an encounter, %1 who reads it.
       FUN`SCREEN`ENCOUNTER:
         value: |-
-          setq(enc_members,get({{store}}/ENC`%0`MEMBERS))[box([if(gt(words(%2),1),[tone(muted,Running here: [itemize(iter(%2,u(%!/FUN`ENC`TITLE,%i0),%b,|),|)].)]%r)][if(words(%q<enc_members>),ldatatable(lit({"nowrap":"2|3|4|5|6","rule":""}),Character|>HP|>AP|>SP|>EP|>Heat,iter(%q<enc_members>,[name(%i0)]|[u(%!/FUN`ENC`METER,%i0,%0,HP)]/[u(%!/FUN`MAX`HP,%i0)]|[u(%!/FUN`ENC`METER,%i0,%0,AP)]/[u(%!/FUN`MAX`AP,%i0)]|[if(strlen(get(%i0/SALVAGE`MECH`CHASSIS)),[u(%!/FUN`ENC`METER,%i0,%0,SP)]/[u(%!/FUN`METER`MAX,%i0,SP)]|[u(%!/FUN`ENC`METER,%i0,%0,EP)]/[u(%!/FUN`METER`MAX,%i0,EP)]|[u(%!/FUN`ENC`METER,%i0,%0,HEAT)]/[u(%!/FUN`METER`MAX,%i0,HEAT)],-|-|-)],,%*<^>),%*<^>),tone(muted,Nobody has joined.))][u(%!/FUN`SCREEN`ENCNPCS,%0)]%r[rule()]%r[tone(muted,GM: [name(get({{store}}/ENC`%0`GM))]. In [name(objid(#[get({{store}}/ENC`%0`ROOM)]))] since [timefmt($Y-$m-$d,get({{store}}/ENC`%0`START))]. These are the encounter's copies%; sheets change only when the GM keeps one with +encounter/keep <name>=%0.[if(member(%q<enc_members>,objid(%1)),,%b+encounter/join %0 takes part.)])],u(%!/FUN`ENC`TITLE,%0))]
+          setq(enc_members,get({{store}}/ENC`%0`MEMBERS))[box([if(words(%q<enc_members>),ldatatable(lit({"nowrap":"2|3|4|5|6","rule":""}),Character|>HP|>AP|>SP|>EP|>Heat,iter(%q<enc_members>,[name(%i0)]|[u(%!/FUN`ENC`METER,%i0,%0,HP)]/[u(%!/FUN`MAX`HP,%i0)]|[u(%!/FUN`ENC`METER,%i0,%0,AP)]/[u(%!/FUN`MAX`AP,%i0)]|[if(strlen(get(%i0/SALVAGE`MECH`CHASSIS)),[u(%!/FUN`ENC`METER,%i0,%0,SP)]/[u(%!/FUN`METER`MAX,%i0,SP)]|[u(%!/FUN`ENC`METER,%i0,%0,EP)]/[u(%!/FUN`METER`MAX,%i0,EP)]|[u(%!/FUN`ENC`METER,%i0,%0,HEAT)]/[u(%!/FUN`METER`MAX,%i0,HEAT)],-|-|-)],,%*<^>),%*<^>),tone(muted,Nobody has joined.))][u(%!/FUN`SCREEN`ENCNPCS,%0)]%r[rule()]%r[tone(muted,GM: [name(get({{store}}/ENC`%0`GM))]. In [name(objid(#[get({{store}}/ENC`%0`ROOM)]))] since [timefmt($Y-$m-$d,get({{store}}/ENC`%0`START))]. These are the encounter's copies%; sheets change only when the GM keeps one with +encounter/keep <name>.[if(member(%q<enc_members>,objid(%1)),,%b+encounter/join %0 takes part.)][u(%!/FUN`SCREEN`ENCNOTE,%0,%1)])],u(%!/FUN`ENC`TITLE,%0))]
+        flags: [funsyntax]
+      # %0 the encounter shown, %1 who reads it: whether it is their active one, and the others here.
+      FUN`SCREEN`ENCNOTE:
+        value: |-
+          setqm(note_focus,u(%!/FUN`ENC`FOCUS,%1),note_here,setdiff(u(%!/FUN`ENC`HERE,%1),%0,,n))[cond(not(comp(%q<note_focus>,%0)),%rThis is your active encounter: commands without a number use it.,cor(member(get({{store}}/ENC`%0`MEMBERS),objid(%1)),u(%!/FUN`ENC`GM,%1,%0)),%r[if(strlen(%q<note_focus>),Your active encounter is still [u(%!/FUN`ENC`TITLE,%q<note_focus>)].%b)]+encounter/use %0 makes this one active.)][if(words(%q<note_here>),%rAlso here: [itemize(iter(%q<note_here>,u(%!/FUN`ENC`TITLE,%i0),%b,|),|)].)]
+        flags: [funsyntax]
+      # %0 the encounters to list, %1 who reads it.
+      FUN`SCREEN`ENCOUNTERS:
+        value: |-
+          setq(encs_active,u(%!/FUN`ENC`FOCUS,%1))[box(ldatatable(lit({"nowrap":"1|3|4|5|6","grow":"|1"}),#|Title|Where|GM|Members|You,iter(%0,%i0|[get({{store}}/ENC`%i0)]|[if(strmatch(get({{store}}/ENC`%i0`ROOM),u(%!/FUN`ENC`NUM,loc(%1))),here,name(objid(#[get({{store}}/ENC`%i0`ROOM)])))]|[name(get({{store}}/ENC`%i0`GM))]|[words(get({{store}}/ENC`%i0`MEMBERS))]|[firstof(edit(squish([if(not(comp(%q<encs_active>,%i0)),active)] [if(words(u(%!/FUN`ENC`RUNS,%1,%i0)),GM)] [if(member(get({{store}}/ENC`%i0`MEMBERS),objid(%1)),joined)]),%b,%,%b),-)],%b,%*<^>),%*<^>)%r[rule()]%r[tone(muted,+encounter <n> shows one. /join <n> takes part in one here%, and /use <n> makes one you are in or run your active encounter.)],Encounters)]
         flags: [funsyntax]
       # %0 an encounter: its NPCs, the round and who has still to act, and the salvage waiting to be kept.
       FUN`SCREEN`ENCNPCS:
@@ -1906,61 +1946,76 @@ objects:
         flags: [funsyntax]
 
       # ---- +encounter ---------------------------------------------------------------
-      # +encounter [<n>]: the encounters in this room, and the one you use (or encounter n) with its members'
-      # copies.
+      # +encounter [<n>]: your active encounter, or the one named. With no active one: the only one here, or a list.
       INC`ENCOUNTER`SHOW:
         value: |-
-          think setqm(enc_list,u(%!/FUN`ENC`HERE,%#),enc_id,u(%!/FUN`ENC`PICK,%#,%q<cmd_argument>)); @assert cor(not(strlen(%q<cmd_argument>)),strlen(%q<enc_id>))=@pemit %#=notice(ENCOUNTER,There is no encounter %q<cmd_argument>.,warn); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,There is no encounter here. +encounter/start %[<title>%] begins one.,warn); @pemit %#=u(%!/FUN`SCREEN`ENCOUNTER,%q<enc_id>,%#,%q<enc_list>)
+          think setqm(enc_typed,firstof(%q<cmd_argument>,%q<cmd_encounter>),enc_list,u(%!/FUN`ENC`HERE,%#),enc_id,u(%!/FUN`ENC`PICK,%#,%q<enc_typed>)); @break cand(not(strlen(%q<enc_typed>)),not(strlen(%q<enc_id>)),words(%q<enc_list>))={@pemit %#=u(%!/FUN`SCREEN`ENCOUNTERS,%q<enc_list>,%#)}; @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,u(%!/FUN`ENC`NOPICK,%q<enc_typed>),warn); @pemit %#=u(%!/FUN`SCREEN`ENCOUNTER,%q<enc_id>,%#)
+        flags: [cmdsyntax]
+      # +encounter/list: the encounters here and the ones you are in or run. Sheet keepers see every one.
+      INC`ENCOUNTER`LIST:
+        value: |-
+          think setq(enc_all,if(%q<viewer_keeper>,get({{store}}/ENC`LIST),setunion(u(%!/FUN`ENC`HERE,%#),setunion(u(%!/FUN`ENC`JOINED,%#),u(%!/FUN`ENC`RUNS,%#,get({{store}}/ENC`LIST))),,n))); @assert words(%q<enc_all>)=@pemit %#=notice(ENCOUNTER,if(%q<viewer_keeper>,No encounter is running.,There is no encounter here%, and you are in none.) +encounter/start %[<title>%] begins one.,warn); @pemit %#=u(%!/FUN`SCREEN`ENCOUNTERS,%q<enc_all>,%#)
         flags: [cmdsyntax]
       # +encounter/start [<title>]: a new encounter in this room; who starts it is its GM.
       INC`ENCOUNTER`START:
         value: |-
-          @assert cor(%q<viewer_keeper>,isapproved(%#))=@pemit %#=notice(ENCOUNTER,Approved characters and staff start encounters.,error); @assert lte(strlen(%q<cmd_argument>),100)=@pemit %#=notice(ENCOUNTER,Keep the title to 100 characters.,warn); think setq(enc_id,inc(default({{store}}/ENC`NEXT,0))); &ENC`NEXT {{store}}=%q<enc_id>; &ENC`%q<enc_id> {{store}}=firstof(%q<cmd_argument>,An encounter in [name(loc(%#))]); &ENC`%q<enc_id>`ROOM {{store}}=u(%!/FUN`ENC`NUM,loc(%#)); &ENC`%q<enc_id>`GM {{store}}=objid(%#); &ENC`%q<enc_id>`START {{store}}=secs(); &ENC`LIST {{store}}=trim(get({{store}}/ENC`LIST) %q<enc_id>); @remit %l=notice(ENCOUNTER,[name(%#)] starts encounter [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join %q<enc_id> takes part with a copy of your sheet. What happens to it stays in the encounter unless the GM keeps it.)
+          think setq(enc_was,u(%!/FUN`ENC`FOCUS,%#)); @assert cor(%q<viewer_keeper>,isapproved(%#))=@pemit %#=notice(ENCOUNTER,Approved characters and staff start encounters.,error); @assert lte(strlen(%q<cmd_argument>),100)=@pemit %#=notice(ENCOUNTER,Keep the title to 100 characters.,warn); think setq(enc_id,inc(default({{store}}/ENC`NEXT,0))); &ENC`NEXT {{store}}=%q<enc_id>; &ENC`%q<enc_id> {{store}}=firstof(%q<cmd_argument>,An encounter in [name(loc(%#))]); &ENC`%q<enc_id>`ROOM {{store}}=u(%!/FUN`ENC`NUM,loc(%#)); &ENC`%q<enc_id>`GM {{store}}=objid(%#); &ENC`%q<enc_id>`START {{store}}=secs(); &ENC`LIST {{store}}=trim(get({{store}}/ENC`LIST) %q<enc_id>); @remit %l=notice(ENCOUNTER,[name(%#)] starts encounter [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join %q<enc_id> takes part with a copy of your sheet. What happens to it stays in the encounter unless the GM keeps it.); @include/args %!/INC`DO`ENCUSE=who,%q<viewer_objid>,n,%q<enc_id>,was,%q<enc_was>
         flags: [cmdsyntax]
       # +encounter/join [<n>]: takes part in an encounter in this room (the newest when none is named).
       INC`ENCOUNTER`JOIN:
         value: |-
-          think setq(enc_id,if(strlen(%q<cmd_argument>),%q<cmd_argument>,last(u(%!/FUN`ENC`HERE,%#)))); @assert member(u(%!/FUN`ENC`HERE,%#),%q<enc_id>)=@pemit %#=notice(ENCOUNTER,[if(strlen(%q<cmd_argument>),Encounter %q<cmd_argument> is not running here.,There is no encounter here.)],warn); @assert not(member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#)))=@pemit %#=notice(ENCOUNTER,You are in [u(%!/FUN`ENC`TITLE,%q<enc_id>)] already.,warn); think u(%!/FUN`ENC`ENTER,%#,%q<enc_id>); @remit %l=notice(ENCOUNTER,[name(%#)] joins [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)
+          think setq(enc_was,u(%!/FUN`ENC`FOCUS,%#)); think setqm(join_here,u(%!/FUN`ENC`HERE,%#),join_new,firstof(setdiff(%q<join_here>,u(%!/FUN`ENC`JOINED,%#),,n),%q<join_here>),enc_id,firstof(%q<cmd_argument>,%q<cmd_encounter>,if(eq(words(%q<join_new>),1),%q<join_new>))); @assert cor(strlen(%q<enc_id>),not(words(%q<join_here>)))=@pemit %#=notice(ENCOUNTER,There are several encounters here: [itemize(iter(%q<join_new>,u(%!/FUN`ENC`TITLE,%i0),%b,|),|)]. +encounter/join <n> joins one.,warn); @assert member(u(%!/FUN`ENC`HERE,%#),%q<enc_id>)=@pemit %#=notice(ENCOUNTER,[if(strlen(%q<enc_id>),Encounter %q<enc_id> is not running here.,There is no encounter here.)],warn); @assert not(member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#)))=@pemit %#=notice(ENCOUNTER,You are in [u(%!/FUN`ENC`TITLE,%q<enc_id>)] already.,warn); think u(%!/FUN`ENC`ENTER,%#,%q<enc_id>); @remit %l=notice(ENCOUNTER,[name(%#)] joins [u(%!/FUN`ENC`TITLE,%q<enc_id>)].); @include/args %!/INC`DO`ENCUSE=who,%q<viewer_objid>,n,%q<enc_id>,was,%q<enc_was>
         flags: [cmdsyntax]
-      # +encounter/use <n>: which of your encounters in this room your checks and meters use.
+      # +encounter/use [<n>]: makes an encounter you are in or run your active one. Without a number: which one is.
       INC`ENCOUNTER`USE:
         value: |-
-          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(ENCOUNTER,+encounter/use <n> picks which of your encounters here you play in.,warn); @assert member(u(%!/FUN`ENC`JOINED,%#),%q<cmd_argument>)=@pemit %#=notice(ENCOUNTER,You are not in encounter %q<cmd_argument>.,warn); think u(%!/FUN`DO`SET,%#,USING,%q<cmd_argument>); @pemit %#=notice(ENCOUNTER,You play in [u(%!/FUN`ENC`TITLE,%q<cmd_argument>)][if(comp(get({{store}}/ENC`%q<cmd_argument>`ROOM),u(%!/FUN`ENC`NUM,loc(%#))),%, once you are in its room)].,ok)
+          think setq(enc_was,u(%!/FUN`ENC`FOCUS,%#)); think setq(enc_typed,firstof(%q<cmd_argument>,%q<cmd_encounter>)); @assert strlen(%q<enc_typed>)=@pemit %#=notice(ENCOUNTER,if(strlen(%q<enc_was>),Your active encounter is [u(%!/FUN`ENC`TITLE,%q<enc_was>)]. +encounter/use <n> picks another.,You have no active encounter. +encounter/use <n> picks one.)); think setq(enc_id,u(%!/FUN`ENC`PICK,%#,%q<enc_typed>)); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,u(%!/FUN`ENC`NOPICK,%q<enc_typed>),warn); @assert cor(member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#)),u(%!/FUN`ENC`GM,%#,%q<enc_id>))=@pemit %#=notice(ENCOUNTER,You are not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join %q<enc_id> takes part.,warn); @include/args %!/INC`DO`ENCUSE=who,%q<viewer_objid>,n,%q<enc_id>,was,; @pemit %#=notice(ENCOUNTER,[u(%!/FUN`ENC`TITLE,%q<enc_id>)] is your active encounter.[if(member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#)),%bYou play from your copy in it[if(comp(u(%!/FUN`ENC`ROLLS,%#),%q<enc_id>),%bwhile you are in [name(objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)]))])].)],ok)
         flags: [cmdsyntax]
       # +encounter/add <name>[=<n>]: the GM brings a character in this room into an encounter.
       INC`ENCOUNTER`ADD:
         value: |-
-          think setqm(enc_name,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>),enc_id,u(%!/FUN`ENC`PICK,%#,if(%q<cmd_has_equals>,%q<cmd_right_side>))); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,There is no such encounter here.,warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff bring others in.,error); @include/args %!/INC`NEED`TARGET=name,%q<enc_name>; @assert strlen(%q<sheet_who>); @assert strmatch(get({{store}}/ENC`%q<enc_id>`ROOM),u(%!/FUN`ENC`NUM,loc(%q<sheet_who>)))=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is not where [u(%!/FUN`ENC`TITLE,%q<enc_id>)] runs.,warn); @assert not(member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%q<sheet_who>)))=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is in it already.,warn); think u(%!/FUN`ENC`ENTER,%q<sheet_who>,%q<enc_id>); @remit loc(%q<sheet_who>)=notice(ENCOUNTER,[name(%#)] brings [name(%q<sheet_who>)] into [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)
+          think setqm(enc_name,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>),enc_id,u(%!/FUN`ENC`PICK,%#,if(%q<cmd_has_equals>,%q<cmd_right_side>))); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,u(%!/FUN`ENC`NOPICK,if(%q<cmd_has_equals>,%q<cmd_right_side>)),warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff bring others in.,error); @include/args %!/INC`NEED`TARGET=name,%q<enc_name>; @assert strlen(%q<sheet_who>); @assert strmatch(get({{store}}/ENC`%q<enc_id>`ROOM),u(%!/FUN`ENC`NUM,loc(%q<sheet_who>)))=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is not where [u(%!/FUN`ENC`TITLE,%q<enc_id>)] runs.,warn); @assert not(member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%q<sheet_who>)))=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is in it already.,warn); think u(%!/FUN`ENC`ENTER,%q<sheet_who>,%q<enc_id>); @remit loc(%q<sheet_who>)=notice(ENCOUNTER,[name(%#)] brings [name(%q<sheet_who>)] into [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)
         flags: [cmdsyntax]
       # +encounter/remove <name>[=<n>]: the GM takes a character out; their copy goes with them.
       INC`ENCOUNTER`REMOVE:
         value: |-
-          think setq(enc_name,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>)); @include/args %!/INC`NEED`TARGET=name,%q<enc_name>; @assert strlen(%q<sheet_who>); think setq(enc_id,if(%q<cmd_has_equals>,%q<cmd_right_side>,firstof(u(%!/FUN`ENC`OF,%q<sheet_who>),last(u(%!/FUN`ENC`JOINED,%q<sheet_who>))))); @assert member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%q<sheet_who>))=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is not in [if(strlen(%q<enc_id>),encounter %q<enc_id>,an encounter)].,warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff take others out.,error); think u(%!/FUN`ENC`EXIT,%q<sheet_who>,%q<enc_id>); @pemit/list [setunion(objid(%#) %q<sheet_who>,)]=notice(ENCOUNTER,[name(%q<sheet_who>)] leaves [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. The encounter's copy of [poss(%q<sheet_who>)] sheet is dropped.)
+          think setq(enc_name,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>)); @include/args %!/INC`NEED`TARGET=name,%q<enc_name>; @assert strlen(%q<sheet_who>); think setq(enc_id,if(%q<cmd_has_equals>,%q<cmd_right_side>,firstof(%q<cmd_encounter>,setinter(u(%!/FUN`ENC`FOCUS,%#),u(%!/FUN`ENC`JOINED,%q<sheet_who>)),u(%!/FUN`ENC`OF,%q<sheet_who>),last(u(%!/FUN`ENC`JOINED,%q<sheet_who>))))); @assert member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%q<sheet_who>))=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is not in [if(strlen(%q<enc_id>),encounter %q<enc_id>,an encounter)].,warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff take others out.,error); think u(%!/FUN`ENC`EXIT,%q<sheet_who>,%q<enc_id>); @pemit/list [setunion(objid(%#) %q<sheet_who>,)]=notice(ENCOUNTER,[name(%q<sheet_who>)] leaves [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. The encounter's copy of [poss(%q<sheet_who>)] sheet is dropped.)
         flags: [cmdsyntax]
       # +encounter/leave [<n>]: leaves an encounter (the one you use when none is named); its copy is dropped.
       INC`ENCOUNTER`LEAVE:
         value: |-
-          think setq(enc_id,if(strlen(%q<cmd_argument>),%q<cmd_argument>,firstof(u(%!/FUN`ENC`OF,%#),last(u(%!/FUN`ENC`JOINED,%#))))); @assert member(u(%!/FUN`ENC`JOINED,%#),%q<enc_id>)=@pemit %#=notice(ENCOUNTER,You are not in [if(strlen(%q<cmd_argument>),encounter %q<cmd_argument>,an encounter)].,warn); think setq(enc_title,u(%!/FUN`ENC`TITLE,%q<enc_id>))[u(%!/FUN`ENC`EXIT,%#,%q<enc_id>)]; @pemit %#=notice(ENCOUNTER,You leave %q<enc_title>. Its copy of your sheet is dropped, and your sheet is as it was.)
+          think setq(enc_mine,u(%!/FUN`ENC`JOINED,%#)); think setq(enc_id,firstof(%q<cmd_argument>,%q<cmd_encounter>,setinter(u(%!/FUN`ENC`FOCUS,%#),%q<enc_mine>),if(eq(words(%q<enc_mine>),1),%q<enc_mine>))); @assert member(u(%!/FUN`ENC`JOINED,%#),%q<enc_id>)=@pemit %#=notice(ENCOUNTER,cond(strlen(%q<enc_id>),You are not in encounter %q<enc_id>.,words(%q<enc_mine>),You are in [itemize(iter(%q<enc_mine>,u(%!/FUN`ENC`TITLE,%i0),%b,|),|)]. +encounter/leave <n> leaves one.,You are in no encounter.),warn); think setq(enc_title,u(%!/FUN`ENC`TITLE,%q<enc_id>))[u(%!/FUN`ENC`EXIT,%#,%q<enc_id>)]; @pemit %#=notice(ENCOUNTER,You leave %q<enc_title>. Its copy of your sheet is dropped%, and your sheet is as it was.)
         flags: [cmdsyntax]
       # +encounter/keep <name>[=<n>]: the GM writes a member's copy onto their sheet.
       INC`ENCOUNTER`KEEP:
         value: |-
-          think setq(enc_name,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>)); @include/args %!/INC`NEED`TARGET=name,%q<enc_name>; @assert strlen(%q<sheet_who>); think setq(enc_id,if(%q<cmd_has_equals>,%q<cmd_right_side>,firstof(u(%!/FUN`ENC`OF,%q<sheet_who>),last(u(%!/FUN`ENC`JOINED,%q<sheet_who>))))); @assert member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%q<sheet_who>))=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is not in [if(strlen(%q<enc_id>),encounter %q<enc_id>,an encounter)].,warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff keep a copy.,error); think u(%!/FUN`ENC`KEEP,%q<sheet_who>,%q<enc_id>); think setq(keep_spoils,u(%!/FUN`SPOIL`KEEP,%q<sheet_who>,%q<enc_id>)); @pemit/list [setunion(objid(%#) %q<sheet_who>,)]=notice(ENCOUNTER,[name(%#)] keeps what happened to [name(%q<sheet_who>)] in [u(%!/FUN`ENC`TITLE,%q<enc_id>)]: [poss(%q<sheet_who>)] sheet now has [u(%!/FUN`DISPLAY`COPYLINE,%q<sheet_who>,1)].[if(words(%q<keep_spoils>),%bSalvage kept: [u(%!/FUN`SPOIL`TEXT,%q<keep_spoils>)]. Scrap goes into the Union Crawler's hold%, parts onto the mech's salvage.)],ok)
+          think setq(enc_name,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>)); @include/args %!/INC`NEED`TARGET=name,%q<enc_name>; @assert strlen(%q<sheet_who>); think setq(enc_id,if(%q<cmd_has_equals>,%q<cmd_right_side>,firstof(%q<cmd_encounter>,setinter(u(%!/FUN`ENC`FOCUS,%#),u(%!/FUN`ENC`JOINED,%q<sheet_who>)),u(%!/FUN`ENC`OF,%q<sheet_who>),last(u(%!/FUN`ENC`JOINED,%q<sheet_who>))))); @assert member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%q<sheet_who>))=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is not in [if(strlen(%q<enc_id>),encounter %q<enc_id>,an encounter)].,warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff keep a copy.,error); think u(%!/FUN`ENC`KEEP,%q<sheet_who>,%q<enc_id>); think setq(keep_spoils,u(%!/FUN`SPOIL`KEEP,%q<sheet_who>,%q<enc_id>)); @pemit/list [setunion(objid(%#) %q<sheet_who>,)]=notice(ENCOUNTER,[name(%#)] keeps what happened to [name(%q<sheet_who>)] in [u(%!/FUN`ENC`TITLE,%q<enc_id>)]: [poss(%q<sheet_who>)] sheet now has [u(%!/FUN`DISPLAY`COPYLINE,%q<sheet_who>,1)].[if(words(%q<keep_spoils>),%bSalvage kept: [u(%!/FUN`SPOIL`TEXT,%q<keep_spoils>)]. Scrap goes into the Union Crawler's hold%, parts onto the mech's salvage.)],ok)
         flags: [cmdsyntax]
       # +encounter/end [<n>]: the GM ends an encounter; copies not kept are dropped.
       INC`ENCOUNTER`END:
         value: |-
-          think setq(enc_id,u(%!/FUN`ENC`PICK,%#,%q<cmd_argument>)); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,[if(strlen(%q<cmd_argument>),There is no encounter %q<cmd_argument>.,There is no encounter here.)],warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff end it.,error); think setqm(enc_title,u(%!/FUN`ENC`TITLE,%q<enc_id>),enc_members,get({{store}}/ENC`%q<enc_id>`MEMBERS)); think iter(%q<enc_members>,u(%!/FUN`ENC`EXIT,%i0,%q<enc_id>)); &ENC`LIST {{store}}=remove(get({{store}}/ENC`LIST),%q<enc_id>); @wipe {{store}}/ENC`%q<enc_id>; @pemit/list [setunion(objid(%#) %q<enc_members>,)]=notice(ENCOUNTER,[name(%#)] ends %q<enc_title>. Copies nobody kept are dropped.)
+          think setq(enc_id,u(%!/FUN`ENC`PICK,%#,%q<cmd_argument>)); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,u(%!/FUN`ENC`NOPICK,%q<cmd_argument>),warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff end it.,error); think setqm(enc_title,u(%!/FUN`ENC`TITLE,%q<enc_id>),enc_members,get({{store}}/ENC`%q<enc_id>`MEMBERS)); think iter(%q<enc_members>,u(%!/FUN`ENC`EXIT,%i0,%q<enc_id>)); &ENC`LIST {{store}}=remove(get({{store}}/ENC`LIST),%q<enc_id>); @wipe {{store}}/ENC`%q<enc_id>; @pemit/list [setunion(objid(%#) %q<enc_members>,)]=notice(ENCOUNTER,[name(%#)] ends %q<enc_title>. Copies nobody kept are dropped.)
         flags: [cmdsyntax]
-      # %<n> an encounter number as typed or nothing: enc_id, an encounter here that the one typing runs.
+      # Makes %<n> %<who>'s active encounter, and remembers the room they picked it in. %<was> is the
+      # one they had, when they are to be told that this one takes its place.
+      INC`DO`ENCUSE:
+        value: |-
+          think u(%!/FUN`DO`SET,%<who>,USING,%<n>)[u(%!/FUN`DO`SET,%<who>,USINGROOM,u(%!/FUN`ENC`NUM,loc(%<who>)))]; @if cand(strlen(%<was>),comp(%<was>,%<n>))={@pemit %<who>=notice(ENCOUNTER,[u(%!/FUN`ENC`TITLE,%<n>)] is your active encounter in place of [u(%!/FUN`ENC`TITLE,%<was>)].)}
+        flags: [cmdsyntax]
+      # Tells %<text> to the room of encounter enc_id, and to whoever typed the command when they are somewhere else.
+      INC`DO`ENCSAY:
+        value: |-
+          @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=%<text>; @if comp(u(%!/FUN`ENC`NUM,%l),get({{store}}/ENC`%q<enc_id>`ROOM))={@pemit %#=%<text>}
+        flags: [cmdsyntax]
+      # %<n> an encounter number as typed or nothing: enc_id, that encounter or the active one, which the one typing runs.
       INC`NEED`ENCGM:
         value: |-
-          think setq(enc_id,u(%!/FUN`ENC`PICK,%#,%<n>)); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,[if(strlen(%<n>),There is no encounter %<n>.,There is no encounter here. +encounter/start %[<title>%] begins one.)],warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff run its NPCs.,error)
+          think setq(enc_id,u(%!/FUN`ENC`PICK,%#,%<n>)); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,u(%!/FUN`ENC`NOPICK,%<n>),warn); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>)=@pemit %#=notice(ENCOUNTER,Only the encounter's GM and staff run its NPCs.,error)
         flags: [cmdsyntax]
-      # enc_id: the encounter here that the one typing plays in or runs.
+      # enc_id: the encounter named before a slash, else the active one, which the one typing plays in or runs.
       INC`NEED`ENCIN:
         value: |-
-          think setq(enc_id,u(%!/FUN`ENC`PICK,%#,)); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,There is no encounter here.,warn); @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_id>),member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#)))=@pemit %#=notice(ENCOUNTER,You are not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join %q<enc_id> takes part.,warn)
+          think setq(enc_id,u(%!/FUN`ENC`PICK,%#,)); @assert strlen(%q<enc_id>)=@pemit %#=notice(ENCOUNTER,u(%!/FUN`ENC`NOPICK,),warn); @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_id>),member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#)))=@pemit %#=notice(ENCOUNTER,You are not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join %q<enc_id> takes part.,warn)
         flags: [cmdsyntax]
       # %<typed> an NPC as typed: npc_id in enc_id.
       INC`NEED`NPC:
@@ -1970,7 +2025,7 @@ objects:
       # +encounter/npc [<count>] <npc or chassis>[=<n>]: the GM adds Core Book NPCs, or an enemy mech on a chassis.
       INC`ENCOUNTER`NPC:
         value: |-
-          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(ENCOUNTER,+encounter/npc %[<count>%] <npc or chassis>%[=<encounter>%] adds NPCs: +encounter/npc 3 raider. A chassis adds an enemy mech. +encounter/bestiary lists the NPCs.,warn); @include/args %!/INC`NEED`ENCGM=n,if(%q<cmd_has_equals>,%q<cmd_right_side>); @assert strlen(%q<enc_id>); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>); @include %!/INC`ENCOUNTER`NPC`READ; think setq(npc_added,u(%!/FUN`NPC`ADD,%q<enc_id>,if(strlen(%q<npc_key>),NPC:%q<npc_key>,CHASSIS:%q<npc_chassis>),%q<npc_count>)); @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[name(%#)] adds [itemize(iter(%q<npc_added>,u(%!/FUN`NPC`NAME,%q<enc_id>,%i0),%b,|),|)] to [u(%!/FUN`ENC`TITLE,%q<enc_id>)].[if(strlen(%q<npc_chassis>),%b+encounter/fit [first(%q<npc_added>)]=<system> arms it.)])
+          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(ENCOUNTER,+encounter/npc %[<count>%] <npc or chassis>%[=<encounter>%] adds NPCs: +encounter/npc 3 raider. A chassis adds an enemy mech. +encounter/bestiary lists the NPCs.,warn); @include/args %!/INC`NEED`ENCGM=n,if(%q<cmd_has_equals>,%q<cmd_right_side>); @assert strlen(%q<enc_id>); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>); @include %!/INC`ENCOUNTER`NPC`READ; think setq(npc_added,u(%!/FUN`NPC`ADD,%q<enc_id>,if(strlen(%q<npc_key>),NPC:%q<npc_key>,CHASSIS:%q<npc_chassis>),%q<npc_count>)); @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[name(%#)] adds [itemize(iter(%q<npc_added>,u(%!/FUN`NPC`NAME,%q<enc_id>,%i0),%b,|),|)] to [u(%!/FUN`ENC`TITLE,%q<enc_id>)].[if(strlen(%q<npc_chassis>),%b+encounter/fit [first(%q<npc_added>)]=<system> arms it.)])
         flags: [cmdsyntax]
       # Reads the count and the NPC or chassis, and refuses a bad count or an unknown one.
       INC`ENCOUNTER`NPC`READ:
@@ -2005,12 +2060,12 @@ objects:
       # +encounter/initiative: starts the next round, with a roll on the Group Initiative table for who acts first.
       INC`ENCOUNTER`INITIATIVE:
         value: |-
-          @include %!/INC`NEED`ENCIN; @assert strlen(%q<enc_id>); @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_id>),member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#))); think setq(init_line,u(%!/FUN`ROLL`TABLE,GROUP-INITIATIVE,))[setq(init_die,%q<table_n>)]; &ENC`%q<enc_id>`ROUND {{store}}=inc(default({{store}}/ENC`%q<enc_id>`ROUND,0)); &ENC`%q<enc_id>`ACTED {{store}}=; &ENC`%q<enc_id>`FIRST {{store}}=%q<init_die>; @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[name(%#)] starts round [get({{store}}/ENC`%q<enc_id>`ROUND)] of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]: %q<init_line> +encounter/turn marks a turn taken.)
+          @include %!/INC`NEED`ENCIN; @assert strlen(%q<enc_id>); @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_id>),member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#))); think setq(init_line,u(%!/FUN`ROLL`TABLE,GROUP-INITIATIVE,))[setq(init_die,%q<table_n>)]; &ENC`%q<enc_id>`ROUND {{store}}=inc(default({{store}}/ENC`%q<enc_id>`ROUND,0)); &ENC`%q<enc_id>`ACTED {{store}}=; &ENC`%q<enc_id>`FIRST {{store}}=%q<init_die>; @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[name(%#)] starts round [get({{store}}/ENC`%q<enc_id>`ROUND)] of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]: %q<init_line> +encounter/turn marks a turn taken.)
         flags: [cmdsyntax]
       # +encounter/turn [<who>]: marks a turn taken this round, your own or (for the GM) anyone's or an NPC's.
       INC`ENCOUNTER`TURN:
         value: |-
-          @include %!/INC`NEED`ENCIN; @assert strlen(%q<enc_id>); @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_id>),member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#))); @assert default({{store}}/ENC`%q<enc_id>`ROUND,0)=@pemit %#=notice(ENCOUNTER,No round has started. +encounter/initiative rolls who acts first.,warn); @include %!/INC`ENCOUNTER`TURN`WHO; &ENC`%q<enc_id>`ACTED {{store}}=trim(get({{store}}/ENC`%q<enc_id>`ACTED) %q<turn_who>); think setq(turn_left,u(%!/FUN`ENC`WAITING,%q<enc_id>)); @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[u(%!/FUN`ENC`WHO,%q<enc_id>,%q<turn_who>)] takes a turn. [if(words(%q<turn_left>),Still to act: [itemize(iter(%q<turn_left>,u(%!/FUN`ENC`WHO,%q<enc_id>,%i0),%b,|),|)].,Round [get({{store}}/ENC`%q<enc_id>`ROUND)] is over. +encounter/initiative starts the next.)])
+          @include %!/INC`NEED`ENCIN; @assert strlen(%q<enc_id>); @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_id>),member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#))); @assert default({{store}}/ENC`%q<enc_id>`ROUND,0)=@pemit %#=notice(ENCOUNTER,No round has started. +encounter/initiative rolls who acts first.,warn); @include %!/INC`ENCOUNTER`TURN`WHO; &ENC`%q<enc_id>`ACTED {{store}}=trim(get({{store}}/ENC`%q<enc_id>`ACTED) %q<turn_who>); think setq(turn_left,u(%!/FUN`ENC`WAITING,%q<enc_id>)); @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[u(%!/FUN`ENC`WHO,%q<enc_id>,%q<turn_who>)] takes a turn. [if(words(%q<turn_left>),Still to act: [itemize(iter(%q<turn_left>,u(%!/FUN`ENC`WHO,%q<enc_id>,%i0),%b,|),|)].,Round [get({{store}}/ENC`%q<enc_id>`ROUND)] is over. +encounter/initiative starts the next.)])
         flags: [cmdsyntax]
       # Finds whose turn is marked, turn_who, and refuses someone not in the encounter, a player marking another,
       # someone who has acted, or an NPC that is down.
@@ -2023,7 +2078,7 @@ objects:
       # action marks its turn taken.
       INC`ENCOUNTER`ACT:
         value: |-
-          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(ENCOUNTER,+encounter/act <npc>%[/<action>%]%[=<target>%[/pilot%]%] rolls an NPC's action on the NPC Action table and deals its damage on a hit.,warn); @include/args %!/INC`NEED`ENCGM=n,; @assert strlen(%q<enc_id>); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>); think setq(act_left,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>)); @include/args %!/INC`NEED`NPC=typed,before(%q<act_left>,/); @assert strlen(%q<npc_id>); @assert u(%!/FUN`NPC`NOW,%q<enc_id>,%q<npc_id>)=@pemit %#=notice(ENCOUNTER,[u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] is out of the fight. +encounter/heal brings it back.,warn); @include %!/INC`ENCOUNTER`ACT`ACTION; @include %!/INC`ENCOUNTER`ACT`TARGET; @include %!/INC`ENCOUNTER`ACT`STRIKE; @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] uses %q<act_name>[if(strlen(%q<act_damage>),%b%(%q<act_damage>[if(gt(%q<act_times>,1),%, %q<act_times> attacks)]%))][if(strlen(%q<act_target>),%bon [if(%q<act_pilot>,name(%q<act_target>),if(strlen(get(%q<act_target>/SALVAGE`MECH`CHASSIS)),[name(%q<act_target>)]'s mech,name(%q<act_target>)))])].%r%q<act_lines>)
+          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(ENCOUNTER,+encounter/act <npc>%[/<action>%]%[=<target>%[/pilot%]%] rolls an NPC's action on the NPC Action table and deals its damage on a hit.,warn); @include/args %!/INC`NEED`ENCGM=n,; @assert strlen(%q<enc_id>); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>); think setq(act_left,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>)); @include/args %!/INC`NEED`NPC=typed,before(%q<act_left>,/); @assert strlen(%q<npc_id>); @assert u(%!/FUN`NPC`NOW,%q<enc_id>,%q<npc_id>)=@pemit %#=notice(ENCOUNTER,[u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] is out of the fight. +encounter/heal brings it back.,warn); @include %!/INC`ENCOUNTER`ACT`ACTION; @include %!/INC`ENCOUNTER`ACT`TARGET; @include %!/INC`ENCOUNTER`ACT`STRIKE; @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] uses %q<act_name>[if(strlen(%q<act_damage>),%b%(%q<act_damage>[if(gt(%q<act_times>,1),%, %q<act_times> attacks)]%))][if(strlen(%q<act_target>),%bon [if(%q<act_pilot>,name(%q<act_target>),if(strlen(get(%q<act_target>/SALVAGE`MECH`CHASSIS)),[name(%q<act_target>)]'s mech,name(%q<act_target>)))])].%r%q<act_lines>)
         flags: [cmdsyntax]
       # Finds the NPC's action, act_ref, refusing one it does not have.
       INC`ENCOUNTER`ACT`ACTION:
@@ -2044,24 +2099,24 @@ objects:
       # given.
       INC`ENCOUNTER`HIT:
         value: |-
-          @assert %q<cmd_has_equals>=@pemit %#=notice(ENCOUNTER,+encounter/hit <npc>=<damage> %[HP or SP%] hits an NPC: +encounter/hit 2=3 SP.,warn); @include %!/INC`NEED`ENCIN; @assert strlen(%q<enc_id>); @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_id>),member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#))); @include/args %!/INC`NEED`NPC=typed,%q<cmd_left_side>; @assert strlen(%q<npc_id>); think setqm(hit_n,first(%q<cmd_right_side>),hit_unit,ucstr(firstof(rest(%q<cmd_right_side>),u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,HEALTH)))); @assert cand(isint(%q<hit_n>),gt(%q<hit_n>,0),member(HP SP,%q<hit_unit>))=@pemit %#=notice(ENCOUNTER,Give the damage as a number%, then HP or SP: +encounter/hit %q<npc_id>=3 SP.,warn); @assert u(%!/FUN`NPC`NOW,%q<enc_id>,%q<npc_id>)=@pemit %#=notice(ENCOUNTER,[u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] is out of the fight already.,warn); @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[name(%#)] hits [u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] for %q<hit_n> %q<hit_unit>. [u(%!/FUN`NPC`HIT,%q<enc_id>,%q<npc_id>,%q<hit_n>,%q<hit_unit>)])
+          @assert %q<cmd_has_equals>=@pemit %#=notice(ENCOUNTER,+encounter/hit <npc>=<damage> %[HP or SP%] hits an NPC: +encounter/hit 2=3 SP.,warn); @include %!/INC`NEED`ENCIN; @assert strlen(%q<enc_id>); @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_id>),member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#))); @include/args %!/INC`NEED`NPC=typed,%q<cmd_left_side>; @assert strlen(%q<npc_id>); think setqm(hit_n,first(%q<cmd_right_side>),hit_unit,ucstr(firstof(rest(%q<cmd_right_side>),u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,HEALTH)))); @assert cand(isint(%q<hit_n>),gt(%q<hit_n>,0),member(HP SP,%q<hit_unit>))=@pemit %#=notice(ENCOUNTER,Give the damage as a number%, then HP or SP: +encounter/hit %q<npc_id>=3 SP.,warn); @assert u(%!/FUN`NPC`NOW,%q<enc_id>,%q<npc_id>)=@pemit %#=notice(ENCOUNTER,[u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] is out of the fight already.,warn); @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[name(%#)] hits [u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] for %q<hit_n> %q<hit_unit>. [u(%!/FUN`NPC`HIT,%q<enc_id>,%q<npc_id>,%q<hit_n>,%q<hit_unit>)])
         flags: [cmdsyntax]
       # +encounter/heal <npc>=<n>: the GM gives an NPC back HP or SP, such as for a reaction that turns a hit away.
       INC`ENCOUNTER`HEAL:
         value: |-
-          @assert %q<cmd_has_equals>=@pemit %#=notice(ENCOUNTER,+encounter/heal <npc>=<n> gives an NPC back HP or SP.,warn); @include/args %!/INC`NEED`ENCGM=n,; @assert strlen(%q<enc_id>); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>); @include/args %!/INC`NEED`NPC=typed,%q<cmd_left_side>; @assert strlen(%q<npc_id>); @assert cand(isint(%q<cmd_right_side>),gt(%q<cmd_right_side>,0))=@pemit %#=notice(ENCOUNTER,Give a number.,warn); think setq(heal_new,min(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,MAX),add(u(%!/FUN`NPC`NOW,%q<enc_id>,%q<npc_id>),%q<cmd_right_side>))); &ENC`%q<enc_id>`N`%q<npc_id>`NOW {{store}}=%q<heal_new>; @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] is back to %q<heal_new>/[u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,MAX)] [ucstr(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,HEALTH))].)
+          @assert %q<cmd_has_equals>=@pemit %#=notice(ENCOUNTER,+encounter/heal <npc>=<n> gives an NPC back HP or SP.,warn); @include/args %!/INC`NEED`ENCGM=n,; @assert strlen(%q<enc_id>); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>); @include/args %!/INC`NEED`NPC=typed,%q<cmd_left_side>; @assert strlen(%q<npc_id>); @assert cand(isint(%q<cmd_right_side>),gt(%q<cmd_right_side>,0))=@pemit %#=notice(ENCOUNTER,Give a number.,warn); think setq(heal_new,min(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,MAX),add(u(%!/FUN`NPC`NOW,%q<enc_id>,%q<npc_id>),%q<cmd_right_side>))); &ENC`%q<enc_id>`N`%q<npc_id>`NOW {{store}}=%q<heal_new>; @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>)] is back to %q<heal_new>/[u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,MAX)] [ucstr(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,HEALTH))].)
         flags: [cmdsyntax]
       # +encounter/salvage <npc>[=<part>]: a member salvages a wrecked NPC. A mech rolls on the Mech Salvage table, and
       # =<part> takes what the roll allows; anything else with a Salvage Value is broken down into its scrap (the
       # Scrap ability). What is salvaged waits with the encounter until the GM keeps it.
       INC`ENCOUNTER`SALVAGE:
         value: |-
-          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(ENCOUNTER,+encounter/salvage <npc>%[=<part>%] salvages a wrecked mech%, vehicle or drone.,warn); think setq(enc_id,u(%!/FUN`ENC`OF,%#)); @assert member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#))=@pemit %#=notice(ENCOUNTER,You salvage in an encounter you are in%, in its room.,warn); @include/args %!/INC`NEED`NPC=typed,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>); @assert strlen(%q<npc_id>); think setqm(slv_name,u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>),slv_kind,u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,KIND)); @assert not(u(%!/FUN`NPC`NOW,%q<enc_id>,%q<npc_id>))=@pemit %#=notice(ENCOUNTER,%q<slv_name> is still in the fight.,warn); @assert u(%!/FUN`NPC`SALVAGEABLE,%q<enc_id>,%q<npc_id>)=@pemit %#=notice(ENCOUNTER,[if(strmatch(%q<slv_kind>,bio-titan),The GM decides what %q<slv_name> yields%, and gives it with +encounter/spoils.,There is nothing to salvage from %q<slv_name>.)],warn); @include %!/INC`ENCOUNTER`SALVAGE[if(strmatch(%q<slv_kind>,mech),MECH,SCRAP)]
+          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(ENCOUNTER,+encounter/salvage <npc>%[=<part>%] salvages a wrecked mech%, vehicle or drone.,warn); think setq(enc_id,u(%!/FUN`ENC`PICK,%#,)); @assert member(get({{store}}/ENC`%q<enc_id>`MEMBERS),objid(%#))=@pemit %#=notice(ENCOUNTER,You salvage in an encounter you are in.,warn); @include/args %!/INC`NEED`NPC=typed,if(%q<cmd_has_equals>,%q<cmd_left_side>,%q<cmd_argument>); @assert strlen(%q<npc_id>); think setqm(slv_name,u(%!/FUN`NPC`NAME,%q<enc_id>,%q<npc_id>),slv_kind,u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,KIND)); @assert not(u(%!/FUN`NPC`NOW,%q<enc_id>,%q<npc_id>))=@pemit %#=notice(ENCOUNTER,%q<slv_name> is still in the fight.,warn); @assert u(%!/FUN`NPC`SALVAGEABLE,%q<enc_id>,%q<npc_id>)=@pemit %#=notice(ENCOUNTER,[if(strmatch(%q<slv_kind>,bio-titan),The GM decides what %q<slv_name> yields%, and gives it with +encounter/spoils.,There is nothing to salvage from %q<slv_name>.)],warn); @include %!/INC`ENCOUNTER`SALVAGE[if(strmatch(%q<slv_kind>,mech),MECH,SCRAP)]
         flags: [cmdsyntax]
       # The Scrap ability on a wrecked vehicle or drone: its Salvage Value in scrap of its Tech Level.
       INC`ENCOUNTER`SALVAGESCRAP:
         value: |-
-          @assert not(strlen(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,SBY)))=@pemit %#=notice(ENCOUNTER,[name(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,SBY))] has salvaged %q<slv_name> already.,warn); think setqm(slv_tech,u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,TECH),slv_value,u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,VALUE)); &ENC`%q<enc_id>`N`%q<npc_id>`SBY {{store}}=objid(%#); think u(%!/FUN`SPOIL`ADD,%q<enc_id>,%#,scrap:%q<slv_tech>:%q<slv_value>); @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[name(%#)] breaks %q<slv_name> down into %q<slv_value> Tech %q<slv_tech> scrap. It is [name(%#)]'s once the GM keeps it.)
+          @assert not(strlen(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,SBY)))=@pemit %#=notice(ENCOUNTER,[name(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,SBY))] has salvaged %q<slv_name> already.,warn); think setqm(slv_tech,u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,TECH),slv_value,u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,VALUE)); &ENC`%q<enc_id>`N`%q<npc_id>`SBY {{store}}=objid(%#); think u(%!/FUN`SPOIL`ADD,%q<enc_id>,%#,scrap:%q<slv_tech>:%q<slv_value>); @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[name(%#)] breaks %q<slv_name> down into %q<slv_value> Tech %q<slv_tech> scrap. It is [name(%#)]'s once the GM keeps it.)
         flags: [cmdsyntax]
       # A wrecked mech: the Mech Salvage roll, then what it lets the salvager take.
       INC`ENCOUNTER`SALVAGEMECH:
@@ -2072,7 +2127,7 @@ objects:
       # chassis or one of them, 20 the chassis, a system and a module.
       INC`ENCOUNTER`SALVAGEROLL:
         value: |-
-          @include %!/INC`ENCOUNTER`SALVAGEROLL`ROLL; @include %!/INC`ENCOUNTER`SALVAGEROLL`RECORD; @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[name(%#)] salvages %q<slv_name>: %q<slv_line>[if(cand(gte(%q<slv_die>,2),lte(%q<slv_die>,5)),%b[name(%#)] gets [max(1,div(%q<slv_value>,2))] Tech %q<slv_tech> scrap.)][if(cand(eq(%q<slv_die>,20),%q<slv_chassis>),%b[name(%#)] gets the chassis.)][if(words(%q<slv_picks>),%b+encounter/salvage %q<npc_id>=<part> takes [switch(%q<slv_picks>,part,a system or module,any,the chassis or a system or module,a system and a module)]: [itemize(iter(trim([if(cand(strmatch(%q<slv_picks>,any),%q<slv_chassis>),CHASSIS:[after(%q<slv_from>,:)])] [u(%!/FUN`NPC`PARTS,%q<slv_from>,u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,PARTS))]),get({{data}}/[before(%i0,:)]`[after(%i0,:)]),%b,|),|,or)].)])
+          @include %!/INC`ENCOUNTER`SALVAGEROLL`ROLL; @include %!/INC`ENCOUNTER`SALVAGEROLL`RECORD; @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[name(%#)] salvages %q<slv_name>: %q<slv_line>[if(cand(gte(%q<slv_die>,2),lte(%q<slv_die>,5)),%b[name(%#)] gets [max(1,div(%q<slv_value>,2))] Tech %q<slv_tech> scrap.)][if(cand(eq(%q<slv_die>,20),%q<slv_chassis>),%b[name(%#)] gets the chassis.)][if(words(%q<slv_picks>),%b+encounter/salvage %q<npc_id>=<part> takes [switch(%q<slv_picks>,part,a system or module,any,the chassis or a system or module,a system and a module)]: [itemize(iter(trim([if(cand(strmatch(%q<slv_picks>,any),%q<slv_chassis>),CHASSIS:[after(%q<slv_from>,:)])] [u(%!/FUN`NPC`PARTS,%q<slv_from>,u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,PARTS))]),get({{data}}/[before(%i0,:)]`[after(%i0,:)]),%b,|),|,or)].)])
         flags: [cmdsyntax]
       # Rolls on the mech salvage table and works out what the roll lets %# take, slv_picks.
       INC`ENCOUNTER`SALVAGEROLL`ROLL:
@@ -2087,7 +2142,7 @@ objects:
       # +encounter/salvage <npc>=<part>: one of the parts the roll lets the salvager take.
       INC`ENCOUNTER`SALVAGEPICK:
         value: |-
-          @assert %q<cmd_has_equals>=@pemit %#=notice(ENCOUNTER,[if(words(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,PICKS)),Your roll lets you take more: +encounter/salvage %q<npc_id>=<part>.,You have taken all your roll allows from %q<slv_name>.)],warn); @include %!/INC`ENCOUNTER`SALVAGEPICK`FIND; @include %!/INC`ENCOUNTER`SALVAGEPICK`TAKE; @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[name(%#)] takes [get({{data}}/[before(%q<pick_ref>,:)]`[after(%q<pick_ref>,:)])] from %q<slv_name>%, damaged.)
+          @assert %q<cmd_has_equals>=@pemit %#=notice(ENCOUNTER,[if(words(u(%!/FUN`NPC`GET,%q<enc_id>,%q<npc_id>,PICKS)),Your roll lets you take more: +encounter/salvage %q<npc_id>=<part>.,You have taken all your roll allows from %q<slv_name>.)],warn); @include %!/INC`ENCOUNTER`SALVAGEPICK`FIND; @include %!/INC`ENCOUNTER`SALVAGEPICK`TAKE; @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[name(%#)] takes [get({{data}}/[before(%q<pick_ref>,:)]`[after(%q<pick_ref>,:)])] from %q<slv_name>%, damaged.)
         flags: [cmdsyntax]
       # Finds the part asked for, pick_ref, and a pick the roll left that allows it, pick_slot, refusing when there is
       # neither.
@@ -2103,7 +2158,7 @@ objects:
       # +encounter/spoils <name>=<n> <tech> or =<part>: the GM gives a member what a Bio-Titan or a ruin yields.
       INC`ENCOUNTER`SPOILS:
         value: |-
-          @assert %q<cmd_has_equals>=@pemit %#=notice(ENCOUNTER,+encounter/spoils <name>=<n> <tech> gives a member scrap%, or =<part> a damaged chassis%, system or module.,warn); @include/args %!/INC`NEED`ENCGM=n,; @assert strlen(%q<enc_id>); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>); @include/args %!/INC`NEED`TARGET=name,%q<cmd_left_side>; @assert strlen(%q<sheet_who>); @assert member(get({{store}}/ENC`%q<enc_id>`MEMBERS),%q<sheet_who>)=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)].,warn); @include %!/INC`ENCOUNTER`SPOILS`READ; think u(%!/FUN`SPOIL`ADD,%q<enc_id>,%q<sheet_who>,if(strlen(%q<spoil_ref>),part:%q<spoil_ref>,scrap:%q<spoil_tech>:%q<spoil_n>)); @remit objid(#[get({{store}}/ENC`%q<enc_id>`ROOM)])=notice(ENCOUNTER,[name(%q<sheet_who>)] salvages [u(%!/FUN`SPOIL`TEXT,if(strlen(%q<spoil_ref>),part:%q<spoil_ref>,scrap:%q<spoil_tech>:%q<spoil_n>))]. It is [name(%q<sheet_who>)]'s once the GM keeps it.)
+          @assert %q<cmd_has_equals>=@pemit %#=notice(ENCOUNTER,+encounter/spoils <name>=<n> <tech> gives a member scrap%, or =<part> a damaged chassis%, system or module.,warn); @include/args %!/INC`NEED`ENCGM=n,; @assert strlen(%q<enc_id>); @assert u(%!/FUN`ENC`GM,%#,%q<enc_id>); @include/args %!/INC`NEED`TARGET=name,%q<cmd_left_side>; @assert strlen(%q<sheet_who>); @assert member(get({{store}}/ENC`%q<enc_id>`MEMBERS),%q<sheet_who>)=@pemit %#=notice(ENCOUNTER,[name(%q<sheet_who>)] is not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)].,warn); @include %!/INC`ENCOUNTER`SPOILS`READ; think u(%!/FUN`SPOIL`ADD,%q<enc_id>,%q<sheet_who>,if(strlen(%q<spoil_ref>),part:%q<spoil_ref>,scrap:%q<spoil_tech>:%q<spoil_n>)); @include/args %!/INC`DO`ENCSAY=text,notice(ENCOUNTER,[name(%q<sheet_who>)] salvages [u(%!/FUN`SPOIL`TEXT,if(strlen(%q<spoil_ref>),part:%q<spoil_ref>,scrap:%q<spoil_tech>:%q<spoil_n>))]. It is [name(%q<sheet_who>)]'s once the GM keeps it.)
         flags: [cmdsyntax]
       # Reads scrap, <n> <tech>, or a part, spoil_ref, and refuses neither.
       INC`ENCOUNTER`SPOILS`READ:
@@ -2321,14 +2376,17 @@ objects:
       HELP`ENCOUNTER: |-
         An encounter keeps its own copy of each member's HP, AP, mech SP, EP and heat, re-rolls and uses. A fight that runs for days, or two scenes at once, never changes the sheet itself.
 
-        - `+encounter/start \[<title>\]` starts one in your room and makes you its GM. A room can hold several; each has a number.
-        - `+encounter/join \[<n>\]` takes a copy of your sheet into one. `+encounter/leave \[<n>\]` drops your copy.
-        - `+encounter \[<n>\]` shows its members and their copies.
-        - `+encounter/use <n>` picks which one you play in, when you have joined several here.
+        - `+encounter` shows your active encounter, or the ones here if you have none. `+encounter <n>` shows one by its number.
+        - `+encounter/list` lists the encounters here and the ones you are in or run, with their numbers.
+        - `+encounter/start \[<title>\]` starts one in your room and makes you its GM. It is your active encounter. A room can hold several; each has a number.
+        - `+encounter/join \[<n>\]` takes a copy of your sheet into one, which becomes your active encounter. `+encounter/leave \[<n>\]` drops your copy.
+        - `+encounter/use <n>` makes another encounter your active one.
+
+        Your active encounter is the one your commands use when you leave out the number: see `+help encounter active`.
 
         While you are in the encounter's room, `+sheet/hp`, `+check` and the rest change the copy; anywhere else they change your sheet. Duties always use the sheet itself.
 
-        The GM runs it:
+        The GM runs it. Without a number, these act on the GM's active encounter:
 
         - `+encounter/add <name>\[=<n>\]` and `/remove <name>\[=<n>\]` bring someone in or take them out.
         - `+encounter/keep <name>\[=<n>\]` writes that member's copy onto their sheet.
@@ -2341,6 +2399,30 @@ objects:
         `+encounter/start Scrap run`
 
         Output: `\[ENCOUNTER\] Alice starts encounter #1 Scrap run. +encounter/join 1 takes part with a copy of your sheet. What happens to it stays in the encounter unless the GM keeps it.`
+      HELP`ENCOUNTER`ACTIVE: |-
+        Your active encounter is the one your commands use when you leave out the number. It stays active when you walk to another room.
+
+        - Starting or joining an encounter makes it your active one.
+        - `+encounter/use` says which one is active.
+        - `+encounter/use <n>` picks another that you are in or run. Sheet keepers can pick any.
+        - `+encounter/list` shows the numbers. Sheet keepers see every encounter on the game.
+
+        When you walk into a room with an encounter you are in or run, that one is active while you are there, unless you pick another with `/use`.
+
+        To use a different encounter for one command, put its number and a slash first. Your active encounter does not change.
+
+        - `+encounter 3` shows encounter 3.
+        - `+encounter/hit 3/raider=2` deals 2 damage to an NPC in it.
+        - `+sheet/hp 3/Alice=-1` takes 1 HP off Alice's copy in it.
+        - `+mech/sp 3/Alice=-2` takes 2 SP off Alice's mech in it.
+
+        This works with every `+encounter` command except `/start` and `/bestiary`, and with `+sheet`, `+sheet/hp` and `/ap`, `+mech`, and `+mech/sp`, `/ep`, `/heat` and `/vent`. In an encounter you don't run, you can change only your own copy, unless you are a sheet keeper.
+
+        For example:
+
+        `+encounter/use 4`
+
+        Output: `\[ENCOUNTER\] #4 Scrap run is your active encounter.`
       HELP`ENCOUNTER`NPCS: |-
         The Core Book's NPCs, vehicles, drones and Bio-Titans, with their actions:
 

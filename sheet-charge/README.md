@@ -58,10 +58,12 @@ Every sheet package answers `+sheet` and `+check`. Install one sheet package per
 | `+check/assist <name>` | all | 1 momentum: +1 die on their next action roll |
 | `+check/determination <momentum>` | all | Resist a consequence, one die per momentum spent; `/resist` too |
 | `+check/fortune <dice>\|<action>` | all | A roll for luck: no momentum, no consequence |
-| `+encounter [<n>]` | all | The encounter you are in here, one by number, or every open one |
+| `+encounter [<n>]` | all | Your active encounter, or the one with that number |
+| `+encounter/list` | all | The encounters here and the ones you are in or run; every one for keepers |
 | `+encounter/start [<title>]` | all | Starts one here, with you as its GM; a room may hold several |
 | `+encounter/join [<n>]`, `/leave [<n>]` | all | Takes a copy of your sheet into it, or drops it |
-| `+encounter/use <n>` | all | Which of your encounters here your rolls and changes go to |
+| `+encounter/use [<n>]` | all | Make an encounter you are in or run your active one, or say which one is |
+| `+encounter/<command> <n>/...`, `+sheet/<command> <n>/...` | as the command | Use encounter `<n>` for this one command |
 | `+encounter/add\|remove\|keep <name>[=<n>]` | the GM, keepers | Brings someone in, drops their copy, or writes their copy's stress and condition back to their sheet |
 | `+encounter/threat <threat>`, `+encounter/threat <name>=<segments> <risk> <effect>` | the GM, keepers | Brings in a copy of a library threat, or makes one for this encounter |
 | `+encounter/danger <name>=<segments>`, `/tick <name>[=<n>]`, `/dismiss <name>` | the GM, keepers | A danger clock; fill or empty a clock by hand; take one out |
@@ -86,10 +88,16 @@ start a sheet over with `+sheet/clear <name>=confirm` (the milestones ledger sta
 
 Joining an encounter copies the member's dots, talents, momentum, stress and condition into it.
 While they are in the room where it runs, `+sheet`, `+check` and the momentum, stress and condition
-switches use that copy: the encounter they picked with `/use`, else the one they joined last.
+switches use that copy: their active encounter's, or the last one joined when that is elsewhere.
 Anywhere else, and for milestones, the ledger and Duties, the sheet is used. Each encounter has its
 own copies, so encounters never touch each other. Ending one drops its copies; only what the GM kept
 with `/keep` (stress and condition) is on the sheet. Momentum and the build never carry back.
+
+Each person has one active encounter, kept on the character: the one a command without a number uses, from any
+room. Starting or joining an encounter makes it active, and `+encounter/use <n>` picks another. When someone
+walks into a room with an encounter they are in or run, that one is active there, unless they pick another in
+that room. A number and a slash name another encounter for one command and change nobody's active encounter:
+`+encounter/tick 3/thugs=2` or `+sheet/stress 3/Alice=+1`. Numbers of ended encounters are not given out again.
 
 NPCs never roll. A threat is a clock the members fill to overcome it, with the risk and effect of
 acting against it; a danger clock is filled by complications. `+check <action>=vs <threat>` rolls
@@ -132,7 +140,8 @@ CHARGE`STRESS             stress clock segments filled; unset is 0
 CHARGE`CONDITION          the condition
 CHARGE`ASSIST             who spent momentum to help the next action roll
 CHARGE`ENCOUNTERS         the encounters the character is in, last joined last
-CHARGE`USING              the one picked with +encounter/use
+CHARGE`USING              the active encounter: the last one started, joined or picked
+CHARGE`USINGROOM          the room it was started, joined or picked in
 ```
 
 A build entry is `{"kind","n","by","phase",...}`: `dots` (`action`, `dots` before advances),

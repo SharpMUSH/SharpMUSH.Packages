@@ -1,0 +1,153 @@
+# Fabula: starting, joining or +encounter/use makes an encounter a person's active one, and commands without a
+# number use it from any room. A number and a slash name another encounter for one command and leave the active one
+# as it is, so staff and GMs look in. Where someone is in or runs an encounter in the room they walk into, that one
+# is active there.
+install: [sheet-fabula]
+players:
+  keeper: { room: office, roles: [fabula-sheet-keeper] }
+  gm: { room: cave }
+  ann: { room: cave }
+  bo: { room: road }
+steps:
+  - eval: loc(${gm})
+    capture: cave
+  - eval: loc(${bo})
+    capture: road
+  - as: gm
+    run: +encounter
+    sees: There is no encounter here, and you are in none.
+  - as: gm
+    run: +encounter/start Ambush
+    sees: starts the encounter Ambush
+  - eval: get(${gm}/FABULA`USING)
+    capture: one
+  - as: ann
+    run: +encounter/join
+    sees: "${ann.name} joins Ambush (#${one})"
+  - as: ann
+    run: +encounter/join
+    sees: "is in Ambush (#${one}) already."
+  - as: gm
+    run: +encounter
+    sees: "This is your active encounter: commands without a number use it."
+  - as: gm
+    run: +encounter/foe 2 Bramble Imp
+    sees: "into Ambush (#${one})."
+  - as: bo
+    run: +encounter/start Chase
+  - eval: get(${bo}/FABULA`USING)
+    capture: two
+  # The keeper looks in from the office and stays without an active encounter.
+  - as: keeper
+    run: +encounter
+    sees: There is no encounter here, and you are in none.
+  - as: keeper
+    run: +encounter/list
+    sees: ["Ambush", "Chase"]
+  - as: ann
+    run: +encounter/list
+    sees: ["Ambush", "active, joined"]
+    not_sees: Chase
+  - as: keeper
+    run: +encounter ${one}
+    sees: ["Ambush", "+encounter/use ${one} makes this one active."]
+  - as: keeper
+    run: +encounter/use ${two}
+    sees: "Chase (#${two}) is your active encounter."
+  - as: keeper
+    run: +encounter/damage ${one}/Bramble Imp A=2
+    sees: "Bramble Imp A"
+  - heard: ann
+    containing: "takes 2"
+    count: 1
+  - heard: keeper
+    containing: "takes 2"
+    count: 1
+    because: the keeper is in another room, and hears it once
+  - as: keeper
+    run: +foe/hp ${one}/Bramble Imp A=-1
+    sees: "Bramble Imp A has HP"
+  - as: keeper
+    run: +encounter ${one}
+    sees: "Your active encounter is still Chase (#${two})."
+  - as: keeper
+    run: +encounter/use
+    sees: "Your active encounter is Chase (#${two}). +encounter/use <n> picks another."
+  - as: keeper
+    run: +encounter/damage 2/Bramble Imp A=2
+    sees: "There is no one called 'Bramble Imp A' in Chase (#${two})."
+  # A member's copy can be named too, and the member's sheet stays as it is.
+  - as: gm
+    run: +sheet/hp ${one}/${ann.name}=-1
+    sees: "${ann.name}"
+  - eval: get(${ann}/FABULA`METER`HP)
+    is: ""
+  - as: keeper
+    run: +sheet/hp ${two}/${ann.name}=-1
+    sees: "${ann.name} is not in Chase (#${two})."
+  # The GM walks to the road: their own encounter stays the active one.
+  - god: "@tel ${gm}=${road}"
+  - as: gm
+    run: +encounter
+    sees: ["Ambush (#${one})", "Also here: Chase (#${two})."]
+  - as: gm
+    run: +encounter/begin
+    sees: "Ambush (#${one}) begins."
+  - as: gm
+    run: +encounter/foe ${two}/Bramble Imp
+    sees: "Only the GM of Chase (#${two}), ${bo.name}, or a sheet keeper does that."
+  - as: gm
+    run: +foe/hp 999/x=1
+    sees: There is no encounter 999.
+  - as: gm
+    run: +encounter/use ${two}
+    sees: "You are not in Chase (#${two}). +encounter/join ${two} takes part."
+  # Joining takes over, and says so.
+  - god: "@tel ${ann}=${road}"
+  - as: ann
+    run: +encounter/join
+    sees: "Chase (#${two}) is your active encounter in place of Ambush (#${one})."
+  # Back in the cave, the one she is in there is active again; a pick made in the room holds.
+  - god: "@tel ${ann}=${cave}"
+  - as: ann
+    run: +encounter
+    sees: "Ambush (#${one})"
+  - as: ann
+    run: +encounter/use ${two}
+    sees: "Chase (#${two}) is your active encounter. You play from your copy in it while you are in"
+  - as: ann
+    run: +encounter
+    sees: "Chase (#${two})"
+  - as: ann
+    run: +encounter/leave
+    sees: "${ann.name} leaves Chase (#${two})."
+  - as: ann
+    run: +encounter/leave
+    sees: "${ann.name} leaves Ambush (#${one})."
+  # Someone in no encounter is asked when there are several.
+  - as: bo
+    run: +encounter/start Talk
+    sees: "is your active encounter in place of Chase (#${two})."
+  - god: "@tel ${ann}=${road}"
+  - as: ann
+    run: +encounter
+    sees: ["Encounters", "Chase", "Talk"]
+  - as: ann
+    run: +encounter/turn
+    sees: ["There are several encounters here", "+encounter/turn ${two}/"]
+  - as: ann
+    run: +encounter/join
+    sees: "+encounter/join <n> joins one."
+  # Ending: the active one by itself, another by its number.
+  - as: bo
+    run: +encounter/end
+    sees: "ends."
+  - as: keeper
+    run: +encounter/end ${one}
+    sees: "Ambush (#${one}) is over."
+  - as: keeper
+    run: +encounter/use
+    sees: "Your active encounter is Chase (#${two})."
+  - as: bo
+    run: +encounter/end
+    sees: "Chase (#${two}) is over."
