@@ -68,9 +68,16 @@ steps:
   - eval: "[words(tabletop(${table}/1,conditions),|)] [json_query(tabletop(${table}/1/2,json),extract,$.conditions%[0%].command)]"
     is: "14 +encounter/condition ${enc}/<token>=[if(<state>,,!)] prone"
   - eval: "json_query(tabletop(${table}/1/2,json),extract,$.bars%[0%].command)"
-    is: "+foe/[if(gt(<change>,0),heal,damage)] ${enc}/<token>=[abs(<change>)]"
+    is: "@if gt(<change>,0)={+foe/heal ${enc}/<token>=[abs(<change>)]},{+foe/damage ${enc}/<token>=[abs(<change>)]}"
   - eval: "json_query(tabletop(${table}/1/1,json),extract,$.bars%[0%].command)"
-    is: "+sheet/[if(gt(<change>,0),heal,damage)] ${enc}/<token>=[abs(<change>)]"
+    is: "@if gt(<change>,0)={+sheet/heal ${enc}/<token>=[abs(<change>)]},{+sheet/damage ${enc}/<token>=[abs(<change>)]}"
+  # As the map page types it for one hit point off and one on.
+  - as: gm
+    run: "@if gt(-1,0)={+foe/heal ${enc}/Goblin 1=[abs(-1)]},{+foe/damage ${enc}/Goblin 1=[abs(-1)]}"
+    sees: "Goblin 1 takes 1 damage: 4/7 hit points."
+  - as: gm
+    run: "@if gt(1,0)={+foe/heal ${enc}/Goblin 1=[abs(1)]},{+foe/damage ${enc}/Goblin 1=[abs(1)]}"
+    sees: "Goblin 1 has 5/7 hit points."
 
   # The tabletop's turn moves the encounter, and +encounter/next the tabletop.
   - as: gm
@@ -153,7 +160,7 @@ steps:
     run: +encounter/join ${side}
     sees: is your active encounter in place of
   - eval: "json_query(tabletop(${table}/1/2,json),extract,$.bars%[0%].command)"
-    is: "+foe/[if(gt(<change>,0),heal,damage)] ${enc}/<token>=[abs(<change>)]"
+    is: "@if gt(<change>,0)={+foe/heal ${enc}/<token>=[abs(<change>)]},{+foe/damage ${enc}/<token>=[abs(<change>)]}"
   - as: gm
     run: +encounter/use ${enc}
   - as: ann
