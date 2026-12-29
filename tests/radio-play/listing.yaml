@@ -1,0 +1,65 @@
+# With radio-play, each player's comm.channels lists the frequencies they may tune in to, and a recalled line hides who
+# speaks under an alterego from everyone but the speaker.
+install: [radio, radio-help, radio-play]
+cleanup: ["@feed/undefine radio"]
+players:
+  admin: { roles: [radio-admin] }
+  owl:
+  ann:
+unique: [said]
+steps:
+  - eval: first(lsearch(all,name,Radio in Play))
+    capture: play
+  - eval: first(iter(lsearch(all,name,Radio),if(hasattr(##,FUN`IDS),##)))
+    capture: radio
+  - as: ann
+    run: +help radio play
+    sees: Browse
+
+  - as: admin
+    run: +radio/create Police Band
+  - as: admin
+    run: +radio/desc Police Band=Dispatch calls
+  - as: admin
+    run: +radio/create Vice
+  - as: admin
+    run: +radio/lock Vice/talk=role^radio-admin
+  - as: owl
+    run: +radio/join Police Band
+  - as: ann
+    run: +radio/join Police Band
+  - as: ann
+    run: +radio/gag Police Band
+
+  - eval: json_query(u([config(event_handler)]/FUN`COMM`CHANNELS,${ann}),extract,$.sources\[0\].channels\[0\])
+    sees: ['"name":"Police Band"', '"joined":true', '"gagged":true', '"description":"Dispatch calls"']
+  - eval: u(${play}/FUN`LISTED,${ann})
+    not_sees: "2"
+    because: ann may not tune in to Vice
+  - eval: words(u(${play}/FUN`LISTED,${admin}))
+    is: "2"
+
+  - as: owl
+    run: +radio/title Police Band=Sgt
+  - as: owl
+    run: +radio Police Band=${said} plain
+  - as: owl
+    run: +radio/alterego Police Band=Nightowl
+  - as: owl
+    run: +radio Police Band=${said} masked
+  - eval: first(feedrecall(radio/1,2))
+    capture: plain
+  - eval: last(feedrecall(radio/1,2))
+    capture: masked
+  - eval: uargs(${radio}/FEED`RADIO`MESSAGE,id,${plain},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${plain},text),time,1)
+    sees: ['"from":"Sgt ${owl.name}"', '"fromObjid"', '"feed":"radio/1"', '${said} plain']
+  - eval: uargs(${radio}/FEED`RADIO`MESSAGE,id,${masked},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${masked},text),name,Nightowl,time,1)
+    sees: '"from":"Sgt Nightowl"'
+    not_sees: ['fromObjid', '${owl.name}']
+  - eval: uargs(${radio}/FEED`RADIO`MESSAGE,id,${masked},key,1,recipient,objid(${owl}),speaker,objid(${owl}),style,say,text,feedmsg(${masked},text),name,Nightowl,time,1)
+    sees: '"fromObjid"'
+    because: the speaker's own copy names them, so Play does not count it as unread
+  - eval: uargs(${radio}/FEED`RADIO`WHO,key,1,recipient,objid(${ann}))
+    sees: ${owl}
+    not_sees: ${ann}
+    because: a player who gagged the frequency is not listening

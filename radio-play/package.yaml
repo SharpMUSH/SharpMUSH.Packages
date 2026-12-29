@@ -1,0 +1,126 @@
+format: "1.28"
+package: radio-play
+title: "Radio in Play"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Radio in Play: lists the +radio frequencies in the web portal's Play page, in a section beside the channels, with unread counts, history, who is listening and a box to talk in."
+license: MIT
+homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
+keywords: [radio, play, portal, feed]
+category: Community
+bridge: true
+requires_server: ">=1.4.1"
+verified_server: "1.4.1"
+
+# The radio keeps the frequencies and comm-feed sends Play its channels and pages. This package tells comm-feed what
+# to list, and listens to the radio's feed kind to send each line on.
+depends:
+  - package: radio
+    version: ">=1.14"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH.Packages
+      path: radio/
+      branch: main
+  - package: comm-feed
+    version: ">=1.6"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/comm-feed/
+      branch: main
+
+contributes:
+  - slot: comm-feed/sources
+    object: radioplay
+    attribute: SOURCE`RADIO
+  - slot: radio/changed
+    object: radioplay
+    attribute: ON`CHANGED
+  - slot: radio/topics
+    object: radio_help_play
+    attribute: TOPICS
+
+objects:
+  # Admin because it reads the admin radio and sends out-of-band data to every player.
+  - ref: radioplay
+    type: thing
+    name: Radio in Play
+    privilege: admin
+    attributes:
+      # ---- the list -------------------------------------------------------------
+      # {channel} is the frequency's name and {text} what the player typed; the portal fills them in and sends the
+      # command as if it had been typed.
+      DATA`TEMPLATE`SOURCE: |-
+        {"kind":"radio","title":"Radio","icon":"radio","commands":{"send":"+radio {channel}={text}","join":"+radio/join {channel}","leave":"+radio/leave {channel}","gag":"+radio/gag {channel}","ungag":"+radio/ungag {channel}","who":"+radio/who {channel}"},"channels":null}
+      DATA`TEMPLATE`ROW: |-
+        {"key":"","name":"","joined":null,"gagged":null,"description":""}
+      # %0 the player the list is for: the frequencies they are tuned in to or may tune in to.
+      SOURCE`RADIO: |-
+        json_fill(v(DATA`TEMPLATE`SOURCE),/channels,json_array(iter(u(FUN`LISTED,%0),u(FUN`ROW,%i0,%0),,%r),%r))
+      # %0 a player: the ids of the frequencies to list for them.
+      FUN`LISTED: |-
+        squish(iter(u({{radio/radio}}/FUN`IDS),if(cor(feedmember(radio/%i0,%0),u({{radio/radio}}/FUN`CAN`JOIN,%i0,%0)),%i0)))
+      # %0 a frequency's id, %1 the player.
+      FUN`ROW: |-
+        json_fill(v(DATA`TEMPLATE`ROW),/key,%0,/name,u({{radio/radio}}/FUN`NAME,%0),/joined,if(feedmember(radio/%0,%1),true,false),/gagged,if(feedmember(radio/%0,%1,gag),true,false),/description,get({{radio/radio}}/DATA`FREQUENCY`%0`DESC))
+      # radio/changed: %<frequency> was made or looks different (%<cause>), and %<actor> did it. The list goes again to
+      # them and to whoever is tuned in. The list shows no colours and no short names, so those send nothing.
+      ON`CHANGED: |-
+        think if(not(member(color mycolor alias,%<cause>)),u({{$event_handler}}/FUN`API`COMM`REFRESH,setunion(%<actor>,feedwho(radio/%<frequency>))))
+
+      # ---- the lines ------------------------------------------------------------
+      # A line as Play shows it, from named arguments: id, key (the frequency's id), speaker, style, text, name (the
+      # alterego, or an outside speaker's name), picture, time, and reader, empty when it is for several.
+      FUN`LINE: |-
+        uargs({{$event_handler}}/FUN`API`COMM`LINE,feed,radio/%<key>,speaker,if(u(FUN`HIDDEN,%<speaker>,%<name>,%<reader>),,%<speaker>),name,if(member(emit announce,%<style>),,u(FUN`NAMED,%<key>,%<speaker>,%<name>)),style,%<style>,message,%<text>,time,%<time>,id,%<id>,picture,%<picture>)
+      # %0 a frequency's id, %1 the speaker, %2 the name the line is under. Someone outside the game has no title.
+      FUN`NAMED: |-
+        if(isdbref(%1),u({{radio/radio}}/FUN`API`SPEAKER,%0,%1,%2),%2)
+      # %0 the speaker, %1 the name the line is under, %2 the reader: whether to leave out who spoke, which would show
+      # their own portrait and profile. An alterego hides it from everyone but the speaker, unless the game shows real
+      # names. Someone outside the game has nothing to show.
+      FUN`HIDDEN: |-
+        cor(not(isdbref(%0)),cand(strlen(%1),comp(%0,%2),not(u({{radio/radio}}/FUN`API`REALNAMES))))
+      # A tap on the radio kind (help @feed taps), queued once a line. The speaker of a line under an alterego gets a
+      # copy of their own that names them, so Play does not count it as unread.
+      TAP`PLAY: |-
+        think setq(play_hidden,u(FUN`HIDDEN,%<speaker>,%<name>),play_line,uargs(FUN`LINE,id,%<id>,key,after(%<feed>,/),speaker,%<speaker>,style,%<style>,text,%<text>,name,%<name>,picture,%<picture>,time,div(%<id>,1000)));
+        think null(oob(if(%q<play_hidden>,remove(%<recipients>,%<speaker>),%<recipients>),comm.message,%q<play_line>));
+        @assert cand(%q<play_hidden>,member(%<recipients>,%<speaker>));
+        think null(oob(%<speaker>,comm.message,json_mod(%q<play_line>,set,$.fromObjid,json(string,%<speaker>))))
+
+      # Taps are stored, so this only puts the tap back after the radio kind was undefined and defined again.
+      STARTUP: |-
+        @feed/tap radio={{radioplay}}/TAP`PLAY
+      # Everyone connected gets their list again, so the section appears without a reload.
+      AINSTALL: |-
+        @trigger {{radioplay}}/STARTUP; think u({{$event_handler}}/FUN`API`COMM`REFRESH,lwho())
+
+  # What the portal asks the radio kind's owner for (help @feed play): a recalled line, and who is listening.
+  - ref: radio_feed
+    target: "{{radio/radio}}"
+    attributes:
+      FEED`RADIO`MESSAGE: |-
+        uargs({{radioplay}}/FUN`LINE,id,%<id>,key,%<key>,speaker,%<speaker>,style,%<style>,text,%<text>,name,%<name>,picture,%<picture>,time,%<time>,reader,%<recipient>)
+      FEED`RADIO`WHO: |-
+        u(FUN`LISTENING,%<key>)
+
+  # The +help topic goes into the radio's own help. Its body is evaluated.
+  - ref: radio_help_play
+    type: thing
+    name: "Radio in Play help"
+    attributes:
+      HELP: |-
+        The +help topic radio-play adds to radio's.
+      TOPICS: |-
+        {{radio_help_play}}
+      SEE`RADIO`PLAY: |-
+        radio
+      HELP`RADIO`PLAY: |-
+        The Play page on the website lists the radio in its sidebar, under Radio, below the channels.
+
+        - Each frequency you are tuned in to is a row, with the number of lines you have not read.
+        - Open one to read what was said, see who is listening, and talk. Every line you type there is said on that frequency.
+        - **Browse** lists every frequency you may tune in to, with a switch to tune in or out and a bell to gag it.
+        - Right-click a row to see who is listening, gag the frequency or leave it.
+
+        A title or an alterego you set with `+radio/title` or `+radio/alterego` is used there too.
