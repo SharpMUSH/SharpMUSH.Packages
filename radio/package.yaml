@@ -1,7 +1,7 @@
 format: "1.28"
 package: radio
 title: "Radio"
-version: 1.11.0
+version: 1.12.0
 authors: [SharpMUSH]
 description: "Radio: +radio frequencies players tune in to, speak on and recall, with moderators, admins and their own locks. Built on @feed: the engine keeps each frequency's lines and listeners; this package keeps the names, lists and rules."
 license: MIT
@@ -213,7 +213,7 @@ objects:
       # frequency_id. The radio is still the executor, so the included code names the radio %! and its own object
       # %q<extension_object>.
       DATA`SWITCHES: |-
-        join leave gag ungag title alterego color examine recall restrict unrestrict create rename category desc delete lock unlock options memadd memrem modadd modrem admadd admrem
+        join leave gag ungag title alterego color examine who recall restrict unrestrict create rename category desc delete lock unlock options memadd memrem modadd modrem admadd admrem
       # Other names for a switch, each to the one it runs. LIST is +radio alone.
       DATA`NAME`LIST: |-
         list
@@ -221,8 +221,6 @@ objects:
         join
       DATA`NAME`OFF: |-
         leave
-      DATA`NAME`WHO: |-
-        examine
       DATA`NAME`DESCRIBE: |-
         desc
       # What +radio says when a page of 0 is asked for: the command's usage line, one per paged route.
@@ -439,7 +437,13 @@ objects:
         @include {{radio}}/INC`NEED`ANY; @assert u({{radio}}/FUN`CAN`JOIN,%q<frequency_id>,%#)=@pemit %#=notice(RADIO,You may not tune in to [u({{radio}}/FUN`NAME,%q<frequency_id>)].,error); @pemit %#=u({{radio}}/FUN`SCREEN`EXAMINE)
       # %q<frequency_id> as the reader sees it, with its locks for an admin.
       FUN`SCREEN`EXAMINE: |-
-        rule(u({{radio}}/FUN`NAME,%q<frequency_id>))%r[fields(,Category,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`CATEGORY),none),About,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`DESC),none),You,switch(u({{radio}}/FUN`STATE,%q<frequency_id>,%#),on,tuned in,gagged,tuned in and gagged,not tuned in),Title,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`TITLE`%q<frequency_id>),none),Alterego,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`ALTEREGO`%q<frequency_id>),none),Listening,u({{radio}}/FUN`NAMES,iter(feedwho(radio/%q<frequency_id>,active),if(hasflag(%i0,connected),%i0))),Admins,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`ADMIN)),Moderators,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`MODERATOR)),Members,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`MEMBER)))][if(u({{radio}}/FUN`IS`ADMIN,%q<frequency_id>,%#),%r[fields(,Talk lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`TALK),everyone),Moderate lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`MODERATE),get({{radio}}/DATA`LOCK`MODERATE)),Admin lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`ADMIN),get({{radio}}/DATA`LOCK`ADMIN)),Keeps,feedinfo(radio/%q<frequency_id>,max_messages) lines)])]%r[rule()]
+        rule(u({{radio}}/FUN`NAME,%q<frequency_id>))%r[fields(,Category,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`CATEGORY),none),About,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`DESC),none),You,switch(u({{radio}}/FUN`STATE,%q<frequency_id>,%#),on,tuned in,gagged,tuned in and gagged,not tuned in),Title,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`TITLE`%q<frequency_id>),none),Alterego,firstof(get({{radio}}/DATA`PLAYER`%q<viewer_key>`ALTEREGO`%q<frequency_id>),none),Listening,u({{radio}}/FUN`NAMES,u({{radio}}/FUN`LISTENING,%q<frequency_id>)),Admins,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`ADMIN)),Moderators,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`MODERATOR)),Members,u({{radio}}/FUN`NAMES,get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`MEMBER)))][if(u({{radio}}/FUN`IS`ADMIN,%q<frequency_id>,%#),%r[fields(,Talk lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`TALK),everyone),Moderate lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`MODERATE),get({{radio}}/DATA`LOCK`MODERATE)),Admin lock,firstof(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LOCK`ADMIN),get({{radio}}/DATA`LOCK`ADMIN)),Keeps,feedinfo(radio/%q<frequency_id>,max_messages) lines)])]%r[rule()]
+      # +radio/who <frequency>: only the names of those listening, for whoever may tune in.
+      INC`WHO: |-
+        @include {{radio}}/INC`NEED`ANY; @assert u({{radio}}/FUN`CAN`JOIN,%q<frequency_id>,%#)=@pemit %#=notice(RADIO,You may not tune in to [u({{radio}}/FUN`NAME,%q<frequency_id>)].,error); @pemit %#=notice(RADIO,Listening to [u({{radio}}/FUN`NAME,%q<frequency_id>)]: [u({{radio}}/FUN`NAMES,u({{radio}}/FUN`LISTENING,%q<frequency_id>))].,info)
+      # %0 a frequency: the connected players tuned in to it.
+      FUN`LISTENING: |-
+        iter(feedwho(radio/%0,active),if(hasflag(%i0,connected),%i0))
       # +radio/recall[/<page>] <frequency>[=<lines>]: the last lines, the newest page first.
       INC`RECALL: |-
         @include {{radio}}/INC`NEED`ANY; @assert u({{radio}}/FUN`CAN`JOIN,%q<frequency_id>,%#)=@pemit %#=notice(RADIO,You may not tune in to [u({{radio}}/FUN`NAME,%q<frequency_id>)].,error); think setqm(recall_count,firstof(%q<cmd_right>,u({{radio}}/FUN`CONFIG,RECALL)),
@@ -542,6 +546,7 @@ objects:
         - `+radio/join <frequency>` tunes in, and `+radio/leave <frequency>` tunes out. `/on` and `/off` do the same.
         - `+radio <frequency>=<message>` speaks. Start the message with `:` to pose or `;` to pose without a space.
         - `+radio/recall <frequency>\[=<lines>\]` shows what was said last, 50 lines unless you ask for another number. A long recall comes a screen at a time, the newest first: `+radio/recall/2 <frequency>` shows the lines before.
+        - `+radio/who <frequency>` names the players listening to it.
         - `+radio/examine <frequency>` shows a frequency, who is listening, and your settings on it.
 
         You only have to type enough of a frequency's name to tell it from the others you are tuned in to: `+radio pol=Unit 4, respond.`

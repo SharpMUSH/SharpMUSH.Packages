@@ -24,7 +24,7 @@ steps:
     sees: That is you.
   - as: ann
     run: +join/dance ${bo.name}
-    sees: +join has no /dance switch. Its switches are /accept, /cancel, and /decline.
+    sees: +join has no /dance switch. Its switches are /accept, /cancel, /decline, /join, and /summon.
   - as: ann
     run: +meet/accept
     sees: Nobody is waiting for your answer.
@@ -55,12 +55,19 @@ steps:
   - as: ann
     run: +join/cancel
     sees: You have no request waiting.
+  - eval: loc(${ann})
+    capture: ann_room
   - as: ann
     run: +join ${bo.name}
     sees: You asked to join
   - as: bo
     run: +meet/join
-    sees: ${ann.name} has joined you.
+    because: /join says yes by going to the one who asked
+  - heard: ann
+    containing: ${bo.name} has joined you.
+    count: 1
+  - eval: strmatch(loc(${bo}),${ann_room})
+    is: "1"
   - eval: strmatch(loc(${ann}),loc(${bo}))
     is: "1"
   - as: ann
@@ -73,6 +80,9 @@ steps:
     run: +summon ${bo.name}
     sees: You asked ${bo.name} to come to you.
   - as: bo
+    run: +meet/summon
+    sees: ${ann.name} asked you to come to them. +join/accept ${ann.name} goes there.
+  - as: bo
     run: +join ${ann.name}
     because: asking for what the other already asked for is a yes
   - eval: strmatch(loc(${ann}),loc(${bo}))
@@ -80,3 +90,13 @@ steps:
   - as: staff
     run: +meet/summon
     sees: Nobody is waiting for your answer.
+  - god: "@tel ${bo}=${ann_room}"
+  - as: ann
+    run: +join ${bo.name}
+    sees: You asked to join ${bo.name}.
+  - as: bo
+    run: +meet/summon ${ann.name}
+    sees: ${ann.name} has joined you.
+  - eval: strmatch(loc(${ann}),${ann_room})
+    is: "1"
+    because: /summon says yes by bringing the one who asked
