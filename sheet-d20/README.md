@@ -222,6 +222,7 @@ second foe added.
 |---|---|---|
 | `` API`ENCOUNTER`OF `` | character | their active encounter |
 | `` API`ENCOUNTER`ROLLS `` | character | the encounter whose copy of their sheet `+check` rolls from where they are now |
+| `` API`ENCOUNTER`RUNS `` | character | the encounters they are the GM of, oldest first |
 | `` API`ENCOUNTER`GM `` | character, encounter | 1 when they may change its foes and turns, as its GM or a sheet keeper |
 | `` API`ENCOUNTER `` | encounter | `{"n","title","room","gm","round","turn","order","tokens"}`; `order` and `tokens` are space lists |
 | `` API`COMBATANT `` | encounter, token | `{"token","name","character","hp","hpmax","initiative","conditions"}`; a condition is `prone:2`, with the rounds left, or `prone:-` |

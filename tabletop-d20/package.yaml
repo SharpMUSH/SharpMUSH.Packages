@@ -67,10 +67,11 @@ objects:
         str dex
 
       # ---- who a token is in an encounter --------------------------------------------
-      # %0 a stage, %1 who it is read for, or nothing for %#: its storyteller's active encounter, or nothing.
+      # %0 a stage, %1 who it is read for, or nothing for %#: the encounter that goes with it. That is its
+      # storyteller's active one when they are its GM, else the last one they are the GM of, else their active one.
       FUN`ENC:
         value: |-
-          u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,tabletop(%0,storyteller,%1))
+          setq(en_who,tabletop(%0,storyteller,%1))[setqm(en_on,u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,%q<en_who>),en_runs,u({{sheet-d20/sheet}}/API`ENCOUNTER`RUNS,%q<en_who>))][if(member(%q<en_runs>,%q<en_on>),%q<en_on>,firstof(last(%q<en_runs>),%q<en_on>))]
         flags: [funsyntax]
       # %0 a token, %1 who it is read for, or nothing for %#: <encounter> <its token there>, or nothing. A
       # character's token is the character; any other is the foe with the same name.
@@ -158,7 +159,7 @@ objects:
       # token. Only then: a token that isn't in the encounter keeps its turn while others are hurt.
       ON`CHANGE`TABLETOP:
         value: |-
-          think setqm(oc_own,tabletops(%:,%:),oc_gm,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%3),extract,$.gm)); @dolist/inline setunion(%q<oc_own>,if(strlen(%q<oc_gm>),tabletops(%q<oc_gm>,%q<oc_gm>)))={@tabletop/refresh/quiet %i0; @if strlen(%2)={@include/args %!/INC`FOLLOW=game,%i0,enc,%2,reader,if(member(%q<oc_own>,%i0),%:,%q<oc_gm>)}}
+          think setqm(oc_own,tabletops(%:,%:),oc_enc,u({{sheet-d20/sheet}}/API`ENCOUNTER,%3)); think setq(oc_gm,if(strlen(%q<oc_enc>),json_query(%q<oc_enc>,extract,$.gm))); @dolist/inline setunion(%q<oc_own>,if(strlen(%q<oc_gm>),tabletops(%q<oc_gm>,%q<oc_gm>)))={@tabletop/refresh/quiet %i0; @if strlen(%2)={@include/args %!/INC`FOLLOW=game,%i0,enc,%2,reader,if(member(%q<oc_own>,%i0),%:,%q<oc_gm>)}}
         flags: [cmdsyntax]
       # %<game> a tabletop, %<enc> the encounter whose turn moved, %<reader> someone at the tabletop, who it is read for.
       INC`FOLLOW:
@@ -169,5 +170,5 @@ objects:
       # first and does not count it again when the stage's turn begins.
       INC`FOLLOW`STAGE:
         value: |-
-          think setqm(fo_n,u({{sheet-d20/sheet}}/API`ENCOUNTER`OF,%<runs>),fo_now,tabletop(%<stage>,turn,%<runs>)); @assert cand(not(comp(%q<fo_n>,%<enc>)),strlen(%q<fo_now>)); think setq(fo_token,u(%!/FUN`BACK,%<stage>,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%q<fo_n>),extract,$.turn),%<runs>)); @assert cand(strlen(%q<fo_token>),comp(%q<fo_token>,%q<fo_now>)); think null(u({{sheet-d20/sheet}}/API`COMBATANT`TURN,%q<fo_n>,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%q<fo_n>),extract,$.turn))); @tabletop/turn/quiet %q<fo_token>=%<runs>
+          think setqm(fo_n,u(%!/FUN`ENC,%<stage>,%<runs>),fo_now,tabletop(%<stage>,turn,%<runs>)); @assert cand(not(comp(%q<fo_n>,%<enc>)),strlen(%q<fo_now>)); think setq(fo_token,u(%!/FUN`BACK,%<stage>,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%q<fo_n>),extract,$.turn),%<runs>)); @assert cand(strlen(%q<fo_token>),comp(%q<fo_token>,%q<fo_now>)); think null(u({{sheet-d20/sheet}}/API`COMBATANT`TURN,%q<fo_n>,json_query(u({{sheet-d20/sheet}}/API`ENCOUNTER,%q<fo_n>),extract,$.turn))); @tabletop/turn/quiet %q<fo_token>=%<runs>
         flags: [cmdsyntax]

@@ -18,8 +18,9 @@ SharpMUSH (the `tabletop` package). A bridge between the two.
   `+check` against its target's armor class. A foe's token has **Attack**, which rolls `+foe/attack`.
   Players have buttons on their own token, and whoever runs the encounter on the foes'.
 
-A stage goes with its storyteller's active encounter, the one `+encounter/use` says. So two storytellers of one tabletop can
-run two encounters, each on a stage of their own. Looking at another one, as with `+encounter 5`, changes nothing here.
+A stage goes with the encounter its storyteller runs. If they run several, it is their active one, the one
+`+encounter/use` says, or else the last one they started. So two storytellers of one tabletop can run two encounters, each
+on a stage of their own, and play in each other's. Looking at another one, as with `+encounter 5`, changes nothing here.
 
 `` DATA`ATTACKS `` on **Tabletop D20 Rules** lists the traits characters attack with, `str dex` at first.
 `` DATA`CONDITIONS `` lists the conditions of the menu, as JSON.
