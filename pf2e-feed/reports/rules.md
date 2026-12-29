@@ -1,19 +1,19 @@
 # Rule elements and licence filter
 
-Foundry pf2e commit `312d70f4b2800b9ecf99e4fafab164eb904ca72b`.
+Foundry pf2e commit `25a5cf4244dd54fcbbe295640f5d2a1af546a2d5`.
 
 Every rule element kind in the feed, with how often it appears and on how many items. The pf2e package
 applies the kinds it has a handler for and shows the others as unsupported on the sheet.
 
 | Kind | Rule elements | Items |
 | --- | --- | --- |
-| FlatModifier | 1182 | 918 |
+| FlatModifier | 1185 | 920 |
 | RollOption | 691 | 563 |
 | ItemAlteration | 533 | 333 |
-| ActiveEffectLike | 504 | 356 |
-| GrantItem | 400 | 326 |
+| ActiveEffectLike | 489 | 358 |
+| GrantItem | 403 | 327 |
 | Note | 360 | 268 |
-| ChoiceSet | 327 | 279 |
+| ChoiceSet | 330 | 282 |
 | DamageDice | 229 | 195 |
 | AdjustModifier | 169 | 114 |
 | Resistance | 161 | 116 |
@@ -31,7 +31,7 @@ applies the kinds it has a handler for and shows the others as unsupported on th
 | Weakness | 40 | 32 |
 | CriticalSpecialization | 38 | 38 |
 | FastHealing | 38 | 38 |
-| EphemeralEffect | 34 | 34 |
+| EphemeralEffect | 35 | 35 |
 | TokenLight | 34 | 31 |
 | Immunity | 26 | 26 |
 | TokenMark | 26 | 26 |
@@ -49,24 +49,24 @@ applies the kinds it has a handler for and shows the others as unsupported on th
 
 | Licence | Book | Items |
 | --- | --- | --- |
-| ORC | Pathfinder Impossible Magic | 1262 |
+| ORC | Pathfinder Impossible Magic | 1265 |
 | ORC | Pathfinder Treasure Vault (Remastered) | 1259 |
 | ORC | Pathfinder Guns & Gears | 773 |
 | ORC | Pathfinder Battlecry! | 757 |
 | ORC | Pathfinder War of Immortals | 638 |
 | OGL | Pathfinder Rage of Elements | 590 |
-| ORC | Pathfinder Howl of the Wild | 543 |
-| ORC | Pathfinder Dark Archive (Remastered) | 511 |
+| ORC | Pathfinder Howl of the Wild | 544 |
+| ORC | Pathfinder Dark Archive (Remastered) | 512 |
 | ORC | Pathfinder Lost Omens Tian Xia Character Guide | 508 |
 | OGL | Pathfinder Lost Omens The Grand Bazaar | 398 |
 | OGL | Pathfinder Lost Omens Ancestry Guide | 316 |
 | OGL | Pathfinder Core Rulebook | 299 |
-| ORC | Pathfinder Feybound | 279 |
+| ORC | Pathfinder Feybound | 283 |
 | ORC | Pathfinder Lost Omens Cheliax, Infernal Inheritance | 274 |
 | OGL | Pathfinder Lost Omens Impossible Lands | 272 |
 | ORC | Pathfinder Lost Omens Divine Mysteries | 267 |
 | ORC | Pathfinder Lost Omens Rival Academies | 241 |
-| OGL | Pathfinder Secrets of Magic | 230 |
+| OGL | Pathfinder Secrets of Magic | 229 |
 | OGL | Pathfinder Lost Omens Character Guide | 222 |
 | OGL | Pathfinder Advanced Player's Guide | 200 |
 | ORC | Pathfinder Lost Omens Hellfire Dispatches | 196 |
@@ -80,7 +80,7 @@ applies the kinds it has a handler for and shows the others as unsupported on th
 | OGL | Pathfinder Lost Omens Firebrands | 112 |
 | ORC | Pathfinder Lost Omens High Seas | 107 |
 | OGL | Pathfinder Lost Omens The Mwangi Expanse | 100 |
-| ORC | Pathfinder #202: Severed at the Root | 89 |
+| ORC | Pathfinder #202: Severed at the Root | 91 |
 | ORC | Pathfinder #219: Lord of the Trinity Star | 85 |
 | ORC | Pathfinder #222: Hellbreakers | 81 |
 | ORC | Pathfinder Adventure Path: Gatewalkers | 75 |
@@ -138,13 +138,13 @@ applies the kinds it has a handler for and shows the others as unsupported on th
 | OGL | Pathfinder #190: The Choosing | 20 |
 | OGL | Pathfinder Adventure: Crown of the Kobold King | 20 |
 | OGL | Pathfinder Adventure: Night of the Gray Death | 20 |
-| OGL | Pathfinder Dark Archive | 20 |
 | ORC | Pathfinder #207: The Resurrection Flood | 20 |
 | ORC | Pathfinder #216: The Acropolis Pyre | 20 |
 | ORC | Pathfinder NPC Core | 20 |
 | OGL | Pathfinder #177: Burning Tundra | 19 |
 | OGL | Pathfinder #200: Seven Dooms for Sandpoint | 19 |
 | OGL | Pathfinder Blog | 19 |
+| OGL | Pathfinder Dark Archive | 19 |
 | OGL | Pathfinder #148: Fires of the Haunted City | 18 |
 | OGL | Pathfinder #163: Ruins of Gauntlight | 18 |
 | OGL | Pathfinder #167: Ready? Fight! | 18 |
