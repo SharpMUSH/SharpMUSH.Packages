@@ -1,7 +1,7 @@
 format: "1.28"
 package: radio
 title: "Radio"
-version: 1.10.1
+version: 1.11.0
 authors: [SharpMUSH]
 description: "Radio: +radio frequencies players tune in to, speak on and recall, with moderators, admins and their own locks. Built on @feed: the engine keeps each frequency's lines and listeners; this package keeps the names, lists and rules."
 license: MIT
@@ -214,6 +214,17 @@ objects:
       # %q<extension_object>.
       DATA`SWITCHES: |-
         join leave gag ungag title alterego color examine recall restrict unrestrict create rename category desc delete lock unlock options memadd memrem modadd modrem admadd admrem
+      # Other names for a switch, each to the one it runs. LIST is +radio alone.
+      DATA`NAME`LIST: |-
+        list
+      DATA`NAME`ON: |-
+        join
+      DATA`NAME`OFF: |-
+        leave
+      DATA`NAME`WHO: |-
+        examine
+      DATA`NAME`DESCRIBE: |-
+        desc
       # What +radio says when a page of 0 is asked for: the command's usage line, one per paged route.
       DATA`USAGE`LIST: |-
         +radio lists the frequencies you can tune in to, a page at a time: +radio/2 is the second page.
@@ -244,6 +255,8 @@ objects:
         setqm(cmd_switches,lcstr(after(%0,/)),
         cmd_page,if(regmatch(last(%q<cmd_switches>,/),^\[0-9\]+$),last(%q<cmd_switches>,/)),
         cmd_switch,if(strlen(%q<cmd_page>),revwords(rest(revwords(%q<cmd_switches>,/),/),/),%q<cmd_switches>),
+        cmd_switch,if(regmatch(%q<cmd_switch>,^\[a-z\]+$),firstof(get({{radio}}/DATA`NAME`%q<cmd_switch>),%q<cmd_switch>),%q<cmd_switch>),
+        cmd_switch,if(comp(%q<cmd_switch>,list),%q<cmd_switch>),
         cmd_argument,trim(%1),
         cmd_equals,strmatch(%q<cmd_argument>,*=*),
         cmd_left,trim(before(%q<cmd_argument>,=)),
@@ -267,7 +280,7 @@ objects:
       # The switch is one the radio or another package takes, a page goes only with a paged route, and a page of 0
       # answers with the usage line. Sets extension_object, the object whose INC`<route> runs.
       INC`COMMAND`CHECK: |-
-        @assert cor(not(strlen(%q<cmd_switch>)),member(get({{radio}}/DATA`SWITCHES),%q<cmd_switch>),strlen(u({{radio}}/FUN`EXT,%q<cmd_switch>)))=@pemit %#=notice(RADIO,+radio has no /%q<cmd_switch> switch.[u({{radio}}/FUN`HINT,SWITCHES)],warn); @assert cor(not(strlen(%q<cmd_page>)),match(LIST RECALL,%q<cmd_route>))=@pemit %#=notice(RADIO,+radio/%q<cmd_switch> takes no page number.,warn); @assert cor(not(strlen(%q<cmd_page>)),%q<cmd_page>)=@pemit %#=notice(RADIO,get({{radio}}/DATA`USAGE`%q<cmd_route>),warn); think setq(extension_object,if(cand(strlen(%q<cmd_switch>),strlen(u({{radio}}/FUN`EXT,%q<cmd_switch>))),u(u({{radio}}/FUN`EXT,%q<cmd_switch>)),{{radio}}))
+        @assert cor(not(strlen(%q<cmd_switch>)),member(get({{radio}}/DATA`SWITCHES),%q<cmd_switch>),strlen(u({{radio}}/FUN`EXT,%q<cmd_switch>)))=@pemit %#=notice(RADIO,+radio has no /%q<cmd_switch> switch.[if(orflags(%#,Wr),%bThe settings are in +config radio.)][u({{radio}}/FUN`HINT,SWITCHES)],warn); @assert cor(not(strlen(%q<cmd_page>)),match(LIST RECALL,%q<cmd_route>))=@pemit %#=notice(RADIO,+radio/%q<cmd_switch> takes no page number.,warn); @assert cor(not(strlen(%q<cmd_page>)),%q<cmd_page>)=@pemit %#=notice(RADIO,get({{radio}}/DATA`USAGE`%q<cmd_route>),warn); think setq(extension_object,if(cand(strlen(%q<cmd_switch>),strlen(u({{radio}}/FUN`EXT,%q<cmd_switch>))),u(u({{radio}}/FUN`EXT,%q<cmd_switch>)),{{radio}}))
 
       # ---- reads ----------------------------------------------------------------
       # %0 a player: the key their settings are filed under.
@@ -526,7 +539,7 @@ objects:
         The radio is a set of **frequencies**. Tune in to one and you hear everything said on it, wherever you are, and you can speak on it yourself.
 
         - `+radio` lists the frequencies you can tune in to, a screen at a time: `+radio/2` is the second page.
-        - `+radio/join <frequency>` tunes in, and `+radio/leave <frequency>` tunes out.
+        - `+radio/join <frequency>` tunes in, and `+radio/leave <frequency>` tunes out. `/on` and `/off` do the same.
         - `+radio <frequency>=<message>` speaks. Start the message with `:` to pose or `;` to pose without a space.
         - `+radio/recall <frequency>\[=<lines>\]` shows what was said last, 50 lines unless you ask for another number. A long recall comes a screen at a time, the newest first: `+radio/recall/2 <frequency>` shows the lines before.
         - `+radio/examine <frequency>` shows a frequency, who is listening, and your settings on it.
