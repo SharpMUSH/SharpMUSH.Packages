@@ -5,5 +5,8 @@ speak on. Members are tuned in when they join the group and tuned out when they 
 power moderate it. A bridge between the `groups` package, which comes with SharpMUSH, and [`radio`](../radio/): it fills
 the groups package's slots and calls the radio's `API` attributes.
 
+`+group/allow <group>/<player>=<frequency>` lets one player who is not in the group tune in to its frequency, and
+`+group/disallow` takes that away. Both need the `moderate` power.
+
 `+group/nofrequency <group>=<frequency>` takes a frequency away from the group. A frequency locked by hand with
 `+radio/lock <frequency>/talk=role^group-<key>` belongs to the group in the same way.
