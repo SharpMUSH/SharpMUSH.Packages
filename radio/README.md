@@ -33,7 +33,7 @@ lines and listeners, and this package keeps the names, lists and rules.
   older lines, and `/length` refuses longer messages.
 
 Two roles come with it: **Radio Admin** (`radio-admin`) creates frequencies and runs every one, and **Radio
-Moderator** (`radio-moderator`) moderates every one. The wizard role passes the default locks too.
+Moderator** (`radio-moderator`) moderates every one. Wizards can do both.
 
 ## Add-ons
 
