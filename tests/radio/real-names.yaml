@@ -1,0 +1,63 @@
+# With +config radio/real-names on, a line under an alterego has the speaker's own name beside it, in a recall too. It is
+# off unless set.
+install: [radio, radio-help, radio-config]
+cleanup: ["@feed/undefine radio"]
+players:
+  staff:
+  admin: { roles: [radio-admin] }
+  ann:
+  bo:
+unique: [hidden, plain, shown, posed]
+steps:
+  - god: "@permission/allow ${staff}=config.admin"
+  - as: admin
+    run: +radio/create Night Line
+  - as: ann
+    run: +radio/join Night Line
+  - as: bo
+    run: +radio/join Night Line
+  - as: ann
+    run: +radio/title Night Line=The
+  - as: ann
+    run: +radio/alterego Night Line=Nightowl
+    sees: You speak on Night Line as Nightowl now.
+    not_sees: own name
+  - as: ann
+    run: .night ${hidden}
+  - heard: bo
+    containing: ${hidden}
+    lines: ['<Night Line> The Nightowl says, "${hidden}"']
+
+  - as: staff
+    run: +config radio/real-names=yes
+  - as: ann
+    run: .night ${shown}
+  - heard: bo
+    containing: ${shown}
+    lines: ['<Night Line> The Nightowl (${ann.name}) says, "${shown}"']
+  - as: ann
+    run: .night :${posed}
+  - heard: bo
+    containing: ${posed}
+    lines: ['<Night Line> The Nightowl (${ann.name}) ${posed}']
+  - as: bo
+    run: .night ${plain}
+  - heard: ann
+    containing: ${plain}
+    lines: ['<Night Line> ${bo.name} says, "${plain}"']
+    because: a player with no alterego has one name
+  - as: bo
+    run: +radio/recall Night Line
+    sees:
+      - '<Night Line> The Nightowl (${ann.name}) says, "${hidden}"'
+      - '<Night Line> The Nightowl (${ann.name}) ${posed}'
+      - '<Night Line> ${bo.name} says, "${plain}"'
+  - as: ann
+    run: +radio/alterego Night Line=Wren
+    sees: You speak on Night Line as Wren now. Listeners see your own name beside it.
+  - eval: u(${object:radio/radio}/FUN`API`REALNAMES)
+    is: "1"
+  - eval: u(${object:radio/radio}/FUN`API`SPEAKER,1,${ann},Wren)
+    is: The Wren (${ann.name})
+  - eval: u(${object:radio/radio}/FUN`API`SPEAKER,1,${ann})
+    is: The ${ann.name}

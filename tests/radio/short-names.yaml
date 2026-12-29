@@ -1,0 +1,106 @@
+# +radio/alias gives a frequency a short name that only that player has. It works after a `.` and as the frequency of
+# every switch, wins over a name it begins, and never means two frequencies.
+install: [radio, radio-help, radio-config]
+cleanup: ["@feed/undefine radio"]
+players:
+  admin: { roles: [radio-admin] }
+  ann:
+  bo:
+unique: [said, posed, unsent]
+steps:
+  - as: admin
+    run: +radio/create Harbor Watch
+  - as: admin
+    run: +radio/create Hwarang
+  - as: admin
+    run: +radio/create Ops
+  - as: admin
+    run: +radio/create Vault
+  - as: admin
+    run: "+radio/lock Vault/talk=#0"
+  - as: ann
+    run: +radio/alias
+    sees: You have no short names.
+  - as: ann
+    run: +radio/join Hwarang
+  - as: ann
+    run: +radio/join Ops
+  - as: bo
+    run: +radio/join Harbor Watch
+
+  - as: ann
+    run: +radio/alias Harbor Watch=hw
+    sees: hw is your short name for Harbor Watch now. +radio/join hw tunes in.
+  - as: ann
+    run: .hw ${unsent}
+    sees: You are not tuned in to Harbor Watch. +radio/join Harbor Watch tunes in.
+  - as: ann
+    run: +radio/join hw
+    sees: You tune in to Harbor Watch.
+  - as: ann
+    run: .HW ${said}
+  - heard: bo
+    containing: ${said}
+    lines: ['<Harbor Watch> ${ann.name} says, "${said}"']
+    because: a short name wins over Hwarang, which it begins
+  - as: ann
+    run: +radio hw=:${posed}
+  - heard: bo
+    containing: ${posed}
+    lines: ['<Harbor Watch> ${ann.name} ${posed}']
+  - as: ann
+    run: +radio/title hw=Chief
+    sees: Your title on Harbor Watch is now Chief.
+  - as: ann
+    run: +radio/examine hw
+    sees: [Harbor Watch, Short name, hw]
+  - as: ann
+    run: .harbor ${said}-name
+  - heard: bo
+    containing: ${said}-name
+    lines: ['<Harbor Watch> Chief ${ann.name} says, "${said}-name"']
+
+  - as: bo
+    run: .hw ${unsent}
+    not_sees: Harbor Watch
+    because: a short name is only its owner's
+  - heard: bo
+    containing: ${unsent}
+    lines: []
+
+  - as: ann
+    run: +radio/alias Ops=hw
+    sees: "'hw' means Harbor Watch already."
+  - as: ann
+    run: +radio/alias Harbor Watch=ops
+    sees: "'ops' means Ops already."
+  - as: ann
+    run: +radio/alias Ops=o p
+    sees: A short name is one word of up to 30 letters, digits, dots and dashes.
+  - as: ann
+    run: +radio/alias Ops=o*
+    sees: A short name is one word
+  - as: ann
+    run: +radio/alias Ops=All
+    sees: "'all' means every frequency in +radio/gag and +radio/ungag."
+  - as: ann
+    run: +radio/alias Vault=v
+    sees: You may not tune in to Vault.
+  - as: ann
+    run: +radio/shortname Ops=o
+    sees: o is your short name for Ops now. .o <message> speaks on it.
+  - as: ann
+    run: +radio/alias
+    sees: "Your short names: .hw for Harbor Watch and .o for Ops."
+
+  - as: ann
+    run: +radio/alias hw=
+    sees: You have no short name for Harbor Watch now.
+  - as: ann
+    run: +radio/alias
+    sees: "Your short names: .o for Ops."
+  - as: admin
+    run: +radio/delete Ops=Ops
+  - as: ann
+    run: +radio/alias
+    sees: You have no short names.
