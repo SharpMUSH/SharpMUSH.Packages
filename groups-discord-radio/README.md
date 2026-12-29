@@ -8,7 +8,9 @@ it when they leave.
 - `+group/discordradio <group>=<frequency>/<Discord channel id>` uses a Discord channel that exists.
 - `+group/nodiscord <group>=<frequency>` unlinks it. Both stay.
 
-Both need the `discord.admin` permission, beside being group staff.
+Only admins can use these: they need both the `softcode.groups.admin` and `discord.admin` permissions. Staff can let
+others in with two settings: `+config discord-channels/manage-lock` says who may change Discord channels, and
+`+config groups/leader-channels` lets a group's leaders make its channels and frequencies.
 
 A bridge between groups, Discord and radio. It needs [`groups-radio`](../groups-radio/),
 [`discord-radio`](../discord-radio/) and the `groups-discord` package, which comes with SharpMUSH and has the same command
