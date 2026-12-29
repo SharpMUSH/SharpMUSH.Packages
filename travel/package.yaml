@@ -105,7 +105,7 @@ objects:
       DATA`CONFIG`APPROVED`EXAMPLE: |-
         yes
       DATA`CONFIG`APPROVED`DESCRIPTION: |-
-        Only approved characters travel by +join, +summon, +port and +getlost, and only to other approved characters.
+        Only approved characters use +join and +summon, and only with each other. Until then +port and +getlost lead to out-of-character rooms alone.
       DATA`CONFIG`APPROVED`LABEL: |-
         Approved characters only
       DATA`CONFIG`PORT: |-
@@ -281,7 +281,7 @@ objects:
         flags: [regexp, cmdsyntax]
       INC`NEED`PORT:
         value: |-
-          @assert v(DATA`CONFIG`PORT)=@pemit %#=notice(TRAVEL,+port is turned off on this game.,warn); @include %!/INC`NEED`APPROVED
+          @assert v(DATA`CONFIG`PORT)=@pemit %#=notice(TRAVEL,+port is turned off on this game.,warn)
         flags: [cmdsyntax]
       INC`PORT`FIND:
         value: |-
@@ -293,10 +293,10 @@ objects:
         value: |-
           @break strmatch(%<to>,objid(loc(%#)))=@pemit %#=notice(TRAVEL,You are there already.,warn); @assert cor(strmatch(v(DATA`CONFIG`PORT-FROM),anywhere),strmatch(u(%!/FUN`PLACE,loc(%#)),OOC),permission(%#,softcode.travel.staff))=@pemit %#=notice(TRAVEL,+port works only from out-of-character rooms.,warn); @break u(%!/FUN`HELD,%:)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%:),warn); @include/args %!/INC`MOVE=who,%:,to,%<to>
         flags: [cmdsyntax]
-      # %0 a character: the rooms +port may take them to.
+      # %0 a character: the rooms +port may take them to. Somebody who still needs approval only gets the OOC ones.
       FUN`PORTS:
         value: |-
-          squish(iter(lsearch(all,type,room,lflags,JUMP_OK),if(elock(%i0/teleport,%0),objid(%i0))))
+          setq(port_free,cor(u(%!/FUN`APPROVED,%0),permission(%0,softcode.travel.staff)))[squish(iter(lsearch(all,type,room,lflags,JUMP_OK),if(cand(elock(%i0/teleport,%0),cor(%q<port_free>,strmatch(u(%!/FUN`PLACE,%i0),OOC))),objid(%i0))))]
         flags: [funsyntax]
       # %0 a number, a room's name, a character or the start of a room's name: the rooms of port_list it fits.
       FUN`PORT`MATCH:
@@ -632,7 +632,7 @@ objects:
         `+config travel` lists the settings, and `+config travel/<setting>=<value>` changes one.
 
         - `request-age`: how long a request to join or summon stands.
-        - `approved`: only approved characters travel by `+join`, `+summon`, `+port` and `+getlost`.
+        - `approved`: only approved characters use `+join` and `+summon`. Until then `+port` and `+getlost` lead to out-of-character rooms alone.
         - `port`: `+port` and `+getlost`, on or off.
         - `port-from`: where those two work from, `anywhere` or only `ooc` rooms.
         - `unmarked`: what a room with no mark counts as, `ic` or `ooc`.

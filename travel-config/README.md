@@ -6,7 +6,7 @@ values live on `travel`, so removing this package leaves them as they are.
 | Setting | Default | What it does |
 |---|---|---|
 | `request-age` | 10 minutes | How long a request to join or summon stands |
-| `approved` | no | Only approved characters travel by `+join`, `+summon`, `+port` and `+getlost` |
+| `approved` | no | Only approved characters use `+join` and `+summon`. Until then `+port` and `+getlost` lead to out-of-character rooms alone |
 | `port` | yes | `+port` and `+getlost` |
 | `port-from` | anywhere | Where `+port` and `+getlost` work from: `anywhere`, or only `ooc` places |
 | `unmarked` | ic | What a room counts as when staff have not marked it: `ic` or `ooc` |
