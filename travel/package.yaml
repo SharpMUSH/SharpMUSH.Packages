@@ -1,7 +1,7 @@
 format: "1.28"
 package: travel
 title: "Travel"
-version: 1.1.0
+version: 1.2.0
 authors: [SharpMUSH]
 description: "+join and +summon bring two players together once both agree, +port goes to open places, +ooc and +ic leave the game world and come back, and an idle sweep clears the grid. Staff turn each part on or off."
 license: MIT
@@ -209,11 +209,11 @@ objects:
         ACCEPT
       DATA`SWITCH`MEET`OK: |-
         ACCEPT
-      # /join and /summon say yes too: what was asked for names the answer.
+      # /join and /summon say yes as well, and say who moves: /join the player who answers, /summon the one who asked.
       DATA`SWITCH`MEET`JOIN: |-
-        ACCEPT
+        JOIN
       DATA`SWITCH`MEET`SUMMON: |-
-        ACCEPT
+        SUMMON
       DATA`SWITCH`MEET`DECLINE: |-
         DECLINE
       DATA`SWITCH`MEET`DENY: |-
@@ -282,10 +282,26 @@ objects:
         value: |-
           think setqm(who,,meet_waiting,u(%!/FUN`ASKERS,%:)); @assert strlen(%q<meet_waiting>)=@pemit %#=notice(TRAVEL,Nobody is waiting for your answer.,warn); @assert cor(strlen(%<name>),eq(words(%q<meet_waiting>),1))=@pemit %#=notice(TRAVEL,Say whose request: [itemize(iter(%q<meet_waiting>,name(%i0),%b,|),|,or)].,warn); @if strlen(%<name>)={@include/args %!/INC`NEED`CHARACTER=name,%<name>},{think setq(who,%q<meet_waiting>)}; think setq(meet_kind,u(%!/FUN`ASK,%:,%q<who>)); @assert strlen(%q<meet_kind>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] has not asked you anything%, or the request has lapsed.,warn)
         flags: [cmdsyntax]
+      # Yes to the request of %<name>. Whoever the request was about moves.
       INC`MEET`ACCEPT:
         value: |-
-          @include/args %!/INC`NEED`ASKER=name,%<name>; @assert u(%!/FUN`ONLINE,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not connected.,warn); think setqm(meet_mover,if(strmatch(%q<meet_kind>,join),%q<who>,%:),
-          meet_to,if(strmatch(%q<meet_kind>,join),%:,%q<who>)); &TRAVEL`ASK`[u(%!/FUN`KEY,%q<who>)] %#; @break u(%!/FUN`HELD,%q<meet_mover>)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%q<meet_mover>),warn); @include %!/INC`MEET`MOVE
+          @include/args %!/INC`NEED`ASKER=name,%<name>; @include/args %!/INC`MEET`ANSWER=mover,if(strmatch(%q<meet_kind>,join),%q<who>,%:)
+        flags: [cmdsyntax]
+      # Yes to the request of %<name>, by going to them.
+      INC`MEET`JOIN:
+        value: |-
+          @include/args %!/INC`NEED`ASKER=name,%<name>; @break u(%!/FUN`CLOSED,loc(%q<who>),%#)=@pemit %#=notice(TRAVEL,Permission denied. An invite-only scene is running where [name(%q<who>)] is%, so only the players invited to it can go there.,error); @include/args %!/INC`MEET`ANSWER=mover,%:
+        flags: [cmdsyntax]
+      # Yes to the request of %<name>, by bringing them here. Somebody who asked for the opposite has not agreed to that.
+      INC`MEET`SUMMON:
+        value: |-
+          @include/args %!/INC`NEED`ASKER=name,%<name>; @assert strmatch(%q<meet_kind>,join)=@pemit %#=notice(TRAVEL,[name(%q<who>)] asked you to come to them. [u(%!/FUN`LINK,+join/accept,%q<who>)] goes there.,warn); @include/args %!/INC`MEET`ANSWER=mover,%q<who>
+        flags: [cmdsyntax]
+      # Ends the request of %q<who> and brings %<mover> to the other of the two.
+      INC`MEET`ANSWER:
+        value: |-
+          @assert u(%!/FUN`ONLINE,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not connected.,warn); think setqm(meet_mover,%<mover>,
+          meet_to,if(strmatch(%<mover>,%:),%q<who>,%:)); &TRAVEL`ASK`[u(%!/FUN`KEY,%q<who>)] %#; @break u(%!/FUN`HELD,%q<meet_mover>)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%q<meet_mover>),warn); @include %!/INC`MEET`MOVE
         flags: [cmdsyntax]
       INC`MEET`DECLINE:
         value: |-
@@ -642,7 +658,8 @@ objects:
 
         `+join <place>` goes to a place on your `+port` list, as `+port <place>` does.
 
-        - `+join/accept <name>` says yes to a request, and `+join/decline <name>` says no. `/join` and `/summon` do the same as `/accept`. Leave the name out when only one is waiting.
+        - `+join/accept <name>` says yes to a request, and `+join/decline <name>` says no. Leave the name out when only one is waiting.
+        - `+join/join <name>` says yes by going to them yourself, and `+join/summon <name>` says yes by bringing them to you.
         - `+join/cancel` takes back what you asked.
         - `/yes` and `/no` work too, and so does the start of a switch, such as `/a`.
         - `+join` alone, or `+travel`, shows the requests waiting for you.

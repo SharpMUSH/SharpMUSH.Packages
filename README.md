@@ -213,7 +213,7 @@ Extra details for the Scene system.
 
 | Package | Version | What it does |
 |---|---|---|
-| <img src="scene-verse/logo.svg" alt="" width="20" /> [Scene verse and canon](scene-verse/)<br><sub>`scene-verse`</sub> | 2.1.1 | Verse and canon on scenes, and +scene/verses (requires scene) |
+| <img src="scene-verse/logo.svg" alt="" width="20" /> [Scene verse and canon](scene-verse/)<br><sub>`scene-verse`</sub> | 2.2.0 | Verse and canon on scenes, and +scene/verses (requires scene) |
 
 ### Community
 
@@ -221,9 +221,9 @@ Ways for players to talk across the grid.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="radio/logo.svg" alt="" width="20" /> [Radio](radio/)<br><sub>`radio`</sub> | 1.11.0 | +radio — frequencies to tune in to, speak on and recall, with moderators, admins and locks; the worked example of a system built on @feed | [+config](radio-config/) · [+help](radio-help/) · [scenes](radio-scene/) |
+| <img src="radio/logo.svg" alt="" width="20" /> [Radio](radio/)<br><sub>`radio`</sub> | 1.12.0 | +radio — frequencies to tune in to, speak on and recall, with moderators, admins and locks; the worked example of a system built on @feed | [+config](radio-config/) · [+help](radio-help/) · [scenes](radio-scene/) |
 | <img src="calls/logo.svg" alt="" width="20" /> [Calls](calls/)<br><sub>`calls`</sub> | 1.0.0 | +call, or +text — in-character messages to one person or several, wherever they are, with +rcall to answer and recall of what was said | [+config](calls-config/) · [+help](calls-help/) · [scenes](calls-scene/) |
-| <img src="travel/logo.svg" alt="" width="20" /> [Travel](travel/)<br><sub>`travel`</sub> | 1.1.0 | +join and +summon to meet people, +port to open places, +ooc and +ic to leave the game world and come back, and an idle sweep | [+config](travel-config/) · [+help](travel-help/) |
+| <img src="travel/logo.svg" alt="" width="20" /> [Travel](travel/)<br><sub>`travel`</sub> | 1.2.0 | +join and +summon to meet people, +port to open places, +ooc and +ic to leave the game world and come back, and an idle sweep | [+config](travel-config/) · [+help](travel-help/) |
 
 ### Games
 
