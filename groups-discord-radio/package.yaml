@@ -1,0 +1,93 @@
+format: "1.28"
+package: groups-discord-radio
+title: "Groups: radio on Discord"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Gives groups radio frequencies that are on Discord too: +group/discordradio makes the group's frequency and its Discord channel, which only the group's members see. They see it when they join the group and lose it when they leave."
+license: MIT
+homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
+keywords: [groups, discord, radio, bridge]
+category: Community
+bridge: true
+requires_server: ">=1.3.1"
+
+# A bridge of three: groups, Discord and radio. groups-radio gives a group a frequency only its members can tune in to,
+# discord-radio makes frequencies something that can go to a Discord channel, and groups-discord joins a group's places to
+# Discord. This package adds the command that does all of it, +group/discordradio. Uninstalling it takes only the command
+# away.
+depends:
+  - package: groups-discord
+    version: ">=1.0"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/groups-discord/
+      branch: main
+  - package: groups-radio
+    version: ">=1.1"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH.Packages
+      path: groups-radio/
+      branch: main
+  - package: discord-radio
+    version: ">=1.0"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH.Packages
+      path: discord-radio/
+      branch: main
+
+contributes:
+  - slot: groups/switches
+    object: group_discord_radio
+    attribute: SWITCH
+  - slot: groups/topics
+    object: group_discord_radio_help
+    attribute: TOPICS
+
+objects:
+  # Admin because it runs a routine of the Group Discord object.
+  - ref: group_discord_radio
+    type: thing
+    name: Group Discord Radio
+    location: "{{groups-discord/group_discord}}"
+    privilege: admin
+    flags: [NO_COMMAND]
+    attributes:
+      SWITCH: |-
+        The +group switches this package adds, one leaf each.
+      # +group/discordradio <group>=<frequency>[/<Discord channel id>]. Groups has checked the player and set group_key,
+      # cmd_switch and cmd_right_side.
+      SWITCH`DISCORDRADIO:
+        value: |-
+          @trigger/inline/nobreak/spoof/args {{groups-discord/group_discord}}/INC`API`GIVE=group,%q<group_key>,kind,radio,name,%q<cmd_right_side>,maker,{{groups-radio/group_radio}}/INC`API`FREQUENCY
+        flags: [cmdsyntax]
+
+  # The +help topic, listed under +help groups. Evaluated, so brackets, parentheses and percent signs are escaped.
+  - ref: group_discord_radio_help
+    type: thing
+    name: Group Discord Radio Help
+    location: "{{group_discord_radio}}"
+    attributes:
+      TOPICS: |-
+        {{group_discord_radio_help}}
+      HELP: |-
+        Topics this package adds to the groups help.
+      HELP`GROUPS`DISCORDRADIO: |-
+        A group can have a radio frequency that is on Discord too. What is said on the frequency appears in its Discord channel, and what members write there is said on the frequency by their characters. On Discord only the group's members see it.
+
+        - `+group/discordradio <group>=<frequency>` makes the frequency and has the bot create its Discord channel. When the group has a frequency of that name already, only the Discord channel is created.
+        - `+group/discordradio <group>=<frequency>/<Discord channel id>` uses a Discord channel that exists.
+        - `+group/nodiscord <group>=<frequency>` unlinks it. The frequency and the Discord channel stay.
+
+        These need the `discord.admin` permission, beside being group staff. Before the bot can create a Discord channel, staff choose the Discord category that new channels go in, with `@discord/category`.
+
+        Whoever may tune in to the frequency sees its Discord channel, once their Discord account is linked to their game account. Someone who leaves the group, or is removed, stops seeing it.
+
+        ## Example
+
+        ```
+        > +group/discordradio navy=Navy Ops
+        \[GROUPS\] Done: Navy Ops is a new radio frequency, only for members of Navy. They are tuned in, and those with the moderate permission moderate it.
+        \[DISCORD\] Asking Discord for a new channel for Navy Ops.
+        ```
+
+        Output: the bot creates the Discord channel, and a message tells you when the frequency is linked to it. `+group navy` shows the Discord channel to the group's members.

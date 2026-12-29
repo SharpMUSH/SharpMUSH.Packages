@@ -8,5 +8,5 @@ Only players who may tune in to the frequency see its Discord channel, once thei
 account. A bridge between [`radio`](../radio/) and the `discord-channels` package, which comes with SharpMUSH: it makes
 frequencies something `+discord/channel` can link, through that package's `sources` slot.
 
-With [`groups-radio`](../groups-radio/) and the `groups-discord` package, `+group/discord <group>=<frequency>/new` does the
-same for a group's own frequency.
+[`groups-discord-radio`](../groups-discord-radio/) adds `+group/discordradio <group>=<frequency>`, which makes a group's
+own frequency and its Discord channel in one step.
