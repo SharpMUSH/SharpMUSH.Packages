@@ -75,16 +75,11 @@ objects:
       # +call and +text are one command. On its own it shows who +call and +rcall would reach.
       CMD`CALL:
         value: |-
-          $(?is)^\+(?\:call|text)(?\: +(.*))?$:think setq(call_typed,trim(%1)); @include %!/INC`CALL`[if(strlen(%q<call_typed>),START,LIST)]
+          $(?is)^\+(?\:call|text)(/recall)?(?\: +(.*))?$:think setq(call_typed,trim(%2)); @include %!/INC`CALL`[if(strlen(%1),RECALL,if(strlen(%q<call_typed>),START,LIST))]
         flags: [regexp, cmdsyntax]
       CMD`RCALL:
         value: |-
           $(?is)^\+rcall(?\: +(.*))?$:think setq(call_typed,trim(%1)); @include %!/INC`CALL`REPLY
-        flags: [regexp, cmdsyntax]
-      # The newest lines of all the player's calls, 10 or as many as asked for.
-      CMD`RECALL:
-        value: |-
-          $(?is)^\+(?\:call|text)/recall(?\: +(\d+))?$:think setq(recall_ids,u(%!/FUN`RECALL,min(firstof(%1,10),200))); @assert strlen(%q<recall_ids>)=@pemit %#=notice(CALL,There are no calls to show.); @pemit %#=u(%!/FUN`SCREEN`RECALL)
         flags: [regexp, cmdsyntax]
 
       INC`CALL`LIST:
@@ -103,6 +98,11 @@ objects:
         value: |-
           think setqm(call_text,%q<call_typed>,
           call_people,u(%!/FUN`PEOPLE`KEPT,%#,FROM)); @assert strlen(%q<call_people>)=@pemit %#=notice(CALL,Nobody has called you yet.,warn); @include %!/INC`SEND
+        flags: [cmdsyntax]
+      # The newest lines of all the player's calls, 10 or as many as asked for.
+      INC`CALL`RECALL:
+        value: |-
+          think setq(recall_count,firstof(%q<call_typed>,10)); @assert cand(isint(%q<recall_count>),gte(%q<recall_count>,1),lte(%q<recall_count>,200))=@pemit %#=notice(CALL,Recall takes a number of lines from 1 to 200.,warn); think setq(recall_ids,u(%!/FUN`RECALL,%q<recall_count>)); @assert strlen(%q<recall_ids>)=@pemit %#=notice(CALL,There are no calls to show.); @pemit %#=u(%!/FUN`SCREEN`RECALL)
         flags: [cmdsyntax]
 
       # ---- people ---------------------------------------------------------------------
