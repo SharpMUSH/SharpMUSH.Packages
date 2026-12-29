@@ -216,7 +216,7 @@ Ways for players to talk across the grid.
 
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
-| <img src="radio/logo.svg" alt="" width="20" /> [Radio](radio/)<br><sub>`radio`</sub> | 1.12.0 | +radio — frequencies to tune in to, speak on and recall, with moderators, admins and locks; the worked example of a system built on @feed | [+config](radio-config/) · [+help](radio-help/) · [Groups: radio](groups-radio/) · [Radio on Discord](discord-radio/) · [scenes](radio-scene/) |
+| <img src="radio/logo.svg" alt="" width="20" /> [Radio](radio/)<br><sub>`radio`</sub> | 1.13.0 | +radio — frequencies to tune in to, speak on and recall, with moderators, admins and locks; the worked example of a system built on @feed | [+config](radio-config/) · [+help](radio-help/) · [Groups: radio](groups-radio/) · [Radio on Discord](discord-radio/) · [scenes](radio-scene/) |
 | [Groups: radio on Discord](groups-discord-radio/)<br><sub>`groups-discord-radio`</sub> | 1.0.0 | +group/discordradio makes a group's radio frequency and a Discord channel for it that only its members see (requires groups-discord, groups-radio and discord-radio) |  |
 
 ### Games
