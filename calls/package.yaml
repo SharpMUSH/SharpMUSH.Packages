@@ -3,7 +3,7 @@ package: calls
 title: "Calls"
 version: 1.0.0
 authors: [SharpMUSH]
-description: "+call, or +text: in-character messages to one person or several, wherever they are, by phone, comlink or magic. +rcall answers everyone on the last call, and +call/recall reads a conversation back."
+description: "+call, or +text: in-character messages to one person or several, wherever they are, by phone, comlink or magic. +rcall answers the last call you got, and +call/recall shows recent calls again."
 license: MIT
 homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
 keywords: [call, text, phone, page, comms]
@@ -42,9 +42,8 @@ objects:
   #
   # CALLS`TO holds the objids a character last called, and CALLS`FROM everyone else on the last call they got. What was
   # said is on a feed of the kind `call` (help @feed), one for each set of people (FUN`FEED).
-  # Trees: CMD` the commands, INC`CALL` a step for each switch, INC`PEOPLE` and FUN`PEOPLE` who is meant and who can take
-  # a call, INC`SEND` the steps of sending, FUN`RECALL` and FUN`SCREEN` what is read back, API` what other packages may
-  # use, DATA`CONFIG` the settings.
+  # Trees: CMD` the commands, INC`CALL` what they run, INC`PEOPLE` and FUN`PEOPLE` who is meant and who can take a call,
+  # INC`SEND` the steps of sending, API` what other packages may use, DATA`CONFIG` the setting.
   - ref: calls
     type: thing
     name: Calls
@@ -52,10 +51,10 @@ objects:
     privilege: admin
     attributes:
       DATA: |-
-        Settings.
+        The setting.
       DATA`CONFIG:
         value: |-
-          How a call looks, and how many people one may reach.
+          How a call looks.
         flags: [no_command]
       DATA`CONFIG`LABEL: |-
         Calls
@@ -71,37 +70,23 @@ objects:
         Word in front of a call
       DATA`CONFIG`WORD`EXAMPLE: |-
         COMLINK
-      DATA`CONFIG`MAX-PEOPLE: |-
-        20
-      DATA`CONFIG`MAX-PEOPLE`TYPE: |-
-        integer
-      DATA`CONFIG`MAX-PEOPLE`DEFAULT: |-
-        20
-      DATA`CONFIG`MAX-PEOPLE`MIN: |-
-        1
-      DATA`CONFIG`MAX-PEOPLE`MAX: |-
-        50
-      DATA`CONFIG`MAX-PEOPLE`DESCRIPTION: |-
-        A call to more people than this is refused.
-      DATA`CONFIG`MAX-PEOPLE`LABEL: |-
-        Most people on a call
-      DATA`CONFIG`MAX-PEOPLE`EXAMPLE: |-
-        10
 
       # ---- the commands ---------------------------------------------------------------
-      # +call and +text are one command. Both commands keep what was typed after them in %q<call_typed>.
+      # +call and +text are one command. On its own it shows who +call and +rcall would reach.
       CMD`CALL:
         value: |-
-          $(?is)^\+(call|text)(/\S*)?(?\: +(.*))?$:think setqm(call_switch,lcstr(after(%2,/)),
-          call_typed,trim(%3)); @assert match(|list|reply|recall,%q<call_switch>,|)=@pemit %#=notice(CALL,+[lcstr(%1)] has no /%q<call_switch> switch. Its switches are /list%, /reply and /recall.,warn); @include %!/INC`CALL`[firstof(ucstr(%q<call_switch>),if(strlen(%q<call_typed>),START,LIST))]
+          $(?is)^\+(?\:call|text)(?\: +(.*))?$:think setq(call_typed,trim(%1)); @include %!/INC`CALL`[if(strlen(%q<call_typed>),START,LIST)]
         flags: [regexp, cmdsyntax]
       CMD`RCALL:
         value: |-
-          $(?is)^\+rcall(/\S*)?(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(CALL,+rcall has no switches.,warn); think setq(call_typed,trim(%2)); @include %!/INC`CALL`REPLY
+          $(?is)^\+rcall(?\: +(.*))?$:think setq(call_typed,trim(%1)); @include %!/INC`CALL`REPLY
+        flags: [regexp, cmdsyntax]
+      # The newest lines of all the player's calls, 10 or as many as asked for.
+      CMD`RECALL:
+        value: |-
+          $(?is)^\+(?\:call|text)/recall(?\: +(\d+))?$:think setq(recall_ids,u(%!/FUN`RECALL,min(firstof(%1,10),200))); @assert strlen(%q<recall_ids>)=@pemit %#=notice(CALL,There are no calls to show.); @pemit %#=u(%!/FUN`SCREEN`RECALL)
         flags: [regexp, cmdsyntax]
 
-      # ---- the switches ---------------------------------------------------------------
-      # Who +call and +rcall would reach.
       INC`CALL`LIST:
         value: |-
           @pemit %#=u(%!/FUN`SCREEN`LIST)
@@ -119,13 +104,6 @@ objects:
           think setqm(call_text,%q<call_typed>,
           call_people,u(%!/FUN`PEOPLE`KEPT,%#,FROM)); @assert strlen(%q<call_people>)=@pemit %#=notice(CALL,Nobody has called you yet.,warn); @include %!/INC`SEND
         flags: [cmdsyntax]
-      # [<names>][=<lines>]: the conversation with exactly those people, or the newest lines of every conversation.
-      INC`CALL`RECALL:
-        value: |-
-          think setqm(call_names,trim(before(%q<call_typed>,=)),
-          call_people,,
-          recall_count,firstof(trim(after(%q<call_typed>,=)),10)); @assert cand(isint(%q<recall_count>),gte(%q<recall_count>,1),lte(%q<recall_count>,200))=@pemit %#=notice(CALL,Recall takes a number of lines from 1 to 200.,warn); @include %!/INC`PEOPLE`NAMED; think setq(call_people,setdiff(%q<call_people>,%:)); @assert cor(not(strlen(%q<call_names>)),strlen(%q<call_people>))=@if not(strlen(%q<call_unknown>))={@pemit %#=notice(CALL,Name somebody other than you.,warn)}; think setq(recall_ids,if(strlen(%q<call_names>),u(%!/FUN`RECALL`ONE,%q<call_people>,%q<recall_count>),u(%!/FUN`RECALL`ALL,%q<recall_count>))); @assert strlen(%q<recall_ids>)=@pemit %#=notice(CALL,if(strlen(%q<call_names>),There are no calls with [u(%!/FUN`PEOPLE`NAMES,%q<call_people>)] to show.,There are no calls to show.)); @pemit %#=u(%!/FUN`SCREEN`RECALL)
-        flags: [cmdsyntax]
 
       # ---- people ---------------------------------------------------------------------
       # Sets call_people to the characters %q<call_names> lists, and says which names nobody has (call_unknown).
@@ -136,11 +114,11 @@ objects:
           call_unknown,squish(iter(%q<call_names>,if(not(isdbref(pmatch(%i0))),%i0),|,|),|),
           call_people,setunion(squish(iter(%q<call_names>,if(isdbref(pmatch(%i0)),objid(pmatch(%i0))),|,%b)),)); @if strlen(%q<call_unknown>)={@pemit %#=notice(CALL,There is no character called [itemize(%q<call_unknown>,|,or)].,warn)}}
         flags: [cmdsyntax]
-      # %0 names as typed: the names, split by |. A comma separates them. Without one, the whole text is one name when a
-      # character has it. Otherwise each word is a name, and quotes go around a name with spaces, as in page.
+      # %0 names as typed: the names, split by |. The whole text is one name when a character has it. Otherwise each word is
+      # a name, with or without commas between them, and quotes go around a name with spaces, as in page.
       FUN`PEOPLE`SPLIT:
         value: |-
-          if(pos(chr(44),%0),squish(iter(%0,trim(edit(%i0,chr(34),)),chr(44),|),|),if(isdbref(pmatch(%0)),%0,squish(iter(%0,if(mod(inum(0),2),edit(squish(%i0),%b,|),trim(%i0)),chr(34),|),|)))
+          if(isdbref(pmatch(%0)),%0,squish(iter(edit(%0,chr(44),%b),if(mod(inum(0),2),edit(squish(%i0),%b,|),trim(%i0)),chr(34),|),|))
         flags: [funsyntax]
       # %0 a character, %1 TO or FROM: the people kept there who still exist.
       FUN`PEOPLE`KEPT:
@@ -169,12 +147,12 @@ objects:
         value: |-
           @include %!/INC`SEND`CHECK; @include %!/INC`SEND`REACH; @include %!/INC`SEND`LINE
         flags: [cmdsyntax]
-      # Refuses a call to nobody, one with no message, and one over a limit. When a name was not found the player has
+      # Refuses a call to nobody, one with no message, and one over the feed's length limit. When a name was not found the player has
       # been told, so a call left with nobody ends without a second message.
       INC`SEND`CHECK:
         value: |-
           think setqm(call_people,setdiff(%q<call_people>,%:),
-          call_longest,feedinfo(call,max_length)); @assert strlen(%q<call_people>)=@if not(strlen(%q<call_unknown>))={@pemit %#=notice(CALL,A call needs somebody other than you.,warn)}; @assert strlen(%q<call_text>)=@pemit %#=notice(CALL,Type a message too%, such as +call Ann=Are you there?,warn); @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(CALL,You cannot speak while gagged.,error); @assert lte(words(%q<call_people>),v(DATA`CONFIG`MAX-PEOPLE))=@pemit %#=notice(CALL,One call can reach up to [v(DATA`CONFIG`MAX-PEOPLE)] [if(eq(v(DATA`CONFIG`MAX-PEOPLE),1),person,people)].,warn); @assert cor(not(%q<call_longest>),lte(strlen(%q<call_text>),%q<call_longest>))=@pemit %#=notice(CALL,A call is at most %q<call_longest> characters.,warn)
+          call_longest,feedinfo(call,max_length)); @assert strlen(%q<call_people>)=@if not(strlen(%q<call_unknown>))={@pemit %#=notice(CALL,A call needs somebody other than you.,warn)}; @assert strlen(%q<call_text>)=@pemit %#=notice(CALL,Type a message too%, such as +call Ann=Are you there?,warn); @assert not(hasflag(%#,GAGGED))=@pemit %#=notice(CALL,You cannot speak while gagged.,error); @assert cor(not(%q<call_longest>),lte(strlen(%q<call_text>),%q<call_longest>))=@pemit %#=notice(CALL,A call is at most %q<call_longest> characters.,warn)
         flags: [cmdsyntax]
       # Sets call_heard to the people the call reaches, and tells the player who it misses.
       INC`SEND`REACH:
@@ -217,25 +195,20 @@ objects:
       # ---- screens --------------------------------------------------------------------
       FUN`SCREEN`LIST:
         value: |-
-          card(fields(,+call <message>,firstof(u(%!/FUN`PEOPLE`NAMES,u(%!/FUN`PEOPLE`KEPT,%#,TO)),tone(muted,nobody yet)),+rcall <message>,firstof(u(%!/FUN`PEOPLE`NAMES,u(%!/FUN`PEOPLE`KEPT,%#,FROM)),tone(muted,nobody yet))),Who your calls go to,tone(muted,+call <name>=<message> starts a call · +call/recall shows past calls))
+          card(fields(,+call <message>,firstof(u(%!/FUN`PEOPLE`NAMES,u(%!/FUN`PEOPLE`KEPT,%#,TO)),tone(muted,nobody yet)),+rcall <message>,firstof(u(%!/FUN`PEOPLE`NAMES,u(%!/FUN`PEOPLE`KEPT,%#,FROM)),tone(muted,nobody yet))),Who your calls go to,tone(muted,+call <name>=<message> starts a call · +call/recall shows recent calls))
         flags: [funsyntax]
-      # The lines %q<recall_ids>, under who they are with.
+      # The lines %q<recall_ids>, oldest first.
       FUN`SCREEN`RECALL:
         value: |-
-          [rule(if(strlen(%q<call_names>),Calls with [u(%!/FUN`PEOPLE`NAMES,%q<call_people>)],Your calls))]%r[iter(%q<recall_ids>,u(%!/FUN`RECALL`LINE,%i0),%b,%r)]%r[rule(End of recall)]
+          [rule(Your calls)]%r[iter(%q<recall_ids>,u(%!/FUN`RECALL`LINE,%i0),%b,%r)]%r[rule(End of recall)]
         flags: [funsyntax]
       # %0 a line's id: when it was said, then the line.
       FUN`RECALL`LINE:
         value: |-
           [tone(muted,u(%!/FUN`TIME,feedmsg(%0,time)))] [uargs(%!/FUN`LINE,name,feedmsg(%0,name),people,u(%!/FUN`PEOPLE`NAMES,setdiff(feedwho(feedmsg(%0,feed)),feedmsg(%0,speaker))),style,feedmsg(%0,style),text,feedmsg(%0,text))]
         flags: [funsyntax]
-      # %0 people, %1 how many: the ids of the newest lines between the player and exactly those people, oldest first.
-      FUN`RECALL`ONE:
-        value: |-
-          squish(feedrecall(u(%!/FUN`FEED,setunion(%:,%0)),%1))
-        flags: [funsyntax]
       # %0 how many: the ids of the newest lines of all the player's conversations, oldest first.
-      FUN`RECALL`ALL:
+      FUN`RECALL:
         value: |-
           extract(setr(recall_found,sort(squish(iter(feedsof(%:,call),feedrecall(%i0,%0))),n)),max(1,sub(inc(words(%q<recall_found>)),%0)),%0)
         flags: [funsyntax]
@@ -268,10 +241,10 @@ objects:
         A call is what your character says to people who are somewhere else, by phone, text message, comlink or magic. It works like `page`, in character. For talk between players, use `page`.
 
         - `+call <name>=<message>` calls one person. `+text` is the same command.
-        - `+call <name> <name>=<message>` calls several. Put quotes around a name with spaces in it, or commas between the names.
+        - `+call <name> <name>=<message>` calls several. Put quotes around a name with spaces in it.
         - `+call <message>` goes to the people you called last. Write `+call =<message>` when the message has an `=` in it.
-        - `+rcall <message>`, or `+call/reply`, answers the last call you got. It goes to the caller and to everyone else on that call.
-        - `+call/recall` shows your last calls again, `+call/recall <name>` those with one person, and `+call/recall <name>=<lines>` as many lines as you ask for.
+        - `+rcall <message>` answers the last call you got. It goes to the caller and to everyone else on that call.
+        - `+call/recall` shows your last 10 calls again, and `+call/recall <lines>` as many as you ask for.
         - `+call` alone shows who `+call` and `+rcall` would reach.
 
         Start the message with `:` to pose, or with `;` to pose without a space.
@@ -293,10 +266,7 @@ objects:
       SEE`CALLS`SETTINGS: |-
         call|config
       HELP`CALLS`SETTINGS: |-
-        `+config calls` lists the settings, and `+config calls/<setting>=<value>` changes one.
-
-        - `word`: the word at the start of a call, `CALL` as shipped. Use what your setting has, such as `TEXT` or `COMLINK`.
-        - `max-people`: the most people one call may go to.
+        `+config calls/word=<word>` changes the word at the start of a call, `CALL` as shipped. Use what your setting has, such as `TEXT` or `COMLINK`.
 
         Example:
 
