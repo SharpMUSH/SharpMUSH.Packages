@@ -237,7 +237,7 @@ objects:
       INC`MEET`ASK:
         value: |-
           @include/args %!/INC`NEED`CHARACTER=name,%<name>; @assert u(%!/FUN`ONLINE,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not connected.,warn); @break strmatch(objid(loc(%#)),objid(loc(%q<who>)))=@pemit %#=notice(TRAVEL,You are both here already.,warn); think setqm(meet_mover,if(strmatch(%q<meet_kind>,join),%:,%q<who>),
-          meet_to,if(strmatch(%q<meet_kind>,join),%q<who>,%:)); @break permission(%#,softcode.travel.staff)=@include %!/INC`MEET`MOVE; @include %!/INC`NEED`APPROVED; @assert u(%!/FUN`APPROVED,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not approved yet.,warn); @assert u(%!/FUN`TAKES,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not taking requests.,warn); @break u(%!/FUN`HELD,%q<meet_mover>)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%q<meet_mover>),warn); @break strmatch(u(%!/FUN`ASK,%:,%q<who>),if(strmatch(%q<meet_kind>,join),summon,join))={&TRAVEL`ASK`[u(%!/FUN`KEY,%q<who>)] %#; @include %!/INC`MEET`MOVE}; @break strmatch(u(%!/FUN`ASK,%q<who>,%:),%q<meet_kind>)=@pemit %#=notice(TRAVEL,You have asked [name(%q<who>)] already. Give them a moment.,warn); &TRAVEL`ASK`[u(%!/FUN`KEY,%:)] %q<who>=%q<meet_kind> [secs()]; @pemit %#=notice(TRAVEL,if(strmatch(%q<meet_kind>,join),You asked to join [name(%q<who>)].,You asked [name(%q<who>)] to come to you.) They have [timestring(v(DATA`CONFIG`REQUEST-AGE))] to answer.,ok); @pemit %q<who>=notice(TRAVEL,[name(%#)] [if(strmatch(%q<meet_kind>,join),asks to join you here,asks you to come to them)]. [u(%!/FUN`LINK,+%q<meet_kind>/accept,%#)] or [u(%!/FUN`LINK,+%q<meet_kind>/decline,%#)]%, within [timestring(v(DATA`CONFIG`REQUEST-AGE))].,info)
+          meet_to,if(strmatch(%q<meet_kind>,join),%q<who>,%:)); @break permission(%#,softcode.travel.staff)=@include %!/INC`MEET`MOVE; @include %!/INC`NEED`APPROVED; @assert u(%!/FUN`APPROVED,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not approved yet.,warn); @assert u(%!/FUN`TAKES,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not taking requests.,warn); @break u(%!/FUN`HELD,%q<meet_mover>)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%q<meet_mover>),warn); @break strmatch(u(%!/FUN`ASK,%:,%q<who>),if(strmatch(%q<meet_kind>,join),summon,join))={&TRAVEL`ASK`[u(%!/FUN`KEY,%q<who>)] %#; @include %!/INC`MEET`MOVE}; @break strmatch(u(%!/FUN`ASK,%q<who>,%:),%q<meet_kind>)=@pemit %#=notice(TRAVEL,You have asked [name(%q<who>)] already. Give them a moment.,warn); &TRAVEL`ASK`[u(%!/FUN`KEY,%:)] %q<who>=%q<meet_kind> [secs()]; @pemit %#=notice(TRAVEL,if(strmatch(%q<meet_kind>,join),You asked to join [name(%q<who>)].,You asked [name(%q<who>)] to come to you.) They have [u(%!/FUN`SPAN,v(DATA`CONFIG`REQUEST-AGE))] to answer.,ok); @pemit %q<who>=notice(TRAVEL,[name(%#)] [if(strmatch(%q<meet_kind>,join),asks to join you here,asks you to come to them)]. [u(%!/FUN`LINK,+%q<meet_kind>/accept,%#)] or [u(%!/FUN`LINK,+%q<meet_kind>/decline,%#)]%, within [u(%!/FUN`SPAN,v(DATA`CONFIG`REQUEST-AGE))].,info)
         flags: [cmdsyntax]
       # Sets who and meet_kind to the request %<name> made of the player. With no name, the only one waiting.
       INC`NEED`ASKER:
@@ -351,14 +351,14 @@ objects:
       # Sweeps now, whether or not the sweep is on.
       INC`TRAVEL`SWEEP:
         value: |-
-          think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include %!/INC`SWEEP; @pemit %#=notice(TRAVEL,if(words(%q<sweep_idlers>),Swept [itemize(iter(%q<sweep_idlers>,name(%i0),%b,|),|)].,Nobody has been idle in character for [timestring(v(DATA`CONFIG`SWEEP-AFTER))].),ok)
+          think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include %!/INC`SWEEP; @pemit %#=notice(TRAVEL,if(words(%q<sweep_idlers>),Swept [itemize(iter(%q<sweep_idlers>,name(%i0),%b,|),|)].,Nobody has been idle in character for [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))].),ok)
         flags: [cmdsyntax]
 
       # ---- the idle sweep --------------------------------------------------------------------
       # Moves everybody in sweep_idlers.
       INC`SWEEP:
         value: |-
-          @dolist/inline %q<sweep_idlers>={&TRAVEL`BACK ##=objid(loc(##)); @pemit ##=notice(TRAVEL,You were idle for [timestring(idle(##))]%, so you were moved from [name(loc(##))]. +ic takes you back.,info); @include/args %!/INC`MOVE=who,##,to,u(%!/FUN`SWEEP`TO,##)}
+          @dolist/inline %q<sweep_idlers>={&TRAVEL`BACK ##=objid(loc(##)); @pemit ##=notice(TRAVEL,You were idle for more than [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))]%, so you were moved from [name(loc(##))]. +ic takes you back.,info); @include/args %!/INC`MOVE=who,##,to,u(%!/FUN`SWEEP`TO,##)}
         flags: [cmdsyntax]
       FUN`SWEEP`TO:
         value: |-
@@ -397,15 +397,24 @@ objects:
         value: |-
           u(%!/FUN`PLACE,%0)
         flags: [funsyntax]
-      # %0 a room, or anything in one: its own mark, else the nearest zone's, else what an unmarked room counts as.
+      # %0 a room, or anything in one: its own mark, OOC for the out-of-character room, else the nearest zone's, else what an unmarked room counts as.
       FUN`PLACE:
         value: |-
-          firstof(get(room(%0)/TRAVEL`PLACE),u(%!/FUN`PLACE`ZONE,zone(room(%0)),1),ucstr(v(DATA`CONFIG`UNMARKED)))
+          firstof(get(room(%0)/TRAVEL`PLACE),if(strmatch(objid(room(%0)),objid(v(DATA`CONFIG`OOC-ROOM))),OOC),u(%!/FUN`PLACE`ZONE,zone(room(%0)),1),ucstr(v(DATA`CONFIG`UNMARKED)))
         flags: [funsyntax]
       # %0 a zone, %1 how many zones up it is: its mark, or its own zone's.
       FUN`PLACE`ZONE:
         value: |-
           if(cand(isdbref(%0),lte(%1,10)),firstof(get(%0/TRAVEL`PLACE),u(%!/FUN`PLACE`ZONE,zone(%0),inc(%1))))
+        flags: [funsyntax]
+      # %0 seconds: 10 minutes, 4 hours.
+      FUN`SPAN:
+        value: |-
+          u(%!/FUN`SPAN`IN,%0,if(mod(%0,3600),if(mod(%0,60),second,minute),hour))
+        flags: [funsyntax]
+      FUN`SPAN`IN:
+        value: |-
+          setq(span_count,div(%0,switch(%1,hour,3600,minute,60,1)))%q<span_count> %1[if(neq(%q<span_count>,1),s)]
         flags: [funsyntax]
       # %0 a character: the name their request is filed under. An objid can't be part of an attribute name.
       FUN`KEY:
@@ -508,7 +517,7 @@ objects:
 
         ```
         > +join Marisol
-        \[TRAVEL\] Done: You asked to join Marisol. They have 10m to answer.
+        \[TRAVEL\] Done: You asked to join Marisol. They have 10 minutes to answer.
         ```
 
         Output: Marisol sees your request with the two commands that answer it.
