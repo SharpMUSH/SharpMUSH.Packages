@@ -4,10 +4,15 @@ install: [travel, travel-config]
 players:
   ann: { room: hall }
   staff: { room: office, roles: [wizard] }
+unique: [lounge]
 steps:
   - as: staff
     run: +config travel/sweep=yes
-    sees: "type: @job/create ${object:travel/travel}/JOB`SWEEP=* * * * *|UTC|Idle sweep"
+    sees: "Type this once: @job/create ${object:travel/travel}/JOB`SWEEP=* * * * *|UTC|Idle sweep"
+  - eval: dig(Q${lounge})
+  - eval: first(lsearch(all,type,room,name,Q${lounge}))
+    capture: room
+  - god: +config travel/ooc-room=${room}
   - god: "&DATA`CONFIG`SWEEP-AFTER ${object:travel/travel}=0"
   - as: staff
     run: "@trigger/inline ${object:travel/travel}/JOB`SWEEP"
@@ -18,10 +23,13 @@ steps:
     run: +ic
   - as: staff
     run: +config travel/sweep=no
-    not_sees: scheduled job
+    sees: does nothing while the sweep is off
   - as: staff
     run: "@trigger/inline ${object:travel/travel}/JOB`SWEEP"
   - heard: ann
     containing: +ic takes you back
     count: 1
     because: the sweep is off
+  - as: staff
+    run: +config travel/sweep=yes
+    sees: The sweep runs from the scheduled job it already has.

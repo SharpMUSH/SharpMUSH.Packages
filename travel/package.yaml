@@ -442,38 +442,59 @@ objects:
         value: |-
           cand(gte(idle(%0),v(DATA`CONFIG`SWEEP-AFTER)),not(permission(%0,softcode.travel.staff)),strmatch(u(%!/FUN`PLACE,loc(%0)),IC),not(strmatch(objid(loc(%0)),objid(u(%!/FUN`SWEEP`TO,%0)))),not(u(%!/FUN`HELD,%0)),cor(v(DATA`CONFIG`SWEEP-SCENES),not(isint([scenewhere(loc(%0))]))))
         flags: [funsyntax]
-      # The sweep's scheduled job. @job runs JOB`SWEEP as the player who made the job, so it hands over to this object.
-      JOB`SWEEP:
+      # The sweep's scheduled job runs JOB`SWEEP as the player who made the job, so that attribute only hands over to
+      # this object, by number: {{travel}} and %! would be read from the player.
+      AINSTALL:
         value: |-
-          @trigger/inline {{travel}}/TRIG`JOB
+          &JOB`SWEEP %!=@trigger/inline [objid(%!)]/TRIG`JOB
+        flags: [cmdsyntax]
+      AUPDATE:
+        value: |-
+          @include %!/AINSTALL
         flags: [cmdsyntax]
       TRIG`JOB:
         value: |-
-          @trigger/inline %!/TRIG`SWEEP
+          &DATA`JOB`RAN %!=secs(); @trigger/inline %!/TRIG`SWEEP
         flags: [cmdsyntax]
       TRIG`SWEEP:
         value: |-
           @assert v(DATA`CONFIG`SWEEP); think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include %!/INC`SWEEP
         flags: [cmdsyntax]
-      # +config runs this after a change. %<by> changed it: a job needs a player with an account, so it is theirs.
+      # +config runs this after a change. %<by> changed it, and a job belongs to a player with an account, so it is theirs.
       ACONFIG:
         value: |-
-          @break comp(%<setting>,sweep); @include %!/INC`JOB`DELETE; @assert v(DATA`CONFIG`SWEEP); @include %!/INC`JOB`CREATE
-        flags: [cmdsyntax]
-      # Forgets the job once it is gone. One this player may not delete stays, and goes on sweeping for the next yes.
-      INC`JOB`DELETE:
-        value: |-
-          @if cand(strlen(v(DATA`JOB)),not(strmatch(%<by>,objid(#1))))={@force/inline %<by>=@job/delete/all [v(DATA`JOB)]; @if cor(strmatch(%>,Recurring job deleted*),strmatch(%>,*not found*))={&DATA`JOB %!}}
-        flags: [cmdsyntax]
-      # Nothing may force God, so God gets the command to run instead.
-      INC`JOB`CREATE:
-        value: |-
-          @break strlen(v(DATA`JOB)); @if strmatch(%<by>,objid(#1))={think setq(job_made,)},{@force/inline %<by>=@job/create [u(%!/FUN`JOB)]; think setq(job_made,%>)}; @if strmatch(%q<job_made>,Created recurring job *)={&DATA`JOB %!=last(%q<job_made>); @pemit %<by>=notice(TRAVEL,The sweep runs every minute%, as a scheduled job of yours.,ok)},{@pemit %<by>=notice(TRAVEL,The sweep needs a scheduled job. If @job/list shows none for it%, type: @job/create [u(%!/FUN`JOB)],warn)}
+          @break comp(%<setting>,sweep); think setq(job_state,if(v(DATA`CONFIG`SWEEP),if(u(%!/FUN`JOB`RUNS),RUNS,if(u(%!/FUN`JOB`OWNER,%<by>),MAKE,ASK)),if(u(%!/FUN`JOB`RUNS),IDLE))); @assert strlen(%q<job_state>); @if strmatch(%q<job_state>,MAKE)={@force/inline %<by>=@job/create [u(%!/FUN`JOB)]}; @pemit %<by>=notice(TRAVEL,u(%!/FUN`JOB`SAYS`%q<job_state>),if(strmatch(%q<job_state>,ASK),warn,info))
         flags: [cmdsyntax]
       # What @job/create takes: the attribute, the schedule, its time zone and a description.
       FUN`JOB:
         value: |-
-          %!/JOB`SWEEP=* * * * *|UTC|Idle sweep
+          [num(%!)]/JOB`SWEEP=* * * * *|UTC|Idle sweep
+        flags: [funsyntax]
+      # 1 when the job ran in the last day.
+      FUN`JOB`RUNS:
+        value: |-
+          cand(strlen(v(DATA`JOB`RAN)),lt(sub(secs(),v(DATA`JOB`RAN)),86400))
+        flags: [funsyntax]
+      # %0 a character: 1 when this object can make the job for them. Nothing may force #1.
+      FUN`JOB`OWNER:
+        value: |-
+          cand(not(strmatch(%0,objid(#1))),strmatch(account(%0),#acct:*),permission(%0,jobs.manage.own))
+        flags: [funsyntax]
+      FUN`JOB`SAYS`MAKE:
+        value: |-
+          The sweep runs every minute, as a scheduled job of yours.
+        flags: [funsyntax]
+      FUN`JOB`SAYS`RUNS:
+        value: |-
+          The sweep runs from the scheduled job it already has. If @job/list/all doesn't show it, type: @job/create [u(%!/FUN`JOB)]
+        flags: [funsyntax]
+      FUN`JOB`SAYS`ASK:
+        value: |-
+          The sweep needs a scheduled job. Type this once: @job/create [u(%!/FUN`JOB)]
+        flags: [funsyntax]
+      FUN`JOB`SAYS`IDLE:
+        value: |-
+          The sweep's scheduled job stays, and does nothing while the sweep is off. @job/delete removes it.
         flags: [funsyntax]
 
       # ---- reads -----------------------------------------------------------------------------
@@ -731,7 +752,7 @@ objects:
 
         ## The idle sweep
 
-        `+config travel/sweep=yes` starts it. It makes a scheduled job of yours that runs every minute and moves whoever has been idle in an in-character room for longer than `sweep-after`. `@job/list` shows the job, and `@job/schedule` changes how often it runs. `+travel/sweep` sweeps once, right away. Staff are never moved, and neither is anybody in a running scene unless `sweep-scenes` is on.
+        `+config travel/sweep=yes` starts it. It makes a scheduled job of yours, which runs every minute and moves whoever has been idle in an in-character room for longer than `sweep-after`. `@job/list` shows the job, and `@job/schedule` changes how often it runs. `+travel/sweep` sweeps once, right away. Staff are never moved, and neither is anybody in a running scene unless `sweep-scenes` is on.
 
         Example:
 
