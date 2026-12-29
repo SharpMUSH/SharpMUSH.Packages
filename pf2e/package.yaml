@@ -1,7 +1,7 @@
 format: "1.25"
 package: pf2e
 title: Pathfinder 2e rules
-version: "0.12.3"
+version: "0.12.4"
 authors: [SharpMUSH]
 description: "Pathfinder Second Edition rules in softcode, read the way Foundry VTT's pf2e system reads them, with character sheets kept as a ledger: +build, +sheet, +check, spellcasting (+spells, +prepare, +cast, +rest), a deity table the game fills (+deity), alchemy (+alchemy), encounters with effects and battle forms that keep their own copy of each character, built from the bestiary with elite and weak creatures and hazards (+enc), exploration, skill challenges, Recall Knowledge, downtime (+downtime: Earn Income, Crafting, Learn a Spell, Retraining), loot, stashes and shops with unidentified magic items (+loot, +identify), and audited awards with levels and runes (+pf2e/award)."
 license: MIT
@@ -114,7 +114,7 @@ objects:
       # ledger read again costs a few hundred function calls. The key is the ledger with the package's
       # version, the books and CACHE`STAMP, which the updater and the deity table change. CACHE lists
       # the keys oldest first; past DATA`CACHE`KEEP the oldest goes.
-      DATA`CACHE`VERSION: "0.12.3"
+      DATA`CACHE`VERSION: "0.12.4"
       DATA`CACHE`KEEP: 200
       DATA`CACHE`REGISTERS: check_actor check_actortraits check_adjstrike check_adjust check_ancestry check_armor check_background check_class check_conditions check_craftgrants check_crafting check_deity check_deity_spells check_deity_weapons check_domopts check_dynamic check_entries check_favored check_favoredrules check_flats check_form check_forms check_formulas check_gear check_grants check_heritage check_index check_itemalts check_level check_martial check_names check_options check_rankdyn check_resgrants check_resources check_rollopts check_rollrules check_shield check_shieldrules check_bulkrules check_bulk check_bulk_enc check_bulk_max check_attrs check_static check_stats check_strikes check_synthetics check_toggles check_traits check_unapplied check_upgrades
       # The ItemAlteration properties the core applies, by the kind of item they reach.
@@ -3313,9 +3313,11 @@ objects:
             form,firstof(json_query(%q<sform>,extract,$.modifier),0),
             formdmg,firstof(json_query(%q<sform>,extract,$.damage.modifier),0))]
         flags: [funsyntax]
+      DATA`TEMPLATE`STRIKE`FIST: |-
+        {"name":"Fist","slug":"fist","id":"fist","category":"unarmed","group":"brawling","base":"fist","traits":"agile finesse nonlethal unarmed","dice":1,"die":"","type":"bludgeoning","range":0,"potency":0,"striking":0}
       FUN`STRIKE`FIST:
         value: |-
-          json(object,name,"Fist",slug,"fist",id,"fist",category,"unarmed",group,"brawling",base,"fist",traits,"agile finesse nonlethal unarmed",dice,1,die,json(string,u(FUN`STRIKE`DEIFIC,d4,unarmed,fist)),type,"bludgeoning",range,0,potency,0,striking,0)
+          json_fill(get({{core}}/DATA`TEMPLATE`STRIKE`FIST),/die,u(FUN`STRIKE`DEIFIC,d4,unarmed,fist))
         flags: [funsyntax]
       # A Strike's attack modifiers: the attribute (Dexterity at range, thrown weapons such as a
       # javelin included, the better of Strength and Dexterity with finesse, else Strength),
@@ -4155,7 +4157,7 @@ objects:
         flags: [cmdsyntax]
       INC`RETRAIN`SKILL:
         value: |-
-          @include %!/INC`RETRAIN`SKILL`FIND; @include %!/INC`BUILD`BEGIN; think setq(rt_sim,[json(object,kind,"revoke",entry,%q<rt_n>,n,%q<build_next>)]\,[json(object,kind,"rank",stat,json(string,%q<rt_new>),rank,1,step,"skills",n,inc(%q<build_next>))]); @include %!/INC`RETRAIN`CHECK; @include %!/INC`BUILD`BEGIN; think setq(entry_json,json(object,kind,"revoke",entry,%q<rt_n>)); @include %!/INC`BUILD`PUT; think setq(entry_json,json(object,kind,"rank",stat,json(string,%q<rt_new>),rank,1,step,"skills",parent,[elements(u(%!/FUN`BUILD`GRANT`OF,class),1,~)])); @include %!/INC`BUILD`PUT; think setq(rt_what,trained in [u(%!/FUN`SHOW`STAT,%q<rt_new>)] instead of [u(%!/FUN`SHOW`STAT,%q<rt_stat>)])
+          @include %!/INC`RETRAIN`SKILL`FIND; @include %!/INC`BUILD`BEGIN; think setq(rt_sim,[json(object,kind,"revoke",entry,%q<rt_n>,n,%q<build_next>)]\,[json(object,kind,"rank",stat,json(string,%q<rt_new>),rank,1,step,"skills",n,inc(%q<build_next>))]); @include %!/INC`RETRAIN`CHECK; @include %!/INC`BUILD`BEGIN; think setq(entry_json,json(object,kind,"revoke",entry,%q<rt_n>)); @include %!/INC`BUILD`PUT; think setq(entry_json,json_fill(get({{commands}}/DATA`TEMPLATE`INC`BUILD`SKILL),/stat,%q<rt_new>,/parent,elements(u(%!/FUN`BUILD`GRANT`OF,class),1,~))); @include %!/INC`BUILD`PUT; think setq(rt_what,trained in [u(%!/FUN`SHOW`STAT,%q<rt_new>)] instead of [u(%!/FUN`SHOW`STAT,%q<rt_stat>)])
         flags: [cmdsyntax]
       # +downtime/retrain skill: finds the trained skill before = (%q<rt_stat>, its entry %q<rt_n>) and the skill
       # after it (%q<rt_new>), and stops unless the training may move.
@@ -4165,7 +4167,7 @@ objects:
         flags: [cmdsyntax]
       INC`RETRAIN`SPELL:
         value: |-
-          think u({{core}}/FUN`CAST`PREPARE); @assert strmatch(%q<cast_kind>,spontaneous)=@pemit %#=notice(PF2E,Only a spell repertoire swaps a spell by retraining. +downtime/learn adds a spell.,warn); @include %!/INC`RETRAIN`SPELL`OLD; @include %!/INC`RETRAIN`SPELL`NEW; @include %!/INC`BUILD`BEGIN; think setq(entry_json,json(object,kind,"revoke",entry,%q<rt_n>)); @include %!/INC`BUILD`PUT; think setq(entry_json,json(object,kind,"grant",pack,"spells",id,json(string,%q<build_id>),badge,if(%q<build_badge>,%q<build_badge>,null),step,"spells")); @include %!/INC`BUILD`PUT; think setq(rt_what,%q<rt_old> becomes [u(%!/FUN`SHOW`SPELLNAME,%q<build_id>)][if(%q<build_badge>,%bat rank %q<build_badge>)])
+          think u({{core}}/FUN`CAST`PREPARE); @assert strmatch(%q<cast_kind>,spontaneous)=@pemit %#=notice(PF2E,Only a spell repertoire swaps a spell by retraining. +downtime/learn adds a spell.,warn); @include %!/INC`RETRAIN`SPELL`OLD; @include %!/INC`RETRAIN`SPELL`NEW; @include %!/INC`BUILD`BEGIN; think setq(entry_json,json(object,kind,"revoke",entry,%q<rt_n>)); @include %!/INC`BUILD`PUT; think setq(entry_json,json_fill(get({{commands}}/DATA`TEMPLATE`INC`BUILD`SPELL),/id,%q<build_id>,/badge,if(%q<build_badge>,%q<build_badge>,null))); @include %!/INC`BUILD`PUT; think setq(rt_what,%q<rt_old> becomes [u(%!/FUN`SHOW`SPELLNAME,%q<build_id>)][if(%q<build_badge>,%bat rank %q<build_badge>)])
         flags: [cmdsyntax]
       # +downtime/retrain spell: finds the repertoire spell before = (%q<rt_oldid>, %q<rt_oldrank>, its grant
       # %q<rt_n>), and stops unless it may be swapped.
@@ -4745,9 +4747,11 @@ objects:
         value: |-
           @assert words(setr(deity_all,u({{core}}/FUN`DEITY`ALL)))=@pemit %#=notice(PF2E,The game has no deities yet.[if(permission(%#,softcode.pf2e.staff),%b+deity/create <name> adds one%, and +deity/samples adds nine samples to start from.,%bStaff add them.)],warn); @assert strlen(%q<cmd_args>)=@pemit %#=u(%!/FUN`DEITY`LIST,%q<deity_all>); think setq(deity_slug,u({{core}}/FUN`DEITY`FIND,%q<cmd_args>)); @assert strlen(%q<deity_slug>)=@pemit %#=notice(PF2E,There is no deity called %q<cmd_args>. +deity lists them.,warn); @pemit %#=u(%!/FUN`DEITY`SHOW,%q<deity_slug>)
         flags: [cmdsyntax]
+      DATA`TEMPLATE`DEITY: |-
+        {"name":"","title":"","text":"","font":"","sanctification":"","domains":"","alternate":"","weapons":"","skill":"","spells":""}
       INC`DEITY`CREATE:
         value: |-
-          think setq(deity_slug,u({{core}}/FUN`ITEM`SLUGGIFY,%q<cmd_args>)); @assert strlen(%q<deity_slug>)=@pemit %#=notice(PF2E,+deity/create <name>,warn); @assert not(strlen(u({{core}}/FUN`DEITY`GET,%q<deity_slug>)))=@pemit %#=notice(PF2E,There is a deity called [json_query(u({{core}}/FUN`DEITY`GET,%q<deity_slug>),extract,$.name)] already.,warn); think setq(deity_json,json(object,name,json(string,%q<cmd_args>),title,"",text,"",font,"",sanctification,"",domains,"",alternate,"",weapons,"",skill,"",spells,"")); &DEITY`%q<deity_slug> {{core}}=%q<deity_json>; think u({{core}}/FUN`CACHE`BUMP); @pemit %#=notice(PF2E,Added %q<cmd_args>. Fill it in with +deity/set %q<cmd_args>/<field>=<value>: font%, sanctification%, domains%, alternate%, weapon%, skill%, spells%, title and text.,ok)
+          think setq(deity_slug,u({{core}}/FUN`ITEM`SLUGGIFY,%q<cmd_args>)); @assert strlen(%q<deity_slug>)=@pemit %#=notice(PF2E,+deity/create <name>,warn); @assert not(strlen(u({{core}}/FUN`DEITY`GET,%q<deity_slug>)))=@pemit %#=notice(PF2E,There is a deity called [json_query(u({{core}}/FUN`DEITY`GET,%q<deity_slug>),extract,$.name)] already.,warn); think setq(deity_json,json_fill(v(DATA`TEMPLATE`DEITY),/name,%q<cmd_args>)); &DEITY`%q<deity_slug> {{core}}=%q<deity_json>; think u({{core}}/FUN`CACHE`BUMP); @pemit %#=notice(PF2E,Added %q<cmd_args>. Fill it in with +deity/set %q<cmd_args>/<field>=<value>: font%, sanctification%, domains%, alternate%, weapon%, skill%, spells%, title and text.,ok)
         flags: [cmdsyntax]
       INC`DEITY`SET:
         value: |-
@@ -5518,10 +5522,12 @@ objects:
         value: |-
           think setqm(build_set,lcstr(trim(before(%q<cmd_rest>,=))),build_typed,iter(lcstr(trim(after(%q<cmd_rest>,=))),firstof(u(%!/FUN`COMMAND`ABILITY,%i0),if(strmatch(%i0,free),free,?%i0))),build_step,boost-[lcstr(trim(before(%q<cmd_rest>,=)))]); @assert match(ancestry background class 1 [if(u(%!/FUN`BUILD`GRADUAL),u(%!/FUN`BUILD`GRADUAL`LEVELS,20),5 10 15 20)],%q<build_set>)=@pemit %#=notice(PF2E,Boost sets are ancestry%, background%, class%, and [if(u(%!/FUN`BUILD`GRADUAL),level 1 and each level from 2 to 5%, 7 to 10%, 12 to 15 and 17 to 20: +build/boost 2=str,levels 1%, 5%, 10%, 15 and 20: +build/boost 1=str dex con wis)].,warn); @assert not(member(iter(%q<build_typed>,left(%i0,1)),?))=@pemit %#=notice(PF2E,The attributes are str%, dex%, con%, int%, wis and cha.,warn); @include %!/INC`BUILD`GUARD; think setq(build_plan,u(%!/FUN`BUILD`BOOST`PLAN,%q<build_set>,%q<build_typed>)); @assert not(strmatch(%q<build_plan>,#-*))=@pemit %#=notice(PF2E,rest(%q<build_plan>),warn)
         flags: [cmdsyntax]
+      DATA`TEMPLATE`INC`BUILD`SKILL: |-
+        {"kind":"rank","stat":"","rank":1,"step":"skills","parent":null}
       # +build/skills <skill> ...: the skills the class lets you choose, each trained; a Lore is <topic> lore.
       INC`BUILD`SKILLS:
         value: |-
-          @assert strlen(%q<check_class>)=@pemit %#=notice(PF2E,Choose a class first: +build/list classes.,warn); @include %!/INC`BUILD`SKILLS`CHECK; @include %!/INC`BUILD`BEGIN; @dolist/inplace %q<build_typed>={think setq(entry_json,json(object,kind,"rank",stat,json(string,##),rank,1,step,"skills",parent,[elements(u(%!/FUN`BUILD`GRANT`OF,class),1,~)])); @include %!/INC`BUILD`PUT}; @pemit %#=notice(PF2E,[u(%!/FUN`BUILD`WHO)]Trained in [itemize(iter(%q<build_typed>,u(%!/FUN`SHOW`STAT,%i0),%b,|),|)].[if(lt(add(words(%q<build_picked>),words(%q<build_typed>)),%q<build_need>),%b[sub(%q<build_need>,add(words(%q<build_picked>),words(%q<build_typed>)))] more to choose.)],ok); @wait 0={think u(%!/FUN`BUILD`LOAD); @pemit %#=u(%!/FUN`BUILD`NEXT)}
+          @assert strlen(%q<check_class>)=@pemit %#=notice(PF2E,Choose a class first: +build/list classes.,warn); @include %!/INC`BUILD`SKILLS`CHECK; @include %!/INC`BUILD`BEGIN; @dolist/inplace %q<build_typed>={think setq(entry_json,json_fill(get({{commands}}/DATA`TEMPLATE`INC`BUILD`SKILL),/stat,##,/parent,elements(u(%!/FUN`BUILD`GRANT`OF,class),1,~))); @include %!/INC`BUILD`PUT}; @pemit %#=notice(PF2E,[u(%!/FUN`BUILD`WHO)]Trained in [itemize(iter(%q<build_typed>,u(%!/FUN`SHOW`STAT,%i0),%b,|),|)].[if(lt(add(words(%q<build_picked>),words(%q<build_typed>)),%q<build_need>),%b[sub(%q<build_need>,add(words(%q<build_picked>),words(%q<build_typed>)))] more to choose.)],ok); @wait 0={think u(%!/FUN`BUILD`LOAD); @pemit %#=u(%!/FUN`BUILD`NEXT)}
         flags: [cmdsyntax]
       # +build/skills: sets %q<build_picked>, %q<build_need> and %q<build_typed> (the skills typed and not chosen
       # yet), and stops unless they may all be trained.
@@ -5571,11 +5577,13 @@ objects:
         value: |-
           @include %!/INC`BUILD`BEGIN; @include/nobreak %!/INC`BUILD`CLEAR; think setq(entry_json,json_fill(get({{commands}}/DATA`TEMPLATE`INC`BUILD`CHOOSE`RECORD),/entry,%q<build_owner>,/flag,%q<build_flag>,/value,%q<build_value>,/step,%q<build_step>,/parent,%q<build_owner>)); @include %!/INC`BUILD`PUT; think setq(build_choice_n,%q<build_last>); think u(%!/FUN`BUILD`LOAD); think setq(build_owner_grant,u(%!/FUN`BUILD`GRANT`BY`N,%q<build_owner>)); @include %!/INC`BUILD`BEGIN; think u(%!/FUN`BUILD`TREE,u(%!/FUN`BUILD`CHILDREN,elements(%q<build_owner_grant>,2,~),elements(%q<build_owner_grant>,3,~),u({{core}}/FUN`CHECK`CHOICES,elements(%q<build_owner_grant>,5,~)),%q<build_choice_n>,%q<build_step>,u(%!/FUN`BUILD`ENTRY`LEVEL,%q<build_owner>),1,%q<build_flag>)); @include %!/INC`BUILD`TREE`WRITE; @include/nobreak %!/INC`BUILD`ACTORTREE
         flags: [cmdsyntax]
+      DATA`TEMPLATE`INC`BUILD`SPELL: |-
+        {"kind":"grant","pack":"spells","id":"","badge":null,"step":"spells"}
       # +build/spell <spell>[ at <rank>], +build/unspell <spell>[ at <rank>]: the spells the character knows, keeps in
       # a spellbook or has their familiar keep, and their focus spells. A spontaneous caster learns a spell at a rank.
       INC`BUILD`SPELL:
         value: |-
-          think u({{core}}/FUN`CAST`PREPARE); think u(%!/FUN`SPELL`ARGS,%q<cmd_rest>); think setq(build_id,u({{core}}/FUN`ITEM`FIND,spells,%q<arg_spell>)); @assert strlen(%q<build_id>)=@pemit %#=notice(PF2E,There is no spell called %q<arg_spell> from a book the game uses.,warn); think setq(build_why,u(%!/FUN`BUILD`SPELL`WHY,%q<build_id>,%q<arg_rank>)); @assert cor(not(strlen(%q<build_why>)),cand(%q<build_staff>,not(strmatch(%q<build_why>,!*))))=@pemit %#=notice(PF2E,if(strmatch(%q<build_why>,!*),after(%q<build_why>,!),%q<build_why>),warn); @include %!/INC`BUILD`BEGIN; think setq(entry_json,json(object,kind,"grant",pack,"spells",id,json(string,%q<build_id>),badge,if(%q<build_badge>,%q<build_badge>,null),step,"spells")); @include %!/INC`BUILD`PUT; @pemit %#=notice(PF2E,[u(%!/FUN`BUILD`WHO)]Spell: [u(%!/FUN`SHOW`SPELLNAME,%q<build_id>)] %([switch(1,%q<build_cantrip>,cantrip,%q<build_focus>,focus spell,rank [firstof(%q<build_badge>,%q<build_base>)])]%)[if(strlen(%q<build_why>),. Added by staff: %q<build_why>)].,ok)
+          think u({{core}}/FUN`CAST`PREPARE); think u(%!/FUN`SPELL`ARGS,%q<cmd_rest>); think setq(build_id,u({{core}}/FUN`ITEM`FIND,spells,%q<arg_spell>)); @assert strlen(%q<build_id>)=@pemit %#=notice(PF2E,There is no spell called %q<arg_spell> from a book the game uses.,warn); think setq(build_why,u(%!/FUN`BUILD`SPELL`WHY,%q<build_id>,%q<arg_rank>)); @assert cor(not(strlen(%q<build_why>)),cand(%q<build_staff>,not(strmatch(%q<build_why>,!*))))=@pemit %#=notice(PF2E,if(strmatch(%q<build_why>,!*),after(%q<build_why>,!),%q<build_why>),warn); @include %!/INC`BUILD`BEGIN; think setq(entry_json,json_fill(get({{commands}}/DATA`TEMPLATE`INC`BUILD`SPELL),/id,%q<build_id>,/badge,if(%q<build_badge>,%q<build_badge>,null))); @include %!/INC`BUILD`PUT; @pemit %#=notice(PF2E,[u(%!/FUN`BUILD`WHO)]Spell: [u(%!/FUN`SHOW`SPELLNAME,%q<build_id>)] %([switch(1,%q<build_cantrip>,cantrip,%q<build_focus>,focus spell,rank [firstof(%q<build_badge>,%q<build_base>)])]%)[if(strlen(%q<build_why>),. Added by staff: %q<build_why>)].,ok)
         flags: [cmdsyntax]
       # Why a spell cannot be added, or nothing; a reason led by ! stops staff too. Sets build_cantrip, build_focus,
       # build_base and build_badge (the rank a spontaneous caster learns it at).
@@ -5720,10 +5728,12 @@ objects:
         value: |-
           think setqm(build_id,u({{core}}/FUN`ITEM`FIND,equipment,before(%q<cmd_rest>,=)),build_count,firstof(trim(after(%q<cmd_rest>,=)),1)); think if(not(strlen(%q<build_id>)),if(eq(words(setr(build_starts,u({{core}}/FUN`ITEM`STARTS,equipment,trim(before(%q<cmd_rest>,=))))),1),setq(build_id,%q<build_starts>))); @assert strlen(%q<build_id>)=@pemit %#=notice(PF2E,[if(words(%q<build_starts>),Which one: [itemize(iter(extract(%q<build_starts>,1,8),json_query(get(u({{core}}/DATA`PACK`EQUIPMENT)/ITEM`%i0`PREP),extract,$.name),%b,|),|,or)][if(gt(words(%q<build_starts>),8),%, or [sub(words(%q<build_starts>),8)] more)]?,There is no [trim(before(%q<cmd_rest>,=))] from a book the game uses. +build/list gear <text> searches.)],warn); @assert cand(isint(%q<build_count>),gt(%q<build_count>,0))=@pemit %#=notice(PF2E,A count is a whole number above 0.,warn); think setqm(build_item,u({{core}}/FUN`ITEM`GET,equipment,%q<build_id>),build_cost,mul(%q<build_count>,u(%!/FUN`BUILD`PRICE,u({{core}}/FUN`ITEM`GET,equipment,%q<build_id>)))); @assert lte(json_query(%q<build_item>,extract,$.system.level.value),%q<check_level>)=@pemit %#=notice(PF2E,[json_query(%q<build_item>,extract,$.name)] is level [json_query(%q<build_item>,extract,$.system.level.value)]%, above yours.,warn); @assert lte(%q<build_cost>,u(%!/FUN`PURSE`TOTAL,%q<sheet_target>,money))=@pemit %#=notice(PF2E,That costs [u(%!/FUN`SHOW`MONEY,%q<build_cost>)]%, and the sheet has [u(%!/FUN`SHOW`MONEY,u(%!/FUN`PURSE`TOTAL,%q<sheet_target>,money))].,warn)
         flags: [cmdsyntax]
+      DATA`TEMPLATE`INC`BUILD`MYST: |-
+        {"kind":"myst","id":"","state":"k","step":"gear"}
       # +build/buy: adds the gear to the build ledger and takes the cost from the purse.
       INC`BUILD`BUY`RECORD:
         value: |-
-          @include %!/INC`BUILD`BEGIN; think setq(build_held,first(u({{core}}/FUN`SHEET`VALUE,%q<check_entries>,gear,%q<build_id>),|)); think setq(entry_json,json_fill(get({{commands}}/DATA`TEMPLATE`INC`DOWNTIME`GIVE),/id,%q<build_id>,/qty,add(firstof(%q<build_held>,0),%q<build_count>),/where,setr(build_where,firstof(rest(u({{core}}/FUN`SHEET`VALUE,%q<check_entries>,gear,%q<build_id>),|),u(%!/FUN`BUILD`GEAR`WHERE,%q<build_id>))))); @include %!/INC`BUILD`PUT; @dolist/inplace [if(strlen(u({{core}}/FUN`ITEM`MYST,%q<build_id>)),x)]={think setq(entry_json,json(object,kind,"myst",id,json(string,%q<build_id>),state,"k",step,"gear")); @include %!/INC`BUILD`PUT}; think setqm(purse_kind,money,purse_amount,-%q<build_cost>,purse_reason,Bought [if(gt(%q<build_count>,1),%q<build_count>%b)][json_query(%q<build_item>,extract,$.name)]); @include %!/INC`PURSE`PUT
+          @include %!/INC`BUILD`BEGIN; think setq(build_held,first(u({{core}}/FUN`SHEET`VALUE,%q<check_entries>,gear,%q<build_id>),|)); think setq(entry_json,json_fill(get({{commands}}/DATA`TEMPLATE`INC`DOWNTIME`GIVE),/id,%q<build_id>,/qty,add(firstof(%q<build_held>,0),%q<build_count>),/where,setr(build_where,firstof(rest(u({{core}}/FUN`SHEET`VALUE,%q<check_entries>,gear,%q<build_id>),|),u(%!/FUN`BUILD`GEAR`WHERE,%q<build_id>))))); @include %!/INC`BUILD`PUT; @dolist/inplace [if(strlen(u({{core}}/FUN`ITEM`MYST,%q<build_id>)),x)]={think setq(entry_json,json_fill(get({{commands}}/DATA`TEMPLATE`INC`BUILD`MYST),/id,%q<build_id>)); @include %!/INC`BUILD`PUT}; think setqm(purse_kind,money,purse_amount,-%q<build_cost>,purse_reason,Bought [if(gt(%q<build_count>,1),%q<build_count>%b)][json_query(%q<build_item>,extract,$.name)]); @include %!/INC`PURSE`PUT
         flags: [cmdsyntax]
       # +build/level: a new level for 1000 XP, which it spends. The new level's steps then show on +build.
       INC`BUILD`LEVEL:
@@ -5809,7 +5819,7 @@ objects:
       # When the last of an item of gear goes, its runes go with it, so one bought or found later starts bare.
       INC`GEAR`BARE:
         value: |-
-          @break gt(%q<gear_left>,0); @dolist/inplace [iter(potency striking resilient reinforcing property,if(cand(strlen(setr(gear_rv,u({{core}}/FUN`SHEET`VALUE,%q<check_entries>,rune,[ucstr(%q<gear_id>)]|%i0))),comp(%q<gear_rv>,0)),%i0))]={think setq(entry_json,json(object,kind,"rune",id,json(string,%q<gear_id>),rune,"##",value,if(strmatch(##,property),"",0),step,"gear")); @include {{commands}}/INC`BUILD`PUT}
+          @break gt(%q<gear_left>,0); @dolist/inplace [iter(potency striking resilient reinforcing property,if(cand(strlen(setr(gear_rv,u({{core}}/FUN`SHEET`VALUE,%q<check_entries>,rune,[ucstr(%q<gear_id>)]|%i0))),comp(%q<gear_rv>,0)),%i0))]={think setq(entry_json,json_fill(get({{commands}}/DATA`TEMPLATE`INC`BUILD`UPGRADE`RECORD),/id,%q<gear_id>,/rune,##,/value,if(strmatch(##,property),"",0))); @include {{commands}}/INC`BUILD`PUT}
         flags: [cmdsyntax]
       # Where a new item goes: armor is worn when none is, a shield held when none is; the rest is carried.
       FUN`BUILD`GEAR`WHERE:
@@ -6855,10 +6865,12 @@ objects:
         flags: [funsyntax]
       DATA`TEMPLATE`WEB`TABLE: |-
         {"key":"","label":"","type":null,"color_key":""}
+      DATA`TEMPLATE`WEB`ROWS: |-
+        {"kind":"table","rows_field":"","columns":[],"empty":"None."}
       WEB`TABLE:
         value: |-
           @@(%0 the rows' data key, %1 label~key for each column, or label~key~color key for a chip: a table element)[
-          json(object,kind,"table",rows_field,json(string,%0),columns,json_array(iter(%1,json_fill(get({{commands}}/DATA`TEMPLATE`WEB`TABLE),/key,elements(%i0,2,~),/label,first(%i0,~),/type,if(strlen(elements(%i0,3,~)),"chip","text"),/color_key,elements(%i0,3,~)),%b,%r),%r),empty,"None.")]
+          json_fill(get({{commands}}/DATA`TEMPLATE`WEB`ROWS),/rows_field,%0,/columns,json_array(iter(%1,json_fill(get({{commands}}/DATA`TEMPLATE`WEB`TABLE),/key,elements(%i0,2,~),/label,first(%i0,~),/type,if(strlen(elements(%i0,3,~)),"chip","text"),/color_key,elements(%i0,3,~)),%b,%r),%r))]
         flags: [funsyntax]
       WEB`DATA:
         value: |-
@@ -7024,6 +7036,8 @@ objects:
         flags: [funsyntax]
       DATA`TEMPLATE`WEB`DEFENCES: |-
         {"label":"Hit points","value":"","current":null,"max":null,"color":"","caption":""}
+      DATA`TEMPLATE`WEB`HERO: |-
+        {"label":"Hero Points","value":"","current":null,"max":3,"pips":true,"color":"warning"}
       WEB`DEFENCES:
         value: |-
           @@(check_daily the day: hit points as a bar, AC, Hero Points as pips, class DC and Speed as tiles)[
@@ -7031,7 +7045,7 @@ objects:
           json_array(
             [json_fill(get({{commands}}/DATA`TEMPLATE`WEB`DEFENCES),/value,%q<web_hp> / %q<web_hpmax>,/current,%q<web_hp>,/max,%q<web_hpmax>,/color,case(1,lte(mul(%q<web_hp>,4),%q<web_hpmax>),error,lte(mul(%q<web_hp>,2),%q<web_hpmax>),warning,success),/caption,if(json_query(%q<check_daily>,extract,$.wounded),Wounded [json_query(%q<check_daily>,extract,$.wounded)]))]%r[
             u(%!/WEB`TILE,AC,add(10,u({{core}}/FUN`CHECK`TOTAL,u({{core}}/FUN`CHECK`AC))),if(strlen(%q<check_armor>),json_query(%q<check_armor>,extract,$.name),Unarmored),info)]%r[
-            json(object,label,"Hero Points",value,json(string,%q<web_hero>),current,%q<web_hero>,max,3,pips,true,color,"warning")]%r[
+            json_fill(get({{commands}}/DATA`TEMPLATE`WEB`HERO),/value,%q<web_hero>,/current,%q<web_hero>)]%r[
             u(%!/WEB`TILE,Class DC,add(10,u({{core}}/FUN`CHECK`TOTAL,u({{core}}/FUN`CHECK`CLASSDC))),,primary)]%r[
             u(%!/WEB`TILE,Speed,[u({{core}}/FUN`CHECK`SPEED)] ft,trim(iter(u({{core}}/FUN`CHECK`SPEEDS),if(comp(first(%i0,~),land),[capstr(first(%i0,~))] [rest(%i0,~)] ft),%b,%b%b)))],%r)]
         flags: [funsyntax]
@@ -10412,7 +10426,7 @@ objects:
         flags: [cmdsyntax]
       INC`IDENTIFY`KNOW:
         value: |-
-          think setq(entry_json,json(object,kind,"myst",id,json(string,ucstr(%q<id_id>)),state,"k",step,"gear")); @include {{commands}}/INC`BUILD`PUT; @pemit %#=notice(PF2E,u(%!/FUN`IDENTIFY`SAY,[json_query(%q<id_item>,extract,$.name)][if(strlen(%q<id_code>),%b%([u(%!/FUN`LOOT`RUNETEXT,%q<id_code>)]%))])[if(cand(eq(%q<roll_degree>,3),member(%q<id_traits>,cursed)),%b[tone(strong,It is cursed.)])],ok)
+          think setq(entry_json,json_fill(v(DATA`TEMPLATE`INC`IDENTIFY`WRONG),/id,ucstr(%q<id_id>),/state,k)); @include {{commands}}/INC`BUILD`PUT; @pemit %#=notice(PF2E,u(%!/FUN`IDENTIFY`SAY,[json_query(%q<id_item>,extract,$.name)][if(strlen(%q<id_code>),%b%([u(%!/FUN`LOOT`RUNETEXT,%q<id_code>)]%))])[if(cand(eq(%q<roll_degree>,3),member(%q<id_traits>,cursed)),%b[tone(strong,It is cursed.)])],ok)
         flags: [cmdsyntax]
       INC`IDENTIFY`FAIL:
         value: |-
@@ -10487,7 +10501,7 @@ objects:
       # shop.
       INC`LOOT`TAKE`RECORD:
         value: |-
-          think setq(entry_json,json_fill(v(DATA`TEMPLATE`INC`LOOT`TAKE`RECORD),/id,%q<loot_id>,/qty,add(%q<loot_held>,%q<loot_count>),/where,firstof(rest(u({{core}}/FUN`SHEET`VALUE,%q<check_entries>,gear,%q<loot_id>),|),u({{commands}}/FUN`BUILD`GEAR`WHERE,%q<loot_id>)))); @include {{commands}}/INC`BUILD`PUT; @dolist/inplace [if(not(%q<loot_held>),u(%!/FUN`LOOT`RUNES,%q<loot_code>))]={think setq(entry_json,json_fill(v(DATA`TEMPLATE`INC`LOOT`TAKE`RECORD`2),/id,%q<loot_id>,/rune,before(##,~),/value,if(strmatch(##,property~*),json(string,after(##,~)),after(##,~)))); @include {{commands}}/INC`BUILD`PUT}; think setq(loot_state,u(%!/FUN`LOOT`STATE,%q<loot_id>,%q<loot_held>,%q<loot_myst>)); @dolist/inplace [if(strlen(%q<loot_state>),x)]={think setq(entry_json,json(object,kind,"myst",id,json(string,ucstr(%q<loot_id>)),state,"%q<loot_state>",step,"gear")); @include {{commands}}/INC`BUILD`PUT}; &%q<loot_p>`ITEMS %!=[u(%!/FUN`LOOT`MOVE,v(%q<loot_p>`ITEMS),%q<loot_id>,%q<loot_myst>,%q<loot_code>,-%q<loot_count>)]; @dolist/inplace [if(%q<loot_cost>,x)]={think setqm(sheet_target,%#,purse_kind,money,purse_amount,-%q<loot_cost>,purse_reason,Bought [u(%!/FUN`LOOT`COUNTED,%q<loot_count>,%q<loot_shown>)] at [u(%!/FUN`LOOT`TITLE)]); @include {{commands}}/INC`PURSE`PUT}
+          think setq(entry_json,json_fill(v(DATA`TEMPLATE`INC`LOOT`TAKE`RECORD),/id,%q<loot_id>,/qty,add(%q<loot_held>,%q<loot_count>),/where,firstof(rest(u({{core}}/FUN`SHEET`VALUE,%q<check_entries>,gear,%q<loot_id>),|),u({{commands}}/FUN`BUILD`GEAR`WHERE,%q<loot_id>)))); @include {{commands}}/INC`BUILD`PUT; @dolist/inplace [if(not(%q<loot_held>),u(%!/FUN`LOOT`RUNES,%q<loot_code>))]={think setq(entry_json,json_fill(v(DATA`TEMPLATE`INC`LOOT`TAKE`RECORD`2),/id,%q<loot_id>,/rune,before(##,~),/value,if(strmatch(##,property~*),json(string,after(##,~)),after(##,~)))); @include {{commands}}/INC`BUILD`PUT}; think setq(loot_state,u(%!/FUN`LOOT`STATE,%q<loot_id>,%q<loot_held>,%q<loot_myst>)); @dolist/inplace [if(strlen(%q<loot_state>),x)]={think setq(entry_json,json_fill(v(DATA`TEMPLATE`INC`IDENTIFY`WRONG),/id,ucstr(%q<loot_id>),/state,%q<loot_state>)); @include {{commands}}/INC`BUILD`PUT}; &%q<loot_p>`ITEMS %!=[u(%!/FUN`LOOT`MOVE,v(%q<loot_p>`ITEMS),%q<loot_id>,%q<loot_myst>,%q<loot_code>,-%q<loot_count>)]; @dolist/inplace [if(%q<loot_cost>,x)]={think setqm(sheet_target,%#,purse_kind,money,purse_amount,-%q<loot_cost>,purse_reason,Bought [u(%!/FUN`LOOT`COUNTED,%q<loot_count>,%q<loot_shown>)] at [u(%!/FUN`LOOT`TITLE)]); @include {{commands}}/INC`PURSE`PUT}
         flags: [cmdsyntax]
       INC`LOOT`TAKECOIN:
         value: |-
