@@ -1,0 +1,72 @@
+# +travel/open puts a room on the +port list. +port lists and goes to the rooms on it whose teleport lock lets the player in, a room that is not on the list
+# can't be reached, NO_TEL holds people, somebody without approval only gets out-of-character rooms when staff ask for
+# approval, and staff turn +port off.
+install: [travel, travel-help, travel-config]
+players:
+  ann: { room: hall }
+  bo: { room: bridge }
+  staff: { room: office, roles: [royalty] }
+unique: [harbor, vault, secret, lounge]
+steps:
+  - eval: dig(Q${harbor})
+  - eval: first(lsearch(all,type,room,name,Q${harbor}))
+    capture: here
+  - eval: tel(${staff},${here})
+  - as: staff
+    run: +travel/close
+    sees: Q${harbor} is not on the +port list.
+  - as: staff
+    run: +travel/open
+    sees: Q${harbor} is on the +port list for everyone.
+  - eval: setr(a,dig(Q${vault}))[set(%qa,JUMP_OK)][lock(%qa/teleport,=#1)]
+  - eval: dig(Q${secret})
+  - as: ann
+    run: +port/l
+    sees: Q${harbor}
+    not_sees: [ "Q${vault}", "Q${secret}" ]
+  - as: ann
+    run: +port Q${vault}
+    sees: +port goes to no place called
+  - as: ann
+    run: +port ${bo.name}
+    sees: ${bo.name} is nowhere +port goes.
+  - as: ann
+    run: +port q${harbor}
+  - eval: strmatch(loc(${ann}),${here})
+    is: "1"
+  - as: ann
+    run: +port q${harbor}
+    sees: You are there already.
+  - as: bo
+    run: +port ${ann.name}
+    sees: Q${harbor}
+  - god: "@set ${here}=NO_TEL"
+  - as: bo
+    run: +getlost
+    sees: "[TRAVEL]"
+  - god: "@set ${here}=!NO_TEL"
+  - god: +config travel/approved=yes
+  - as: ann
+    run: +port/list
+    not_sees: Q${harbor}
+  - eval: setr(a,dig(Q${lounge}))[set(%qa,JUMP_OK)]
+  - eval: tel(#1,first(lsearch(all,type,room,name,Q${lounge})))
+  - god: +travel/here ooc
+  - as: ann
+    run: +port/list
+    sees: Q${lounge}
+    not_sees: Q${harbor}
+  - god: +config travel/approved=no
+  - god: +config travel/port=no
+  - as: bo
+    run: +port
+    sees: +port is turned off on this game.
+  - as: bo
+    run: +travel/here ooc
+    sees: Permission denied.
+  - as: bo
+    run: +travel/open
+    sees: Permission denied.
+  - as: staff
+    run: +travel/pl
+    sees: In and out of character

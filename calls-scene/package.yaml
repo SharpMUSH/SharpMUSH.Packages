@@ -1,0 +1,108 @@
+format: "1.28"
+package: calls-scene
+title: "Calls in scenes"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Puts a +call in the scene's log, as a phone message, when everyone on the call has joined that scene."
+license: MIT
+homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
+keywords: [call, text, phone, scene, logging]
+category: Scenes
+bridge: true
+requires_server: ">=1.2.0"
+verified_server: "1.3.1"
+
+# It writes poses through the Scene plugin, so it installs only while the plugin runs.
+plugins: [scene]
+
+# Neither package knows about the other. calls keeps conversations on a feed; the scene package keeps scenes and their
+# poses. This one listens to the feed and writes into scenes.
+depends:
+  - package: calls
+    version: ">=1.0"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH.Packages
+      path: calls/
+      branch: main
+  - package: scene
+    version: ">=1.31"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/scene/
+      branch: main
+
+contributes:
+  - slot: scene/topics
+    object: scene_help_calls
+    attribute: TOPICS
+
+objects:
+  # A tap on the call feed kind. Admin because it reads the admin calls object and adds poses for other people.
+  - ref: calllog
+    type: thing
+    name: Calls Scene Log
+    privilege: admin
+    attributes:
+      # Queued once for each call, after it is delivered, and reads the line by name (help @feed taps). The scene is the
+      # one the caller is focused on. The call is logged only when everyone on it has joined that scene, so nobody's
+      # call goes into a scene they are not part of. A paused or ended scene records nothing.
+      TAP`LOG:
+        value: |-
+          think setqm(tap_scene,scenefocus(%<speaker>),
+          tap_party,feedwho(%<feed>)); @assert u(%!/FUN`SCENE`RECORDS); @assert cand(words(%q<tap_party>),every(%!/FUN`SCENE`JOINED,%q<tap_party>)); @scene/addpose %q<tap_scene>=%<speaker>,[scenemember(%q<tap_scene>,%<speaker>,showas)],[loc(%<speaker>)],call,emit,,[uargs({{calls/calls}}/API`SAID,name,u(%!/FUN`SCENE`NAME,%<speaker>),people,itemize(iter(setdiff(%q<tap_party>,%<speaker>),u(%!/FUN`SCENE`NAME,%i0),%b,|),|),style,%<style>,text,%<text>)]
+        flags: [cmdsyntax]
+      # 1 when %q<tap_scene> is a scene that is recording.
+      FUN`SCENE`RECORDS:
+        value: |-
+          cand(not(strmatch(%q<tap_scene>,#-*)),strlen(%q<tap_scene>),not(match(paused finished cancelled,scene(%q<tap_scene>,status))))
+        flags: [funsyntax]
+      # %0 a character: 1 when they have joined the scene. Somebody invited, or who said they will come, has not.
+      FUN`SCENE`JOINED:
+        value: |-
+          t(match(owner gm participant,scenemember(%q<tap_scene>,%0,role)))
+        flags: [funsyntax]
+      # %0 a character: the name they have in the scene, or their own.
+      FUN`SCENE`NAME:
+        value: |-
+          firstof(scenemember(%q<tap_scene>,%0,showas),name(%0))
+        flags: [funsyntax]
+      # Taps are stored, so this only puts the tap back after the call kind was undefined and defined again.
+      STARTUP: |-
+        @feed/tap call=%!/TAP`LOG
+      AINSTALL: |-
+        @trigger %!/STARTUP
+
+  # The call pose type, on the Scene Logger beside the scene package's own: a message in the portal, with the phone icon;
+  # in a terminal one line tagged with the game's word for a call and the scene, <CALL · 12>.
+  - ref: scene_type_call
+    target: "{{scene/logger}}"
+    attributes:
+      TYPE`CALL: |-
+        {"label":"Call","presentation":"message","tone":"info","icon":"phone","order":45}
+      TYPE`CALL`FORMAT: |-
+        tone(info,<[firstof(get({{calls/calls}}/DATA`CONFIG`WORD),CALL)][if(strlen(%3),%b[chr(183)] %3)]> %2)
+
+  - ref: scene_help_calls
+    type: thing
+    name: "Calls Scene help for scene"
+    attributes:
+      HELP: |-
+        The +help topics calls-scene adds to those of scene.
+      TOPICS: |-
+        {{scene_help_calls}}
+      SEE`SCENE`CALLS: |-
+        call
+      HELP`SCENE`CALLS: |-
+        A `+call` is logged in your scene when everyone on it has joined the scene, so people in different rooms can phone or text each other and the log has it.
+
+        A call with anyone who has not joined the scene stays out of the log, and so does a call made while the scene is paused.
+
+        Everyone who can read the scene can read the calls in its log.
+
+        Calls are their own type of line, `call`, so `+scene/hide call` leaves them out of your recall and log.
+
+        Example:
+
+        `+scene/hide call`
+
+        Output: recalls and logs you read leave calls out, and say how many.
