@@ -10,6 +10,6 @@ it when they leave.
 
 Both need the `discord.admin` permission, beside being group staff.
 
-A bridge between groups, Discord and radio. It is installed with [`groups-radio`](../groups-radio/),
+A bridge between groups, Discord and radio. It needs [`groups-radio`](../groups-radio/),
 [`discord-radio`](../discord-radio/) and the `groups-discord` package, which comes with SharpMUSH and has the same command
 for a chat channel, `+group/discordchannel`.
