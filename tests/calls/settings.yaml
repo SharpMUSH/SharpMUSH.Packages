@@ -1,0 +1,32 @@
+# Staff choose the word in front of a call and how many people one may reach, a length limit set on the feed kind is
+# explained to the caller, and a player can't write who they last called.
+install: [calls, calls-help, calls-config]
+cleanup: ["@feed/undefine call"]
+players:
+  ann:
+  bo:
+  cy:
+unique: [hello, long, group]
+steps:
+  - god: "+config calls/word=COMLINK"
+  - as: ann
+    run: +text ${bo.name}=;'s line opens. ${hello}
+    sees: "COMLINK (${ann.name} to ${bo.name}) ${ann.name}'s line opens. ${hello}"
+  - god: "+config calls/max-people=1"
+  - as: ann
+    run: +call ${bo.name}, ${cy.name}=${group}
+    sees: One call can reach up to 1 person.
+  - heard: bo
+    containing: ${group}
+    lines: []
+  - god: "@feed/set call/max_length=10"
+  - as: ann
+    run: +call ${bo.name}=${long} and more than ten characters
+    sees: A call is at most 10 characters.
+  - heard: bo
+    containing: ${long}
+    lines: []
+  - as: ann
+    run: "&CALLS`TO me=#1"
+  - eval: strmatch(get(${ann}/CALLS`TO),objid(${bo}))
+    is: "1"
