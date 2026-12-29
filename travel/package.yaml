@@ -199,15 +199,48 @@ objects:
       DATA`CONFIG`SWEEP-SCENES`LABEL: |-
         Sweep running scenes
 
-      # Which routine each switch of +join, +meet and +summon runs.
-      DATA`MEET`ACCEPT: |-
+      # The switches of each command: DATA`SWITCH`<COMMAND>`<SWITCH> is what the switch does. Several names may do the
+      # same, and the start of a name is enough while it can mean only one thing.
+      DATA`SWITCH`MEET`ACCEPT: |-
         ACCEPT
-      DATA`MEET`AGREE: |-
+      DATA`SWITCH`MEET`AGREE: |-
         ACCEPT
-      DATA`MEET`DECLINE: |-
+      DATA`SWITCH`MEET`YES: |-
+        ACCEPT
+      DATA`SWITCH`MEET`OK: |-
+        ACCEPT
+      DATA`SWITCH`MEET`DECLINE: |-
         DECLINE
-      DATA`MEET`CANCEL: |-
+      DATA`SWITCH`MEET`DENY: |-
+        DECLINE
+      DATA`SWITCH`MEET`REJECT: |-
+        DECLINE
+      DATA`SWITCH`MEET`NO: |-
+        DECLINE
+      DATA`SWITCH`MEET`CANCEL: |-
         CANCEL
+      DATA`SWITCH`MEET`UNDO: |-
+        CANCEL
+      DATA`SWITCH`MEET`WITHDRAW: |-
+        CANCEL
+      DATA`SWITCH`PORT`LIST: |-
+        LIST
+      DATA`SWITCH`PORT`FIND: |-
+        LIST
+      DATA`SWITCH`PORT`OOC: |-
+        OOC
+      DATA`SWITCH`TRAVEL`HERE: |-
+        HERE
+      DATA`SWITCH`TRAVEL`ZONE: |-
+        ZONE
+      DATA`SWITCH`TRAVEL`PLACES: |-
+        PLACES
+      DATA`SWITCH`TRAVEL`OPEN: |-
+        OPEN
+      DATA`SWITCH`TRAVEL`CLOSE: |-
+        CLOSE
+      DATA`SWITCH`TRAVEL`SWEEP: |-
+        SWEEP
       DATA`TEMPLATE`PORTS: |-
         {"rule":"","delim":""}
 
@@ -221,7 +254,7 @@ objects:
       INC`MEET`RUN:
         value: |-
           think setqm(meet_kind,if(strmatch(%<word>,summon),summon,join),
-          meet_route,firstof(get(%!/DATA`MEET`%<switch>),if(strlen(%<switch>),,if(strlen(%<name>),ASK,SHOW)))); @assert cand(regmatch(%<switch>,^%[a-z%]*$),strlen(%q<meet_route>))=@pemit %#=notice(TRAVEL,+%<word> has no /%<switch> switch. Its switches are /accept%, /decline and /cancel.,warn); @include/args %!/INC`MEET`%q<meet_route>=name,%<name>
+          meet_route,if(strlen(%<switch>),u(%!/FUN`SWITCH,MEET,%<switch>),if(strlen(%<name>),ASK,SHOW))); @assert strlen(%q<meet_route>)=@pemit %#=notice(TRAVEL,u(%!/FUN`SWITCH`WRONG,MEET,%<switch>,+%<word>),warn); @include/args %!/INC`MEET`%q<meet_route>=name,%<name>
         flags: [cmdsyntax]
       # +join alone: the same screen as +travel.
       INC`MEET`SHOW:
@@ -273,7 +306,7 @@ objects:
       # +port alone, or /list, shows the places. +port <place or player> goes.
       CMD`PORT:
         value: |-
-          $(?is)^\+port(/\S*)?(?\: +(.*))?$:think setqm(port_switch,lcstr(after(%1,/)),port_name,trim(%2)); @assert match(|list|ooc,%q<port_switch>,|)=@pemit %#=notice(TRAVEL,+port has no /%q<port_switch> switch. +port/list <name> looks for a place.,warn); @break strmatch(%q<port_switch>,ooc)=@include %!/INC`OOC; @include %!/INC`NEED`PORT; @break cor(strlen(%q<port_switch>),not(strlen(%q<port_name>)))=@pemit %#=u(%!/FUN`SCREEN`PORTS,%q<port_name>); @include/args %!/INC`PORT`FIND=name,%q<port_name>; @include/args %!/INC`PORT`GO=to,%q<port_to>
+          $(?is)^\+port(/\S*)?(?\: +(.*))?$:think setqm(port_typed,lcstr(after(%1,/)),port_switch,u(%!/FUN`SWITCH,PORT,lcstr(after(%1,/))),port_name,trim(%2)); @assert cor(not(strlen(%q<port_typed>)),strlen(%q<port_switch>))=@pemit %#=notice(TRAVEL,u(%!/FUN`SWITCH`WRONG,PORT,%q<port_typed>,+port),warn); @break strmatch(%q<port_switch>,ooc)=@include %!/INC`OOC; @include %!/INC`NEED`PORT; @break cor(strlen(%q<port_switch>),not(strlen(%q<port_name>)))=@pemit %#=u(%!/FUN`SCREEN`PORTS,%q<port_name>); @include/args %!/INC`PORT`FIND=name,%q<port_name>; @include/args %!/INC`PORT`GO=to,%q<port_to>
         flags: [regexp, cmdsyntax]
       CMD`GETLOST:
         value: |-
@@ -356,7 +389,7 @@ objects:
       # ---- +travel ---------------------------------------------------------------------------
       CMD`TRAVEL:
         value: |-
-          $(?is)^\+travel(/\S*)?(?\: +(.*))?$:think setqm(travel_switch,ucstr(after(%1,/)),travel_word,ucstr(trim(%2))); @break not(strlen(%q<travel_switch>))=@pemit %#=u(%!/FUN`SCREEN`HUB); @assert match(HERE ZONE PLACES SWEEP OPEN CLOSE,%q<travel_switch>)=@pemit %#=notice(TRAVEL,+travel has no /[lcstr(%q<travel_switch>)] switch.,warn); @assert permission(%#,softcode.travel.staff)=@pemit %#=notice(TRAVEL,Permission denied. That is for staff.,error); @include %!/INC`TRAVEL`%q<travel_switch>
+          $(?is)^\+travel(/\S*)?(?\: +(.*))?$:think setqm(travel_typed,lcstr(after(%1,/)),travel_switch,u(%!/FUN`SWITCH,TRAVEL,lcstr(after(%1,/))),travel_word,ucstr(trim(%2))); @break not(strlen(%q<travel_typed>))=@pemit %#=u(%!/FUN`SCREEN`HUB); @assert strlen(%q<travel_switch>)=@pemit %#=notice(TRAVEL,u(%!/FUN`SWITCH`WRONG,TRAVEL,%q<travel_typed>,+travel),warn); @assert permission(%#,softcode.travel.staff)=@pemit %#=notice(TRAVEL,Permission denied. That is for staff.,error); @include %!/INC`TRAVEL`%q<travel_switch>
         flags: [regexp, cmdsyntax]
       INC`TRAVEL`HERE:
         value: |-
@@ -409,23 +442,39 @@ objects:
         value: |-
           cand(gte(idle(%0),v(DATA`CONFIG`SWEEP-AFTER)),not(permission(%0,softcode.travel.staff)),strmatch(u(%!/FUN`PLACE,loc(%0)),IC),not(strmatch(objid(loc(%0)),objid(u(%!/FUN`SWEEP`TO,%0)))),not(u(%!/FUN`HELD,%0)),cor(v(DATA`CONFIG`SWEEP-SCENES),not(isint([scenewhere(loc(%0))]))))
         flags: [funsyntax]
-      # Every minute. %0 is the run's id: a second STARTUP starts a new run, and the old one stops at its next tick.
-      TRIG`TICK:
+      # The sweep's scheduled job. @job runs JOB`SWEEP as the player who made the job, so it hands over to this object.
+      JOB`SWEEP:
         value: |-
-          @assert strmatch(%0,get(%!/DATA`TICK`RUN)); @if v(DATA`CONFIG`SWEEP)={think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include/nobreak %!/INC`SWEEP}; @wait 60=@trigger %!/TRIG`TICK=%0
+          @trigger/inline {{travel}}/TRIG`JOB
         flags: [cmdsyntax]
-      STARTUP:
+      TRIG`JOB:
         value: |-
-          &DATA`TICK`RUN %!=secs()[rand(100000)]; @trigger %!/TRIG`TICK=get(%!/DATA`TICK`RUN)
+          @trigger/inline %!/TRIG`SWEEP
         flags: [cmdsyntax]
-      AINSTALL:
+      TRIG`SWEEP:
         value: |-
-          @trigger %!/STARTUP
+          @assert v(DATA`CONFIG`SWEEP); think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include %!/INC`SWEEP
         flags: [cmdsyntax]
-      AUPDATE:
+      # +config runs this after a change. %<by> changed it: a job needs a player with an account, so it is theirs.
+      ACONFIG:
         value: |-
-          @trigger %!/STARTUP
+          @break comp(%<setting>,sweep); @include %!/INC`JOB`DELETE; @assert v(DATA`CONFIG`SWEEP); @include %!/INC`JOB`CREATE
         flags: [cmdsyntax]
+      # Forgets the job once it is gone. One this player may not delete stays, and goes on sweeping for the next yes.
+      INC`JOB`DELETE:
+        value: |-
+          @if cand(strlen(v(DATA`JOB)),not(strmatch(%<by>,objid(#1))))={@force/inline %<by>=@job/delete/all [v(DATA`JOB)]; @if cor(strmatch(%>,Recurring job deleted*),strmatch(%>,*not found*))={&DATA`JOB %!}}
+        flags: [cmdsyntax]
+      # Nothing may force God, so God gets the command to run instead.
+      INC`JOB`CREATE:
+        value: |-
+          @break strlen(v(DATA`JOB)); @if strmatch(%<by>,objid(#1))={think setq(job_made,)},{@force/inline %<by>=@job/create [u(%!/FUN`JOB)]; think setq(job_made,%>)}; @if strmatch(%q<job_made>,Created recurring job *)={&DATA`JOB %!=last(%q<job_made>); @pemit %<by>=notice(TRAVEL,The sweep runs every minute%, as a scheduled job of yours.,ok)},{@pemit %<by>=notice(TRAVEL,The sweep needs a scheduled job. If @job/list shows none for it%, type: @job/create [u(%!/FUN`JOB)],warn)}
+        flags: [cmdsyntax]
+      # What @job/create takes: the attribute, the schedule, its time zone and a description.
+      FUN`JOB:
+        value: |-
+          %!/JOB`SWEEP=* * * * *|UTC|Idle sweep
+        flags: [funsyntax]
 
       # ---- reads -----------------------------------------------------------------------------
       # For other packages. %0 a room, or anything in one: IC or OOC.
@@ -451,6 +500,22 @@ objects:
       FUN`SPAN`IN:
         value: |-
           setq(span_count,div(%0,switch(%1,hour,3600,minute,60,1)))%q<span_count> %1[if(neq(%q<span_count>,1),s)]
+        flags: [funsyntax]
+      # %0 a command in DATA`SWITCH, %1 a switch as typed: what it does. Empty when no switch has that name, or when it
+      # is the start of switches that do different things.
+      FUN`SWITCH:
+        value: |-
+          if(regmatch(%1,^%[a-z%]+$),firstof(get(%!/DATA`SWITCH`%0`%1),if(eq(words(setr(switch_hits,u(%!/FUN`SWITCH`ALL,%0,%1))),1),%q<switch_hits>)))
+        flags: [funsyntax]
+      # %0 a command, %1 the start of a switch, or nothing: what the switches that start so do, each once.
+      FUN`SWITCH`ALL:
+        value: |-
+          setunion(iter(lattr(%!/DATA`SWITCH`%0`%1*),get(%!/%i0)),)
+        flags: [funsyntax]
+      # %0 a command, %1 a switch as typed, %2 the command as typed: why it is not one, and which there are.
+      FUN`SWITCH`WRONG:
+        value: |-
+          setq(switch_near,if(regmatch(%1,^%[a-z%]+$),u(%!/FUN`SWITCH`ALL,%0,%1)))[if(words(%q<switch_near>),%2/%1 could be,%2 has no /%1 switch. Its switches are)] [itemize(iter(firstof(%q<switch_near>,u(%!/FUN`SWITCH`ALL,%0)),/[lcstr(%i0)],%b,|),|,if(words(%q<switch_near>),or,and))].
         flags: [funsyntax]
       # %0 a character: the name their request is filed under. An objid can't be part of an attribute name.
       FUN`KEY:
@@ -551,6 +616,7 @@ objects:
 
         - `+join/accept <name>` says yes to a request, and `+join/decline <name>` says no. Leave the name out when only one is waiting.
         - `+join/cancel` takes back what you asked.
+        - `/yes` and `/no` work too, and so does the start of a switch, such as `/a`.
         - `+join` alone, or `+travel`, shows the requests waiting for you.
 
         Example:
@@ -665,7 +731,7 @@ objects:
 
         ## The idle sweep
 
-        `+config travel/sweep=yes` starts it. Every minute it moves whoever has been idle in an in-character room for longer than `sweep-after`. `+travel/sweep` sweeps once, right away. Staff are never moved, and neither is anybody in a running scene unless `sweep-scenes` is on.
+        `+config travel/sweep=yes` starts it. It makes a scheduled job of yours that runs every minute and moves whoever has been idle in an in-character room for longer than `sweep-after`. `@job/list` shows the job, and `@job/schedule` changes how often it runs. `+travel/sweep` sweeps once, right away. Staff are never moved, and neither is anybody in a running scene unless `sweep-scenes` is on.
 
         Example:
 

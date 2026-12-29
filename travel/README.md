@@ -24,6 +24,7 @@ back. Staff turn each part on or off.
 - `+travel/open` puts the room you are in on the `+port` list, for whoever passes its teleport lock, and `+travel/close` takes it off. The list is every room set `JUMP_OK`.
 - While an invite-only scene is running in a room, `+port` and `+join` keep out players who were not invited, as `+scene/go` does.
 - The idle sweep is off until `+config travel/sweep=yes`. It moves people who have been idle in character for four hours to the out-of-character room, and tells them that `+ic` takes them back. `+travel/sweep` sweeps once.
+- The sweep is a scheduled job that runs every minute as the staff member who turned it on. `@job/list` and the portal's Recurring jobs page show it, and `@job/schedule` changes how often it runs. If that person's account is closed, somebody else sets the sweep to `no` and `yes` again to take it over. #1 can't have a job made for it, so it is shown the `@job/create` command to type. Set the sweep to `no` before you uninstall the package.
 
 A room set `NO_TEL` can't be left with any of these commands.
 
