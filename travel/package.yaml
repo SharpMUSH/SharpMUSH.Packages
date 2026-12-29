@@ -420,24 +420,24 @@ objects:
       # Sweeps now, whether or not the sweep is on.
       INC`TRAVEL`SWEEP:
         value: |-
-          think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include %!/INC`SWEEP; @pemit %#=notice(TRAVEL,if(words(%q<sweep_idlers>),Swept [itemize(iter(%q<sweep_idlers>,name(%i0),%b,|),|)].,Nobody has been idle in character for [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))].),ok)
+          think setq(sweep_idle,u(%!/FUN`IDLE)); think setq(sweep_teller,%:); @pemit %#=notice(TRAVEL,if(words(%q<sweep_idle>),Idle for [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))] or more: [words(%q<sweep_idle>)]. Those in character are moved and named here.,Nobody has been idle for [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))].),ok); @include %!/INC`SWEEP
         flags: [cmdsyntax]
 
       # ---- the idle sweep --------------------------------------------------------------------
-      # Moves everybody in sweep_idlers.
-      # Each is a queue entry of its own, so a crowd can't run one entry into its time limit. Whoever
-      # is back by then stays.
+      # Moves the characters in sweep_idle that FUN`IDLER is true for, and names each to sweep_teller, if set.
+      # Each is checked and moved in a queue entry of its own: checking a crowd in one entry passes the function limit.
       INC`SWEEP:
         value: |-
-          @dolist %q<sweep_idlers>={@assert u(%!/FUN`IDLER,##); &TRAVEL`BACK ##=objid(loc(##)); @pemit ##=notice(TRAVEL,You were idle for more than [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))]%, so you were moved from [name(loc(##))]. +ic takes you back.,info); @include/nobreak/args %!/INC`MOVE=who,##,to,u(%!/FUN`SWEEP`TO,##)}
+          @dolist %q<sweep_idle>={@assert u(%!/FUN`IDLER,##); &TRAVEL`BACK ##=objid(loc(##)); @pemit ##=notice(TRAVEL,You were idle for more than [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))]%, so you were moved from [name(loc(##))]. +ic takes you back.,info); @include/nobreak/args %!/INC`MOVE=who,##,to,u(%!/FUN`SWEEP`TO,##); @assert strlen(%q<sweep_teller>); @pemit %q<sweep_teller>=notice(TRAVEL,Swept [name(##)].,ok)}
         flags: [cmdsyntax]
       FUN`SWEEP`TO:
         value: |-
           if(isdbref(v(DATA`CONFIG`OOC-ROOM)),v(DATA`CONFIG`OOC-ROOM),objid(home(%0)))
         flags: [funsyntax]
-      FUN`IDLERS:
+      # Everybody idle for long enough, wherever they are. Runs over every connected character, so it calls little.
+      FUN`IDLE:
         value: |-
-          squish(iter(lwhoid(),if(u(%!/FUN`IDLER,%i0),%i0)))
+          setq(sweep_after,v(DATA`CONFIG`SWEEP-AFTER))[squish(iter(lwhoid(),if(gte(idle(%i0),%q<sweep_after>),%i0)))]
         flags: [funsyntax]
       # %0 a character: 1 when the sweep would move them. scenewhere() is the Scene plugin's: without it no room has a scene.
       FUN`IDLER:
@@ -460,7 +460,7 @@ objects:
         flags: [cmdsyntax]
       TRIG`SWEEP:
         value: |-
-          @assert v(DATA`CONFIG`SWEEP); think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include %!/INC`SWEEP
+          @assert v(DATA`CONFIG`SWEEP); think setq(sweep_idle,u(%!/FUN`IDLE)); think setq(sweep_teller,); @include %!/INC`SWEEP
         flags: [cmdsyntax]
       # +config runs this after a change. %<by> changed it, and a job belongs to a player with an account, so it is theirs.
       ACONFIG:
@@ -754,7 +754,7 @@ objects:
 
         ## The idle sweep
 
-        `+config travel/sweep=yes` starts it. It makes a scheduled job of yours, which runs every minute and moves whoever has been idle in an in-character room for longer than `sweep-after`. `@job/list` shows the job, and `@job/schedule` changes how often it runs. `+travel/sweep` sweeps once, right away. Staff are never moved, and neither is anybody in a running scene unless `sweep-scenes` is on.
+        `+config travel/sweep=yes` starts it. It makes a scheduled job of yours, which runs every minute and moves whoever has been idle in an in-character room for longer than `sweep-after`. `@job/list` shows the job, and `@job/schedule` changes how often it runs. `+travel/sweep` sweeps once, right away, and names everyone it moves. Staff are never moved, and neither is anybody in a running scene unless `sweep-scenes` is on.
 
         Example:
 
