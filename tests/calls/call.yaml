@@ -1,0 +1,84 @@
+# A call reaches everybody named wherever they are, a bare message goes to the last people called, +rcall answers
+# everybody on the call, and a message to nobody is refused with the reason.
+install: [calls, calls-help, calls-config]
+cleanup: ["@feed/undefine call"]
+players:
+  ann:
+  bo:
+  cy:
+unique: [hello, again, back, late, solo]
+steps:
+  - as: ann
+    run: +call ${late}
+    sees: You have called nobody yet.
+  - as: ann
+    run: +rcall ${late}
+    sees: Nobody has called you yet.
+  - as: ann
+    run: +call Nobody${late}=Hi
+    sees: There is no character called Nobody${late}.
+  - as: ann
+    run: +call ${ann.name}=Hi
+    sees: A call needs somebody other than you.
+  - as: ann
+    run: +call/shout Hi
+    sees: +call has no /shout switch.
+  - as: ann
+    run: +call/recall
+    sees: You have made and answered no calls.
+  - as: ann
+    run: +call ${bo.name} ${cy.name}=${hello}
+    sees: ${hello}
+  - heard: bo
+    containing: ${hello}
+    count: 1
+  - heard: cy
+    containing: ${hello}
+    count: 1
+  - as: ann
+    run: +call :waves ${again}
+    sees: "${ann.name} waves ${again}"
+  - heard: cy
+    containing: ${again}
+    count: 1
+  - as: bo
+    run: +rcall ${back}
+    sees: ${back}
+  - heard: ann
+    containing: ${back}
+    count: 1
+  - heard: cy
+    containing: ${back}
+    count: 1
+  - as: ann
+    run: +text "${bo.name}" Nobody${late}=${solo} a=b
+    sees: [ "There is no character called Nobody${late}.", "(${ann.name} to ${bo.name})", "${solo} a=b" ]
+  - as: ann
+    run: +call/recall ${bo.name}
+    sees: ${solo}
+    not_sees: ${hello}
+  - as: cy
+    run: +call/recall ${ann.name}, ${bo.name}=2
+    sees: [ "${again}", "${back}" ]
+    not_sees: ${hello}
+  - as: cy
+    run: +call/recall ${bo.name}
+    sees: You have no calls with ${bo.name}.
+  - as: cy
+    run: +call/recall
+    sees: [ "${hello}", "${back}" ]
+    not_sees: ${solo}
+  - as: ann
+    run: +call
+    sees: "${bo.name}"
+  - as: cy
+    run: "@set me=HAVEN"
+  - as: ann
+    run: +call ${cy.name}=${late}
+    sees: "Not taking your calls: ${cy.name}."
+  - heard: cy
+    containing: ${late}
+    lines: []
+  - as: ann
+    run: +help call
+    sees: +rcall

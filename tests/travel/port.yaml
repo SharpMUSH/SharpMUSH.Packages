@@ -1,0 +1,45 @@
+# +port lists and goes to the rooms set JUMP_OK whose teleport lock lets the player in, a room that is not on the list
+# can't be reached, NO_TEL holds people, and staff turn +port off.
+install: [travel, travel-help, travel-config]
+players:
+  ann: { room: hall }
+  bo: { room: bridge }
+unique: [harbor, vault, secret]
+steps:
+  - eval: setr(a,dig(Q${harbor}))[set(%qa,JUMP_OK)]
+  - eval: first(lsearch(all,type,room,name,Q${harbor}))
+    capture: here
+  - eval: setr(a,dig(Q${vault}))[set(%qa,JUMP_OK)][lock(%qa/teleport,=#1)]
+  - eval: dig(Q${secret})
+  - as: ann
+    run: +port/list
+    sees: Q${harbor}
+    not_sees: [ "Q${vault}", "Q${secret}" ]
+  - as: ann
+    run: +port Q${vault}
+    sees: +port goes to no place called
+  - as: ann
+    run: +port ${bo.name}
+    sees: ${bo.name} is nowhere +port goes.
+  - as: ann
+    run: +port q${harbor}
+  - eval: strmatch(loc(${ann}),${here})
+    is: "1"
+  - as: ann
+    run: +port q${harbor}
+    sees: You are there already.
+  - as: bo
+    run: +port ${ann.name}
+    sees: Q${harbor}
+  - god: "@set ${here}=NO_TEL"
+  - as: bo
+    run: +getlost
+    sees: "[TRAVEL]"
+  - god: "@set ${here}=!NO_TEL"
+  - god: +config travel/port=no
+  - as: bo
+    run: +port
+    sees: +port is turned off on this game.
+  - as: bo
+    run: +travel/here ooc
+    sees: Permission denied.

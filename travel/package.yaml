@@ -1,0 +1,637 @@
+format: "1.28"
+package: travel
+title: "Travel"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "+join and +summon bring two players together once both agree, +port goes to open places, +ooc and +ic leave the game world and come back, and an idle sweep clears the grid. Staff turn each part on or off."
+license: MIT
+homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
+keywords: [travel, teleport, meet, summon, idle]
+category: Community
+requires_server: ">=1.2.0"
+verified_server: "1.3.1"
+
+# One permission: whoever has it goes to and fetches people without asking, marks rooms, and is never swept.
+categories:
+  permissions:
+    - name: Travel
+      description: Moving about the game.
+permissions:
+  - name: softcode.travel.staff
+    category: Travel
+    description: Join and summon anyone without asking, mark rooms in or out of character, and run the idle sweep.
+grants:
+  wizard: [softcode.travel.staff]
+  royalty: [softcode.travel.staff]
+
+# TRAVEL on a character: BACK, the room +ic goes to, and ASK`<who>, a request they have not answered. TRAVEL`PLACE on a
+# room or a zone: IC or OOC. The root is wizard-only, so only the travel object writes it.
+attributes:
+  TRAVEL:
+    flags: [wizard, no_command]
+    retroactive: true
+
+commands:
+  - name: "+join"
+    object: travel
+    attribute: CMD`MEET
+  - name: "+meet"
+    object: travel
+    attribute: CMD`MEET
+  - name: "+summon"
+    object: travel
+    attribute: CMD`MEET
+  - name: "+port"
+    object: travel
+    attribute: CMD`PORT
+  - name: "+getlost"
+    object: travel
+    attribute: CMD`GETLOST
+  - name: "+ooc"
+    object: travel
+    attribute: CMD`OOC
+  - name: "+ic"
+    object: travel
+    attribute: CMD`IC
+  - name: "+return"
+    object: travel
+    attribute: CMD`IC
+  - name: "+travel"
+    object: travel
+    attribute: CMD`TRAVEL
+
+objects:
+  # The command object, in the master room. It needs staff reach because it moves people and writes TRAVEL on them.
+  #
+  # Trees: CMD` the hooked commands, INC`NEED` checks, INC`MEET` requests, INC`PORT` +port, INC`TRAVEL` the staff switches,
+  # FUN` the reads, FUN`SCREEN` what is drawn, API` what other packages may call, DATA`CONFIG` the settings. INC`MOVE is the
+  # only code that moves anybody.
+  - ref: travel
+    type: thing
+    name: Travel
+    location: "{{$master_room}}"
+    privilege: admin
+    attributes:
+      DATA: |-
+        Settings and constants.
+      DATA`CONFIG:
+        value: |-
+          Who may travel how, which rooms are in character, and what happens to idle characters.
+        flags: [no_command]
+      DATA`CONFIG`LABEL: |-
+        Travel
+      DATA`CONFIG`REQUEST-AGE: |-
+        600
+      DATA`CONFIG`REQUEST-AGE`TYPE: |-
+        duration
+      DATA`CONFIG`REQUEST-AGE`DEFAULT: |-
+        600
+      DATA`CONFIG`REQUEST-AGE`MIN: |-
+        60
+      DATA`CONFIG`REQUEST-AGE`MAX: |-
+        86400
+      DATA`CONFIG`REQUEST-AGE`EXAMPLE: |-
+        5m
+      DATA`CONFIG`REQUEST-AGE`DESCRIPTION: |-
+        How long a request to join or summon somebody stands before it lapses.
+      DATA`CONFIG`REQUEST-AGE`LABEL: |-
+        Requests last
+      DATA`CONFIG`APPROVED: |-
+        0
+      DATA`CONFIG`APPROVED`TYPE: |-
+        boolean
+      DATA`CONFIG`APPROVED`DEFAULT: |-
+        0
+      DATA`CONFIG`APPROVED`EXAMPLE: |-
+        yes
+      DATA`CONFIG`APPROVED`DESCRIPTION: |-
+        Only approved characters travel by +join, +summon, +port and +getlost, and only to other approved characters.
+      DATA`CONFIG`APPROVED`LABEL: |-
+        Approved characters only
+      DATA`CONFIG`PORT: |-
+        1
+      DATA`CONFIG`PORT`TYPE: |-
+        boolean
+      DATA`CONFIG`PORT`DEFAULT: |-
+        1
+      DATA`CONFIG`PORT`EXAMPLE: |-
+        no
+      DATA`CONFIG`PORT`DESCRIPTION: |-
+        Whether +port and +getlost work at all. +port goes to rooms set JUMP_OK whose teleport lock lets the player in.
+      DATA`CONFIG`PORT`LABEL: |-
+        +port and +getlost
+      DATA`CONFIG`PORT-FROM: |-
+        anywhere
+      DATA`CONFIG`PORT-FROM`TYPE: |-
+        choice
+      DATA`CONFIG`PORT-FROM`DEFAULT: |-
+        anywhere
+      DATA`CONFIG`PORT-FROM`CHOICES: |-
+        anywhere ooc
+      DATA`CONFIG`PORT-FROM`EXAMPLE: |-
+        ooc
+      DATA`CONFIG`PORT-FROM`DESCRIPTION: |-
+        Where +port and +getlost may be used: anywhere, or only from out-of-character rooms, so nobody leaves a scene by +port.
+      DATA`CONFIG`PORT-FROM`LABEL: |-
+        +port works from
+      DATA`CONFIG`UNMARKED: |-
+        ic
+      DATA`CONFIG`UNMARKED`TYPE: |-
+        choice
+      DATA`CONFIG`UNMARKED`DEFAULT: |-
+        ic
+      DATA`CONFIG`UNMARKED`CHOICES: |-
+        ic ooc
+      DATA`CONFIG`UNMARKED`EXAMPLE: |-
+        ooc
+      DATA`CONFIG`UNMARKED`DESCRIPTION: |-
+        What a room counts as when neither it nor its zone is marked with +travel/here or +travel/zone.
+      DATA`CONFIG`UNMARKED`LABEL: |-
+        Unmarked rooms are
+      DATA`CONFIG`OOC-ROOM: ""
+      DATA`CONFIG`OOC-ROOM`TYPE: |-
+        object
+      DATA`CONFIG`OOC-ROOM`DEFAULT: ""
+      DATA`CONFIG`OOC-ROOM`OBJECTTYPE: |-
+        ROOM
+      DATA`CONFIG`OOC-ROOM`EXAMPLE: |-
+        OOC Lounge
+      DATA`CONFIG`OOC-ROOM`DESCRIPTION: |-
+        Where +ooc goes, and where the idle sweep sends people. While it is empty +ooc is off, and the sweep sends people home.
+      DATA`CONFIG`OOC-ROOM`LABEL: |-
+        Out-of-character room
+      DATA`CONFIG`SWEEP: |-
+        0
+      DATA`CONFIG`SWEEP`TYPE: |-
+        boolean
+      DATA`CONFIG`SWEEP`DEFAULT: |-
+        0
+      DATA`CONFIG`SWEEP`EXAMPLE: |-
+        yes
+      DATA`CONFIG`SWEEP`DESCRIPTION: |-
+        Whether idle characters are moved out of in-character rooms. +ic takes them back.
+      DATA`CONFIG`SWEEP`LABEL: |-
+        Idle sweep
+      DATA`CONFIG`SWEEP-AFTER: |-
+        14400
+      DATA`CONFIG`SWEEP-AFTER`TYPE: |-
+        duration
+      DATA`CONFIG`SWEEP-AFTER`DEFAULT: |-
+        14400
+      DATA`CONFIG`SWEEP-AFTER`MIN: |-
+        300
+      DATA`CONFIG`SWEEP-AFTER`EXAMPLE: |-
+        2h
+      DATA`CONFIG`SWEEP-AFTER`DESCRIPTION: |-
+        How long somebody has to be idle before the sweep moves them.
+      DATA`CONFIG`SWEEP-AFTER`LABEL: |-
+        Idle sweep after
+      DATA`CONFIG`SWEEP-SCENES: |-
+        0
+      DATA`CONFIG`SWEEP-SCENES`TYPE: |-
+        boolean
+      DATA`CONFIG`SWEEP-SCENES`DEFAULT: |-
+        0
+      DATA`CONFIG`SWEEP-SCENES`EXAMPLE: |-
+        yes
+      DATA`CONFIG`SWEEP-SCENES`DESCRIPTION: |-
+        Whether the sweep also moves people out of a room where a scene is running.
+      DATA`CONFIG`SWEEP-SCENES`LABEL: |-
+        Sweep running scenes
+
+      # Which routine each switch of +join, +meet and +summon runs.
+      DATA`MEET`ACCEPT: |-
+        ACCEPT
+      DATA`MEET`AGREE: |-
+        ACCEPT
+      DATA`MEET`DECLINE: |-
+        DECLINE
+      DATA`MEET`CANCEL: |-
+        CANCEL
+      DATA`TEMPLATE`PORTS: |-
+        {"rule":"","delim":""}
+
+      # ---- +join, +meet and +summon ----------------------------------------------------------
+      # +join and +meet ask to go to somebody, and +summon asks them to come. One request stands between two people at a time.
+      CMD`MEET:
+        value: |-
+          $(?is)^\+(join|meet|summon)(/\S*)?(?\: +(.*))?$:@include/args %!/INC`MEET`RUN=word,lcstr(%1),switch,lcstr(after(%2,/)),name,trim(%3)
+        flags: [regexp, cmdsyntax]
+      # %<word> the command, %<switch> and %<name> as typed. Sets meet_kind, join or summon.
+      INC`MEET`RUN:
+        value: |-
+          think setqm(meet_kind,if(strmatch(%<word>,summon),summon,join),
+          meet_route,firstof(get(%!/DATA`MEET`%<switch>),if(strlen(%<switch>),,if(strlen(%<name>),ASK,SHOW)))); @assert cand(regmatch(%<switch>,^%[a-z%]*$),strlen(%q<meet_route>))=@pemit %#=notice(TRAVEL,+%<word> has no /%<switch> switch. Its switches are /accept%, /decline and /cancel.,warn); @include/args %!/INC`MEET`%q<meet_route>=name,%<name>
+        flags: [cmdsyntax]
+      # +join alone: the same screen as +travel.
+      INC`MEET`SHOW:
+        value: |-
+          @pemit %#=u(%!/FUN`SCREEN`HUB)
+        flags: [cmdsyntax]
+      # Sets who to the character %<name> names.
+      INC`NEED`CHARACTER:
+        value: |-
+          think setq(who,if(isdbref(setr(who_found,pmatch(%<name>))),objid(%q<who_found>))); @assert strlen(%q<who>)=@pemit %#=notice(TRAVEL,There is no character called %<name>.,warn); @break strmatch(%q<who>,%:)=@pemit %#=notice(TRAVEL,That is you.,warn)
+        flags: [cmdsyntax]
+      # Asks %<name>. Staff go, or fetch, without asking. Asking somebody who already asked you for the same thing is a yes.
+      INC`MEET`ASK:
+        value: |-
+          @include/args %!/INC`NEED`CHARACTER=name,%<name>; @assert u(%!/FUN`ONLINE,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not connected.,warn); @break strmatch(objid(loc(%#)),objid(loc(%q<who>)))=@pemit %#=notice(TRAVEL,You are both here already.,warn); think setqm(meet_mover,if(strmatch(%q<meet_kind>,join),%:,%q<who>),
+          meet_to,if(strmatch(%q<meet_kind>,join),%q<who>,%:)); @break permission(%#,softcode.travel.staff)=@include %!/INC`MEET`MOVE; @include %!/INC`NEED`APPROVED; @assert u(%!/FUN`APPROVED,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not approved yet.,warn); @assert u(%!/FUN`TAKES,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not taking requests.,warn); @break u(%!/FUN`HELD,%q<meet_mover>)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%q<meet_mover>),warn); @break strmatch(u(%!/FUN`ASK,%:,%q<who>),if(strmatch(%q<meet_kind>,join),summon,join))={&TRAVEL`ASK`[u(%!/FUN`KEY,%q<who>)] %#; @include %!/INC`MEET`MOVE}; @break strmatch(u(%!/FUN`ASK,%q<who>,%:),%q<meet_kind>)=@pemit %#=notice(TRAVEL,You have asked [name(%q<who>)] already. Give them a moment.,warn); &TRAVEL`ASK`[u(%!/FUN`KEY,%:)] %q<who>=%q<meet_kind> [secs()]; @pemit %#=notice(TRAVEL,if(strmatch(%q<meet_kind>,join),You asked to join [name(%q<who>)].,You asked [name(%q<who>)] to come to you.) They have [timestring(v(DATA`CONFIG`REQUEST-AGE))] to answer.,ok); @pemit %q<who>=notice(TRAVEL,[name(%#)] [if(strmatch(%q<meet_kind>,join),asks to join you here,asks you to come to them)]. [u(%!/FUN`LINK,+%q<meet_kind>/accept,%#)] or [u(%!/FUN`LINK,+%q<meet_kind>/decline,%#)]%, within [timestring(v(DATA`CONFIG`REQUEST-AGE))].,info)
+        flags: [cmdsyntax]
+      # Sets who and meet_kind to the request %<name> made of the player. With no name, the only one waiting.
+      INC`NEED`ASKER:
+        value: |-
+          think setqm(who,,meet_waiting,u(%!/FUN`ASKERS,%:)); @assert strlen(%q<meet_waiting>)=@pemit %#=notice(TRAVEL,Nobody is waiting for your answer.,warn); @assert cor(strlen(%<name>),eq(words(%q<meet_waiting>),1))=@pemit %#=notice(TRAVEL,Say whose request: [itemize(iter(%q<meet_waiting>,name(%i0),%b,|),|,or)].,warn); @if strlen(%<name>)={@include/args %!/INC`NEED`CHARACTER=name,%<name>},{think setq(who,%q<meet_waiting>)}; think setq(meet_kind,u(%!/FUN`ASK,%:,%q<who>)); @assert strlen(%q<meet_kind>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] has not asked you anything%, or the request has lapsed.,warn)
+        flags: [cmdsyntax]
+      INC`MEET`ACCEPT:
+        value: |-
+          @include/args %!/INC`NEED`ASKER=name,%<name>; @assert u(%!/FUN`ONLINE,%q<who>)=@pemit %#=notice(TRAVEL,[name(%q<who>)] is not connected.,warn); think setqm(meet_mover,if(strmatch(%q<meet_kind>,join),%q<who>,%:),
+          meet_to,if(strmatch(%q<meet_kind>,join),%:,%q<who>)); &TRAVEL`ASK`[u(%!/FUN`KEY,%q<who>)] %#; @break u(%!/FUN`HELD,%q<meet_mover>)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%q<meet_mover>),warn); @include %!/INC`MEET`MOVE
+        flags: [cmdsyntax]
+      INC`MEET`DECLINE:
+        value: |-
+          @include/args %!/INC`NEED`ASKER=name,%<name>; &TRAVEL`ASK`[u(%!/FUN`KEY,%q<who>)] %#; @pemit %#=notice(TRAVEL,You turned down [name(%q<who>)].,ok); @pemit %q<who>=notice(TRAVEL,[name(%#)] turned down your request.,warn)
+        flags: [cmdsyntax]
+      # Takes back the request to %<name>, or every one.
+      INC`MEET`CANCEL:
+        value: |-
+          think setq(meet_asked,u(%!/FUN`ASKED,%:)); @assert strlen(%q<meet_asked>)=@pemit %#=notice(TRAVEL,You have no request waiting.,warn); @if strlen(%<name>)={@include/args %!/INC`NEED`CHARACTER=name,%<name>; think setq(meet_asked,setinter(%q<meet_asked>,%q<who>))}; @assert strlen(%q<meet_asked>)=@pemit %#=notice(TRAVEL,You have no request waiting with [name(%q<who>)].,warn); @dolist/inline %q<meet_asked>={&TRAVEL`ASK`[u(%!/FUN`KEY,%:)] ##}; @pemit %#=notice(TRAVEL,You took back your request to [itemize(iter(%q<meet_asked>,name(%i0),%b,|),|)].,ok)
+        flags: [cmdsyntax]
+      # Brings meet_mover to where meet_to stands.
+      INC`MEET`MOVE:
+        value: |-
+          @include/args %!/INC`MOVE=who,%q<meet_mover>,to,loc(%q<meet_to>),how,if(strmatch(%q<meet_mover>,%:),to join [name(%q<meet_to>)],at [name(%q<meet_to>)]'s side); @pemit %q<meet_to>=notice(TRAVEL,[name(%q<meet_mover>)] has joined you.,ok)
+        flags: [cmdsyntax]
+      # The one place that moves anybody. %<who> goes to the room %<to>.
+      INC`MOVE:
+        value: |-
+          @tel/silent %<who>=%<to>
+        flags: [cmdsyntax]
+
+      # ---- +port and +getlost ----------------------------------------------------------------
+      # +port alone, or /list, shows the places. +port <place or player> goes.
+      CMD`PORT:
+        value: |-
+          $(?is)^\+port(/\S*)?(?\: +(.*))?$:think setqm(port_switch,lcstr(after(%1,/)),port_name,trim(%2)); @assert match(|list|ooc,%q<port_switch>,|)=@pemit %#=notice(TRAVEL,+port has no /%q<port_switch> switch. +port/list <name> looks for a place.,warn); @break strmatch(%q<port_switch>,ooc)=@include %!/INC`OOC; @include %!/INC`NEED`PORT; @break cor(strlen(%q<port_switch>),not(strlen(%q<port_name>)))=@pemit %#=u(%!/FUN`SCREEN`PORTS,%q<port_name>); @include/args %!/INC`PORT`FIND=name,%q<port_name>; @include/args %!/INC`PORT`GO=to,%q<port_to>
+        flags: [regexp, cmdsyntax]
+      CMD`GETLOST:
+        value: |-
+          $(?is)^\+getlost(?\: +.*)?$:@include %!/INC`NEED`PORT; think setq(port_to,pickrand(setdiff(u(%!/FUN`PORTS,%#),objid(loc(%#))))); @assert strlen(%q<port_to>)=@pemit %#=notice(TRAVEL,There is nowhere to get lost in.,warn); @include/args %!/INC`PORT`GO=to,%q<port_to>
+        flags: [regexp, cmdsyntax]
+      INC`NEED`PORT:
+        value: |-
+          @assert v(DATA`CONFIG`PORT)=@pemit %#=notice(TRAVEL,+port is turned off on this game.,warn); @include %!/INC`NEED`APPROVED
+        flags: [cmdsyntax]
+      INC`PORT`FIND:
+        value: |-
+          think setqm(port_list,u(%!/FUN`PORTS,%#),
+          port_to,,
+          port_hits,u(%!/FUN`PORT`MATCH,%<name>)); @assert words(%q<port_hits>)=@pemit %#=notice(TRAVEL,u(%!/FUN`PORT`MISSING,%<name>),warn); @assert eq(words(%q<port_hits>),1)=@pemit %#=notice(TRAVEL,Which one: [itemize(iter(%q<port_hits>,[name(%i0)] %([num(%i0)]%),%b,|),|,or)]?,warn); think setq(port_to,%q<port_hits>)
+        flags: [cmdsyntax]
+      INC`PORT`GO:
+        value: |-
+          @break strmatch(%<to>,objid(loc(%#)))=@pemit %#=notice(TRAVEL,You are there already.,warn); @assert cor(strmatch(v(DATA`CONFIG`PORT-FROM),anywhere),strmatch(u(%!/FUN`PLACE,loc(%#)),OOC),permission(%#,softcode.travel.staff))=@pemit %#=notice(TRAVEL,+port works only from out-of-character rooms.,warn); @break u(%!/FUN`HELD,%:)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%:),warn); @include/args %!/INC`MOVE=who,%:,to,%<to>
+        flags: [cmdsyntax]
+      # %0 a character: the rooms +port may take them to.
+      FUN`PORTS:
+        value: |-
+          squish(iter(lsearch(all,type,room,lflags,JUMP_OK),if(elock(%i0/teleport,%0),objid(%i0))))
+        flags: [funsyntax]
+      # %0 a number, a room's name, a character or the start of a room's name: the rooms of port_list it fits.
+      FUN`PORT`MATCH:
+        value: |-
+          firstof(if(regmatch(%0,^#?%[0-9%]+$),setinter(%q<port_list>,objid(#[edit(%0,#,)]))),u(%!/FUN`PORT`NAMED,%0),if(isdbref(setr(port_player,pmatch(%0))),if(cand(u(%!/FUN`ONLINE,objid(%q<port_player>)),findable(%#,%q<port_player>)),setinter(%q<port_list>,objid(loc(%q<port_player>))))),u(%!/FUN`PORT`NAMED,%0*))
+        flags: [funsyntax]
+      FUN`PORT`NAMED:
+        value: |-
+          squish(iter(%q<port_list>,if(strmatch(name(%i0),%0),%i0)))
+        flags: [funsyntax]
+      FUN`PORT`MISSING:
+        value: |-
+          if(isdbref(pmatch(%0)),[name(pmatch(%0))] is nowhere +port goes.,+port goes to no place called '%0'. +port lists them.)
+        flags: [funsyntax]
+
+      # ---- +ooc and +ic ----------------------------------------------------------------------
+      CMD`OOC:
+        value: |-
+          $(?is)^\+ooc(?\: +(.*))?$:@assert not(strlen(%1))=@pemit %#=notice(TRAVEL,+ooc takes you to the out-of-character room. To say something out of character%, type ooc <text>.,warn); @include %!/INC`OOC
+        flags: [regexp, cmdsyntax]
+      INC`OOC:
+        value: |-
+          think setq(ooc_to,v(DATA`CONFIG`OOC-ROOM)); @assert isdbref(%q<ooc_to>)=@pemit %#=notice(TRAVEL,Staff have not chosen an out-of-character room.,warn); @break strmatch(objid(%q<ooc_to>),objid(loc(%#)))=@pemit %#=notice(TRAVEL,You are there already.,warn); @break u(%!/FUN`HELD,%:)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%:),warn); @if strmatch(u(%!/FUN`PLACE,loc(%#)),IC)={&TRAVEL`BACK %#=objid(loc(%#))}; @include/args %!/INC`MOVE=who,%:,to,%q<ooc_to>
+        flags: [cmdsyntax]
+      CMD`IC:
+        value: |-
+          $(?is)^\+(ic|return)(?\: +.*)?$:think setq(ic_to,get(%#/TRAVEL`BACK)); @assert isobjid(%q<ic_to>)=@pemit %#=notice(TRAVEL,You have no place to go back to. +ic returns you to where +ooc or the idle sweep took you from.,warn); @break strmatch(%q<ic_to>,objid(loc(%#)))={&TRAVEL`BACK %#; @pemit %#=notice(TRAVEL,You are there already.,warn)}; @break u(%!/FUN`HELD,%:)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%:),warn); &TRAVEL`BACK %#; @include/args %!/INC`MOVE=who,%:,to,%q<ic_to>
+        flags: [regexp, cmdsyntax]
+
+      # ---- +travel ---------------------------------------------------------------------------
+      CMD`TRAVEL:
+        value: |-
+          $(?is)^\+travel(/\S*)?(?\: +(.*))?$:think setqm(travel_switch,ucstr(after(%1,/)),travel_word,ucstr(trim(%2))); @break not(strlen(%q<travel_switch>))=@pemit %#=u(%!/FUN`SCREEN`HUB); @assert match(HERE ZONE PLACES SWEEP,%q<travel_switch>)=@pemit %#=notice(TRAVEL,+travel has no /[lcstr(%q<travel_switch>)] switch.,warn); @assert permission(%#,softcode.travel.staff)=@pemit %#=notice(TRAVEL,Permission denied. That is for staff.,error); @include %!/INC`TRAVEL`%q<travel_switch>
+        flags: [regexp, cmdsyntax]
+      INC`TRAVEL`HERE:
+        value: |-
+          @include/args %!/INC`MARK=object,room(%#)
+        flags: [cmdsyntax]
+      INC`TRAVEL`ZONE:
+        value: |-
+          @assert isdbref(zone(room(%#)))=@pemit %#=notice(TRAVEL,This room is in no zone.,warn); @include/args %!/INC`MARK=object,zone(room(%#))
+        flags: [cmdsyntax]
+      # %<object> a room or a zone.
+      INC`MARK:
+        value: |-
+          @assert match(IC OOC NONE,%q<travel_word>)=@pemit %#=notice(TRAVEL,Mark it ic or ooc%, or none to take the mark off.,warn); @if strmatch(%q<travel_word>,NONE)={&TRAVEL`PLACE %<object>},{&TRAVEL`PLACE %<object>=%q<travel_word>}; @pemit %#=notice(TRAVEL,[name(%<object>)] is [switch(%q<travel_word>,NONE,no longer marked,marked %q<travel_word>)]. This room counts as [u(%!/FUN`PLACE,room(%#))].,ok)
+        flags: [cmdsyntax]
+      INC`TRAVEL`PLACES:
+        value: |-
+          @pemit %#=u(%!/FUN`SCREEN`PLACES)
+        flags: [cmdsyntax]
+      # Sweeps now, whether or not the sweep is on.
+      INC`TRAVEL`SWEEP:
+        value: |-
+          think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include %!/INC`SWEEP; @pemit %#=notice(TRAVEL,if(words(%q<sweep_idlers>),Swept [itemize(iter(%q<sweep_idlers>,name(%i0),%b,|),|)].,Nobody has been idle in character for [timestring(v(DATA`CONFIG`SWEEP-AFTER))].),ok)
+        flags: [cmdsyntax]
+
+      # ---- the idle sweep --------------------------------------------------------------------
+      # Moves everybody in sweep_idlers.
+      INC`SWEEP:
+        value: |-
+          @dolist/inline %q<sweep_idlers>={&TRAVEL`BACK ##=objid(loc(##)); @pemit ##=notice(TRAVEL,You were idle for [timestring(idle(##))]%, so you were moved from [name(loc(##))]. +ic takes you back.,info); @include/args %!/INC`MOVE=who,##,to,u(%!/FUN`SWEEP`TO,##)}
+        flags: [cmdsyntax]
+      FUN`SWEEP`TO:
+        value: |-
+          if(isdbref(v(DATA`CONFIG`OOC-ROOM)),v(DATA`CONFIG`OOC-ROOM),objid(home(%0)))
+        flags: [funsyntax]
+      FUN`IDLERS:
+        value: |-
+          squish(iter(lwhoid(),if(u(%!/FUN`IDLER,%i0),%i0)))
+        flags: [funsyntax]
+      # %0 a character: 1 when the sweep would move them. scenewhere() is the Scene plugin's: without it no room has a scene.
+      FUN`IDLER:
+        value: |-
+          cand(gte(idle(%0),v(DATA`CONFIG`SWEEP-AFTER)),not(permission(%0,softcode.travel.staff)),strmatch(u(%!/FUN`PLACE,loc(%0)),IC),not(strmatch(objid(loc(%0)),objid(u(%!/FUN`SWEEP`TO,%0)))),not(u(%!/FUN`HELD,%0)),cor(v(DATA`CONFIG`SWEEP-SCENES),not(isint([scenewhere(loc(%0))]))))
+        flags: [funsyntax]
+      # Every minute. %0 is the run's id: a second STARTUP starts a new run, and the old one stops at its next tick.
+      TRIG`TICK:
+        value: |-
+          @assert strmatch(%0,get(%!/DATA`TICK`RUN)); @if v(DATA`CONFIG`SWEEP)={think setq(sweep_idlers,u(%!/FUN`IDLERS)); @include/nobreak %!/INC`SWEEP}; @wait 60=@trigger %!/TRIG`TICK=%0
+        flags: [cmdsyntax]
+      STARTUP:
+        value: |-
+          &DATA`TICK`RUN %!=secs()[rand(100000)]; @trigger %!/TRIG`TICK=get(%!/DATA`TICK`RUN)
+        flags: [cmdsyntax]
+      AINSTALL:
+        value: |-
+          @trigger %!/STARTUP
+        flags: [cmdsyntax]
+      AUPDATE:
+        value: |-
+          @trigger %!/STARTUP
+        flags: [cmdsyntax]
+
+      # ---- reads -----------------------------------------------------------------------------
+      # For other packages. %0 a room, or anything in one: IC or OOC.
+      API`PLACE:
+        value: |-
+          u(%!/FUN`PLACE,%0)
+        flags: [funsyntax]
+      # %0 a room, or anything in one: its own mark, else the nearest zone's, else what an unmarked room counts as.
+      FUN`PLACE:
+        value: |-
+          firstof(get(room(%0)/TRAVEL`PLACE),u(%!/FUN`PLACE`ZONE,zone(room(%0)),1),ucstr(v(DATA`CONFIG`UNMARKED)))
+        flags: [funsyntax]
+      # %0 a zone, %1 how many zones up it is: its mark, or its own zone's.
+      FUN`PLACE`ZONE:
+        value: |-
+          if(cand(isdbref(%0),lte(%1,10)),firstof(get(%0/TRAVEL`PLACE),u(%!/FUN`PLACE`ZONE,zone(%0),inc(%1))))
+        flags: [funsyntax]
+      # %0 a character: the name their request is filed under. An objid can't be part of an attribute name.
+      FUN`KEY:
+        value: |-
+          edit(objid(%0),#,,:,_)
+        flags: [funsyntax]
+      # %0 who was asked, %1 who asked: join or summon while the request stands, else nothing.
+      FUN`ASK:
+        value: |-
+          if(lte(sub(secs(),firstof(rest(get(%0/TRAVEL`ASK`[u(%!/FUN`KEY,%1)])),0)),v(DATA`CONFIG`REQUEST-AGE)),first(get(%0/TRAVEL`ASK`[u(%!/FUN`KEY,%1)])))
+        flags: [funsyntax]
+      # %0 a character: who waits for their answer.
+      FUN`ASKERS:
+        value: |-
+          squish(iter(lattr(%0/TRAVEL`ASK`*),if(isobjid(setr(ask_from,#[edit(last(%i0,`),_,:)])),if(strlen(u(%!/FUN`ASK,%0,%q<ask_from>)),%q<ask_from>))))
+        flags: [funsyntax]
+      # %0 a character: whose answer they wait for.
+      FUN`ASKED:
+        value: |-
+          squish(iter(lwhoid(%#),if(strlen(u(%!/FUN`ASK,%i0,%0)),%i0)))
+        flags: [funsyntax]
+      # %0 a character: 1 while connected. One the player can't see on WHO counts as not connected.
+      FUN`ONLINE:
+        value: |-
+          t(member(lwhoid(%#),%0))
+        flags: [funsyntax]
+      # %0 a character: 1 when they take pages from the player, which decides requests too.
+      FUN`TAKES:
+        value: |-
+          cand(not(hasflag(%0,HAVEN)),elock(%0/page,%#))
+        flags: [funsyntax]
+      FUN`APPROVED:
+        value: |-
+          cor(not(v(DATA`CONFIG`APPROVED)),isapproved(%0))
+        flags: [funsyntax]
+      INC`NEED`APPROVED:
+        value: |-
+          @assert u(%!/FUN`APPROVED,%#)=@pemit %#=notice(TRAVEL,Your character has to be approved first.,warn)
+        flags: [cmdsyntax]
+      # %0 a character: 1 when they may not teleport out of where they are.
+      FUN`HELD:
+        value: |-
+          cand(not(permission(%0,softcode.travel.staff)),cor(hasflag(room(%0),NO_TEL),hasflag(%0,FIXED)))
+        flags: [funsyntax]
+      FUN`HELD`WHY:
+        value: |-
+          if(strmatch(%0,%:),You can't travel out of here.,[name(%0)] can't travel out of where they are.)
+        flags: [funsyntax]
+
+      # ---- screens ---------------------------------------------------------------------------
+      # %0 a command, %1 a character: a link that runs it for them.
+      FUN`LINK:
+        value: |-
+          cmdlink(%0 [name(%1)],%0 [name(%1)])
+        flags: [funsyntax]
+      FUN`SCREEN`HUB:
+        value: |-
+          card(fields(,You are in,[name(room(%#))] %([switch(u(%!/FUN`PLACE,%#),OOC,out of character,in character)]%),+ic goes to,if(isobjid(get(%#/TRAVEL`BACK)),name(get(%#/TRAVEL`BACK)),tone(muted,nowhere yet)),+ooc goes to,if(isdbref(v(DATA`CONFIG`OOC-ROOM)),name(v(DATA`CONFIG`OOC-ROOM)),tone(muted,no room chosen)),Waiting for you,u(%!/FUN`SCREEN`WAITING,u(%!/FUN`ASKERS,%:)),You asked,firstof(itemize(iter(u(%!/FUN`ASKED,%:),name(%i0),%b,|),|),tone(muted,nobody))),Travel,tone(muted,+join <name> · +summon <name>[if(v(DATA`CONFIG`PORT),%b· +port)]))
+        flags: [funsyntax]
+      FUN`SCREEN`WAITING:
+        value: |-
+          firstof(iter(%0,[name(%i0)] [if(strmatch(u(%!/FUN`ASK,%:,%i0),join),wants to join you,wants you to come)]: [u(%!/FUN`LINK,+join/accept,%i0)],%b,%r),tone(muted,nobody))
+        flags: [funsyntax]
+      # %0 part of a name, or nothing: the places +port goes, by area.
+      FUN`SCREEN`PORTS:
+        value: |-
+          setq(ports_found,sortkey(%!/FUN`PORT`SORT,squish(iter(u(%!/FUN`PORTS,%#),if(strmatch(name(%i0),*%0*),%i0)))))[card(if(words(%q<ports_found>),datacolumns(json_fill(v(DATA`TEMPLATE`PORTS),/delim,%r),tone(strong,Place)%r[iter(%q<ports_found>,cmdlink(name(%i0),+port [num(%i0)]),%b,%r)],tone(strong,Area)%r[iter(%q<ports_found>,firstof(name(zone(%i0)),-),%b,%r)],tone(strong,Number)%r[iter(%q<ports_found>,num(%i0),%b,%r)]),tone(muted,if(strlen(%0),No place has '%0' in its name.,No place is open to +port yet.))),if(strlen(%0),Places with '%0',Places),tone(muted,+port <place or player> goes there · +port/list <name> looks for one))]
+        flags: [funsyntax]
+      FUN`PORT`SORT:
+        value: |-
+          [name(zone(%0))]|[name(%0)]
+        flags: [funsyntax]
+      FUN`SCREEN`PLACES:
+        value: |-
+          setq(places_marked,sortkey(%!/FUN`NAME,lsearch(all,elock,TRAVEL`PLACE:*)))[card(if(words(%q<places_marked>),datacolumns(json_fill(v(DATA`TEMPLATE`PORTS),/delim,%r),tone(strong,Marked)%r[iter(%q<places_marked>,[name(%i0)] %([num(%i0)]%),%b,%r)],tone(strong,Counts as)%r[iter(%q<places_marked>,get(%i0/TRAVEL`PLACE),%b,%r)]),tone(muted,Nothing is marked.)),In and out of character,tone(muted,Every other room is [v(DATA`CONFIG`UNMARKED)] · +travel/here ic%, ooc or none))]
+        flags: [funsyntax]
+      FUN`NAME:
+        value: |-
+          name(%0)
+        flags: [funsyntax]
+
+  # The topics, in the format +help reads. travel-help registers them.
+  - ref: travel_help
+    type: thing
+    name: Travel Help
+    location: "{{travel}}"
+    attributes:
+      HELP: |-
+        Getting about: joining and summoning people, places to go to, and leaving the game world and coming back.
+      SEE`JOIN: |-
+        summon|port|ooc|travel
+      HELP`JOIN: |-
+        `+join <name>` asks to go to where somebody is. When they accept, you are taken there. `+meet` is the same command.
+
+        - `+join/accept <name>` says yes to a request, and `+join/decline <name>` says no. Leave the name out when only one is waiting.
+        - `+join/cancel` takes back what you asked.
+        - `+join` alone, or `+travel`, shows the requests waiting for you.
+
+        Example:
+
+        ```
+        > +join Marisol
+        \[TRAVEL\] Done: You asked to join Marisol. They have 10m to answer.
+        ```
+
+        Output: Marisol sees your request with the two commands that answer it.
+
+        Your request doesn't reach somebody who is not connected, who is set `HAVEN`, or whose page lock keeps you out.
+      SEE`SUMMON: |-
+        join|port|ooc|travel
+      HELP`SUMMON: |-
+        `+summon <name>` asks somebody to come to where you are. When they accept, they are brought to you.
+
+        - `+summon/accept <name>` says yes, and `+summon/decline <name>` says no.
+        - `+summon/cancel` takes back what you asked.
+
+        Example:
+
+        `+summon Tobias`
+
+        Output: Tobias is told you want them there, with the commands that answer. `+join/accept` works for a summons too.
+      SEE`PORT: |-
+        join|getlost|ooc|travel
+      HELP`PORT: |-
+        `+port` takes you straight to a place that is open to everyone.
+
+        - `+port` lists the places, and `+port/list <name>` those with that in their name.
+        - `+port <place>` goes there. Give its name, the start of its name, or its number.
+        - `+port <player>` goes to where they are, when that is a place on your list and they can be found.
+        - `+getlost` picks a place for you.
+
+        Example:
+
+        `+port Harbor Square`
+
+        Output: you leave the room you are in and arrive at Harbor Square.
+      SEE`GETLOST: |-
+        port
+      HELP`GETLOST: |-
+        `+getlost` takes you to one of the places on your `+port` list, picked at random.
+
+        Example:
+
+        `+getlost`
+
+        Output: you arrive somewhere, and see the room as you do when you walk in.
+      SEE`OOC: |-
+        join|port|travel
+      HELP`OOC: |-
+        `+ooc` takes you to the game's out-of-character room and remembers where you were. `+ic`, or `+return`, takes you back there.
+
+        The game may move people who are idle for a long time out of character as well. `+ic` brings them back too.
+
+        Example:
+
+        `+ic`
+
+        Output: you are back in the room you left. To say something out of character without going anywhere, type `ooc <text>`.
+      SEE`TRAVEL: |-
+        join|summon|port|ooc|travel staff|travel settings
+      HELP`TRAVEL: |-
+        `+travel` shows whether the room you are in is in character or out of character, where `+ic` and `+ooc` would take you, and the requests you have not answered.
+
+        - `+join <name>` and `+summon <name>` bring two people together, once the other one agrees.
+        - `+port` goes to a place open to everyone.
+        - `+ooc` and `+ic` leave the game's world and come back.
+
+        Example:
+
+        `+travel`
+
+        Output: a card with those facts. Some rooms can't be left this way, and every one of these commands says so.
+      LOCK`TRAVEL`STAFF: |-
+        perm^softcode.travel.staff
+      SEE`TRAVEL`STAFF: |-
+        travel|travel settings
+      HELP`TRAVEL`STAFF: |-
+        Staff use `+join` and `+summon` without asking. Whoever holds the permission `softcode.travel.staff` does; the wizard and royalty roles have it.
+
+        ## In character or out of character
+
+        A room counts as what it is marked. An unmarked room counts as its zone does, then as the zone's own zone does, and last as the setting `unmarked` says.
+
+        - `+travel/here ic`, `+travel/here ooc` and `+travel/here none` mark the room you are in, or take its mark off.
+        - `+travel/zone ic`, `ooc` or `none` do the same for its zone.
+        - `+travel/places` lists what is marked.
+
+        `+ooc` and the idle sweep remember only in-character rooms, and the sweep leaves out-of-character rooms alone.
+
+        ## Places for +port
+
+        `+port` goes to rooms set `JUMP_OK`. A room's teleport lock decides who has it on their list:
+
+        ```
+        @set here=JUMP_OK
+        @lock/teleport here=role^approved
+        ```
+
+        A room set `NO_TEL` can't be left with any of these commands.
+
+        ## The idle sweep
+
+        `+config travel/sweep=yes` starts it. Every minute it moves whoever has been idle in an in-character room for longer than `sweep-after`. `+travel/sweep` sweeps once, right away. Staff are never moved, and neither is anybody in a running scene unless `sweep-scenes` is on.
+
+        Example:
+
+        `+travel/sweep`
+
+        Output: the names of those it moved, or that nobody was idle for long enough.
+      LOCK`TRAVEL`SETTINGS: |-
+        perm^config.admin
+      SEE`TRAVEL`SETTINGS: |-
+        travel|travel staff|config
+      HELP`TRAVEL`SETTINGS: |-
+        `+config travel` lists the settings, and `+config travel/<setting>=<value>` changes one.
+
+        - `request-age`: how long a request to join or summon stands.
+        - `approved`: only approved characters travel by `+join`, `+summon`, `+port` and `+getlost`.
+        - `port`: `+port` and `+getlost`, on or off.
+        - `port-from`: where those two work from, `anywhere` or only `ooc` rooms.
+        - `unmarked`: what a room with no mark counts as, `ic` or `ooc`.
+        - `ooc-room`: where `+ooc` goes, and where the idle sweep sends people. While it is empty, the sweep sends them home.
+        - `sweep`, `sweep-after` and `sweep-scenes`: the idle sweep, how long is idle, and whether it empties running scenes.
+
+        Example:
+
+        `+config travel/ooc-room=OOC Lounge`
+
+        Output: `+ooc` goes to the OOC Lounge from then on.
