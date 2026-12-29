@@ -5,9 +5,9 @@
 Getting about without walking: asking to join somebody, places open to everyone, and leaving the game world and coming
 back. Staff turn each part on or off.
 
-![A request to join somebody, its answer, and the list of places](shots/travel.webp)
+![A request to join, its answer, and the list of places](shots/travel.webp)
 
-*Asking to join somebody, their answer, and `+port` listing the places.*
+*Answering a request to join, and `+port` listing the places.*
 
 ## For players
 

@@ -10,7 +10,7 @@ values live on `travel`, so removing this package leaves them as they are.
 | `port` | yes | `+port` and `+getlost` |
 | `port-from` | anywhere | Where `+port` and `+getlost` work from: `anywhere`, or only `ooc` places |
 | `unmarked` | ic | What a room counts as when staff have not marked it: `ic` or `ooc` |
-| `ooc-room` |  | The room `+ooc` goes to |
-| `sweep` | no | Move idle characters off the grid |
+| `ooc-room` | none | The room `+ooc` goes to |
+| `sweep` | no | Move idle characters out of in-character rooms |
 | `sweep-after` | 4 hours | How long someone is idle before the sweep moves them |
 | `sweep-scenes` | no | Whether the sweep also moves people out of a running scene |

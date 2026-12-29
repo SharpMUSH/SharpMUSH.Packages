@@ -90,61 +90,64 @@ package's README, pictures included.
 <tr>
 <td align="center" valign="top" width="33%"><a href="scene-verse/"><img src="scene-verse/shots/cover.webp" alt="Scene verse and canon" width="100%" /><br><img src="scene-verse/logo.svg" alt="" width="24" /> <b>Scene verse and canon</b></a></td>
 <td align="center" valign="top" width="33%"><a href="radio/"><img src="radio/shots/cover.webp" alt="Radio" width="100%" /><br><img src="radio/logo.svg" alt="" width="24" /> <b>Radio</b></a></td>
-<td align="center" valign="top" width="33%"><a href="ninefold/"><img src="ninefold/shots/cover.webp" alt="Ninefold" width="100%" /><br><img src="ninefold/logo.svg" alt="" width="24" /> <b>Ninefold</b></a></td>
+<td align="center" valign="top" width="33%"><a href="travel/"><img src="travel/shots/travel.webp" alt="Travel" width="100%" /><br><img src="travel/logo.svg" alt="" width="24" /> <b>Travel</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="ninefold/"><img src="ninefold/shots/cover.webp" alt="Ninefold" width="100%" /><br><img src="ninefold/logo.svg" alt="" width="24" /> <b>Ninefold</b></a></td>
 <td align="center" valign="top" width="33%"><a href="theme-harbor-lights/"><img src="theme-harbor-lights/shots/cover.webp" alt="Harbor Lights" width="100%" /><br><img src="theme-harbor-lights/logo.svg" alt="" width="24" /> <b>Harbor Lights</b></a></td>
 <td align="center" valign="top" width="33%"><a href="theme-sierra-nostalgia/"><img src="theme-sierra-nostalgia/shots/cover.webp" alt="Sierra Nostalgia" width="100%" /><br><img src="theme-sierra-nostalgia/logo.svg" alt="" width="24" /> <b>Sierra Nostalgia</b></a></td>
-<td align="center" valign="top" width="33%"><a href="theme-code-rain/"><img src="theme-code-rain/shots/cover.webp" alt="Code Rain" width="100%" /><br><img src="theme-code-rain/logo.svg" alt="" width="24" /> <b>Code Rain</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="theme-code-rain/"><img src="theme-code-rain/shots/cover.webp" alt="Code Rain" width="100%" /><br><img src="theme-code-rain/logo.svg" alt="" width="24" /> <b>Code Rain</b></a></td>
 <td align="center" valign="top" width="33%"><a href="theme-night-metropolis/"><img src="theme-night-metropolis/shots/cover.webp" alt="Night Metropolis" width="100%" /><br><img src="theme-night-metropolis/logo.svg" alt="" width="24" /> <b>Night Metropolis</b></a></td>
 <td align="center" valign="top" width="33%"><a href="theme-materia-epic/"><img src="theme-materia-epic/shots/cover.webp" alt="Materia Epic" width="100%" /><br><img src="theme-materia-epic/logo.svg" alt="" width="24" /> <b>Materia Epic</b></a></td>
-<td align="center" valign="top" width="33%"><a href="theme-chronicle/"><img src="theme-chronicle/shots/cover.webp" alt="Chronicle" width="100%" /><br><img src="theme-chronicle/logo.svg" alt="" width="24" /> <b>Chronicle</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="theme-chronicle/"><img src="theme-chronicle/shots/cover.webp" alt="Chronicle" width="100%" /><br><img src="theme-chronicle/logo.svg" alt="" width="24" /> <b>Chronicle</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-cartoon/"><img src="tiles-cartoon/shots/cover.webp" alt="Cartoon Tiles" width="100%" /><br><img src="tiles-cartoon/logo.svg" alt="" width="24" /> <b>Cartoon Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-retro/"><img src="tiles-retro/shots/cover.webp" alt="Retro Tiles" width="100%" /><br><img src="tiles-retro/logo.svg" alt="" width="24" /> <b>Retro Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-gnomon/"><img src="tiles-gnomon/shots/cover.webp" alt="Gnomon Tiles" width="100%" /><br><img src="tiles-gnomon/logo.svg" alt="" width="24" /> <b>Gnomon Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-gnomon/"><img src="tiles-gnomon/shots/cover.webp" alt="Gnomon Tiles" width="100%" /><br><img src="tiles-gnomon/logo.svg" alt="" width="24" /> <b>Gnomon Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-dry-gulch/"><img src="tiles-dry-gulch/shots/cover.webp" alt="Dry Gulch Tiles" width="100%" /><br><img src="tiles-dry-gulch/logo.svg" alt="" width="24" /> <b>Dry Gulch Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-black-spires/"><img src="tiles-black-spires/shots/cover.webp" alt="Black Spires Tiles" width="100%" /><br><img src="tiles-black-spires/logo.svg" alt="" width="24" /> <b>Black Spires Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-gaslight-row/"><img src="tiles-gaslight-row/shots/cover.webp" alt="Gaslight Row Tiles" width="100%" /><br><img src="tiles-gaslight-row/logo.svg" alt="" width="24" /> <b>Gaslight Row Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-gaslight-row/"><img src="tiles-gaslight-row/shots/cover.webp" alt="Gaslight Row Tiles" width="100%" /><br><img src="tiles-gaslight-row/logo.svg" alt="" width="24" /> <b>Gaslight Row Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-lamplight-bay/"><img src="tiles-lamplight-bay/shots/cover.webp" alt="Lamplight Bay Tiles" width="100%" /><br><img src="tiles-lamplight-bay/logo.svg" alt="" width="24" /> <b>Lamplight Bay Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-rosemere/"><img src="tiles-rosemere/shots/cover.webp" alt="Rosemere Tiles" width="100%" /><br><img src="tiles-rosemere/logo.svg" alt="" width="24" /> <b>Rosemere Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-quiet-heights/"><img src="tiles-quiet-heights/shots/cover.webp" alt="Quiet Heights Tiles" width="100%" /><br><img src="tiles-quiet-heights/logo.svg" alt="" width="24" /> <b>Quiet Heights Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-quiet-heights/"><img src="tiles-quiet-heights/shots/cover.webp" alt="Quiet Heights Tiles" width="100%" /><br><img src="tiles-quiet-heights/logo.svg" alt="" width="24" /> <b>Quiet Heights Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-rustwater/"><img src="tiles-rustwater/shots/cover.webp" alt="Rustwater Tiles" width="100%" /><br><img src="tiles-rustwater/logo.svg" alt="" width="24" /> <b>Rustwater Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-anime/"><img src="tiles-anime/shots/cover.webp" alt="Anime Tiles" width="100%" /><br><img src="tiles-anime/logo.svg" alt="" width="24" /> <b>Anime Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-school/"><img src="tiles-school/shots/cover.webp" alt="School Life Tiles" width="100%" /><br><img src="tiles-school/logo.svg" alt="" width="24" /> <b>School Life Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-school/"><img src="tiles-school/shots/cover.webp" alt="School Life Tiles" width="100%" /><br><img src="tiles-school/logo.svg" alt="" width="24" /> <b>School Life Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-japan/"><img src="tiles-japan/shots/cover.webp" alt="Japan Tiles" width="100%" /><br><img src="tiles-japan/logo.svg" alt="" width="24" /> <b>Japan Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-modern-japan/"><img src="tiles-modern-japan/shots/cover.webp" alt="Modern Japan Tiles" width="100%" /><br><img src="tiles-modern-japan/logo.svg" alt="" width="24" /> <b>Modern Japan Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-china/"><img src="tiles-china/shots/cover.webp" alt="China Tiles" width="100%" /><br><img src="tiles-china/logo.svg" alt="" width="24" /> <b>China Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-china/"><img src="tiles-china/shots/cover.webp" alt="China Tiles" width="100%" /><br><img src="tiles-china/logo.svg" alt="" width="24" /> <b>China Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-quest/"><img src="tiles-quest/shots/cover.webp" alt="Quest Tiles" width="100%" /><br><img src="tiles-quest/logo.svg" alt="" width="24" /> <b>Quest Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-quest-rooms/"><img src="tiles-quest-rooms/shots/cover.webp" alt="Quest Rooms" width="100%" /><br><img src="tiles-quest-rooms/logo.svg" alt="" width="24" /> <b>Quest Rooms</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-mecha/"><img src="tiles-mecha/shots/cover.webp" alt="Mecha Tiles" width="100%" /><br><img src="tiles-mecha/logo.svg" alt="" width="24" /> <b>Mecha Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-mecha/"><img src="tiles-mecha/shots/cover.webp" alt="Mecha Tiles" width="100%" /><br><img src="tiles-mecha/logo.svg" alt="" width="24" /> <b>Mecha Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-mecha-rooms/"><img src="tiles-mecha-rooms/shots/cover.webp" alt="Mecha Room Tiles" width="100%" /><br><img src="tiles-mecha-rooms/logo.svg" alt="" width="24" /> <b>Mecha Room Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-mecha-streets/"><img src="tiles-mecha-streets/shots/cover.webp" alt="Mecha Street Tiles" width="100%" /><br><img src="tiles-mecha-streets/logo.svg" alt="" width="24" /> <b>Mecha Street Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="tiles-far-future/"><img src="tiles-far-future/shots/cover.webp" alt="Far Future Tiles" width="100%" /><br><img src="tiles-far-future/logo.svg" alt="" width="24" /> <b>Far Future Tiles</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="tiles-far-future/"><img src="tiles-far-future/shots/cover.webp" alt="Far Future Tiles" width="100%" /><br><img src="tiles-far-future/logo.svg" alt="" width="24" /> <b>Far Future Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-far-future-rooms/"><img src="tiles-far-future-rooms/shots/cover.webp" alt="Far Future Room Tiles" width="100%" /><br><img src="tiles-far-future-rooms/logo.svg" alt="" width="24" /> <b>Far Future Room Tiles</b></a></td>
 <td align="center" valign="top" width="33%"><a href="tiles-far-future-streets/"><img src="tiles-far-future-streets/shots/cover.webp" alt="Far Future Street Tiles" width="100%" /><br><img src="tiles-far-future-streets/logo.svg" alt="" width="24" /> <b>Far Future Street Tiles</b></a></td>
-<td align="center" valign="top" width="33%"><a href="sounds-kenney-interface/"><img src="sounds-kenney-interface/shots/interface.webp" alt="Kenney Interface Sounds" width="100%" /><br><b>Kenney Interface Sounds</b></a></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="33%"><a href="sounds-kenney-interface/"><img src="sounds-kenney-interface/shots/interface.webp" alt="Kenney Interface Sounds" width="100%" /><br><b>Kenney Interface Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-freesound-notifications/"><img src="sounds-freesound-notifications/shots/picker.webp" alt="Freesound Notification Sounds" width="100%" /><br><b>Freesound Notification Sounds</b></a></td>
 <td align="center" valign="top" width="33%"><a href="sounds-sharpmush-notifications/"><img src="sounds-sharpmush-notifications/shots/picker.webp" alt="SharpMUSH Notification Sounds" width="100%" /><br><b>SharpMUSH Notification Sounds</b></a></td>
+</tr>
+<tr>
 <td align="center" valign="top" width="33%"><a href="sounds-sharpie/"><img src="sounds-sharpie/shots/picker.webp" alt="Sharpie Sounds" width="100%" /><br><b>Sharpie Sounds</b></a></td>
 </tr>
 </table>
@@ -156,7 +159,7 @@ Grouped by the `category` and `subcategory` each `package.yaml` declares. Add-on
 that join a package to `+help`, `+config`, `+app`, scenes, the portal or Duties; install them beside it.
 
 <!-- packages-table:begin (generated by tools/readme-packages-table.py) -->
-**124 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (1) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (23) · [Sounds](#sounds) (4)
+**127 packages:** [Game System](#game-system) (27) · [Roleplay](#roleplay) (3) · [Scenes](#scenes) (1) · [Community](#community) (2) · [Games](#games) (2) · [Themes](#themes) (6) · [Theme Styles](#theme-styles) (2) · [Tile Maps](#tile-maps) (23) · [Sounds](#sounds) (4)
 
 ### Game System
 
@@ -217,6 +220,7 @@ Ways for players to talk across the grid.
 | Package | Version | What it does | Add-ons |
 |---|---|---|---|
 | <img src="radio/logo.svg" alt="" width="20" /> [Radio](radio/)<br><sub>`radio`</sub> | 1.10.1 | +radio — frequencies to tune in to, speak on and recall, with moderators, admins and locks; the worked example of a system built on @feed | [+config](radio-config/) · [+help](radio-help/) · [scenes](radio-scene/) |
+| <img src="travel/logo.svg" alt="" width="20" /> [Travel](travel/)<br><sub>`travel`</sub> | 1.0.0 | +join and +summon to meet people, +port to open places, +ooc and +ic to leave the game world and come back, and an idle sweep | [+config](travel-config/) · [+help](travel-help/) |
 
 ### Games
 
