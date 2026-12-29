@@ -17,6 +17,8 @@ lines and listeners, and this package keeps the names, lists and rules.
 - `+radio <frequency>=<message>` speaks, and `.<frequency> <message>` is the short form. Start the message with
   `:` or `;` to pose. A frequency's name only needs enough letters to tell it from the others you are on.
   In the short form, leave out the spaces in its name: `.HarborWatch hello`.
+- `+radio/alias <frequency>=<name>` gives a frequency a short name of your own: after `+radio/alias Harbor Watch=hw`,
+  `.hw hello` speaks on Harbor Watch.
 - `+radio/recall <frequency>[=<lines>]` shows what was said last, 50 lines unless you ask for another number.
 - `+radio/gag`, `+radio/title`, `+radio/alterego` and `+radio/color` set how a frequency looks and sounds to you,
   and the name you speak under there.
@@ -27,10 +29,13 @@ lines and listeners, and this package keeps the names, lists and rules.
   runs it with `/modadd`, `/modrem`, `/admadd` and `/admrem`.
 - Moderators keep order: `+radio/restrict <frequency>=<player>/<duration>` stops someone speaking, and
   `/memadd` puts a player on a frequency's members list.
+- `+radio/options <frequency>/color=<colour>` gives a frequency its colour. A player who chose one with
+  `+radio/color` keeps theirs.
 - `+radio/lock <frequency>/talk=<lock>` decides who else may tune in and speak; members always may. `/moderate`
   and `/admin` locks decide who else moderates and runs it.
 - `+radio/options <frequency>/keep=<lines>` sets how many lines it keeps for recall (500 unless set), `/age` drops
   older lines, and `/length` refuses longer messages.
+- `+config radio/real-names=yes` shows the speaker's own name beside an alterego, as in `Nightowl (Mira)`.
 
 Two roles come with it: **Radio Admin** (`radio-admin`) creates frequencies and runs every one, and **Radio
 Moderator** (`radio-moderator`) moderates every one. Wizards can do both.
