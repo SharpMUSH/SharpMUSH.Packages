@@ -1,0 +1,105 @@
+# With discord-radio, +discord/channel links a frequency, its Discord channel is hidden from whoever may not tune in, and
+# lines go both ways once each. @discord and discordlink() stand in for the Discord plugin, which the test game lacks.
+stand_in_plugins: [discord]
+install: [discord, discord-channels, radio, discord-radio, groups, groups-radio, groups-discord]
+cleanup:
+  - "@hook/override @discord"
+  - "@command/delete @discord"
+  - "@function/delete discordlink"
+  - "@feed/undefine radio"
+players:
+  staff: { roles: [wizard, radio-admin, groups-admin] }
+  ann:
+  bo:
+unique: [said, posted, quiet, alias]
+# "think settled" gives the radio's tap, which runs after the line, time to finish.
+steps:
+  - god: "@create Discord stand-in"
+    capture: hook
+  - god: "&CALL Discord stand-in=$^@discord(/\\S+)? (.*)$:&LOG me=[v(LOG)]%r%1 %2"
+  - god: "@set Discord stand-in/CALL=regexp"
+  - god: "@set Discord stand-in=!no_command"
+  - god: "@command/add @discord"
+  - god: "@hook/override @discord=Discord stand-in,CALL"
+  - god: "&LINKSTATE Discord stand-in=if(strlen(%1),if(strmatch(%1,name),police,),v(STATE))"
+  - god: "&STATE Discord stand-in=#-1 NO SUCH LINK"
+  - god: "@function discordlink=Discord stand-in,LINKSTATE"
+  - as: staff
+    run: +radio/create Police
+    sees: Created Police.
+  - as: staff
+    run: +discord/channel Police=1427000000000000101
+    sees: only staff with discord.admin can hide its Discord channel
+  - god: "@role/assign ${staff}=discord-admin"
+  - as: ann
+    run: +discord/channel Police=1427000000000000101
+    sees: Permission denied.
+  - as: staff
+    run: +discord/channel Police=1427000000000000101
+    sees: [Police goes to Discord channel 1427000000000000101, Only players who may join Police will see its Discord channel]
+  - eval: "get(Discord stand-in/LOG)"
+    sees: "/link 1427000000000000101=LOCK`READ/1"
+  - as: staff
+    run: "+radio/lock Police/talk==${ann}|=${staff}"
+  - eval: "u(${object:discord-channels/links}/FUN`ASK,radio,MAYREAD,${bo},1)[u(${object:discord-channels/links}/FUN`ASK,radio,MAYREAD,${ann},1)]"
+    is: "01"
+    because: only who may tune in sees the Discord channel
+  - as: ann
+    run: +radio/join Police
+  - as: ann
+    run: +radio Police=${quiet}
+  - god: think settled
+  - eval: "feedinfo(discord/1427000000000000101,messages)"
+    is: "0"
+    because: nothing is sent until Discord has hidden the channel
+  - god: "&STATE Discord stand-in=locked"
+  - as: ann
+    run: +radio Police=${said}
+  - god: think settled
+  - eval: "feedmsg(feedinfo(discord/1427000000000000101,last),text)|[feedmsg(feedinfo(discord/1427000000000000101,last),speaker)]"
+    sees: ["${said}|", "${ann}:"]
+  - as: staff
+    run: "@trigger/args ${object:discord-radio/radio_source}/SOURCE`RADIO`SAY=place,1,speaker,%:,style,say,text,${posted}"
+  - god: think settled
+  - heard: ann
+    containing: ${posted}
+    count: 1
+  - eval: "feedinfo(discord/1427000000000000101,messages)"
+    is: "1"
+    because: a line that came from Discord does not go back
+  - as: ann
+    run: +radio/alterego Police=Nightowl
+  - as: ann
+    run: +radio Police=${alias}
+  - god: think settled
+  - eval: "feedmsg(feedinfo(discord/1427000000000000101,last),text)|[feedmsg(feedinfo(discord/1427000000000000101,last),display)]"
+    is: "${alias}|Nightowl"
+  - as: staff
+    run: +discord/channel/open Police
+  - as: staff
+    run: +discord/channel/unrestricted Police
+    sees: Only characters speak on the radio
+  - as: staff
+    run: +discord/channel/remove Police
+    sees: Police no longer goes to Discord channel 1427000000000000101.
+  - as: staff
+    run: "+group/create Dock Guard=${ann.name}"
+    sees: is a group now
+  - as: staff
+    run: "+group/frequency Dock Guard=Harbour Net"
+    sees: is a new radio frequency
+  - god: "&LOG Discord stand-in"
+  - as: staff
+    run: "+group/discord Dock Guard=new"
+    sees: Asking Discord for a new channel for Harbour Net.
+  - eval: "get(Discord stand-in/LOG)"
+    sees: "/create Harbour Net=LOCK`READ/1"
+  - as: staff
+    run: "@trigger ${object:discord-channels/links}/DISCORD`CREATED=1427000000000000102,Harbour Net"
+    sees: Only players who may join Harbour Net see it.
+  - as: ann
+    run: "+group Dock Guard"
+    sees: "#police (Harbour Net)"
+  - as: staff
+    run: "+group/delete Dock Guard=confirm"
+  - god: "@destroy/override Discord stand-in"
