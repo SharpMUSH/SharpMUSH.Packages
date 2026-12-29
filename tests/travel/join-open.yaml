@@ -1,0 +1,79 @@
+# +join goes straight to somebody in a room on the +port list, or where a scene the player may join is running, and to
+# a place by name. It asks first when the person can't be found, when the room is on neither, and while an invite-only
+# scene keeps the player out; +port refuses such a room.
+install: [scene, travel, travel-help, travel-config]
+players:
+  ann: { room: hall }
+  bo: { room: bridge }
+  cy: { room: hall }
+unique: [harbor, tale, plot]
+steps:
+  - god: "@role/assign ${ann}=approved"
+  - god: "@role/assign ${bo}=approved"
+  - god: "@role/assign ${cy}=approved"
+  - eval: loc(${bo})
+    capture: bridge
+  - eval: loc(${ann})
+    capture: hall
+  - eval: name(${bridge},Q${harbor})
+  - as: ann
+    run: +join ${bo.name}
+    sees: You asked to join ${bo.name}.
+  - eval: set(${bridge},JUMP_OK)
+  - as: ann
+    run: +join ${bo.name}
+    not_sees: You asked to join
+  - eval: strmatch(loc(${ann}),${bridge})
+    is: "1"
+  - heard: bo
+    containing: ${ann.name} has joined you.
+    count: 1
+  - as: bo
+    run: +join/accept
+    sees: Nobody is waiting for your answer.
+  - as: cy
+    run: +join q${harbor}
+  - eval: strmatch(loc(${cy}),${bridge})
+    is: "1"
+    because: +join takes the name of an open place too
+  - as: cy
+    run: +join Nowhere${tale}
+    sees: There is no character or open place called Nowhere${tale}.
+  - eval: tel(${ann},${hall})[tel(${cy},${hall})]
+  - eval: set(${bo},UNFINDABLE)
+  - as: ann
+    run: +join ${bo.name}
+    sees: You asked to join ${bo.name}.
+  - as: ann
+    run: +join/cancel
+  - eval: set(${bo},!UNFINDABLE)
+  - eval: set(${bridge},!JUMP_OK)
+  - as: bo
+    run: +scene/create Q${tale}
+  - as: ann
+    run: +join ${bo.name}
+    sees: joins it.
+    not_sees: You asked to join
+    because: +scene/go goes to an open scene without asking
+  - eval: strmatch(loc(${ann}),${bridge})
+    is: "1"
+  - eval: tel(${ann},${hall})[set(${bridge},JUMP_OK)]
+  - eval: scenewhere(${bridge})
+    capture: scene
+  - as: bo
+    run: +scene/policy ${scene}=invite-only
+  - as: ann
+    run: +port q${harbor}
+    sees: An invite-only scene is running in Q${harbor}
+  - as: ann
+    run: +join ${bo.name}
+    sees: You asked to join ${bo.name}.
+  - as: bo
+    run: +scene/invite ${scene}=${ann.name}
+  - as: ann
+    run: +port q${harbor}
+    sees: Scene ${scene} is running here.
+  - eval: strmatch(loc(${ann}),${bridge})
+    is: "1"
+  - as: bo
+    run: +scene/finish ${scene}

@@ -1,0 +1,73 @@
+# +ooc goes to the chosen room and +ic comes back, rooms are marked in or out of character, and the sweep leaves
+# people who are not idle alone. Before anybody is swept, only the hall counts as in character, so the sweep reaches
+# nobody from another test in the same game.
+install: [travel, travel-help, travel-config]
+players:
+  ann: { room: hall }
+  staff: { room: office, roles: [royalty] }
+unique: [lounge]
+steps:
+  - as: ann
+    run: +ooc
+    sees: Staff have not chosen an out-of-character room.
+  - as: ann
+    run: +ic
+    sees: You have no place to go back to.
+  - eval: dig(Q${lounge})
+  - eval: first(lsearch(all,type,room,name,Q${lounge}))
+    capture: room
+  - god: +config travel/ooc-room=${room}
+  - as: ann
+    run: +travel
+    sees: [ in character, "Q${lounge}" ]
+  - eval: loc(${ann})
+    capture: hall
+  - as: ann
+    run: +ooc hello
+    sees: type ooc <text>
+  - as: ann
+    run: +ooc
+    sees: Q${lounge}
+  - as: ann
+    run: +travel
+    sees: out of character
+  - as: ann
+    run: +return
+  - eval: strmatch(loc(${ann}),${hall})
+    is: "1"
+  - as: staff
+    run: +travel/here ooc
+    sees: This room counts as OOC.
+  - as: staff
+    run: +travel/zone ooc
+    sees: This room is in no zone.
+  - as: staff
+    run: +travel/places
+    sees: OOC
+  - as: staff
+    run: +travel/here none
+    sees: This room counts as IC.
+  - as: staff
+    run: +travel/sweep
+    sees: Nobody has been idle for 4 hours.
+  - god: +config travel/unmarked=ooc
+  - god: "&TRAVEL`PLACE ${hall}=IC"
+  - god: "&DATA`CONFIG`SWEEP-AFTER ${object:travel/travel}=0"
+  - as: staff
+    run: +travel/sweep
+    sees: Swept
+  - eval: strmatch(loc(${ann}),${room})
+    is: "1"
+  - heard: ann
+    containing: +ic takes you back
+    count: 1
+  - as: ann
+    run: +ic
+  - eval: strmatch(loc(${ann}),${hall})
+    is: "1"
+  - as: ann
+    run: +help travel staff
+    not_sees: idle sweep
+  - as: staff
+    run: +help travel staff
+    sees: JUMP_OK
