@@ -263,10 +263,10 @@ objects:
         value: |-
           @include/args %!/INC`MOVE=who,%q<meet_mover>,to,loc(%q<meet_to>),how,if(strmatch(%q<meet_mover>,%:),to join [name(%q<meet_to>)],at [name(%q<meet_to>)]'s side); @pemit %q<meet_to>=notice(TRAVEL,[name(%q<meet_mover>)] has joined you.,ok)
         flags: [cmdsyntax]
-      # The one place that moves anybody. %<who> goes to the room %<to>.
+      # The one place that moves anybody. %<who> goes to the room %<to>. God can't be moved, for one, and that stops the command.
       INC`MOVE:
         value: |-
-          @tel/silent %<who>=%<to>
+          @tel/silent %<who>=%<to>; @assert strmatch(objid(loc(%<who>)),objid(%<to>))=@pemit %#=notice(TRAVEL,[name(%<who>)] could not be moved to [name(%<to>)].,error)
         flags: [cmdsyntax]
 
       # ---- +port and +getlost ----------------------------------------------------------------
@@ -323,7 +323,7 @@ objects:
         flags: [cmdsyntax]
       CMD`IC:
         value: |-
-          $(?is)^\+(ic|return)(?\: +.*)?$:think setq(ic_to,get(%#/TRAVEL`BACK)); @assert isobjid(%q<ic_to>)=@pemit %#=notice(TRAVEL,You have no place to go back to. +ic returns you to where +ooc or the idle sweep took you from.,warn); @break strmatch(%q<ic_to>,objid(loc(%#)))={&TRAVEL`BACK %#; @pemit %#=notice(TRAVEL,You are there already.,warn)}; @break u(%!/FUN`HELD,%:)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%:),warn); &TRAVEL`BACK %#; @include/args %!/INC`MOVE=who,%:,to,%q<ic_to>
+          $(?is)^\+(ic|return)(?\: +.*)?$:think setq(ic_to,get(%#/TRAVEL`BACK)); @assert isobjid(%q<ic_to>)=@pemit %#=notice(TRAVEL,You have no place to go back to. +ic returns you to where +ooc or the idle sweep took you from.,warn); @break strmatch(%q<ic_to>,objid(loc(%#)))={&TRAVEL`BACK %#; @pemit %#=notice(TRAVEL,You are there already.,warn)}; @break u(%!/FUN`HELD,%:)=@pemit %#=notice(TRAVEL,u(%!/FUN`HELD`WHY,%:),warn); @include/args %!/INC`MOVE=who,%:,to,%q<ic_to>; &TRAVEL`BACK %#
         flags: [regexp, cmdsyntax]
 
       # ---- +travel ---------------------------------------------------------------------------
@@ -358,7 +358,7 @@ objects:
       # Moves everybody in sweep_idlers.
       INC`SWEEP:
         value: |-
-          @dolist/inline %q<sweep_idlers>={&TRAVEL`BACK ##=objid(loc(##)); @pemit ##=notice(TRAVEL,You were idle for more than [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))]%, so you were moved from [name(loc(##))]. +ic takes you back.,info); @include/args %!/INC`MOVE=who,##,to,u(%!/FUN`SWEEP`TO,##)}
+          @dolist/inline %q<sweep_idlers>={&TRAVEL`BACK ##=objid(loc(##)); @pemit ##=notice(TRAVEL,You were idle for more than [u(%!/FUN`SPAN,v(DATA`CONFIG`SWEEP-AFTER))]%, so you were moved from [name(loc(##))]. +ic takes you back.,info); @include/nobreak/args %!/INC`MOVE=who,##,to,u(%!/FUN`SWEEP`TO,##)}
         flags: [cmdsyntax]
       FUN`SWEEP`TO:
         value: |-
