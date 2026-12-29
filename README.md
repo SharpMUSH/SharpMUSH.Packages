@@ -22,7 +22,8 @@ back if you change your mind.
 - **Duties.** Short adventures a party plays together with `+duty`, from challenge to challenge. Players write
   them as a map of steps in the portal, staff approve them, and the rolls come from whichever sheet the game uses.
 - **Things to do on the grid.** Ninefold, a card game for two on a three-by-three board; Radio, frequencies players
-  tune in to and speak on; verse and canon details for scenes; and roll tables for the GM.
+  tune in to and speak on; Calls, in-character phone calls and text messages; verse and canon details for scenes; and roll
+  tables for the GM.
 - **Tiles for your maps.** Six pixel tile sets that draw a World map in six ages, from coral reefs to gardens in the sky.
   Seven more go with a theme: a Western town, a gothic city, a gaslit one, a fishing harbour, a rose garden by a lake,
   a mountain sanctuary and a rusting port.
