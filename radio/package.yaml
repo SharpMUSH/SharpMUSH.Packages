@@ -501,14 +501,17 @@ objects:
       # INC`API` routines are run from an admin object, with @trigger/inline/nobreak/spoof/args on this object. They
       # don't check who asked, so the caller does. A frequency is its id throughout.
       # INC`API`CREATE=name,<name>,category,<category>,admin,<player>: a new frequency. Its first admin is the player, or
-      # nobody. Sets radio_frequency to its id, and radio_error to nothing, or to why there is none.
+      # nobody. Sets radio_frequency to its id, and radio_error to nothing, or to why there is none. The room it asks for is
+      # five attributes for the frequency and three for its locks.
       INC`API`CREATE: |-
         think setqm(radio_frequency,,
-        radio_error,u({{radio}}/FUN`CHECK`NAME,trim(%<name>))); @break strlen(%q<radio_error>); @assert u({{radio}}/FUN`ROOM,5)={think setq(radio_error,The radio has no room for another frequency.)}; think setq(radio_frequency,inc(get({{radio}}/DATA`COUNTER))); &DATA`COUNTER {{radio}}=%q<radio_frequency>; &DATA`FREQUENCY`%q<radio_frequency>`NAME {{radio}}=trim(%<name>); @if strlen(%<category>)={&DATA`FREQUENCY`%q<radio_frequency>`CATEGORY {{radio}}=%<category>}; @if strlen(%<admin>)={&DATA`FREQUENCY`%q<radio_frequency>`LIST`ADMIN {{radio}}=objid(%<admin>)}
+        radio_error,u({{radio}}/FUN`CHECK`NAME,trim(%<name>))); @break strlen(%q<radio_error>); @assert u({{radio}}/FUN`ROOM,8)={think setq(radio_error,The radio has no room for another frequency.)}; think setq(radio_frequency,inc(get({{radio}}/DATA`COUNTER))); &DATA`COUNTER {{radio}}=%q<radio_frequency>; &DATA`FREQUENCY`%q<radio_frequency>`NAME {{radio}}=trim(%<name>); @if strlen(%<category>)={&DATA`FREQUENCY`%q<radio_frequency>`CATEGORY {{radio}}=%<category>}; @if strlen(%<admin>)={&DATA`FREQUENCY`%q<radio_frequency>`LIST`ADMIN {{radio}}=objid(%<admin>)}
       # INC`API`LOCK=frequency,<id>,talk,<lock>,moderate,<lock>: sets each lock that is given; the lock default puts back
-      # the radio's own. Then whoever may no longer tune in to the frequency is tuned out.
+      # the radio's own. Then whoever may no longer tune in to the frequency is tuned out. Sets radio_error to nothing, or
+      # to why no lock was changed.
       INC`API`LOCK: |-
-        @assert strlen(u({{radio}}/FUN`NAME,%<frequency>)); @if strmatch(%<talk>,default)={&DATA`FREQUENCY`%<frequency>`LOCK`TALK {{radio}}},{@if strlen(%<talk>)={&DATA`FREQUENCY`%<frequency>`LOCK`TALK {{radio}}=%<talk>}}; @if strmatch(%<moderate>,default)={&DATA`FREQUENCY`%<frequency>`LOCK`MODERATE {{radio}}},{@if strlen(%<moderate>)={&DATA`FREQUENCY`%<frequency>`LOCK`MODERATE {{radio}}=%<moderate>}}; @dolist/inline feedwho(radio/%<frequency>)={@if not(u({{radio}}/FUN`CAN`JOIN,%<frequency>,##))={@feed/leave radio/%<frequency>=##}}
+        think setqm(radio_error,,
+        lock_new,add(cand(strlen(%<talk>),not(strmatch(%<talk>,default)),not(hasattr({{radio}},DATA`FREQUENCY`%<frequency>`LOCK`TALK))),cand(strlen(%<moderate>),not(strmatch(%<moderate>,default)),not(hasattr({{radio}},DATA`FREQUENCY`%<frequency>`LOCK`MODERATE))))); @assert strlen(u({{radio}}/FUN`NAME,%<frequency>)); @assert cor(eq(%q<lock_new>,0),u({{radio}}/FUN`ROOM,inc(%q<lock_new>)))={think setq(radio_error,The radio has no room for the locks of [u({{radio}}/FUN`NAME,%<frequency>)]: an object holds at most [config(max_attrs_per_obj)] attributes.)}; @if strmatch(%<talk>,default)={&DATA`FREQUENCY`%<frequency>`LOCK`TALK {{radio}}},{@if strlen(%<talk>)={&DATA`FREQUENCY`%<frequency>`LOCK`TALK {{radio}}=%<talk>}}; @if strmatch(%<moderate>,default)={&DATA`FREQUENCY`%<frequency>`LOCK`MODERATE {{radio}}},{@if strlen(%<moderate>)={&DATA`FREQUENCY`%<frequency>`LOCK`MODERATE {{radio}}=%<moderate>}}; @dolist/inline feedwho(radio/%<frequency>)={@if not(u({{radio}}/FUN`CAN`JOIN,%<frequency>,##))={@feed/leave radio/%<frequency>=##}}
       # INC`API`TUNEIN=frequency,<id>,player,<player> tunes a player in who may be, and INC`API`TUNEOUT tunes them out.
       INC`API`TUNEIN: |-
         @assert cand(strlen(u({{radio}}/FUN`NAME,%<frequency>)),not(feedmember(radio/%<frequency>,%<player>)),u({{radio}}/FUN`CAN`JOIN,%<frequency>,%<player>)); @feed/join radio/%<frequency>=%<player>
@@ -520,7 +523,7 @@ objects:
       # u(Radio/FUN`API`FIND,<name>): the id of the frequency with that name, or nothing. It finds frequencies the player
       # asking may not tune in to.
       FUN`API`FIND: |-
-        first(squish(iter(u({{radio}}/FUN`IDS),if(strmatch(u({{radio}}/FUN`NAME,%i0),trim(%0)),%i0))))
+        first(squish(iter(u({{radio}}/FUN`IDS),if(not(comp(lcstr(u({{radio}}/FUN`NAME,%i0)),lcstr(trim(%0)))),%i0))))
       # u(Radio/FUN`API`NAME,<id>): its name.
       FUN`API`NAME: |-
         u({{radio}}/FUN`NAME,%0)
@@ -598,7 +601,7 @@ objects:
         - `+radio/restrict <frequency>=<player>/<duration>` stops a player speaking there, for `30m`, `2h` or `7d`. With no duration it lasts until lifted. They can still listen.
         - `+radio/unrestrict <frequency>=<player>` lifts it.
         - `+radio/memadd <frequency>=<player>` puts a player on the frequency's members list. A member may tune in and speak whatever the talk lock says, so this lets one player on to a locked frequency.
-        - `+radio/memrem <frequency>=<player>` takes them off it. A player the talk lock does not pass is tuned out.
+        - `+radio/memrem <frequency>=<player>` takes them off it. A player who can no longer tune in is tuned out.
 
         Members can always tune in and speak, whatever the talk lock says. That is how a closed frequency lets its people in: lock it to nobody else and add them as members.
       HELP`RADIO`ADMINS: |-
