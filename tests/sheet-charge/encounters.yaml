@@ -1,0 +1,150 @@
+# The Charge sheet: starting, joining or +encounter/use makes an encounter a person's active one, and commands without a
+# number use it from any room. A number and a slash name another encounter for one command and leave the active one
+# as it is, so staff and GMs look in. Where someone is in or runs an encounter in the room they walk into, that one
+# is active there.
+install: [sheet-charge]
+players:
+  keeper: { room: office, roles: [charge-sheet-keeper] }
+  gm: { room: cave }
+  ann: { room: cave }
+  bo: { room: road }
+steps:
+  - eval: loc(${gm})
+    capture: cave
+  - eval: loc(${bo})
+    capture: road
+  - as: gm
+    run: +encounter
+    sees: There is no encounter here, and you are in none. +encounter/start begins one.
+  - as: gm
+    run: +encounter/start Ambush
+    sees: starts encounter
+  - eval: get(${gm}/CHARGE`USING)
+    capture: one
+  - as: ann
+    run: +encounter/join
+    sees: "${ann.name} joins encounter ${one}: Ambush."
+  - as: ann
+    run: +encounter/join
+    sees: You are in encounter ${one} already.
+  - as: gm
+    run: +encounter
+    sees: ["Encounter ${one}: Ambush", "This is your active encounter: commands without a number use it."]
+  - as: gm
+    run: +encounter/threat Guards=4 low standard
+    sees: brings a threat into encounter ${one}
+  - as: bo
+    run: +encounter/start Chase
+  - eval: get(${bo}/CHARGE`USING)
+    capture: two
+  # The keeper looks in from the office and stays without an active encounter.
+  - as: keeper
+    run: +encounter
+    sees: There is no encounter here, and you are in none.
+  - as: keeper
+    run: +encounter/list
+    sees: ["Ambush", "Chase"]
+  - as: ann
+    run: +encounter/list
+    sees: ["Ambush", "active, joined"]
+    not_sees: "Chase"
+  - as: keeper
+    run: +encounter ${one}
+    sees: ["Ambush", "+encounter/use ${one} makes this one active."]
+  - as: keeper
+    run: +encounter/use ${two}
+    sees: "Encounter ${two}: Chase is your active encounter."
+  - as: keeper
+    run: +encounter/tick ${one}/guards=2
+    sees: "${keeper.name} ticks Guards"
+  - heard: ann
+    containing: "${keeper.name} ticks Guards"
+    count: 1
+  - heard: keeper
+    containing: "${keeper.name} ticks Guards"
+    count: 1
+    because: the keeper is in another room, and hears it once
+  - as: keeper
+    run: +encounter ${one}
+    sees: "Your active encounter is still encounter ${two}: Chase."
+  - as: keeper
+    run: +encounter/use
+    sees: "Your active encounter is encounter ${two}: Chase. +encounter/use <n> picks another."
+  - as: keeper
+    run: +encounter
+    sees: "Encounter ${two}: Chase"
+  # A member's copy can be named too, and the member's sheet stays as it is.
+  - as: keeper
+    run: +sheet/stress ${one}/${ann.name}=+1
+    sees: ["${ann.name} has 1 of 4 stress", "copy in encounter ${one}"]
+  - eval: get(${ann}/CHARGE`STRESS)
+    is: ""
+  - as: keeper
+    run: +sheet/stress ${two}/${ann.name}=+1
+    sees: "${ann.name} is not in encounter ${two}."
+  - as: bo
+    run: +sheet/stress ${one}/+1
+    sees: "${bo.name} is not in encounter ${one}."
+  # The GM walks to the road: their own encounter stays the active one.
+  - god: "@tel ${gm}=${road}"
+  - as: gm
+    run: +encounter
+    sees: ["Encounter ${one}: Ambush", "Also here: encounter ${two}: Chase."]
+  - as: gm
+    run: +encounter/danger Alarm=4
+    sees: starts a danger clock in encounter ${one}
+  - as: gm
+    run: +encounter/danger ${two}/Alarm=4
+    sees: "Only encounter ${two}'s GM, ${bo.name}, and sheet keepers do that."
+  - as: gm
+    run: +encounter/tick 999/guards
+    sees: There is no encounter 999.
+  - as: gm
+    run: +encounter/use ${two}
+    sees: You are not in encounter ${two}. +encounter/join ${two} takes part.
+  # Joining takes over, and says so.
+  - god: "@tel ${ann}=${road}"
+  - as: ann
+    run: +encounter/join
+    sees: "Encounter ${two}: Chase is your active encounter in place of encounter ${one}: Ambush."
+  # Back in the cave, the one she is in there is active again; a pick made in the room holds.
+  - god: "@tel ${ann}=${cave}"
+  - as: ann
+    run: +encounter
+    sees: "Encounter ${one}: Ambush"
+  - as: ann
+    run: +encounter/use ${two}
+    sees: "Encounter ${two}: Chase is your active encounter. You roll from your copy in it while you are in"
+  - as: ann
+    run: +encounter
+    sees: "Encounter ${two}: Chase"
+  - as: ann
+    run: +encounter/leave
+    sees: You leave encounter ${two}.
+  - as: ann
+    run: +encounter/leave
+    sees: "${ann.name} leaves encounter ${one}."
+  # Someone in no encounter is asked when there are several.
+  - as: bo
+    run: +encounter/start Talk
+    sees: "is your active encounter in place of encounter ${two}: Chase."
+  - god: "@tel ${ann}=${road}"
+  - as: ann
+    run: +encounter
+    sees: ["Chase", "Talk"]
+  - as: ann
+    run: +encounter/end
+    sees: There are several encounters here. +encounter/list shows them, and a number and a slash name one for one command
+  # Ending: the active one by itself, another by its number.
+  - as: bo
+    run: +encounter/end
+    sees: "ends encounter"
+  - as: keeper
+    run: +encounter/end ${one}
+    sees: "Encounter ${one} is over: Ambush."
+  - as: keeper
+    run: +encounter/use
+    sees: "Your active encounter is encounter ${two}: Chase."
+  - as: bo
+    run: +encounter/end
+    sees: "ends encounter ${two}: Chase."

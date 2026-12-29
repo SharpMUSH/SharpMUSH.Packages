@@ -3,12 +3,16 @@ health in it stay in it, so a fight that runs over several days, or two scenes a
 
 ## Taking part
 
-- `+encounter` lists the encounters in your room and the ones you are in.
+- `+encounter` shows your active encounter; `+encounter/list` lists the ones here and yours, with their numbers.
 - `+encounter/join` takes part with a copy of your sheet as it is now.
 - While you are in the encounter's room, `+check` rolls your copy's stats, and the meters and companions change
   your copy there. Anywhere else, your sheet.
-- `+encounter/use <n>` picks which copy you play from, when you are in more than one here.
+- `+encounter/use <n>` makes another encounter your active one.
 - `+encounter/leave` comes out, and your copy is gone.
+
+Your active encounter is the one your commands use when you leave out the number. Starting or joining an
+encounter makes it active. To use a different one for a single command, put its number and a slash first, such
+as `+encounter 3` or `+foe/mark 3/wolf 1`; your active encounter does not change.
 
 ## Running one
 
@@ -24,7 +28,7 @@ health in it stay in it, so a fight that runs over several days, or two scenes a
 The GM adds foes from the game's bestiary: `+foe/bestiary` lists the kinds with their rank and nature, and
 `+foe/add wolf=2` brings in Wolf 1 and Wolf 2. Each foe has a progress track of ten boxes, as a vow does.
 
-- `+foe` lists the foes in the encounter; `+foe <foe>` shows one, with its features, drives and tactics.
+- `+foe` lists the foes in your active encounter; `+foe <foe>` shows one, with its features, drives and tactics.
 - When you strike or gain ground, `+foe/mark <foe>` marks progress by its rank, as `+vow/mark` does.
 - `+foe/end <foe>` makes the progress roll to end the fight: a strong hit beats the foe, a weak hit beats it at a
   cost the GM names, and a miss turns the fight against you.

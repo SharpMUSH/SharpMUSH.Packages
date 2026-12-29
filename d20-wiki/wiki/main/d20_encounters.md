@@ -3,12 +3,16 @@ in it, so a fight that runs over several days, or two scenes at once, never mix.
 
 ## Taking part
 
-- `+encounter` lists the encounters in your room and the ones you are in.
+- `+encounter` shows your active encounter; `+encounter/list` lists the ones here and yours, with their numbers.
 - `+encounter/join` takes part with a copy of your sheet as it is now.
 - While you are in the encounter's room, `+check`, damage, healing, coin and gear use your copy there.
   Anywhere else, your sheet.
-- `+encounter/use <n>` picks which copy you roll from, when you are in more than one here.
+- `+encounter/use <n>` makes another encounter your active one.
 - `+encounter/leave` comes out, and your copy is gone.
+
+Your active encounter is the one your commands use when you leave out the number. Starting or joining an
+encounter makes it active. To use a different one for a single command, put its number and a slash first, such
+as `+encounter 3` or `+foe/damage 3/goblin 1=5`; your active encounter does not change.
 
 ## Running one
 
@@ -25,7 +29,7 @@ The GM adds foes from the game's bestiary: `+foe/bestiary` lists the kinds, with
 and attack, and `+foe/add goblin=3` brings in Goblin 1, Goblin 2 and Goblin 3. Each keeps its own hit points
 and conditions, and they all go when the encounter ends.
 
-- `+foe` lists the foes in the encounter; `+foe <foe>` shows one.
+- `+foe` lists the foes in your active encounter; `+foe <foe>` shows one.
 - `+check <trait>=<foe>` rolls against that foe's AC.
 - The GM rolls a foe's attack with `+foe/attack <foe>=<name>/<AC>`. A hit takes the damage off that member's
   copy. A natural 20 always hits and doubles the damage dice.

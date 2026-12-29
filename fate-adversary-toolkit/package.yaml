@@ -1,7 +1,7 @@
 format: "1.28"
 package: fate-adversary-toolkit
 title: "Fate Adversary Toolkit (unofficial)"
-version: 1.2.1
+version: 1.3.0
 authors: [SharpMUSH]
 description: "Opposition for the Fate sheet, after the Fate Adversary Toolkit: a library of ready adversaries (threats, hitters, bosses and fillers) that +adversary/make copies into +npc at your game's power level, +adversary/build to make one by type from its skills, filler mobs that thin as they take stress, hazards, blocks and distractions in an encounter with +obstacle, countdowns with +countdown, and resistances and limitations on any NPC. Based on the Fate Adversary Toolkit SRD under CC BY 3.0. An unofficial fan package, not affiliated with or endorsed by Evil Hat Productions."
 license: MIT
@@ -17,7 +17,7 @@ verified_server: "1.2.0"
 # this too; there is no permission of its own.
 depends:
   - package: sheet-fate
-    version: ">=1.4 <2.0"
+    version: ">=1.10 <2.0"
     source:
       repo: https://github.com/SharpMUSH/SharpMUSH.Packages
       path: sheet-fate/
@@ -505,24 +505,32 @@ objects:
         flags: [funsyntax]
       INC`COMMAND`RUN:
         value: |-
-          @assert hastype(%#,player)=@pemit %#=notice(ucstr(%<word>),Only players use +%<word>.,warn); think u(%!/FUN`COMMAND`PARSE,%<word>,%<table>,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(%q<cmd_tag>,Use one switch at a time.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(%q<cmd_tag>,+%q<cmd_word> has no /%q<cmd_switch> switch.[u(%!/FUN`HINT,SWITCHES,%q<cmd_word>)],warn); @include %!/INC`%q<cmd_route>
+          @assert hastype(%#,player)=@pemit %#=notice(ucstr(%<word>),Only players use +%<word>.,warn); think u(%!/FUN`COMMAND`PARSE,%<word>,%<table>,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(%q<cmd_tag>,Use one switch at a time.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(%q<cmd_tag>,+%q<cmd_word> has no /%q<cmd_switch> switch.[u(%!/FUN`HINT,SWITCHES,%q<cmd_word>)],warn); @assert cor(not(strlen(%q<cmd_encounter>)),hasattr({{sheet-fate/encounters}},ENC`%q<cmd_encounter>))=@pemit %#=notice(%q<cmd_tag>,There is no encounter %q<cmd_encounter>.,warn); @include %!/INC`%q<cmd_route>
         flags: [cmdsyntax]
       # %0 the word, %1 its route table, %2 the switches and %3 the argument, as typed. Sets cmd_word, cmd_tag,
       # cmd_switch_list, cmd_switch, cmd_argument, cmd_has_equals, cmd_left_side and cmd_right_side around the
       # first =, cmd_route (the INC` routine to run), viewer_objid and viewer_keeper.
+      # A number and a slash before the argument name an encounter for this one command: cmd_encounter is the number,
+      # and cmd_argument what follows the slash. +obstacle/roll 3/vat is +obstacle/roll vat in encounter 3.
       FUN`COMMAND`PARSE:
         value: |-
           setqm(cmd_word,lcstr(%0),
           cmd_tag,ucstr(%0),
           cmd_switch_list,lcstr(trim(edit(%2,/,%b))),
           cmd_switch,first(%q<cmd_switch_list>),
-          cmd_argument,trim(%3),
-          cmd_has_equals,strmatch(%3,*=*),
-          cmd_left_side,trim(before(%3,=)),
-          cmd_right_side,trim(after(%3,=)),
+          cmd_encounter,if(cand(u(%!/FUN`COMMAND`NUMBERED,%1),regmatch(%3,^ *%[0-9%]+ */)),trim(before(%3,/))),
+          cmd_argument,trim(if(strlen(%q<cmd_encounter>),after(%3,/),%3)),
+          cmd_has_equals,strmatch(%q<cmd_argument>,*=*),
+          cmd_left_side,trim(before(%q<cmd_argument>,=)),
+          cmd_right_side,trim(after(%q<cmd_argument>,=)),
           cmd_route,get(%!/DATA`ROUTE`%1`[if(strlen(%q<cmd_switch>),ucstr(%q<cmd_switch>),if(strlen(%q<cmd_argument>),ARG,BARE))]),
           viewer_objid,objid(%#),
           viewer_keeper,u({{sheet-fate/sheet}}/FUN`PERM`KEEPER,%#))
+        flags: [funsyntax]
+      # %0 the route table, after cmd_switch is set: whether this command takes an encounter's number and a slash first.
+      FUN`COMMAND`NUMBERED:
+        value: |-
+          cor(cand(strmatch(%0,OBSTACLE),not(strmatch(%q<cmd_switch>,list))),cand(strmatch(%0,ADVERSARY),strmatch(%q<cmd_switch>,mob)))
         flags: [funsyntax]
 
       # ---- guards -----------------------------------------------------------------
@@ -541,17 +549,22 @@ objects:
         value: |-
           think setq(tpl_peak,if(strlen(%<peak>),u({{sheet-fate/sheet}}/FUN`LADDER`READ,%<peak>),u(%!/FUN`PEAK))); @assert cand(isint(%q<tpl_peak>),gte(%q<tpl_peak>,0),lte(%q<tpl_peak>,8))=@pemit %#=notice(%q<cmd_tag>,The PCs' best skill is a rating from 0 to 8%, or a ladder word such as great.,warn)
         flags: [cmdsyntax]
-      # The encounter your commands go to here, which you run: enc_id and enc_room (the sheet's own guards).
-      # The encounter here that the player's play goes to, as the sheet picks it: enc_id and enc_room.
+      # The encounter a command acts in, as the sheet picks it: the one named before a slash, else the player's active one,
+      # else the only one here. Sets enc_id and enc_room.
       INC`NEED`ENC:
         value: |-
-          think setqm(enc_here,u({{sheet-fate/sheet}}/FUN`ENC`HERE,%l),enc_id,firstof(u({{sheet-fate/sheet}}/FUN`ENC`PICK,%#),if(eq(words(%q<enc_here>),1),%q<enc_here>))); @assert strlen(%q<enc_id>)=@pemit %#=notice(%q<cmd_tag>,if(words(%q<enc_here>),There are [words(%q<enc_here>)] encounters here: +encounter/use <number> picks yours.,There is no encounter here. +encounter/start begins one.),warn); think setq(enc_room,get({{sheet-fate/encounters}}/ENC`%q<enc_id>))
+          think setqm(enc_here,u({{sheet-fate/sheet}}/FUN`ENC`HERE,%l),enc_id,firstof(%q<cmd_encounter>,u({{sheet-fate/sheet}}/FUN`ENC`PICK,%#),if(eq(words(%q<enc_here>),1),%q<enc_here>))); @assert strlen(%q<enc_id>)=@pemit %#=notice(%q<cmd_tag>,if(words(%q<enc_here>),There are several encounters here. +encounter/list shows them%, and a number and a slash name one for one command: +%q<cmd_word>[if(strlen(%q<cmd_switch>),/%q<cmd_switch>)] [first(%q<enc_here>)]/,There is no encounter here%, and you are in none. +encounter/start begins one.),warn); think setq(enc_room,get({{sheet-fate/encounters}}/ENC`%q<enc_id>))
+        flags: [cmdsyntax]
+      # Tells %<text> to the room of the encounter, enc_room, and to whoever typed the command when they are somewhere else.
+      INC`DO`ENCSAY:
+        value: |-
+          @remit %q<enc_room>=%<text>; @if comp(objid(%l),%q<enc_room>)={@pemit %#=%<text>}
         flags: [cmdsyntax]
       INC`NEED`GM:
         value: |-
           @include %!/INC`NEED`ENC; @assert cor(%q<viewer_keeper>,not(comp(get({{sheet-fate/encounters}}/ENC`%q<enc_id>`LEAD),%q<viewer_objid>)))=@pemit %#=notice(%q<cmd_tag>,Only [name(get({{sheet-fate/encounters}}/ENC`%q<enc_id>`LEAD))]%, who runs it%, and sheet keepers do that.,error)
         flags: [cmdsyntax]
-      # The encounter your commands go to here, which you take part in or run: enc_id and enc_room.
+      # The same encounter, which you take part in or run: enc_id and enc_room.
       INC`NEED`TAKING:
         value: |-
           @include %!/INC`NEED`ENC; @assert cor(member(get({{sheet-fate/encounters}}/ENC`%q<enc_id>`PEOPLE),%q<viewer_objid>),u({{sheet-fate/sheet}}/FUN`ENC`ISGM,%q<enc_id>,%#))=@pemit %#=notice(%q<cmd_tag>,You are not in [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join takes part.,warn)
@@ -617,7 +630,7 @@ objects:
       # +adversary/mob <filler>[=<how many>]: a group of them in the encounter you run, as one NPC.
       INC`ADV`MOB:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(ADVERSARY,+adversary/mob <filler>%[=<how many>%] brings a group of fillers from +npc into the encounter you run%, as one.,warn); @include %!/INC`NEED`GM; @assert strlen(setr(npc_id,u({{sheet-fate/sheet}}/FUN`NPC`FIND,%q<cmd_left_side>,%#)))=@pemit %#=notice(ADVERSARY,There is no opposition called '%q<cmd_left_side>' that you can use. +npc lists them.,warn); @include %!/INC`ADV`MOB`CHECK; think setq(mob_name,u({{sheet-fate/sheet}}/FUN`ENC`SPAWN,%q<enc_id>,%q<npc_id>,1)); think setq(mob_at,{{sheet-fate/encounters}}/ENC`%q<enc_id>`N`[get({{sheet-fate/encounters}}/ENC`%q<enc_id>`NEXTN)]); think u(%!/FUN`MOB`MAKE,%q<mob_at>,%q<mob_count>); @remit %q<enc_room>=notice(ADVERSARY,tone(strong,name(%#)) brings in [get(%q<mob_at>)]: [u(%!/FUN`MOB`SUMMARY,%q<mob_at>)].)
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(ADVERSARY,+adversary/mob <filler>%[=<how many>%] brings a group of fillers from +npc into the encounter you run%, as one.,warn); @include %!/INC`NEED`GM; @assert strlen(setr(npc_id,u({{sheet-fate/sheet}}/FUN`NPC`FIND,%q<cmd_left_side>,%#)))=@pemit %#=notice(ADVERSARY,There is no opposition called '%q<cmd_left_side>' that you can use. +npc lists them.,warn); @include %!/INC`ADV`MOB`CHECK; think setq(mob_name,u({{sheet-fate/sheet}}/FUN`ENC`SPAWN,%q<enc_id>,%q<npc_id>,1)); think setq(mob_at,{{sheet-fate/encounters}}/ENC`%q<enc_id>`N`[get({{sheet-fate/encounters}}/ENC`%q<enc_id>`NEXTN)]); think u(%!/FUN`MOB`MAKE,%q<mob_at>,%q<mob_count>); @include/args %!/INC`DO`ENCSAY=text,notice(ADVERSARY,tone(strong,name(%#)) brings in [get(%q<mob_at>)]: [u(%!/FUN`MOB`SUMMARY,%q<mob_at>)].)
         flags: [cmdsyntax]
       # Reads the mob's size, and refuses a bad size, a filler with consequence slots, or a full encounter.
       INC`ADV`MOB`CHECK:
@@ -759,7 +772,7 @@ objects:
       # +obstacle/add <obstacle>[/<peak>][=<name>]: one from the library, its rating moved as +adversary/make does.
       INC`OBS`ADD:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(OBSTACLE,+obstacle/add <obstacle>%[/<PCs' best skill>%]%[=<name>%] puts one from the library into the encounter you run. +obstacle/list lists them.,warn); @include %!/INC`NEED`GM; @include/args %!/INC`NEED`TPL=path,OBS,typed,before(%q<cmd_left_side>,/); @assert strlen(%q<tpl_key>); @include/args %!/INC`NEED`PEAK=peak,if(strmatch(%q<cmd_left_side>,*/*),trim(after(%q<cmd_left_side>,/))); @assert isint(%q<tpl_peak>); think setqm(obs_tpl,{{store}}/OBS`%q<tpl_key>,obs_name,firstof(%q<cmd_right_side>,get({{store}}/OBS`%q<tpl_key>))); @include/args %!/INC`OBS`NAMEOK=typed,%q<obs_name>; @include %!/INC`OBS`ADD`MAKE; @remit %q<enc_room>=notice(OBSTACLE,tone(strong,name(%#)) puts [u(%!/FUN`OBS`LINE,%q<obs_at>)] into [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<enc_id>)].); @include %!/INC`OBS`ADD`COUNTDOWN
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(OBSTACLE,+obstacle/add <obstacle>%[/<PCs' best skill>%]%[=<name>%] puts one from the library into the encounter you run. +obstacle/list lists them.,warn); @include %!/INC`NEED`GM; @include/args %!/INC`NEED`TPL=path,OBS,typed,before(%q<cmd_left_side>,/); @assert strlen(%q<tpl_key>); @include/args %!/INC`NEED`PEAK=peak,if(strmatch(%q<cmd_left_side>,*/*),trim(after(%q<cmd_left_side>,/))); @assert isint(%q<tpl_peak>); think setqm(obs_tpl,{{store}}/OBS`%q<tpl_key>,obs_name,firstof(%q<cmd_right_side>,get({{store}}/OBS`%q<tpl_key>))); @include/args %!/INC`OBS`NAMEOK=typed,%q<obs_name>; @include %!/INC`OBS`ADD`MAKE; @include/args %!/INC`DO`ENCSAY=text,notice(OBSTACLE,tone(strong,name(%#)) puts [u(%!/FUN`OBS`LINE,%q<obs_at>)] into [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<enc_id>)].); @include %!/INC`OBS`ADD`COUNTDOWN
         flags: [cmdsyntax]
       # Puts the obstacle into the encounter as obs_at, with the template's choice and repercussions.
       INC`OBS`ADD`MAKE:
@@ -769,7 +782,7 @@ objects:
       # Starts the template's countdown, when it has one, and shows it.
       INC`OBS`ADD`COUNTDOWN:
         value: |-
-          @break not(get(%q<obs_tpl>`COUNTDOWN)); think setq(cd_id,u(%!/FUN`CD`NEW,%q<obs_name>,get(%q<obs_tpl>`COUNTDOWN),get(%q<obs_tpl>`OUTCOME),%q<viewer_objid>,%q<enc_room>,%q<enc_id>,get(%q<obs_tpl>`TRIGGERS))); @remit %q<enc_room>=notice(COUNTDOWN,u(%!/FUN`CD`LINE,%q<cd_id>))
+          @break not(get(%q<obs_tpl>`COUNTDOWN)); think setq(cd_id,u(%!/FUN`CD`NEW,%q<obs_name>,get(%q<obs_tpl>`COUNTDOWN),get(%q<obs_tpl>`OUTCOME),%q<viewer_objid>,%q<enc_room>,%q<enc_id>,get(%q<obs_tpl>`TRIGGERS))); @include/args %!/INC`DO`ENCSAY=text,notice(COUNTDOWN,u(%!/FUN`CD`LINE,%q<cd_id>))
         flags: [cmdsyntax]
       # %<typed> a new obstacle's name in enc_id.
       INC`OBS`NAMEOK:
@@ -779,12 +792,12 @@ objects:
       # +obstacle/hazard <name>=<rating>[/<weapon>] and +obstacle/block <name>=<rating>[/<weapon>].
       INC`OBS`NEW:
         value: |-
-          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_left_side>))=@pemit %#=notice(OBSTACLE,+obstacle/%q<cmd_switch> <name>=<rating>%[/<weapon>%]%, such as +obstacle/%q<cmd_switch> [if(strmatch(%q<cmd_switch>,hazard),Distant Sniper=superb/4,Vat of Acid=good/4)].,warn); @include %!/INC`NEED`GM; @include/args %!/INC`OBS`NAMEOK=typed,%q<cmd_left_side>; think setqm(obs_rating,u({{sheet-fate/sheet}}/FUN`LADDER`READ,before(%q<cmd_right_side>,/)),obs_weapon,firstof(trim(after(%q<cmd_right_side>,/)),0)); @assert cand(isint(%q<obs_rating>),gte(%q<obs_rating>,0),lte(%q<obs_rating>,10))=@pemit %#=notice(OBSTACLE,A rating is a number from 0 to 10%, or a ladder word such as great.,warn); @assert cand(isint(%q<obs_weapon>),gte(%q<obs_weapon>,0),lte(%q<obs_weapon>,4))=@pemit %#=notice(OBSTACLE,Weapon is a whole number from 0 to 4.,warn); think setq(obs_at,u(%!/FUN`OBS`NEW,%q<enc_id>,%q<cmd_left_side>,%q<cmd_switch>,%q<obs_rating>,%q<obs_weapon>)); @remit %q<enc_room>=notice(OBSTACLE,tone(strong,name(%#)) puts [u(%!/FUN`OBS`LINE,%q<obs_at>)] into [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<enc_id>)].)
+          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_left_side>))=@pemit %#=notice(OBSTACLE,+obstacle/%q<cmd_switch> <name>=<rating>%[/<weapon>%]%, such as +obstacle/%q<cmd_switch> [if(strmatch(%q<cmd_switch>,hazard),Distant Sniper=superb/4,Vat of Acid=good/4)].,warn); @include %!/INC`NEED`GM; @include/args %!/INC`OBS`NAMEOK=typed,%q<cmd_left_side>; think setqm(obs_rating,u({{sheet-fate/sheet}}/FUN`LADDER`READ,before(%q<cmd_right_side>,/)),obs_weapon,firstof(trim(after(%q<cmd_right_side>,/)),0)); @assert cand(isint(%q<obs_rating>),gte(%q<obs_rating>,0),lte(%q<obs_rating>,10))=@pemit %#=notice(OBSTACLE,A rating is a number from 0 to 10%, or a ladder word such as great.,warn); @assert cand(isint(%q<obs_weapon>),gte(%q<obs_weapon>,0),lte(%q<obs_weapon>,4))=@pemit %#=notice(OBSTACLE,Weapon is a whole number from 0 to 4.,warn); think setq(obs_at,u(%!/FUN`OBS`NEW,%q<enc_id>,%q<cmd_left_side>,%q<cmd_switch>,%q<obs_rating>,%q<obs_weapon>)); @include/args %!/INC`DO`ENCSAY=text,notice(OBSTACLE,tone(strong,name(%#)) puts [u(%!/FUN`OBS`LINE,%q<obs_at>)] into [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<enc_id>)].)
         flags: [cmdsyntax]
       # +obstacle/distraction <name>=<choice>[/<opposition>]
       INC`OBS`DISTRACTION:
         value: |-
-          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_left_side>),strlen(%q<cmd_right_side>))=@pemit %#=notice(OBSTACLE,+obstacle/distraction <name>=<choice>%[/<opposition>%]%, such as +obstacle/distraction Bus Full of Civilians=Will the bus plunge off the bridge?/good.,warn); @include %!/INC`NEED`GM; @include/args %!/INC`OBS`NAMEOK=typed,%q<cmd_left_side>; @include %!/INC`OBS`DISTRACTION`READ; think setq(obs_at,u(%!/FUN`OBS`NEW,%q<enc_id>,%q<cmd_left_side>,distraction,%q<obs_rating>,0)); think attrib_set(%q<obs_at>`CHOICE,%q<obs_choice>); @remit %q<enc_room>=notice(OBSTACLE,tone(strong,name(%#)) puts [u(%!/FUN`OBS`LINE,%q<obs_at>)] into [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<enc_id>)]. [get(%q<obs_at>`CHOICE)]); @pemit %#=notice(OBSTACLE,+obstacle/repercussion [get(%q<obs_at>)]=<what happens> says what it costs the PCs.)
+          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_left_side>),strlen(%q<cmd_right_side>))=@pemit %#=notice(OBSTACLE,+obstacle/distraction <name>=<choice>%[/<opposition>%]%, such as +obstacle/distraction Bus Full of Civilians=Will the bus plunge off the bridge?/good.,warn); @include %!/INC`NEED`GM; @include/args %!/INC`OBS`NAMEOK=typed,%q<cmd_left_side>; @include %!/INC`OBS`DISTRACTION`READ; think setq(obs_at,u(%!/FUN`OBS`NEW,%q<enc_id>,%q<cmd_left_side>,distraction,%q<obs_rating>,0)); think attrib_set(%q<obs_at>`CHOICE,%q<obs_choice>); @include/args %!/INC`DO`ENCSAY=text,notice(OBSTACLE,tone(strong,name(%#)) puts [u(%!/FUN`OBS`LINE,%q<obs_at>)] into [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<enc_id>)]. [get(%q<obs_at>`CHOICE)]); @pemit %#=notice(OBSTACLE,+obstacle/repercussion [get(%q<obs_at>)]=<what happens> says what it costs the PCs.)
         flags: [cmdsyntax]
       # Reads the distraction's choice and rating, and refuses a bad rating or a choice too long.
       INC`OBS`DISTRACTION`READ:
@@ -804,7 +817,7 @@ objects:
       # +obstacle/roll <hazard>[+<n>|-<n>][=<opposition>]: the GM rolls a hazard's turn, for the room.
       INC`OBS`ROLL:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(OBSTACLE,+obstacle/roll <hazard>%[+<n>%]%[=<opposition>%] rolls its turn: an attack or creating an advantage.,warn); @include %!/INC`NEED`GM; @include %!/INC`OBS`ROLL`READ; think setq(roll_result,u(%!/FUN`OBS`ROLLED,%q<obs_at>,add(get(%q<obs_at>`RATING),%q<check_modifier>),%q<roll_target>)); @remit %q<enc_room>=notice(OBSTACLE,tone(strong,get(%q<obs_at>)) acts: [u({{sheet-fate/sheet}}/FUN`DISPLAY`CHECK,%q<roll_result>)][u(%!/FUN`OBS`HIT,%q<obs_at>,%q<roll_result>)])
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(OBSTACLE,+obstacle/roll <hazard>%[+<n>%]%[=<opposition>%] rolls its turn: an attack or creating an advantage.,warn); @include %!/INC`NEED`GM; @include %!/INC`OBS`ROLL`READ; think setq(roll_result,u(%!/FUN`OBS`ROLLED,%q<obs_at>,add(get(%q<obs_at>`RATING),%q<check_modifier>),%q<roll_target>)); @include/args %!/INC`DO`ENCSAY=text,notice(OBSTACLE,tone(strong,get(%q<obs_at>)) acts: [u({{sheet-fate/sheet}}/FUN`DISPLAY`CHECK,%q<roll_result>)][u(%!/FUN`OBS`HIT,%q<obs_at>,%q<roll_result>)])
         flags: [cmdsyntax]
       # Reads the hazard, modifier and opposition, and refuses one that is not a hazard, is disabled, or cannot be
       # rolled.
@@ -817,7 +830,7 @@ objects:
       # you fail against hits you by the margin, plus its Weapon.
       INC`OBS`OVERCOME:
         value: |-
-          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_left_side>),strlen(%q<cmd_right_side>))=@pemit %#=notice(OBSTACLE,+obstacle/%q<cmd_switch> <obstacle>=<[u({{sheet-fate/sheet}}/FUN`TRAIT`NOUN)]>%[+<n>%]%, such as +obstacle/%q<cmd_switch> vat=athletics.,warn); @include %!/INC`NEED`TAKING; @include/args %!/INC`NEED`OBS=typed,%q<cmd_left_side>; @assert strlen(%q<obs_k>); @include %!/INC`OBS`OVERCOME`CHECK; @include %!/INC`OBS`OVERCOME`READ; @include %!/INC`OBS`OVERCOME`ROLL; @remit %q<enc_room>=notice(OBSTACLE,tone(strong,name(%#)) tries to [switch(%q<cmd_switch>:[get(%q<obs_at>`TYPE)],disable:*,disable,*:distraction,deal with,get past)] [get(%q<obs_at>)]: [u({{sheet-fate/sheet}}/FUN`DISPLAY`CHECK,%q<ov_result>)][cond(cand(strmatch(%q<cmd_switch>,disable),gte(%q<ov_shifts>,1)),%b[get(%q<obs_at>)] is disabled.,cand(lt(%q<ov_shifts>,0),strmatch(get(%q<obs_at>`TYPE),block),gt(get(%q<obs_at>`WEAPON),0)),%b[get(%q<obs_at>)] hits [obj(%#)] for [u({{sheet-fate/sheet}}/FUN`DISPLAY`SHIFTS,add(abs(%q<ov_shifts>),get(%q<obs_at>`WEAPON)))]: the margin and its Weapon:[get(%q<obs_at>`WEAPON)].)])
+          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_left_side>),strlen(%q<cmd_right_side>))=@pemit %#=notice(OBSTACLE,+obstacle/%q<cmd_switch> <obstacle>=<[u({{sheet-fate/sheet}}/FUN`TRAIT`NOUN)]>%[+<n>%]%, such as +obstacle/%q<cmd_switch> vat=athletics.,warn); @include %!/INC`NEED`TAKING; @include/args %!/INC`NEED`OBS=typed,%q<cmd_left_side>; @assert strlen(%q<obs_k>); @include %!/INC`OBS`OVERCOME`CHECK; @include %!/INC`OBS`OVERCOME`READ; @include %!/INC`OBS`OVERCOME`ROLL; @include/args %!/INC`DO`ENCSAY=text,notice(OBSTACLE,tone(strong,name(%#)) tries to [switch(%q<cmd_switch>:[get(%q<obs_at>`TYPE)],disable:*,disable,*:distraction,deal with,get past)] [get(%q<obs_at>)]: [u({{sheet-fate/sheet}}/FUN`DISPLAY`CHECK,%q<ov_result>)][cond(cand(strmatch(%q<cmd_switch>,disable),gte(%q<ov_shifts>,1)),%b[get(%q<obs_at>)] is disabled.,cand(lt(%q<ov_shifts>,0),strmatch(get(%q<obs_at>`TYPE),block),gt(get(%q<obs_at>`WEAPON),0)),%b[get(%q<obs_at>)] hits [obj(%#)] for [u({{sheet-fate/sheet}}/FUN`DISPLAY`SHIFTS,add(abs(%q<ov_shifts>),get(%q<obs_at>`WEAPON)))]: the margin and its Weapon:[get(%q<obs_at>`WEAPON)].)])
         flags: [cmdsyntax]
       # Refuses an obstacle that is disabled, locked, or a distraction with no rating.
       INC`OBS`OVERCOME`CHECK:
@@ -836,7 +849,7 @@ objects:
         flags: [cmdsyntax]
       INC`OBS`REMOVE:
         value: |-
-          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(OBSTACLE,+obstacle/remove <obstacle> takes it out of the encounter you run.,warn); @include %!/INC`NEED`GM; @include/args %!/INC`NEED`OBS=typed,%q<cmd_argument>; @assert strlen(%q<obs_k>); think setq(obs_name,get(%q<obs_at>)); think u({{sheet-fate/sheet}}/FUN`NPC`WIPE,{{sheet-fate/encounters}},ENC`%q<enc_id>`OBS`%q<obs_k>); @remit %q<enc_room>=notice(OBSTACLE,tone(strong,name(%#)) takes %q<obs_name> out of [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<enc_id>)].)
+          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(OBSTACLE,+obstacle/remove <obstacle> takes it out of the encounter you run.,warn); @include %!/INC`NEED`GM; @include/args %!/INC`NEED`OBS=typed,%q<cmd_argument>; @assert strlen(%q<obs_k>); think setq(obs_name,get(%q<obs_at>)); think u({{sheet-fate/sheet}}/FUN`NPC`WIPE,{{sheet-fate/encounters}},ENC`%q<enc_id>`OBS`%q<obs_k>); @include/args %!/INC`DO`ENCSAY=text,notice(OBSTACLE,tone(strong,name(%#)) takes %q<obs_name> out of [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<enc_id>)].)
         flags: [cmdsyntax]
       # %0 an encounter: its obstacles' numbers.
       FUN`OBS`ALL:
@@ -888,7 +901,7 @@ objects:
       # +countdown/start <name>=<boxes>[/<outcome>], or +countdown/start <adversary or obstacle> with a countdown.
       INC`CD`START:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(COUNTDOWN,+countdown/start <name>=<boxes>%[/<outcome>%] starts one%, such as +countdown/start Reinforcements=5/Reinforcements arrive. An adversary or obstacle with a countdown starts its own: +countdown/start Ticking Time Bomb.,warn); @include %!/INC`CD`START`READ; @include %!/INC`CD`START`CHECK; think setq(cd_enc,u({{sheet-fate/sheet}}/FUN`ENC`PICK,%#)); think setq(cd_enc,if(cand(strlen(%q<cd_enc>),u({{sheet-fate/sheet}}/FUN`ENC`ISGM,%q<cd_enc>,%#)),%q<cd_enc>)); think setq(cd_id,u(%!/FUN`CD`NEW,%q<cd_name>,%q<cd_boxes>,%q<cd_outcome>,%q<viewer_objid>,objid(%l),%q<cd_enc>,if(strlen(%q<cd_tplpath>),get({{store}}/%q<cd_tplpath>`%q<cd_tpl>`TRIGGERS)))); @remit %l=notice(COUNTDOWN,tone(strong,name(%#)) starts a countdown: [u(%!/FUN`CD`LINE,%q<cd_id>)]); @pemit %#=notice(COUNTDOWN,if(strlen(%q<cd_enc>),It belongs to [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<cd_enc>)] and ends with it.,It lasts until +countdown/stop %q<cd_name>.) +countdown/trigger %q<cd_name>=<what marks a box> notes what moves it%, and +countdown/tick %q<cd_name> marks a box.,ok)
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(COUNTDOWN,+countdown/start <name>=<boxes>%[/<outcome>%] starts one%, such as +countdown/start Reinforcements=5/Reinforcements arrive. An adversary or obstacle with a countdown starts its own: +countdown/start Ticking Time Bomb.,warn); @include %!/INC`CD`START`READ; @include %!/INC`CD`START`CHECK; think setq(cd_enc,u({{sheet-fate/sheet}}/FUN`ENC`PICK,%#)); think setq(cd_enc,if(cand(strlen(%q<cd_enc>),not(comp(get({{sheet-fate/encounters}}/ENC`%q<cd_enc>),objid(%l))),u({{sheet-fate/sheet}}/FUN`ENC`ISGM,%q<cd_enc>,%#)),%q<cd_enc>)); think setq(cd_id,u(%!/FUN`CD`NEW,%q<cd_name>,%q<cd_boxes>,%q<cd_outcome>,%q<viewer_objid>,objid(%l),%q<cd_enc>,if(strlen(%q<cd_tplpath>),get({{store}}/%q<cd_tplpath>`%q<cd_tpl>`TRIGGERS)))); @remit %l=notice(COUNTDOWN,tone(strong,name(%#)) starts a countdown: [u(%!/FUN`CD`LINE,%q<cd_id>)]); @pemit %#=notice(COUNTDOWN,if(strlen(%q<cd_enc>),It belongs to [u({{sheet-fate/sheet}}/FUN`ENC`TITLE,%q<cd_enc>)] and ends with it.,It lasts until +countdown/stop %q<cd_name>.) +countdown/trigger %q<cd_name>=<what marks a box> notes what moves it%, and +countdown/tick %q<cd_name> marks a box.,ok)
         flags: [cmdsyntax]
       # Reads the countdown's name, boxes and outcome, typed or from a template's countdown.
       INC`CD`START`READ:
@@ -1507,7 +1520,7 @@ objects:
         - `+adversary` lists the library; `+adversary <name>` shows one in full.
         - `+adversary/make <name>\[/<PCs' best skill>\]\[=<new name>\]` copies one into `+npc` as yours. Its ratings move up or down to match your PCs: the game sets their best skill \(`+help adversary settings`\), and `/<rating>` overrides it for one copy.
         - `+adversary/build <name>=<type> <skills>` makes one from the toolkit's recipe: `+help adversary build`.
-        - `+adversary/mob <filler>\[=<how many>\]` brings a group of fillers into the encounter you run: `+help adversary mob`.
+        - `+adversary/mob <filler>\[=<how many>\]` brings a group of fillers into your active encounter: `+help adversary mob`.
         - `+adversary/stunts` lists quick stunts for an enemy who may not last past one fight.
 
         What you make is an ordinary NPC: `+npc`, `+npc/aspect`, `+npc/stunt` and `+encounter/npc` work on it. `+npc/set <npc>/type=`, `lock=`, `key=` and `limit=` set its type, a resistance and a limitation \(`+help obstacle constraints`\).
@@ -1536,7 +1549,7 @@ objects:
 
         Output: `\[ADVERSARY\] Done: You build Bruiser, a threat against PCs whose best skill is Great (+4): Physique Superb (+5), Fight Great (+4), and Athletics Great (+4); stress physical \[ \] \[ \] \[ \] \[ \] \[ \] and mental \[ \] \[ \] \[ \]; consequences mild (2). +npc/aspect and +npc/stunt finish it, and +npc Bruiser shows it.`
       HELP`ADVERSARY`MOB: |-
-        `+adversary/mob <filler>\[=<how many>\]` brings 2 to 12 copies of a filler into the encounter you run as one NPC, `<name> x<n>`. Three when you leave the number out.
+        `+adversary/mob <filler>\[=<how many>\]` brings 2 to 12 copies of a filler into your active encounter as one NPC, `<name> x<n>`. Three when you leave the number out. `+adversary/mob 3/<filler>` brings them into encounter 3 instead.
 
         - The group has the filler's skills, one higher for every two fillers in it, to Great \(+4\) at most.
         - Its stress track is every filler's boxes in a row. `+encounter/harm` marks them from the left, and a hit can take out several fillers at once.
@@ -1570,7 +1583,7 @@ objects:
 
         Fate is a trademark of Evil Hat Productions, LLC. This is an unofficial package: this game is not affiliated with or endorsed by Evil Hat Productions.
       HELP`OBSTACLE: |-
-        An obstacle makes a scene harder but cannot be fought: the PCs get past it, put up with it or take it out of play. Obstacles go into an encounter and end with it.
+        An obstacle makes a scene harder but cannot be fought: the PCs get past it, put up with it or take it out of play. Obstacles go into an encounter and end with it. These commands use your active encounter; put a number and a slash first for another, such as `+obstacle 3/acid`. `+help encounter active` says more.
 
         - **hazard**: acts each exchange, rolling its rating, and adds its Weapon when it hits.
         - **block**: takes no turn. Getting past it is an overcome against its rating; failing against a harmful one hits by the margin plus its Weapon.
@@ -1621,7 +1634,7 @@ objects:
 
         Output: `\[OBSTACLE\] Done: Razor Wire is Electrified: nobody overcomes or disables it without the key: Cut the power at the junction box`
       HELP`COUNTDOWN: |-
-        A countdown is a row of boxes: each trigger marks one, and when the last is marked its outcome happens. A countdown started in an encounter you run belongs to it and ends with it; one started anywhere else lasts until it is stopped.
+        A countdown is a row of boxes: each trigger marks one, and when the last is marked its outcome happens. A countdown started in the room of your active encounter, when you run it, belongs to it and ends with it. Any other lasts until it is stopped.
 
         - `+countdown` lists the countdowns you can see here; `+countdown <name>` shows one with its triggers.
         - `+countdown/start <name>=<boxes>\[/<outcome>\]` starts one, 1 to 20 boxes. `+countdown/start <adversary or obstacle>` starts the one from the library.

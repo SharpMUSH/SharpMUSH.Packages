@@ -1,7 +1,7 @@
 format: "1.28"
 package: sheet-fate
 title: "Fate sheet"
-version: 1.9.1
+version: 1.10.0
 authors: [SharpMUSH]
 description: "A Fate character sheet: skills or the six approaches on the ladder, aspects, stunts, stress tracks, consequences and fate points. +sheet shows and fills it in, +chargen walks a player through it, and +check rolls four Fate dice plus a rating against an opposition for the room. The build is a ledger of grants; staff give milestones and breakthroughs that stay on a log, and players spend them with +sheet/advance. +encounter gives each encounter its own copy of fate points, stress and consequences, and runs a conflict: NPCs a GM builds with +npc, exchanges, harm, concessions, aspects on the scene and the GM's fate points. Fate Core and Fate Accelerated SRD material under CC BY 3.0."
 license: MIT
@@ -70,7 +70,7 @@ objects:
   # and FATE`REFRESH the refresh are rebuilt from it. FATE`ASPECT`<SLOT> an aspect (CONCEPT, TROUBLE, then 1, 2,
   # ...), FATE`STUNT`<n> a stunt. In play: FATE`STRESS`<TRACK> the marked boxes, FATE`CONSEQUENCE`<SLOT> a
   # consequence, FATE`POINTS the fate points. FATE`ENCOUNTERS the encounters they take part in, in the order
-  # they joined, and FATE`USING the one they picked with +encounter/use.
+  # they joined, FATE`USING their active encounter, and FATE`USINGROOM the room they chose it in.
   # The FATE root is wizard-flagged, so only this object writes them.
   #
   # +sheet and +check are added with @command/add and hooked to CMD`<word>, so each one's argument is evaluated as the
@@ -473,6 +473,8 @@ objects:
         ENCOUNTER`SHOW
       DATA`ROUTE`ENCOUNTER`ARG: |-
         ENCOUNTER`SHOW
+      DATA`ROUTE`ENCOUNTER`LIST: |-
+        ENCOUNTER`LIST
       DATA`ROUTE`ENCOUNTER`START: |-
         ENCOUNTER`START
       DATA`ROUTE`ENCOUNTER`JOIN: |-
@@ -750,23 +752,31 @@ objects:
         flags: [funsyntax]
       INC`COMMAND`RUN:
         value: |-
-          @assert hastype(%#,player)=@pemit %#=notice(SHEET,Only players have a sheet.,warn); think u(%!/FUN`COMMAND`PARSE,%<word>,%<table>,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(SHEET,Use one switch at a time.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(SHEET,+%q<cmd_word> has no /%q<cmd_switch> switch.[u(%!/FUN`HINT,SWITCHES,%q<cmd_word>)],warn); @include %!/INC`%q<cmd_route>
+          @assert hastype(%#,player)=@pemit %#=notice(SHEET,Only players have a sheet.,warn); think u(%!/FUN`COMMAND`PARSE,%<word>,%<table>,%<switches>,%<argument>); @assert lte(words(%q<cmd_switch_list>),1)=@pemit %#=notice(SHEET,Use one switch at a time.,warn); @assert strlen(%q<cmd_route>)=@pemit %#=notice(SHEET,+%q<cmd_word> has no /%q<cmd_switch> switch.[u(%!/FUN`HINT,SWITCHES,%q<cmd_word>)],warn); @assert cor(not(strlen(%q<cmd_encounter>)),hasattr({{encounters}},ENC`%q<cmd_encounter>))=@pemit %#=notice(SHEET,There is no encounter %q<cmd_encounter>.,warn); @include %!/INC`%q<cmd_route>
         flags: [cmdsyntax]
       # %0 the word, %1 its route table, %2 the switches and %3 the argument, as typed. Sets cmd_word,
       # cmd_switch_list, cmd_switch, cmd_argument, cmd_has_equals, cmd_left_side and cmd_right_side around the
       # first =, cmd_route (the INC` routine to run), viewer_objid and viewer_keeper.
+      # A number and a slash before the argument name an encounter for this one command: cmd_encounter is the number,
+      # and cmd_argument what follows the slash. +encounter/harm 3/thug=2 is +encounter/harm thug=2 in encounter 3.
       FUN`COMMAND`PARSE:
         value: |-
           setqm(cmd_word,lcstr(%0),
           cmd_switch_list,lcstr(trim(edit(%2,/,%b))),
           cmd_switch,first(%q<cmd_switch_list>),
-          cmd_argument,trim(%3),
-          cmd_has_equals,strmatch(%3,*=*),
-          cmd_left_side,trim(before(%3,=)),
-          cmd_right_side,trim(after(%3,=)),
+          cmd_encounter,if(cand(u(%!/FUN`COMMAND`NUMBERED,%1),regmatch(%3,^ *%[0-9%]+ */)),trim(before(%3,/))),
+          cmd_argument,trim(if(strlen(%q<cmd_encounter>),after(%3,/),%3)),
+          cmd_has_equals,strmatch(%q<cmd_argument>,*=*),
+          cmd_left_side,trim(before(%q<cmd_argument>,=)),
+          cmd_right_side,trim(after(%q<cmd_argument>,=)),
           cmd_route,get(%!/DATA`ROUTE`%1`[if(strlen(%q<cmd_switch>),ucstr(%q<cmd_switch>),if(strlen(%q<cmd_argument>),ARG,BARE))]),
           viewer_objid,objid(%#),
           viewer_keeper,u(%!/FUN`PERM`KEEPER,%#))
+        flags: [funsyntax]
+      # %0 the route table, after cmd_switch is set: whether this command takes an encounter's number and a slash first.
+      FUN`COMMAND`NUMBERED:
+        value: |-
+          cor(cand(strmatch(%0,ENCOUNTER),not(strmatch(%q<cmd_switch>,start))),cand(strmatch(%0,SHEET),member(show stress consequence recover,firstof(%q<cmd_switch>,show))))
         flags: [funsyntax]
 
       # ---- guards -----------------------------------------------------------------
@@ -778,7 +788,12 @@ objects:
       # The left of =: <name>/<what> for a sheet keeper, else <what> on your own sheet. sheet_who and sheet_what.
       INC`NEED`WHO:
         value: |-
-          @if strmatch(%q<cmd_left_side>,*/*)={@include/args %!/INC`NEED`TARGET=name,before(%q<cmd_left_side>,/); think setq(sheet_what,trim(after(%q<cmd_left_side>,/)))},{think setqm(sheet_who,%q<viewer_objid>,sheet_what,%q<cmd_left_side>)}; @assert strlen(%q<sheet_who>); @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only sheet keepers change another character's sheet.,error)
+          @if strmatch(%q<cmd_left_side>,*/*)={@include/args %!/INC`NEED`TARGET=name,before(%q<cmd_left_side>,/); think setq(sheet_what,trim(after(%q<cmd_left_side>,/)))},{think setqm(sheet_who,%q<viewer_objid>,sheet_what,%q<cmd_left_side>)}; @assert strlen(%q<sheet_who>); @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only sheet keepers change another character's sheet.,error); @include %!/INC`NEED`COPYNAMED
+        flags: [cmdsyntax]
+      # A command that names an encounter reads and changes sheet_who's copy in it, so they must be in it.
+      INC`NEED`COPYNAMED:
+        value: |-
+          @assert cor(not(strlen(%q<cmd_encounter>)),member(get({{encounters}}/ENC`%q<cmd_encounter>`PEOPLE),objid(%q<sheet_who>)))=@pemit %#=notice(SHEET,[name(%q<sheet_who>)] is not in [u(%!/FUN`ENC`TITLE,%q<cmd_encounter>)].,warn)
         flags: [cmdsyntax]
       # Changes only a keeper makes once a character is approved: ratings, aspects.
       INC`NEED`EDITABLE:
@@ -793,7 +808,7 @@ objects:
       # ---- +sheet -----------------------------------------------------------------
       INC`SHEET`SHOW:
         value: |-
-          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @assert u(%!/FUN`PERM`VIEW,%#,%q<sheet_who>)=@pemit %#=notice(SHEET,Only [name(%q<sheet_who>)] and staff can read [poss(%q<sheet_who>)] sheet.,error); @pemit %#=u(%!/FUN`SCREEN`SHEET,%q<sheet_who>,%#)
+          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @include %!/INC`NEED`COPYNAMED; @assert u(%!/FUN`PERM`VIEW,%#,%q<sheet_who>)=@pemit %#=notice(SHEET,Only [name(%q<sheet_who>)] and staff can read [poss(%q<sheet_who>)] sheet.,error); @pemit %#=u(%!/FUN`SCREEN`SHEET,%q<sheet_who>,%#)
         flags: [cmdsyntax]
       # +sheet/set [<name>/]<skill>=<rating>: a number or a ladder word, the ledger's SHEET grant for it. Empty takes
       # that grant away.
@@ -830,7 +845,7 @@ objects:
       # +sheet/recover [<name>]: clears every stress track.
       INC`SHEET`RECOVER:
         value: |-
-          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only sheet keepers change another character's sheet.,error); think iter(u(%!/FUN`LIST`ALL,TRACK),u(%!/FUN`PLAY`SET,%q<sheet_who>,STRESS`%i0,)); @pemit %#=notice(SHEET,Every stress box on [name(%q<sheet_who>)]'s sheet is clear[u(%!/FUN`PLAY`IN,%q<sheet_who>)].,ok)
+          @if strlen(%q<cmd_argument>)={@include/args %!/INC`NEED`TARGET=name,%q<cmd_argument>},{think setq(sheet_who,%q<viewer_objid>)}; @assert strlen(%q<sheet_who>); @include %!/INC`NEED`COPYNAMED; @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only sheet keepers change another character's sheet.,error); think iter(u(%!/FUN`LIST`ALL,TRACK),u(%!/FUN`PLAY`SET,%q<sheet_who>,STRESS`%i0,)); @pemit %#=notice(SHEET,Every stress box on [name(%q<sheet_who>)]'s sheet is clear[u(%!/FUN`PLAY`IN,%q<sheet_who>)].,ok)
         flags: [cmdsyntax]
       # +sheet/boxes <name>/<track>=<n>: a keeper gives one character a track of their own length; =default
       # takes them back to the game's.
@@ -1028,17 +1043,17 @@ objects:
       # ---- +encounter ---------------------------------------------------------------
       # Encounters on Fate Encounters, ENC`<number> each: the room it is in, TITLE, LEAD the GM who started it,
       # PEOPLE, and C`<character key>` each one's copy of what PLAY` names. A room holds any number, and a character
-      # may be in several (FATE`ENCOUNTERS). +sheet's play commands read and write the copy of the encounter that is
-      # active for them: one they joined that runs in the room they are in, the one they picked with
-      # +encounter/use if it is one of those, else the last they joined. Everywhere else they play on the sheet
+      # may be in several (FATE`ENCOUNTERS). +sheet's play commands read and write the copy of an encounter they
+      # joined in the room they are in: their active one (FUN`ENC`FOCUS) if it is one of those, else the last they
+      # joined. Everywhere else they play on the sheet
       # itself, which changes only when the GM keeps a copy. An encounter lasts until the GM ends it, across any
       # number of days. Sheet keepers act as GM in every encounter. The sheet API (API`POINTS, API`AWARD, used by
       # Duties) always reads the sheet itself.
-      # %<typed> a number or nothing, %<mode> join or nothing: enc_id and enc_room. Without a number: the one
-      # FUN`ENC`PICK gives you (not for join), else the only one here.
+      # %<typed> a number or nothing, %<mode> join or nothing: enc_id and enc_room. Without a number: the one named
+      # before a slash, else the active one (FUN`ENC`PICK; not for join), else the only one here.
       INC`NEED`ENCOUNTER:
         value: |-
-          think setqm(enc_here,u(%!/FUN`ENC`HERE,%l),enc_id,cond(strlen(%<typed>),%<typed>,cand(comp(%<mode>,join),strlen(setr(enc_active,u(%!/FUN`ENC`PICK,%#)))),%q<enc_active>,eq(words(%q<enc_here>),1),%q<enc_here>)); @assert strlen(%q<enc_id>)=@pemit %#=notice(SHEET,if(words(%q<enc_here>),There are [words(%q<enc_here>)] encounters here: name one by its number. +encounter lists them.,There is no encounter here. +encounter/start begins one.),warn); @assert cand(isint(%q<enc_id>),hasattr({{encounters}},ENC`%q<enc_id>))=@pemit %#=notice(SHEET,There is no encounter %q<enc_id>. +encounter lists the ones here.,warn); think setq(enc_room,get({{encounters}}/ENC`%q<enc_id>))
+          think setqm(enc_here,u(%!/FUN`ENC`HERE,%l),enc_open,if(strmatch(%<mode>,join),firstof(setdiff(%q<enc_here>,u(%!/FUN`ENC`MINE,%#),,n),%q<enc_here>),%q<enc_here>),enc_id,cond(strlen(%<typed>),%<typed>,strlen(%q<cmd_encounter>),%q<cmd_encounter>,cand(comp(%<mode>,join),strlen(setr(enc_active,u(%!/FUN`ENC`PICK,%#)))),%q<enc_active>,eq(words(%q<enc_open>),1),%q<enc_open>)); @assert strlen(%q<enc_id>)=@pemit %#=notice(SHEET,cond(not(words(%q<enc_open>)),There is no encounter here%, and you are in none. +encounter/start begins one.,strmatch(%<mode>,join),There are several encounters here: [itemize(iter(%q<enc_open>,u(%!/FUN`ENC`TITLE,%i0),%b,|),|)]. +encounter/join <n> joins one.,There are several encounters here. +encounter/list shows them%, and a number and a slash name one for one command: +encounter/%q<cmd_switch> [first(%q<enc_open>)]/),warn); @assert cand(isint(%q<enc_id>),hasattr({{encounters}},ENC`%q<enc_id>))=@pemit %#=notice(SHEET,There is no encounter %q<enc_id>. +encounter/list lists yours and the ones here.,warn); think setq(enc_room,get({{encounters}}/ENC`%q<enc_id>))
         flags: [cmdsyntax]
       INC`NEED`HERE:
         value: |-
@@ -1053,20 +1068,25 @@ objects:
         value: |-
           @include/args %!/INC`NEED`TARGET=name,%<name>; @assert strlen(%q<sheet_who>); @assert member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<sheet_who>)=@pemit %#=notice(SHEET,[name(%q<sheet_who>)] is not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)].,warn)
         flags: [cmdsyntax]
-      # +encounter: the encounters here, or the one, if there is only one. +encounter <number>: that one.
+      # +encounter [<n>]: your active encounter, or the one named. With no active one: the only one here, or a list.
       INC`ENCOUNTER`SHOW:
         value: |-
-          @break cand(not(strlen(%q<cmd_argument>)),neq(words(u(%!/FUN`ENC`HERE,%l)),1))={@pemit %#=u(%!/FUN`SCREEN`ENCOUNTERS,%l,%#)}; @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>; @pemit %#=u(%!/FUN`SCREEN`ENCOUNTER,%q<enc_id>,%#)
+          think setqm(enc_here,u(%!/FUN`ENC`HERE,%l),enc_id,firstof(%q<cmd_argument>,%q<cmd_encounter>,u(%!/FUN`ENC`PICK,%#))); @break cand(not(strlen(%q<enc_id>)),gt(words(%q<enc_here>),1))={@pemit %#=u(%!/FUN`SCREEN`ENCOUNTERS,%q<enc_here>,%#)}; @include/args %!/INC`NEED`ENCOUNTER=typed,%q<enc_id>; @pemit %#=u(%!/FUN`SCREEN`ENCOUNTER,%q<enc_id>,%#)
+        flags: [cmdsyntax]
+      # +encounter/list: the encounters here and the ones you are in or run. Sheet keepers see every one.
+      INC`ENCOUNTER`LIST:
+        value: |-
+          think setq(enc_all,if(%q<viewer_keeper>,u(%!/FUN`ENC`EVERY),setunion(u(%!/FUN`ENC`HERE,%l),setunion(u(%!/FUN`ENC`MINE,%#),u(%!/FUN`ENC`RUNS,%#,u(%!/FUN`ENC`EVERY))),,n))); @assert words(%q<enc_all>)=@pemit %#=notice(SHEET,if(%q<viewer_keeper>,No encounter is running.,There is no encounter here%, and you are in none.) +encounter/start begins one.,warn); @pemit %#=u(%!/FUN`SCREEN`ENCOUNTERS,%q<enc_all>,%#)
         flags: [cmdsyntax]
       # +encounter/start [<title>]: a new encounter here; whoever starts it runs it.
       INC`ENCOUNTER`START:
         value: |-
-          @assert lte(strlen(%q<cmd_argument>),100)=@pemit %#=notice(SHEET,Keep a title to 100 characters.,warn); think setq(enc_id,inc(get({{encounters}}/NEXT))); &NEXT {{encounters}}=%q<enc_id>; &ENC`%q<enc_id> {{encounters}}=objid(%l); &ENC`%q<enc_id>`TITLE {{encounters}}=%q<cmd_argument>; &ENC`%q<enc_id>`LEAD {{encounters}}=%q<viewer_objid>; @remit %l=notice(SHEET,tone(strong,name(%#)) starts [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join %q<enc_id> takes part with a copy of your fate points%, stress and consequences.)
+          think setq(enc_was,u(%!/FUN`ENC`FOCUS,%#)); @assert lte(strlen(%q<cmd_argument>),100)=@pemit %#=notice(SHEET,Keep a title to 100 characters.,warn); think setq(enc_id,inc(get({{encounters}}/NEXT))); &NEXT {{encounters}}=%q<enc_id>; &ENC`%q<enc_id> {{encounters}}=objid(%l); &ENC`%q<enc_id>`TITLE {{encounters}}=%q<cmd_argument>; &ENC`%q<enc_id>`LEAD {{encounters}}=%q<viewer_objid>; @remit %l=notice(SHEET,tone(strong,name(%#)) starts [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join %q<enc_id> takes part with a copy of your fate points%, stress and consequences.); @include/args %!/INC`DO`ENCUSE=who,%q<viewer_objid>,n,%q<enc_id>,was,%q<enc_was>
         flags: [cmdsyntax]
       # +encounter/join [<number>]
       INC`ENCOUNTER`JOIN:
         value: |-
-          @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>,mode,join; @include %!/INC`NEED`HERE; think setq(sheet_who,%q<viewer_objid>); @include %!/INC`ENCOUNTER`ENTER; @remit %l=notice(SHEET,tone(strong,name(%#)) joins [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)
+          think setq(enc_was,u(%!/FUN`ENC`FOCUS,%#)); @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>,mode,join; @include %!/INC`NEED`HERE; think setq(sheet_who,%q<viewer_objid>); @include %!/INC`ENCOUNTER`ENTER; @remit %l=notice(SHEET,tone(strong,name(%#)) joins [u(%!/FUN`ENC`TITLE,%q<enc_id>)].); @include/args %!/INC`DO`ENCUSE=who,%q<viewer_objid>,n,%q<enc_id>,was,%q<enc_was>
         flags: [cmdsyntax]
       # +encounter/add <name>[=<number>]: the GM brings in someone here.
       INC`ENCOUNTER`ADD:
@@ -1076,23 +1096,22 @@ objects:
       # sheet_who joins the encounter enc_id: a copy is taken now, and it becomes the one they play in.
       INC`ENCOUNTER`ENTER:
         value: |-
-          @assert not(member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<sheet_who>))=@pemit %#=notice(SHEET,[name(%q<sheet_who>)] is in [u(%!/FUN`ENC`TITLE,%q<enc_id>)] already.,warn); think u(%!/FUN`ENC`COPYIN,%q<sheet_who>,%q<enc_id>); &ENC`%q<enc_id>`PEOPLE {{encounters}}=trim(get({{encounters}}/ENC`%q<enc_id>`PEOPLE) %q<sheet_who>); @include/args %!/INC`DO`SET=who,%q<sheet_who>,leaf,ENCOUNTERS,value,trim(u(%!/FUN`ENC`MINE,%q<sheet_who>) %q<enc_id>); @include/args %!/INC`DO`SET=who,%q<sheet_who>,leaf,USING,value,%q<enc_id>; think attrib_set({{encounters}}/ENC`%q<enc_id>`S`[u(%!/FUN`ENC`KEY,%q<sheet_who>)]`HAD,squish(iter(u(%!/FUN`LIST`ALL,CONSEQUENCE),if(strlen(get(%q<sheet_who>/FATE`CONSEQUENCE`%i0)),%i0))))
+          @assert not(member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<sheet_who>))=@pemit %#=notice(SHEET,[name(%q<sheet_who>)] is in [u(%!/FUN`ENC`TITLE,%q<enc_id>)] already.,warn); think u(%!/FUN`ENC`COPYIN,%q<sheet_who>,%q<enc_id>); &ENC`%q<enc_id>`PEOPLE {{encounters}}=trim(get({{encounters}}/ENC`%q<enc_id>`PEOPLE) %q<sheet_who>); @include/args %!/INC`DO`SET=who,%q<sheet_who>,leaf,ENCOUNTERS,value,trim(u(%!/FUN`ENC`MINE,%q<sheet_who>) %q<enc_id>); think attrib_set({{encounters}}/ENC`%q<enc_id>`S`[u(%!/FUN`ENC`KEY,%q<sheet_who>)]`HAD,squish(iter(u(%!/FUN`LIST`ALL,CONSEQUENCE),if(strlen(get(%q<sheet_who>/FATE`CONSEQUENCE`%i0)),%i0))))
         flags: [cmdsyntax]
-      # +encounter/use <number>: which of your encounters your play goes to while you are in its room, and the GM's
-      # commands for one they run.
+      # +encounter/use [<n>]: makes an encounter you are in or run your active one. Without a number: which one is.
       INC`ENCOUNTER`USE:
         value: |-
-          @assert strlen(%q<cmd_argument>)=@pemit %#=notice(SHEET,if(strlen(setr(enc_active,u(%!/FUN`ENC`ACTIVE,%#))),Your play here goes to [u(%!/FUN`ENC`TITLE,%q<enc_active>)].,Your play here goes to your sheet.) +encounter/use <number> picks another of yours.); @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>; @assert cor(member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<viewer_objid>),u(%!/FUN`ENC`ISGM,%q<enc_id>,%#))=@pemit %#=notice(SHEET,You are not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join %q<enc_id> takes part.,warn); @include/args %!/INC`DO`SET=who,%q<viewer_objid>,leaf,USING,value,%q<enc_id>; @pemit %#=notice(SHEET,if(member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<viewer_objid>),Your play goes to [u(%!/FUN`ENC`TITLE,%q<enc_id>)] while you are in [name(get({{encounters}}/ENC`%q<enc_id>))].,Your GM commands go to [u(%!/FUN`ENC`TITLE,%q<enc_id>)] while you are in [name(get({{encounters}}/ENC`%q<enc_id>))].),ok)
+          think setq(enc_was,u(%!/FUN`ENC`FOCUS,%#)); think setq(enc_typed,firstof(%q<cmd_argument>,%q<cmd_encounter>)); @assert strlen(%q<enc_typed>)=@pemit %#=notice(SHEET,if(strlen(%q<enc_was>),Your active encounter is [u(%!/FUN`ENC`TITLE,%q<enc_was>)]. +encounter/use <n> picks another.,You have no active encounter. +encounter/use <n> picks one.)); @include/args %!/INC`NEED`ENCOUNTER=typed,%q<enc_typed>; @assert cor(member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<viewer_objid>),u(%!/FUN`ENC`ISGM,%q<enc_id>,%#))=@pemit %#=notice(SHEET,You are not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. +encounter/join %q<enc_id> takes part.,warn); @include/args %!/INC`DO`ENCUSE=who,%q<viewer_objid>,n,%q<enc_id>,was,; @assert not(comp(get(%#/FATE`USING),%q<enc_id>))=@pemit %#=notice(SHEET,An active encounter can't be saved on [name(%#)]. Give the number each time%, as in +encounter %q<enc_id>.,warn); @pemit %#=notice(SHEET,[capstr(u(%!/FUN`ENC`TITLE,%q<enc_id>))] is your active encounter.[if(member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<viewer_objid>),%bYou play from your copy in it[if(comp(u(%!/FUN`ENC`ROLLS,%#),%q<enc_id>),%bwhile you are in [name(%q<enc_room>)])].)],ok)
         flags: [cmdsyntax]
       # +encounter/remove <name>[=<number>]: the GM takes someone out; their copy is dropped. An NPC goes.
       INC`ENCOUNTER`REMOVE:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/remove <name>%[=<number>%].,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_right_side>; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`PART=name,%q<cmd_left_side>; @assert strlen(%q<part_who>); @break %q<part_npc>={think u(%!/FUN`NPC`WIPE,{{encounters}},%q<part_status>)[attrib_set({{encounters}}/ENC`%q<enc_id>`ACTED,remove(get({{encounters}}/ENC`%q<enc_id>`ACTED),%q<part_who>))]; @remit %q<enc_room>=notice(SHEET,tone(strong,name(%#)) takes %q<part_name> out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)}; think setq(sheet_who,%q<part_who>); think u(%!/FUN`ENC`DROP,%q<sheet_who>,%q<enc_id>); @pemit %#=notice(SHEET,You take [name(%q<sheet_who>)] out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. Their sheet is as it was.,ok); @pemit %q<sheet_who>=notice(SHEET,tone(strong,name(%#)) takes you out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. Your sheet is as it was.)
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/remove <name>%[=<number>%].,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_right_side>; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`PART=name,%q<cmd_left_side>; @assert strlen(%q<part_who>); @break %q<part_npc>={think u(%!/FUN`NPC`WIPE,{{encounters}},%q<part_status>)[attrib_set({{encounters}}/ENC`%q<enc_id>`ACTED,remove(get({{encounters}}/ENC`%q<enc_id>`ACTED),%q<part_who>))]; @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,name(%#)) takes %q<part_name> out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)}; think setq(sheet_who,%q<part_who>); think u(%!/FUN`ENC`DROP,%q<sheet_who>,%q<enc_id>); @pemit %#=notice(SHEET,You take [name(%q<sheet_who>)] out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. Their sheet is as it was.,ok); @pemit %q<sheet_who>=notice(SHEET,tone(strong,name(%#)) takes you out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. Your sheet is as it was.)
         flags: [cmdsyntax]
       # +encounter/leave [<number>]
       INC`ENCOUNTER`LEAVE:
         value: |-
-          @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>; @assert member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<viewer_objid>)=@pemit %#=notice(SHEET,You are not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)].,warn); think u(%!/FUN`ENC`DROP,%q<viewer_objid>,%q<enc_id>); @pemit %#=notice(SHEET,You leave [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. Your sheet is as it was.,ok); @oemit %#=notice(SHEET,tone(strong,name(%#)) leaves [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)
+          think setq(enc_mine,trim(u(%!/FUN`ENC`MINE,%#))); think setq(enc_typed,firstof(%q<cmd_argument>,%q<cmd_encounter>,setinter(u(%!/FUN`ENC`FOCUS,%#),%q<enc_mine>),if(eq(words(%q<enc_mine>),1),%q<enc_mine>))); @assert strlen(%q<enc_typed>)=@pemit %#=notice(SHEET,if(words(%q<enc_mine>),You are in [itemize(iter(%q<enc_mine>,u(%!/FUN`ENC`TITLE,%i0),%b,|),|)]. +encounter/leave <n> leaves one.,You are in no encounter.),warn); @include/args %!/INC`NEED`ENCOUNTER=typed,%q<enc_typed>; @assert member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<viewer_objid>)=@pemit %#=notice(SHEET,You are not in [u(%!/FUN`ENC`TITLE,%q<enc_id>)].,warn); think u(%!/FUN`ENC`DROP,%q<viewer_objid>,%q<enc_id>); @pemit %#=notice(SHEET,You leave [u(%!/FUN`ENC`TITLE,%q<enc_id>)]. Your sheet is as it was.,ok); think setq(leave_line,notice(SHEET,tone(strong,name(%#)) leaves [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)); @if comp(%q<enc_room>,objid(%l))={@remit %q<enc_room>=%q<leave_line>},{@oemit %#=%q<leave_line>}
         flags: [cmdsyntax]
       # +encounter/keep <name>[=<number>]: the GM writes that character's copy back onto their sheet.
       INC`ENCOUNTER`KEEP:
@@ -1103,6 +1122,17 @@ objects:
       INC`ENCOUNTER`END:
         value: |-
           @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>; @include %!/INC`NEED`GM; think setqm(enc_title,u(%!/FUN`ENC`TITLE,%q<enc_id>),enc_room,get({{encounters}}/ENC`%q<enc_id>),enc_people,get({{encounters}}/ENC`%q<enc_id>`PEOPLE),enc_outcomes,itemize(squish(iter(u(%!/FUN`ENC`ALL,%q<enc_id>),if(u(%!/FUN`ENC`ISOUT,%q<enc_id>,%i0),[u(%!/FUN`ENC`WHONAME,%q<enc_id>,%i0)]: [get({{encounters}}/[u(%!/FUN`ENC`STATUS,%q<enc_id>,%i0)]`OUT)]),%b,|),|),|))[iter(%q<enc_people>,u(%!/FUN`ENC`DROP,%i0,%q<enc_id>))]; @dolist/inline revwords(lattr({{encounters}}/ENC`%q<enc_id>`**))={&## {{encounters}}}; &ENC`%q<enc_id> {{encounters}}; @pemit/list setunion(%q<enc_people>,%#)=notice(SHEET,tone(strong,name(%#)) ends [capstr(%q<enc_title>)]. Every sheet keeps only what the GM kept.[if(strlen(%q<enc_outcomes>),%bOut of it: %q<enc_outcomes>.)])
+        flags: [cmdsyntax]
+      # Makes %<n> %<who>'s active encounter, and remembers the room they picked it in. %<was> is the
+      # one they had, when they are to be told that this one takes its place.
+      INC`DO`ENCUSE:
+        value: |-
+          @include/args %!/INC`DO`SET=who,%<who>,leaf,USING,value,%<n>; @include/args %!/INC`DO`SET=who,%<who>,leaf,USINGROOM,value,objid(loc(%<who>)); @if cand(strlen(%<was>),comp(%<was>,%<n>))={@pemit %<who>=notice(SHEET,[capstr(u(%!/FUN`ENC`TITLE,%<n>))] is your active encounter in place of [u(%!/FUN`ENC`TITLE,%<was>)].)}
+        flags: [cmdsyntax]
+      # Tells %<text> to the room of the encounter, enc_room, and to whoever typed the command when they are somewhere else.
+      INC`DO`ENCSAY:
+        value: |-
+          @remit %q<enc_room>=%<text>; @if comp(objid(%l),%q<enc_room>)={@pemit %#=%<text>}
         flags: [cmdsyntax]
       # %0 a room or character: its key, the objid without # and with _ for :.
       FUN`ENC`KEY:
@@ -1124,10 +1154,33 @@ objects:
         value: |-
           iter(get(%0/FATE`ENCOUNTERS),if(member(get({{encounters}}/ENC`%i0`PEOPLE),objid(%0)),%i0))
         flags: [funsyntax]
-      # %0 a character: the encounter their play goes to, or nothing for the sheet itself.
+      # %0 a character: the encounter whose copy a command reads and changes: the one it names before a slash, else
+      # FUN`ENC`ROLLS. Nothing for the sheet itself.
       FUN`ENC`ACTIVE:
         value: |-
+          if(cand(strlen(%q<cmd_encounter>),member(get({{encounters}}/ENC`%q<cmd_encounter>`PEOPLE),objid(%0))),%q<cmd_encounter>,u(%!/FUN`ENC`ROLLS,%0))
+        flags: [funsyntax]
+      # %0 a character: the encounter whose copy they play from now: one they joined in the room they are in,
+      # their pick (USING) when it is one of those, else the last joined. Nothing when none.
+      FUN`ENC`ROLLS:
+        value: |-
           setqm(enc_active_room,objid(loc(%0)),enc_active_list,iter(u(%!/FUN`ENC`MINE,%0),if(not(comp(get({{encounters}}/ENC`%i0),%q<enc_active_room>)),%i0)))[if(member(%q<enc_active_list>,get(%0/FATE`USING)),get(%0/FATE`USING),last(%q<enc_active_list>))]
+        flags: [funsyntax]
+      # %0 someone: their active encounter, which every command without a number means. It is the one they last started,
+      # joined or picked, until they come into a room with another they are in or run. Nothing when they have none.
+      FUN`ENC`FOCUS:
+        value: |-
+          setqm(focus_pick,get(%0/FATE`USING),focus_room,objid(loc(%0)))[if(cand(strlen(%q<focus_pick>),hasattr({{encounters}},ENC`%q<focus_pick>),cor(member(get({{encounters}}/ENC`%q<focus_pick>`PEOPLE),objid(%0)),u(%!/FUN`ENC`ISGM,%q<focus_pick>,%0))),,setq(focus_pick,))][firstof(if(member([get({{encounters}}/ENC`%q<focus_pick>)] [get(%0/FATE`USINGROOM)],%q<focus_room>),%q<focus_pick>),u(%!/FUN`ENC`ROLLS,%0),last(u(%!/FUN`ENC`RUNS,%0,u(%!/FUN`ENC`HERE,loc(%0)))),%q<focus_pick>,last(squish(u(%!/FUN`ENC`MINE,%0))),last(u(%!/FUN`ENC`RUNS,%0,u(%!/FUN`ENC`EVERY))))]
+        flags: [funsyntax]
+      # Every encounter, oldest first.
+      FUN`ENC`EVERY:
+        value: |-
+          sort(iter(lattr({{encounters}}/ENC`*),after(%i0,ENC`)),n)
+        flags: [funsyntax]
+      # %0 someone, %1 encounters: the ones %0 is the GM of.
+      FUN`ENC`RUNS:
+        value: |-
+          squish(iter(%1,if(not(comp(get({{encounters}}/ENC`%i0`LEAD),objid(%0))),%i0)))
         flags: [funsyntax]
       # %0 a character, %1 an encounter: copies every leaf PLAY` names into the encounter, and the fate points.
       FUN`ENC`COPYIN:
@@ -1142,22 +1195,27 @@ objects:
       # %0 a character, %1 an encounter: drops their copy and takes them out.
       FUN`ENC`DROP:
         value: |-
-          setq(copy_at,ENC`%1`C`[u(%!/FUN`ENC`KEY,%0)])[null(iter(revwords(lattr({{encounters}}/%q<copy_at>`**)),attrib_set({{encounters}}/%i0)))][attrib_set({{encounters}}/%q<copy_at>)][u(%!/FUN`NPC`WIPE,{{encounters}},ENC`%1`S`[u(%!/FUN`ENC`KEY,%0)])][attrib_set({{encounters}}/ENC`%1`ACTED,remove(get({{encounters}}/ENC`%1`ACTED),objid(%0)))][attrib_set({{encounters}}/ENC`%1`PEOPLE,remove(get({{encounters}}/ENC`%1`PEOPLE),objid(%0)))][u(%!/FUN`DO`WRITE,%0,ENCOUNTERS,remove(get(%0/FATE`ENCOUNTERS),%1))][if(not(comp(get(%0/FATE`USING),%1)),u(%!/FUN`DO`WRITE,%0,USING,))]
+          setq(copy_at,ENC`%1`C`[u(%!/FUN`ENC`KEY,%0)])[null(iter(revwords(lattr({{encounters}}/%q<copy_at>`**)),attrib_set({{encounters}}/%i0)))][attrib_set({{encounters}}/%q<copy_at>)][u(%!/FUN`NPC`WIPE,{{encounters}},ENC`%1`S`[u(%!/FUN`ENC`KEY,%0)])][attrib_set({{encounters}}/ENC`%1`ACTED,remove(get({{encounters}}/ENC`%1`ACTED),objid(%0)))][attrib_set({{encounters}}/ENC`%1`PEOPLE,remove(get({{encounters}}/ENC`%1`PEOPLE),objid(%0)))][u(%!/FUN`DO`WRITE,%0,ENCOUNTERS,remove(get(%0/FATE`ENCOUNTERS),%1))][if(not(comp(get(%0/FATE`USING),%1)),u(%!/FUN`DO`WRITE,%0,USING,)[u(%!/FUN`DO`WRITE,%0,USINGROOM,)])]
         flags: [funsyntax]
       # %0 a character: their fate points, stress and consequences on the sheet itself.
       FUN`ENC`SUMMARY:
         value: |-
           setq(summary_taken,iter(u(%!/FUN`LIST`ALL,CONSEQUENCE),if(strlen(get(%0/FATE`CONSEQUENCE`%i0)),[lcstr(get({{store}}/CONSEQUENCE`%i0))]: [get(%0/FATE`CONSEQUENCE`%i0)]),%b,|))[u(%!/API`POINTS,%0)] fate points%, [itemize(iter(u(%!/FUN`LIST`ALL,TRACK),[lcstr(get({{store}}/TRACK`%i0))] stress [firstof(itemize(get(%0/FATE`STRESS`%i0)),none)],%b,|),|)]%, [if(words(squish(%q<summary_taken>,|),|),consequences [itemize(squish(%q<summary_taken>,|),|)],no consequences)]
         flags: [funsyntax]
-      # %0 a room, %1 who reads it: the encounters running there.
+      # %0 the encounters to list, %1 who reads it.
       FUN`SCREEN`ENCOUNTERS:
         value: |-
-          setqm(encs_here,u(%!/FUN`ENC`HERE,%0),encs_active,u(%!/FUN`ENC`ACTIVE,%1))[box([if(words(%q<encs_here>),ldatatable(lit({"nowrap":"1"}),#|Title|Run by|Taking part,iter(%q<encs_here>,%i0[if(not(comp(%i0,%q<encs_active>)),*)]|[firstof(get({{encounters}}/ENC`%i0`TITLE),tone(muted,-))]|[name(get({{encounters}}/ENC`%i0`LEAD))]|[words(get({{encounters}}/ENC`%i0`PEOPLE))],%b,%*<^>),%*<^>)%r[rule()]%r[tone(muted,+encounter <number> shows one%, and +encounter/join <number> takes part.[if(strlen(%q<encs_active>),%b* marks the one your play goes to.)])],tone(muted,No encounter is running here. +encounter/start %[<title>%] begins one.))],Encounters in [name(%0)])]
+          setq(encs_active,u(%!/FUN`ENC`FOCUS,%1))[box(ldatatable(lit({"nowrap":"1|3|4|5|6","grow":"|1"}),#|Title|Where|GM|Members|You,iter(%0,%i0|[firstof(get({{encounters}}/ENC`%i0`TITLE),tone(muted,-))]|[if(not(comp(get({{encounters}}/ENC`%i0),objid(loc(%1)))),here,name(get({{encounters}}/ENC`%i0)))]|[name(get({{encounters}}/ENC`%i0`LEAD))]|[words(get({{encounters}}/ENC`%i0`PEOPLE))]|[firstof(edit(squish([if(not(comp(%q<encs_active>,%i0)),active)] [if(words(u(%!/FUN`ENC`RUNS,%1,%i0)),GM)] [if(member(get({{encounters}}/ENC`%i0`PEOPLE),objid(%1)),joined)]),%b,%,%b),-)],%b,%*<^>),%*<^>)%r[rule()]%r[tone(muted,+encounter <n> shows one. /join <n> takes part in one here%, and /use <n> makes one you are in or run your active encounter.)],Encounters)]
         flags: [funsyntax]
       # %0 the encounter, %1 who reads it: each one taking part with their copy.
       FUN`SCREEN`ENCOUNTER:
         value: |-
-          setqm(enc_people,get({{encounters}}/ENC`%0`PEOPLE),enc_npcs,u(%!/FUN`ENC`NPCS,%0),enc_tracks,u(%!/FUN`LIST`ALL,TRACK),enc_aspects,sort(iter(lattr({{encounters}}/ENC`%0`A`*),last(%i0,`)),n),enc_exchange,default({{encounters}}/ENC`%0`EXCHANGE,0),enc_current,get({{encounters}}/ENC`%0`CURRENT))[box(lfields(lit({"cols":2}),Run by%*<|>In%*<|>Exchange%*<|>GM's fate points,name(get({{encounters}}/ENC`%0`LEAD))%*<|>[name(get({{encounters}}/ENC`%0))]%*<|>[if(%q<enc_exchange>,%q<enc_exchange>[if(strlen(%q<enc_current>),%, [u(%!/FUN`ENC`WHONAME,%0,%q<enc_current>)] acting)],not started)]%*<|>[default({{encounters}}/ENC`%0`POOL,0)],%*<|>)%r[if(words(%q<enc_aspects>),[rule(Aspects on the scene)]%r[lfields(,iter(%q<enc_aspects>,%i0,%b,%*<|>),iter(%q<enc_aspects>,[get({{encounters}}/ENC`%0`A`%i0)][if(get({{encounters}}/ENC`%0`A`%i0`BOOST),%b[tone(muted,%(boost%))],if(setr(enc_free,default({{encounters}}/ENC`%0`A`%i0`INVOKES,0)),%b[tone(muted,%(%q<enc_free> free invoke[if(neq(%q<enc_free>,1),s)]%))]))],%b,%*<|>),%*<|>)]%r)][rule(Players)]%r[if(words(%q<enc_people>),ldatatable(lit({"nowrap":"1"}),Name|Fate points|[iter(%q<enc_tracks>,get({{store}}/TRACK`%i0),%b,|)]|Consequences|Status,iter(%q<enc_people>,u(%!/FUN`ENC`PROW,%0,%i0,%q<enc_tracks>),%b,%*<^>),%*<^>),tone(muted,Nobody has joined yet.))][if(words(%q<enc_npcs>),%r[rule(Opposition)]%r[ldatatable(lit({"nowrap":"1"}),Name|Kind|[iter(%q<enc_tracks>,get({{store}}/TRACK`%i0),%b,|)]|Consequences|Status,iter(%q<enc_npcs>,u(%!/FUN`ENC`NROW,%0,%i0,%q<enc_tracks>),%b,%*<^>),%*<^>)])]%r[rule()]%r[tone(muted,+encounter/join %0 takes part with a copy of your sheet's fate points%, stress and consequences. +help encounter gm lists what the GM does.)],capstr(u(%!/FUN`ENC`TITLE,%0)))]
+          setqm(enc_people,get({{encounters}}/ENC`%0`PEOPLE),enc_npcs,u(%!/FUN`ENC`NPCS,%0),enc_tracks,u(%!/FUN`LIST`ALL,TRACK),enc_aspects,sort(iter(lattr({{encounters}}/ENC`%0`A`*),last(%i0,`)),n),enc_exchange,default({{encounters}}/ENC`%0`EXCHANGE,0),enc_current,get({{encounters}}/ENC`%0`CURRENT))[box(lfields(lit({"cols":2}),Run by%*<|>In%*<|>Exchange%*<|>GM's fate points,name(get({{encounters}}/ENC`%0`LEAD))%*<|>[name(get({{encounters}}/ENC`%0))]%*<|>[if(%q<enc_exchange>,%q<enc_exchange>[if(strlen(%q<enc_current>),%, [u(%!/FUN`ENC`WHONAME,%0,%q<enc_current>)] acting)],not started)]%*<|>[default({{encounters}}/ENC`%0`POOL,0)],%*<|>)%r[if(words(%q<enc_aspects>),[rule(Aspects on the scene)]%r[lfields(,iter(%q<enc_aspects>,%i0,%b,%*<|>),iter(%q<enc_aspects>,[get({{encounters}}/ENC`%0`A`%i0)][if(get({{encounters}}/ENC`%0`A`%i0`BOOST),%b[tone(muted,%(boost%))],if(setr(enc_free,default({{encounters}}/ENC`%0`A`%i0`INVOKES,0)),%b[tone(muted,%(%q<enc_free> free invoke[if(neq(%q<enc_free>,1),s)]%))]))],%b,%*<|>),%*<|>)]%r)][rule(Players)]%r[if(words(%q<enc_people>),ldatatable(lit({"nowrap":"1"}),Name|Fate points|[iter(%q<enc_tracks>,get({{store}}/TRACK`%i0),%b,|)]|Consequences|Status,iter(%q<enc_people>,u(%!/FUN`ENC`PROW,%0,%i0,%q<enc_tracks>),%b,%*<^>),%*<^>),tone(muted,Nobody has joined yet.))][if(words(%q<enc_npcs>),%r[rule(Opposition)]%r[ldatatable(lit({"nowrap":"1"}),Name|Kind|[iter(%q<enc_tracks>,get({{store}}/TRACK`%i0),%b,|)]|Consequences|Status,iter(%q<enc_npcs>,u(%!/FUN`ENC`NROW,%0,%i0,%q<enc_tracks>),%b,%*<^>),%*<^>)])]%r[rule()]%r[tone(muted,+encounter/join %0 takes part with a copy of your sheet's fate points%, stress and consequences. +help encounter gm lists what the GM does.[u(%!/FUN`SCREEN`ENCNOTE,%0,%1)])],capstr(u(%!/FUN`ENC`TITLE,%0)))]
+        flags: [funsyntax]
+      # %0 the encounter shown, %1 who reads it: whether it is their active one, and the others here.
+      FUN`SCREEN`ENCNOTE:
+        value: |-
+          setqm(note_focus,u(%!/FUN`ENC`FOCUS,%1),note_here,setdiff(u(%!/FUN`ENC`HERE,loc(%1)),%0,,n))[cond(not(comp(%q<note_focus>,%0)),%rThis is your active encounter: commands without a number use it.,cor(member(get({{encounters}}/ENC`%0`PEOPLE),objid(%1)),u(%!/FUN`ENC`ISGM,%0,%1)),%r[if(strlen(%q<note_focus>),Your active encounter is still [u(%!/FUN`ENC`TITLE,%q<note_focus>)].%b)]+encounter/use %0 makes this one active.)][if(words(%q<note_here>),%rAlso here: [itemize(iter(%q<note_here>,u(%!/FUN`ENC`TITLE,%i0),%b,|),|)].)]
         flags: [funsyntax]
       # ---- running an encounter ---------------------------------------------------------
       # Beneath ENC`<number>: N`<k> each NPC brought in (its name, FROM the template, and a copy of the template's
@@ -1238,11 +1296,10 @@ objects:
         value: |-
           setq(nrow_at,{{encounters}}/ENC`%0`N`%1)[get(%q<nrow_at>)]|[get(%q<nrow_at>`KIND)]|[iter(%2,firstof(u(%!/FUN`NPC`BOXES,%q<nrow_at>,%i0),-),%b,|)]|[firstof(itemize(squish(iter(get(%q<nrow_at>`SLOTS),if(strlen(get(%q<nrow_at>`CONSEQUENCE`%i0)),lcstr(get({{store}}/CONSEQUENCE`%i0))),%b,|),|),|),if(words(get(%q<nrow_at>`SLOTS)),-,none))]|[u(%!/FUN`ENC`STATE,%0,N%1)]
         flags: [funsyntax]
-      # %0 a character: the encounter in their room their commands go to. The one they picked with +encounter/use,
-      # if they are in it or run it; else the one their play goes to; else the only one here they run.
+      # %0 someone: the encounter a command without a number means. Add-on packages ask it too.
       FUN`ENC`PICK:
         value: |-
-          setqm(pick_here,u(%!/FUN`ENC`HERE,loc(%0)),pick_using,get(%0/FATE`USING),pick_mine,u(%!/FUN`ENC`ACTIVE,%0))[setq(pick_led,squish(iter(%q<pick_here>,if(not(comp(get({{encounters}}/ENC`%i0`LEAD),objid(%0))),%i0))))][cond(cand(strlen(%q<pick_using>),member(%q<pick_here>,%q<pick_using>),cor(member(get({{encounters}}/ENC`%q<pick_using>`PEOPLE),objid(%0)),u(%!/FUN`ENC`ISGM,%q<pick_using>,%0))),%q<pick_using>,strlen(%q<pick_mine>),%q<pick_mine>,eq(words(%q<pick_led>),1),%q<pick_led>)]
+          u(%!/FUN`ENC`FOCUS,%0)
         flags: [funsyntax]
       # For those taking part and the GM.
       INC`NEED`TAKING:
@@ -1263,7 +1320,7 @@ objects:
       # go to the GM's pool.
       INC`ENCOUNTER`NPC:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/npc <opposition>%[=<how many>%] brings NPCs from +npc into the encounter you run.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`NPCSEE=typed,%q<cmd_left_side>; @assert strlen(%q<npc_id>); @include %!/INC`ENCOUNTER`NPC`CHECK; think setqm(npc_added,u(%!/FUN`ENC`SPAWN,%q<enc_id>,%q<npc_id>,%q<npc_count>),npc_banked,default({{npcs}}/NPC`%q<npc_id>`POINTS,0)); @remit %q<enc_room>=notice(SHEET,tone(strong,name(%#)) brings [itemize(%q<npc_added>,|)] into [u(%!/FUN`ENC`TITLE,%q<enc_id>)].); @break not(gt(%q<npc_banked>,0)); think attrib_set({{encounters}}/ENC`%q<enc_id>`POOL,add(default({{encounters}}/ENC`%q<enc_id>`POOL,0),%q<npc_banked>))[attrib_set({{npcs}}/NPC`%q<npc_id>`POINTS)]; @pemit %#=notice(SHEET,[get({{npcs}}/NPC`%q<npc_id>)] brings back %q<npc_banked> fate point[if(neq(%q<npc_banked>,1),s)] it banked by conceding: your pool has [get({{encounters}}/ENC`%q<enc_id>`POOL)].,ok)
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/npc <opposition>%[=<how many>%] brings NPCs from +npc into the encounter you run.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`NPCSEE=typed,%q<cmd_left_side>; @assert strlen(%q<npc_id>); @include %!/INC`ENCOUNTER`NPC`CHECK; think setqm(npc_added,u(%!/FUN`ENC`SPAWN,%q<enc_id>,%q<npc_id>,%q<npc_count>),npc_banked,default({{npcs}}/NPC`%q<npc_id>`POINTS,0)); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,name(%#)) brings [itemize(%q<npc_added>,|)] into [u(%!/FUN`ENC`TITLE,%q<enc_id>)].); @break not(gt(%q<npc_banked>,0)); think attrib_set({{encounters}}/ENC`%q<enc_id>`POOL,add(default({{encounters}}/ENC`%q<enc_id>`POOL,0),%q<npc_banked>))[attrib_set({{npcs}}/NPC`%q<npc_id>`POINTS)]; @pemit %#=notice(SHEET,[get({{npcs}}/NPC`%q<npc_id>)] brings back %q<npc_banked> fate point[if(neq(%q<npc_banked>,1),s)] it banked by conceding: your pool has [get({{encounters}}/ENC`%q<enc_id>`POOL)].,ok)
         flags: [cmdsyntax]
       # Reads npc_count and refuses a bad count or more NPCs than an encounter holds.
       INC`ENCOUNTER`NPC`CHECK:
@@ -1278,7 +1335,7 @@ objects:
       # +encounter/roll <npc>/<skill>[+<n>|-<n>][=<opposition>][ vs <what>]: the GM rolls for an NPC, for the room.
       INC`ENCOUNTER`ROLL:
         value: |-
-          @assert strmatch(%q<cmd_left_side>,*/*)=@pemit %#=notice(SHEET,+encounter/roll <npc>/<[u(%!/FUN`TRAIT`NOUN)]>%[+<n>%]%[=<opposition>%][if(hasattr(%!,NPC`ROLL),%b%[vs <scale>%])]%, such as +encounter/roll thug/[lcstr(first(u(%!/FUN`TRAIT`ALL)))]=fair.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include %!/INC`ENCOUNTER`ROLL`PARSE; @include %!/INC`ENCOUNTER`ROLL`READ; think setq(roll_result,u(%!/FUN`CHECK`ROLLED,%q<trait_key>,add(default({{encounters}}/%q<part_status>`SKILL`%q<trait_key>,0),%q<check_modifier>,%q<roll_add>),%q<roll_target>)); @remit %q<enc_room>=notice(SHEET,tone(strong,%q<part_name>) rolls [u(%!/FUN`DISPLAY`CHECK,%q<roll_result>)][if(hasattr(%!,NPC`HIT),u(%!/NPC`HIT,{{encounters}}/%q<part_status>,%q<roll_versus>,%q<roll_result>))])
+          @assert strmatch(%q<cmd_left_side>,*/*)=@pemit %#=notice(SHEET,+encounter/roll <npc>/<[u(%!/FUN`TRAIT`NOUN)]>%[+<n>%]%[=<opposition>%][if(hasattr(%!,NPC`ROLL),%b%[vs <scale>%])]%, such as +encounter/roll thug/[lcstr(first(u(%!/FUN`TRAIT`ALL)))]=fair.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include %!/INC`ENCOUNTER`ROLL`PARSE; @include %!/INC`ENCOUNTER`ROLL`READ; think setq(roll_result,u(%!/FUN`CHECK`ROLLED,%q<trait_key>,add(default({{encounters}}/%q<part_status>`SKILL`%q<trait_key>,0),%q<check_modifier>,%q<roll_add>),%q<roll_target>)); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,%q<part_name>) rolls [u(%!/FUN`DISPLAY`CHECK,%q<roll_result>)][if(hasattr(%!,NPC`HIT),u(%!/NPC`HIT,{{encounters}}/%q<part_status>,%q<roll_versus>,%q<roll_result>))])
         flags: [cmdsyntax]
       # Splits what was typed into the NPC, the roll, roll_opposition and roll_versus, and finds the NPC.
       INC`ENCOUNTER`ROLL`PARSE:
@@ -1298,7 +1355,7 @@ objects:
         flags: [cmdsyntax]
       INC`ENCOUNTER`HARM`NPC:
         value: |-
-          think setqm(harm_at,{{encounters}}/%q<part_status>,harm_shifts,%q<cmd_right_side>,harm_note,); @if hasattr(%!,NPC`HARM)={think setq(harm_hooked,u(%!/NPC`HARM,%q<harm_at>,%q<harm_shifts>)); think setqm(harm_shifts,first(%q<harm_hooked>),harm_note,if(strlen(rest(%q<harm_hooked>)),%b[rest(%q<harm_hooked>)]))}; @include %!/INC`ENCOUNTER`HARM`NPC`MARK; @remit %q<enc_room>=notice(SHEET,tone(strong,%q<part_name>) takes a hit of [u(%!/FUN`DISPLAY`SHIFTS,%q<cmd_right_side>)].%q<harm_note>[setq(hm_boxes,capstr(%q<harm_label>) stress [if(eq(words(%q<harm_mark>),1),box %q<harm_mark> takes,boxes [itemize(%q<harm_mark>)] take)])] [cond(not(%q<harm_shifts>),Nothing gets through.,not(%q<harm_left>),%q<hm_boxes> it all.,gt(%q<harm_left>,%q<harm_room>),[if(words(%q<harm_mark>),%q<hm_boxes> [words(%q<harm_mark>)]%, and the [u(%!/FUN`DISPLAY`SHIFTS,%q<harm_left>)] left [if(eq(%q<harm_left>,1),is,are)],That is)] more than it can take: [tone(warning,taken out)].,1,[if(words(%q<harm_mark>),%q<hm_boxes> [words(%q<harm_mark>)].%b)][u(%!/FUN`DISPLAY`SHIFTS,%q<harm_left>)] still to take.)][u(%!/FUN`NPC`AFTER,%q<harm_at>)]); @break cand(gt(%q<harm_left>,0),gt(%q<harm_left>,%q<harm_room>))={@pemit %#=notice(SHEET,The one who took %q<part_name> out says what happens to it: +encounter/out %q<part_name>=<what happens>.)}; @break not(gt(%q<harm_left>,0)); @pemit %#=notice(SHEET,%q<part_name> takes the [u(%!/FUN`DISPLAY`SHIFTS,%q<harm_left>)] left with consequences: +encounter/consequence %q<part_name>/<slot>=<aspect>. Empty: [u(%!/FUN`NPC`OPEN,%q<harm_at>)]. Or it is taken out: +encounter/out %q<part_name>.)
+          think setqm(harm_at,{{encounters}}/%q<part_status>,harm_shifts,%q<cmd_right_side>,harm_note,); @if hasattr(%!,NPC`HARM)={think setq(harm_hooked,u(%!/NPC`HARM,%q<harm_at>,%q<harm_shifts>)); think setqm(harm_shifts,first(%q<harm_hooked>),harm_note,if(strlen(rest(%q<harm_hooked>)),%b[rest(%q<harm_hooked>)]))}; @include %!/INC`ENCOUNTER`HARM`NPC`MARK; @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,%q<part_name>) takes a hit of [u(%!/FUN`DISPLAY`SHIFTS,%q<cmd_right_side>)].%q<harm_note>[setq(hm_boxes,capstr(%q<harm_label>) stress [if(eq(words(%q<harm_mark>),1),box %q<harm_mark> takes,boxes [itemize(%q<harm_mark>)] take)])] [cond(not(%q<harm_shifts>),Nothing gets through.,not(%q<harm_left>),%q<hm_boxes> it all.,gt(%q<harm_left>,%q<harm_room>),[if(words(%q<harm_mark>),%q<hm_boxes> [words(%q<harm_mark>)]%, and the [u(%!/FUN`DISPLAY`SHIFTS,%q<harm_left>)] left [if(eq(%q<harm_left>,1),is,are)],That is)] more than it can take: [tone(warning,taken out)].,1,[if(words(%q<harm_mark>),%q<hm_boxes> [words(%q<harm_mark>)].%b)][u(%!/FUN`DISPLAY`SHIFTS,%q<harm_left>)] still to take.)][u(%!/FUN`NPC`AFTER,%q<harm_at>)]); @break cand(gt(%q<harm_left>,0),gt(%q<harm_left>,%q<harm_room>))={@pemit %#=notice(SHEET,The one who took %q<part_name> out says what happens to it: +encounter/out %q<part_name>=<what happens>.)}; @break not(gt(%q<harm_left>,0)); @pemit %#=notice(SHEET,%q<part_name> takes the [u(%!/FUN`DISPLAY`SHIFTS,%q<harm_left>)] left with consequences: +encounter/consequence %q<part_name>/<slot>=<aspect>. Empty: [u(%!/FUN`NPC`OPEN,%q<harm_at>)]. Or it is taken out: +encounter/out %q<part_name>.)
         flags: [cmdsyntax]
       # Marks the stress boxes the hit fills, and takes the NPC out when what is left is more than it has room for.
       # Sets harm_mark, harm_left and harm_room.
@@ -1311,7 +1368,7 @@ objects:
       # and SOAK`<NAME>`TEXT how, for the player's message.
       INC`ENCOUNTER`HARM`PLAYER:
         value: |-
-          @include %!/INC`ENCOUNTER`HARM`PLAYER`ROOM; @remit %q<enc_room>=notice(SHEET,tone(strong,%q<part_name>) takes a hit of [u(%!/FUN`DISPLAY`SHIFTS,%q<cmd_right_side>)] on %q<harm_label> stress[if(gt(%q<cmd_right_side>,%q<harm_room>),: more than [subj(%q<part_who>)] can take%, so [tone(warning,taken out)].,.)]); @pemit %q<part_who>=notice(SHEET,if(gt(%q<cmd_right_side>,%q<harm_room>),That hit is more than your stress and consequences take: you are taken out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]%, and whoever took you out says what happens.,Take the [u(%!/FUN`DISPLAY`SHIFTS,%q<cmd_right_side>)] with +sheet/stress %q<harm_label>=<box>%, one shift a box %([if(words(%q<harm_free>),empty: [itemize(%q<harm_free>)],none empty)]%)%, and +sheet/consequence <slot>=<aspect> %([if(words(%q<harm_open>),itemize(iter(%q<harm_open>,[lcstr(get({{store}}/CONSEQUENCE`%i0))] [default({{store}}/CONSEQUENCE`%i0`SHIFTS,2)],%b,|),|),none empty)]%)%q<harm_soak_all>. What you cannot take takes you out.))
+          @include %!/INC`ENCOUNTER`HARM`PLAYER`ROOM; @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,%q<part_name>) takes a hit of [u(%!/FUN`DISPLAY`SHIFTS,%q<cmd_right_side>)] on %q<harm_label> stress[if(gt(%q<cmd_right_side>,%q<harm_room>),: more than [subj(%q<part_who>)] can take%, so [tone(warning,taken out)].,.)]); @pemit %q<part_who>=notice(SHEET,if(gt(%q<cmd_right_side>,%q<harm_room>),That hit is more than your stress and consequences take: you are taken out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]%, and whoever took you out says what happens.,Take the [u(%!/FUN`DISPLAY`SHIFTS,%q<cmd_right_side>)] with +sheet/stress %q<harm_label>=<box>%, one shift a box %([if(words(%q<harm_free>),empty: [itemize(%q<harm_free>)],none empty)]%)%, and +sheet/consequence <slot>=<aspect> %([if(words(%q<harm_open>),itemize(iter(%q<harm_open>,[lcstr(get({{store}}/CONSEQUENCE`%i0))] [default({{store}}/CONSEQUENCE`%i0`SHIFTS,2)],%b,|),|),none empty)]%)%q<harm_soak_all>. What you cannot take takes you out.))
         flags: [cmdsyntax]
       # Works out the player's free stress boxes, open consequences and soaks, harm_room, and takes them out when the
       # hit is more than that.
@@ -1327,7 +1384,7 @@ objects:
       # +encounter/stress <npc>/<track>=<box>|clear: the GM marks a box, or clears one marked, or the whole track.
       INC`ENCOUNTER`STRESS:
         value: |-
-          @assert cand(%q<cmd_has_equals>,strmatch(%q<cmd_left_side>,*/*))=@pemit %#=notice(SHEET,+encounter/stress <npc>/<track>=<box> marks a box or clears a marked one%, =clear the track. Players use +sheet/stress.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`NPC=name,before(%q<cmd_left_side>,/); @assert %q<part_npc>; @assert strlen(setr(harm_track,u(%!/FUN`LIST`FIND,TRACK,after(%q<cmd_left_side>,/))))=@pemit %#=notice(SHEET,There is no stress track '[trim(after(%q<cmd_left_side>,/))]'. The tracks are [itemize(lcstr(u(%!/FUN`LIST`ALL,TRACK)))].,warn); think setqm(nst_at,{{encounters}}/%q<part_status>,nst_label,lcstr(get({{store}}/TRACK`%q<harm_track>))); @break strmatch(%q<cmd_right_side>,clear)={think attrib_set(%q<nst_at>`STRESS`%q<harm_track>); @remit %q<enc_room>=notice(SHEET,%q<part_name>'s %q<nst_label> stress is clear.[u(%!/FUN`NPC`AFTER,%q<nst_at>)])}; @include %!/INC`ENCOUNTER`STRESS`MARK; @remit %q<enc_room>=notice(SHEET,%q<part_name>'s %q<nst_label> stress box %q<cmd_right_side> is [if(member(%q<nst_marked>,%q<cmd_right_side>),cleared,marked)]: [u(%!/FUN`NPC`BOXES,%q<nst_at>,%q<harm_track>)][u(%!/FUN`NPC`AFTER,%q<nst_at>)])
+          @assert cand(%q<cmd_has_equals>,strmatch(%q<cmd_left_side>,*/*))=@pemit %#=notice(SHEET,+encounter/stress <npc>/<track>=<box> marks a box or clears a marked one%, =clear the track. Players use +sheet/stress.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`NPC=name,before(%q<cmd_left_side>,/); @assert %q<part_npc>; @assert strlen(setr(harm_track,u(%!/FUN`LIST`FIND,TRACK,after(%q<cmd_left_side>,/))))=@pemit %#=notice(SHEET,There is no stress track '[trim(after(%q<cmd_left_side>,/))]'. The tracks are [itemize(lcstr(u(%!/FUN`LIST`ALL,TRACK)))].,warn); think setqm(nst_at,{{encounters}}/%q<part_status>,nst_label,lcstr(get({{store}}/TRACK`%q<harm_track>))); @break strmatch(%q<cmd_right_side>,clear)={think attrib_set(%q<nst_at>`STRESS`%q<harm_track>); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,%q<part_name>'s %q<nst_label> stress is clear.[u(%!/FUN`NPC`AFTER,%q<nst_at>)])}; @include %!/INC`ENCOUNTER`STRESS`MARK; @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,%q<part_name>'s %q<nst_label> stress box %q<cmd_right_side> is [if(member(%q<nst_marked>,%q<cmd_right_side>),cleared,marked)]: [u(%!/FUN`NPC`BOXES,%q<nst_at>,%q<harm_track>)][u(%!/FUN`NPC`AFTER,%q<nst_at>)])
         flags: [cmdsyntax]
       # Refuses a box out of range, and marks the box or, when it is marked, clears it.
       INC`ENCOUNTER`STRESS`MARK:
@@ -1337,19 +1394,19 @@ objects:
       # +encounter/consequence <npc>/<slot>=<aspect>: the GM gives an NPC a consequence; empty clears it.
       INC`ENCOUNTER`CONSEQUENCE:
         value: |-
-          @assert cand(%q<cmd_has_equals>,strmatch(%q<cmd_left_side>,*/*))=@pemit %#=notice(SHEET,+encounter/consequence <npc>/<slot>=<aspect>. Empty clears it. Players use +sheet/consequence.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`NPC=name,before(%q<cmd_left_side>,/); @assert %q<part_npc>; think setqm(nc_at,{{encounters}}/%q<part_status>,nc_slot,u(%!/FUN`LIST`FIND,CONSEQUENCE,after(%q<cmd_left_side>,/))); @assert cand(strlen(%q<nc_slot>),member(get(%q<nc_at>`SLOTS),%q<nc_slot>))=@pemit %#=notice(SHEET,if(words(get(%q<nc_at>`SLOTS)),%q<part_name>'s consequences are [u(%!/FUN`NPC`SLOTS,%q<nc_at>)].,%q<part_name> has no consequences: a hit its stress cannot take takes it out.),warn); @assert lte(strlen(%q<cmd_right_side>),200)=@pemit %#=notice(SHEET,Keep a consequence to 200 characters.,warn); think attrib_set(%q<nc_at>`CONSEQUENCE`%q<nc_slot>,%q<cmd_right_side>); @remit %q<enc_room>=notice(SHEET,if(strlen(%q<cmd_right_side>),[tone(strong,%q<part_name>)] takes a [lcstr(get({{store}}/CONSEQUENCE`%q<nc_slot>))] consequence: %q<cmd_right_side>,%q<part_name>'s [lcstr(get({{store}}/CONSEQUENCE`%q<nc_slot>))] consequence is cleared.))
+          @assert cand(%q<cmd_has_equals>,strmatch(%q<cmd_left_side>,*/*))=@pemit %#=notice(SHEET,+encounter/consequence <npc>/<slot>=<aspect>. Empty clears it. Players use +sheet/consequence.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`NPC=name,before(%q<cmd_left_side>,/); @assert %q<part_npc>; think setqm(nc_at,{{encounters}}/%q<part_status>,nc_slot,u(%!/FUN`LIST`FIND,CONSEQUENCE,after(%q<cmd_left_side>,/))); @assert cand(strlen(%q<nc_slot>),member(get(%q<nc_at>`SLOTS),%q<nc_slot>))=@pemit %#=notice(SHEET,if(words(get(%q<nc_at>`SLOTS)),%q<part_name>'s consequences are [u(%!/FUN`NPC`SLOTS,%q<nc_at>)].,%q<part_name> has no consequences: a hit its stress cannot take takes it out.),warn); @assert lte(strlen(%q<cmd_right_side>),200)=@pemit %#=notice(SHEET,Keep a consequence to 200 characters.,warn); think attrib_set(%q<nc_at>`CONSEQUENCE`%q<nc_slot>,%q<cmd_right_side>); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,if(strlen(%q<cmd_right_side>),[tone(strong,%q<part_name>)] takes a [lcstr(get({{store}}/CONSEQUENCE`%q<nc_slot>))] consequence: %q<cmd_right_side>,%q<part_name>'s [lcstr(get({{store}}/CONSEQUENCE`%q<nc_slot>))] consequence is cleared.))
         flags: [cmdsyntax]
       # +encounter/out <name>[=<what happens>]: the GM takes someone out, or says what happens to them. With nothing
       # after it, one who is out comes back in.
       INC`ENCOUNTER`OUT:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/out <name>%[=<what happens>%] takes someone out. +encounter/out <name> again brings them back.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`PART=name,%q<cmd_left_side>; @assert strlen(%q<part_who>); @assert lte(strlen(%q<cmd_right_side>),200)=@pemit %#=notice(SHEET,Keep what happens to 200 characters.,warn); @break cand(hasattr({{encounters}},%q<part_status>`OUT),not(strlen(%q<cmd_right_side>)))={think attrib_set({{encounters}}/%q<part_status>`OUT); @remit %q<enc_room>=notice(SHEET,tone(strong,%q<part_name>) is back in [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)}; think attrib_set({{encounters}}/%q<part_status>`OUT,firstof(%q<cmd_right_side>,taken out)); @remit %q<enc_room>=notice(SHEET,tone(strong,%q<part_name>) is out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]: [get({{encounters}}/%q<part_status>`OUT)].)
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/out <name>%[=<what happens>%] takes someone out. +encounter/out <name> again brings them back.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`PART=name,%q<cmd_left_side>; @assert strlen(%q<part_who>); @assert lte(strlen(%q<cmd_right_side>),200)=@pemit %#=notice(SHEET,Keep what happens to 200 characters.,warn); @break cand(hasattr({{encounters}},%q<part_status>`OUT),not(strlen(%q<cmd_right_side>)))={think attrib_set({{encounters}}/%q<part_status>`OUT); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,%q<part_name>) is back in [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)}; think attrib_set({{encounters}}/%q<part_status>`OUT,firstof(%q<cmd_right_side>,taken out)); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,%q<part_name>) is out of [u(%!/FUN`ENC`TITLE,%q<enc_id>)]: [get({{encounters}}/%q<part_status>`OUT)].)
         flags: [cmdsyntax]
       # +encounter/concede: you give in before the roll, and get a fate point and one for each consequence you took
       # here. +encounter/concede <npc>: the GM concedes for an NPC; a major one banks them for its next encounter.
       INC`ENCOUNTER`CONCEDE:
         value: |-
-          @include/args %!/INC`NEED`ENCOUNTER=typed,; @break strlen(%q<cmd_argument>)={@include %!/INC`ENCOUNTER`CONCEDE`NPC}; @include %!/INC`ENCOUNTER`CONCEDE`CHECK; @include %!/INC`ENCOUNTER`CONCEDE`GAIN; @remit %q<enc_room>=notice(SHEET,tone(strong,name(%#)) concedes [u(%!/FUN`ENC`TITLE,%q<enc_id>)] and gets [if(eq(%q<cc_gain>,1),a fate point,%q<cc_gain> fate points: one for conceding and one for each consequence taken here)]. [name(%#)] says how it ends for [obj(%#)]%, and the other side gets what it fought for.)
+          @include/args %!/INC`NEED`ENCOUNTER=typed,; @break strlen(%q<cmd_argument>)={@include %!/INC`ENCOUNTER`CONCEDE`NPC}; @include %!/INC`ENCOUNTER`CONCEDE`CHECK; @include %!/INC`ENCOUNTER`CONCEDE`GAIN; @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,name(%#)) concedes [u(%!/FUN`ENC`TITLE,%q<enc_id>)] and gets [if(eq(%q<cc_gain>,1),a fate point,%q<cc_gain> fate points: one for conceding and one for each consequence taken here)]. [name(%#)] says how it ends for [obj(%#)]%, and the other side gets what it fought for.)
         flags: [cmdsyntax]
       # Refuses conceding an encounter %# is not in or is out of, and finds %#'s status and copy.
       INC`ENCOUNTER`CONCEDE`CHECK:
@@ -1363,18 +1420,18 @@ objects:
         flags: [cmdsyntax]
       INC`ENCOUNTER`CONCEDE`NPC:
         value: |-
-          @include %!/INC`NEED`GM; @include/args %!/INC`NEED`NPC=name,%q<cmd_argument>; @assert %q<part_npc>; think setq(cn_at,{{encounters}}/%q<part_status>); @assert not(hasattr({{encounters}},%q<part_status>`OUT))=@pemit %#=notice(SHEET,%q<part_name> is out of it already: [get(%q<cn_at>`OUT)].,warn); think setqm(cn_gain,inc(words(lattr(%q<cn_at>`CONSEQUENCE`*))),cn_from,get(%q<cn_at>`FROM)); think attrib_set(%q<cn_at>`OUT,conceded); think setq(cn_banks,cand(strmatch(get(%q<cn_at>`KIND),major),hasattr({{npcs}},NPC`%q<cn_from>))); think if(%q<cn_banks>,attrib_set({{npcs}}/NPC`%q<cn_from>`POINTS,add(default({{npcs}}/NPC`%q<cn_from>`POINTS,0),%q<cn_gain>))); @remit %q<enc_room>=notice(SHEET,tone(strong,%q<part_name>) concedes [u(%!/FUN`ENC`TITLE,%q<enc_id>)][if(%q<cn_banks>,%, and banks %q<cn_gain> fate point[if(neq(%q<cn_gain>,1),s)] for the next time it turns up)]. The GM says how it gets out%, and the other side gets what it fought for.)
+          @include %!/INC`NEED`GM; @include/args %!/INC`NEED`NPC=name,%q<cmd_argument>; @assert %q<part_npc>; think setq(cn_at,{{encounters}}/%q<part_status>); @assert not(hasattr({{encounters}},%q<part_status>`OUT))=@pemit %#=notice(SHEET,%q<part_name> is out of it already: [get(%q<cn_at>`OUT)].,warn); think setqm(cn_gain,inc(words(lattr(%q<cn_at>`CONSEQUENCE`*))),cn_from,get(%q<cn_at>`FROM)); think attrib_set(%q<cn_at>`OUT,conceded); think setq(cn_banks,cand(strmatch(get(%q<cn_at>`KIND),major),hasattr({{npcs}},NPC`%q<cn_from>))); think if(%q<cn_banks>,attrib_set({{npcs}}/NPC`%q<cn_from>`POINTS,add(default({{npcs}}/NPC`%q<cn_from>`POINTS,0),%q<cn_gain>))); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,%q<part_name>) concedes [u(%!/FUN`ENC`TITLE,%q<enc_id>)][if(%q<cn_banks>,%, and banks %q<cn_gain> fate point[if(neq(%q<cn_gain>,1),s)] for the next time it turns up)]. The GM says how it gets out%, and the other side gets what it fought for.)
         flags: [cmdsyntax]
       # +encounter/exchange: the GM starts the next exchange. The first gives the GM a fate point for each player.
       INC`ENCOUNTER`EXCHANGE:
         value: |-
-          @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>; @include %!/INC`NEED`GM; think setq(ex_n,inc(default({{encounters}}/ENC`%q<enc_id>`EXCHANGE,0))); think if(eq(%q<ex_n>,1),attrib_set({{encounters}}/ENC`%q<enc_id>`POOL,add(default({{encounters}}/ENC`%q<enc_id>`POOL,0),words(get({{encounters}}/ENC`%q<enc_id>`PEOPLE)))))[attrib_set({{encounters}}/ENC`%q<enc_id>`EXCHANGE,%q<ex_n>)][attrib_set({{encounters}}/ENC`%q<enc_id>`ACTED)][attrib_set({{encounters}}/ENC`%q<enc_id>`CURRENT)]; @remit %q<enc_room>=notice(SHEET,Exchange %q<ex_n> of [u(%!/FUN`ENC`TITLE,%q<enc_id>)] begins.[if(eq(%q<ex_n>,1),%bThe GM has [setr(ex_pool,default({{encounters}}/ENC`%q<enc_id>`POOL,0))] fate point[if(neq(%q<ex_pool>,1),s)].)] To act: [u(%!/FUN`ENC`NAMES,%q<enc_id>,u(%!/FUN`ENC`TOACT,%q<enc_id>))]. +encounter/act takes your turn%, and whoever acts picks who goes next with +encounter/act <name>.)
+          @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>; @include %!/INC`NEED`GM; think setq(ex_n,inc(default({{encounters}}/ENC`%q<enc_id>`EXCHANGE,0))); think if(eq(%q<ex_n>,1),attrib_set({{encounters}}/ENC`%q<enc_id>`POOL,add(default({{encounters}}/ENC`%q<enc_id>`POOL,0),words(get({{encounters}}/ENC`%q<enc_id>`PEOPLE)))))[attrib_set({{encounters}}/ENC`%q<enc_id>`EXCHANGE,%q<ex_n>)][attrib_set({{encounters}}/ENC`%q<enc_id>`ACTED)][attrib_set({{encounters}}/ENC`%q<enc_id>`CURRENT)]; @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,Exchange %q<ex_n> of [u(%!/FUN`ENC`TITLE,%q<enc_id>)] begins.[if(eq(%q<ex_n>,1),%bThe GM has [setr(ex_pool,default({{encounters}}/ENC`%q<enc_id>`POOL,0))] fate point[if(neq(%q<ex_pool>,1),s)].)] To act: [u(%!/FUN`ENC`NAMES,%q<enc_id>,u(%!/FUN`ENC`TOACT,%q<enc_id>))]. +encounter/act takes your turn%, and whoever acts picks who goes next with +encounter/act <name>.)
         flags: [cmdsyntax]
       # +encounter/act [<name>]: you take your turn in this exchange. With a name, the GM or whoever is acting
       # hands the turn on.
       INC`ENCOUNTER`ACT:
         value: |-
-          @include/args %!/INC`NEED`ENCOUNTER=typed,; @assert gt(default({{encounters}}/ENC`%q<enc_id>`EXCHANGE,0),0)=@pemit %#=notice(SHEET,The GM starts the first exchange with +encounter/exchange.,warn); @include %!/INC`ENCOUNTER`ACT`WHO; think attrib_set({{encounters}}/ENC`%q<enc_id>`ACTED,trim(get({{encounters}}/ENC`%q<enc_id>`ACTED) %q<part_who>))[attrib_set({{encounters}}/ENC`%q<enc_id>`CURRENT,%q<part_who>)]; think setq(act_left,u(%!/FUN`ENC`TOACT,%q<enc_id>)); @remit %q<enc_room>=notice(SHEET,[if(comp(%q<part_who>,%q<viewer_objid>),[tone(strong,name(%#))] hands the turn to [tone(strong,%q<part_name>)],[tone(strong,%q<part_name>)] acts)] in exchange [get({{encounters}}/ENC`%q<enc_id>`EXCHANGE)]. [if(words(%q<act_left>),Still to act: [u(%!/FUN`ENC`NAMES,%q<enc_id>,%q<act_left>)]. %q<part_name> picks who goes next with +encounter/act <name>.,Everyone has acted. The GM starts the next exchange with +encounter/exchange.)])
+          @include/args %!/INC`NEED`ENCOUNTER=typed,; @assert gt(default({{encounters}}/ENC`%q<enc_id>`EXCHANGE,0),0)=@pemit %#=notice(SHEET,The GM starts the first exchange with +encounter/exchange.,warn); @include %!/INC`ENCOUNTER`ACT`WHO; think attrib_set({{encounters}}/ENC`%q<enc_id>`ACTED,trim(get({{encounters}}/ENC`%q<enc_id>`ACTED) %q<part_who>))[attrib_set({{encounters}}/ENC`%q<enc_id>`CURRENT,%q<part_who>)]; think setq(act_left,u(%!/FUN`ENC`TOACT,%q<enc_id>)); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,[if(comp(%q<part_who>,%q<viewer_objid>),[tone(strong,name(%#))] hands the turn to [tone(strong,%q<part_name>)],[tone(strong,%q<part_name>)] acts)] in exchange [get({{encounters}}/ENC`%q<enc_id>`EXCHANGE)]. [if(words(%q<act_left>),Still to act: [u(%!/FUN`ENC`NAMES,%q<enc_id>,%q<act_left>)]. %q<part_name> picks who goes next with +encounter/act <name>.,Everyone has acted. The GM starts the next exchange with +encounter/exchange.)])
         flags: [cmdsyntax]
       # Finds who acts, part_who, and refuses someone missing, someone else's turn for a player, someone out of it, or
       # someone who has acted.
@@ -1394,13 +1451,13 @@ objects:
       # %<text>, %<free>, %<boost>: the aspect on enc_id.
       INC`ENCOUNTER`PLACE:
         value: |-
-          @assert lte(strlen(%<text>),100)=@pemit %#=notice(SHEET,Keep an aspect to 100 characters.,warn); @assert lt(words(lattr({{encounters}}/ENC`%q<enc_id>`A`*)),20)=@pemit %#=notice(SHEET,A scene holds 20 aspects. +encounter/unaspect <number> takes one off.,warn); think setq(asp_k,inc(default({{encounters}}/ENC`%q<enc_id>`NEXTA,0))); think attrib_set({{encounters}}/ENC`%q<enc_id>`NEXTA,%q<asp_k>)[attrib_set({{encounters}}/ENC`%q<enc_id>`A`%q<asp_k>,%<text>)][attrib_set({{encounters}}/ENC`%q<enc_id>`A`%q<asp_k>`INVOKES,if(%<free>,%<free>))][attrib_set({{encounters}}/ENC`%q<enc_id>`A`%q<asp_k>`BOOST,%<boost>)][attrib_set({{encounters}}/ENC`%q<enc_id>`A`%q<asp_k>`BY,%q<viewer_objid>)]; @remit %q<enc_room>=notice(SHEET,tone(strong,name(%#)) puts [if(%<boost>,a boost,an aspect)] on [u(%!/FUN`ENC`TITLE,%q<enc_id>)]: [tone(strong,%<text>)][if(cand(%<free>,not(%<boost>)),%, with %<free> free invoke[if(neq(%<free>,1),s)])]. +encounter/invoke %q<asp_k> invokes it.)
+          @assert lte(strlen(%<text>),100)=@pemit %#=notice(SHEET,Keep an aspect to 100 characters.,warn); @assert lt(words(lattr({{encounters}}/ENC`%q<enc_id>`A`*)),20)=@pemit %#=notice(SHEET,A scene holds 20 aspects. +encounter/unaspect <number> takes one off.,warn); think setq(asp_k,inc(default({{encounters}}/ENC`%q<enc_id>`NEXTA,0))); think attrib_set({{encounters}}/ENC`%q<enc_id>`NEXTA,%q<asp_k>)[attrib_set({{encounters}}/ENC`%q<enc_id>`A`%q<asp_k>,%<text>)][attrib_set({{encounters}}/ENC`%q<enc_id>`A`%q<asp_k>`INVOKES,if(%<free>,%<free>))][attrib_set({{encounters}}/ENC`%q<enc_id>`A`%q<asp_k>`BOOST,%<boost>)][attrib_set({{encounters}}/ENC`%q<enc_id>`A`%q<asp_k>`BY,%q<viewer_objid>)]; @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,name(%#)) puts [if(%<boost>,a boost,an aspect)] on [u(%!/FUN`ENC`TITLE,%q<enc_id>)]: [tone(strong,%<text>)][if(cand(%<free>,not(%<boost>)),%, with %<free> free invoke[if(neq(%<free>,1),s)])]. +encounter/invoke %q<asp_k> invokes it.)
         flags: [cmdsyntax]
       # +encounter/invoke <number>[=<why>]: +2 or a reroll. A free invoke first; else a fate point from your copy,
       # or the GM's pool for the GM.
       INC`ENCOUNTER`INVOKE:
         value: |-
-          @assert isint(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/invoke <number>%[=<what for>%] invokes an aspect on the scene. +encounter shows them.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`TAKING; @include %!/INC`ENCOUNTER`INVOKE`READ; @break gt(%q<inv_free>,0)={think if(get(%q<inv_at>`BOOST),u(%!/FUN`NPC`WIPE,{{encounters}},ENC`%q<enc_id>`A`%q<cmd_left_side>),attrib_set(%q<inv_at>`INVOKES,if(dec(%q<inv_free>),dec(%q<inv_free>)))); @remit %q<enc_room>=notice(SHEET,tone(strong,name(%#)) uses a free invoke of [tone(strong,%q<inv_text>)]%q<inv_why>: +2 or a reroll.)}; @break cand(u(%!/FUN`ENC`ISGM,%q<enc_id>,%#),not(member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<viewer_objid>)))={@include %!/INC`ENCOUNTER`INVOKE`POOL}; @include %!/INC`ENCOUNTER`INVOKE`PAY; @remit %q<enc_room>=notice(SHEET,tone(strong,name(%#)) spends a fate point to invoke [tone(strong,%q<inv_text>)]%q<inv_why>: +2 or a reroll. [dec(%q<inv_points>)] left.)
+          @assert isint(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/invoke <number>%[=<what for>%] invokes an aspect on the scene. +encounter shows them.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`TAKING; @include %!/INC`ENCOUNTER`INVOKE`READ; @break gt(%q<inv_free>,0)={think if(get(%q<inv_at>`BOOST),u(%!/FUN`NPC`WIPE,{{encounters}},ENC`%q<enc_id>`A`%q<cmd_left_side>),attrib_set(%q<inv_at>`INVOKES,if(dec(%q<inv_free>),dec(%q<inv_free>)))); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,name(%#)) uses a free invoke of [tone(strong,%q<inv_text>)]%q<inv_why>: +2 or a reroll.)}; @break cand(u(%!/FUN`ENC`ISGM,%q<enc_id>,%#),not(member(get({{encounters}}/ENC`%q<enc_id>`PEOPLE),%q<viewer_objid>)))={@include %!/INC`ENCOUNTER`INVOKE`POOL}; @include %!/INC`ENCOUNTER`INVOKE`PAY; @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,name(%#)) spends a fate point to invoke [tone(strong,%q<inv_text>)]%q<inv_why>: +2 or a reroll. [dec(%q<inv_points>)] left.)
         flags: [cmdsyntax]
       # Finds the aspect, and reads its text, free invokes and what it is for, refusing a missing aspect or a reason
       # too long.
@@ -1415,28 +1472,28 @@ objects:
         flags: [cmdsyntax]
       INC`ENCOUNTER`INVOKE`POOL:
         value: |-
-          think setq(inv_pool,default({{encounters}}/ENC`%q<enc_id>`POOL,0)); @assert gt(%q<inv_pool>,0)=@pemit %#=notice(SHEET,Your pool is empty. +encounter/pool +<n> adds to it.,warn); think attrib_set({{encounters}}/ENC`%q<enc_id>`POOL,dec(%q<inv_pool>)); @remit %q<enc_room>=notice(SHEET,The GM spends a fate point to invoke [tone(strong,%q<inv_text>)]%q<inv_why>: +2 or a reroll. [dec(%q<inv_pool>)] left in the pool.)
+          think setq(inv_pool,default({{encounters}}/ENC`%q<enc_id>`POOL,0)); @assert gt(%q<inv_pool>,0)=@pemit %#=notice(SHEET,Your pool is empty. +encounter/pool +<n> adds to it.,warn); think attrib_set({{encounters}}/ENC`%q<enc_id>`POOL,dec(%q<inv_pool>)); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,The GM spends a fate point to invoke [tone(strong,%q<inv_text>)]%q<inv_why>: +2 or a reroll. [dec(%q<inv_pool>)] left in the pool.)
         flags: [cmdsyntax]
       # +encounter/unaspect <number>: the GM, or whoever put it there, takes an aspect off.
       INC`ENCOUNTER`UNASPECT:
         value: |-
-          @assert isint(%q<cmd_argument>)=@pemit %#=notice(SHEET,+encounter/unaspect <number> takes an aspect off the scene.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @assert hasattr({{encounters}},ENC`%q<enc_id>`A`%q<cmd_argument>)=@pemit %#=notice(SHEET,There is no aspect %q<cmd_argument> on [u(%!/FUN`ENC`TITLE,%q<enc_id>)].,warn); @assert cor(u(%!/FUN`ENC`ISGM,%q<enc_id>,%#),not(comp(get({{encounters}}/ENC`%q<enc_id>`A`%q<cmd_argument>`BY),%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only the GM and whoever put it there take it off.,warn); think setq(asp_text,get({{encounters}}/ENC`%q<enc_id>`A`%q<cmd_argument>)); think u(%!/FUN`NPC`WIPE,{{encounters}},ENC`%q<enc_id>`A`%q<cmd_argument>); @remit %q<enc_room>=notice(SHEET,tone(strong,name(%#)) takes [tone(strong,%q<asp_text>)] off [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)
+          @assert isint(%q<cmd_argument>)=@pemit %#=notice(SHEET,+encounter/unaspect <number> takes an aspect off the scene.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @assert hasattr({{encounters}},ENC`%q<enc_id>`A`%q<cmd_argument>)=@pemit %#=notice(SHEET,There is no aspect %q<cmd_argument> on [u(%!/FUN`ENC`TITLE,%q<enc_id>)].,warn); @assert cor(u(%!/FUN`ENC`ISGM,%q<enc_id>,%#),not(comp(get({{encounters}}/ENC`%q<enc_id>`A`%q<cmd_argument>`BY),%q<viewer_objid>)))=@pemit %#=notice(SHEET,Only the GM and whoever put it there take it off.,warn); think setq(asp_text,get({{encounters}}/ENC`%q<enc_id>`A`%q<cmd_argument>)); think u(%!/FUN`NPC`WIPE,{{encounters}},ENC`%q<enc_id>`A`%q<cmd_argument>); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,name(%#)) takes [tone(strong,%q<asp_text>)] off [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)
         flags: [cmdsyntax]
       # +encounter/pool: the GM's fate points. +encounter/pool <n>|+<n>|-<n>[=<why>]: the GM changes them.
       INC`ENCOUNTER`POOL:
         value: |-
-          @include/args %!/INC`NEED`ENCOUNTER=typed,; think setq(pool_now,default({{encounters}}/ENC`%q<enc_id>`POOL,0)); @break not(strlen(%q<cmd_argument>))={@pemit %#=notice(SHEET,The GM has %q<pool_now> fate point[if(neq(%q<pool_now>,1),s)] in [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)}; @include %!/INC`NEED`GM; @assert regmatch(%q<cmd_left_side>,^\[+-\]?\[0-9\]+$)=@pemit %#=notice(SHEET,+encounter/pool <n> sets the pool%, +<n> or -<n> changes it%, =<why> says why.,warn); @assert lte(strlen(%q<cmd_right_side>),200)=@pemit %#=notice(SHEET,Keep why to 200 characters.,warn); think setq(pool_new,min(50,max(0,if(regmatch(%q<cmd_left_side>,^\[+-\]),add(%q<pool_now>,%q<cmd_left_side>),%q<cmd_left_side>)))); think attrib_set({{encounters}}/ENC`%q<enc_id>`POOL,%q<pool_new>); @remit %q<enc_room>=notice(SHEET,The GM's pool in [u(%!/FUN`ENC`TITLE,%q<enc_id>)] is %q<pool_new>[if(strlen(%q<cmd_right_side>),: %q<cmd_right_side>)].)
+          @include/args %!/INC`NEED`ENCOUNTER=typed,; think setq(pool_now,default({{encounters}}/ENC`%q<enc_id>`POOL,0)); @break not(strlen(%q<cmd_argument>))={@pemit %#=notice(SHEET,The GM has %q<pool_now> fate point[if(neq(%q<pool_now>,1),s)] in [u(%!/FUN`ENC`TITLE,%q<enc_id>)].)}; @include %!/INC`NEED`GM; @assert regmatch(%q<cmd_left_side>,^\[+-\]?\[0-9\]+$)=@pemit %#=notice(SHEET,+encounter/pool <n> sets the pool%, +<n> or -<n> changes it%, =<why> says why.,warn); @assert lte(strlen(%q<cmd_right_side>),200)=@pemit %#=notice(SHEET,Keep why to 200 characters.,warn); think setq(pool_new,min(50,max(0,if(regmatch(%q<cmd_left_side>,^\[+-\]),add(%q<pool_now>,%q<cmd_left_side>),%q<cmd_left_side>)))); think attrib_set({{encounters}}/ENC`%q<enc_id>`POOL,%q<pool_new>); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,The GM's pool in [u(%!/FUN`ENC`TITLE,%q<enc_id>)] is %q<pool_new>[if(strlen(%q<cmd_right_side>),: %q<cmd_right_side>)].)
         flags: [cmdsyntax]
       # +encounter/point <name>[=<why>]: the GM gives a player a fate point in the encounter, for a compel.
       INC`ENCOUNTER`POINT:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/point <name>%[=<why>%] gives a player a fate point here%, such as for a compel they accept.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`PART=name,%q<cmd_left_side>; @assert strlen(%q<part_who>); @assert not(%q<part_npc>)=@pemit %#=notice(SHEET,NPCs have no fate points of their own: they use your pool.,warn); @assert lte(strlen(%q<cmd_right_side>),200)=@pemit %#=notice(SHEET,Keep why to 200 characters.,warn); think setq(pt_at,{{encounters}}/ENC`%q<enc_id>`C`[u(%!/FUN`ENC`KEY,%q<part_who>)]); think attrib_set(%q<pt_at>`POINTS,inc(firstof(get(%q<pt_at>`POINTS),0))); @remit %q<enc_room>=notice(SHEET,tone(strong,%q<part_name>) gets a fate point[if(strlen(%q<cmd_right_side>),: %q<cmd_right_side>)]. [get(%q<pt_at>`POINTS)] now.)
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/point <name>%[=<why>%] gives a player a fate point here%, such as for a compel they accept.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`PART=name,%q<cmd_left_side>; @assert strlen(%q<part_who>); @assert not(%q<part_npc>)=@pemit %#=notice(SHEET,NPCs have no fate points of their own: they use your pool.,warn); @assert lte(strlen(%q<cmd_right_side>),200)=@pemit %#=notice(SHEET,Keep why to 200 characters.,warn); think setq(pt_at,{{encounters}}/ENC`%q<enc_id>`C`[u(%!/FUN`ENC`KEY,%q<part_who>)]); think attrib_set(%q<pt_at>`POINTS,inc(firstof(get(%q<pt_at>`POINTS),0))); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,%q<part_name>) gets a fate point[if(strlen(%q<cmd_right_side>),: %q<cmd_right_side>)]. [get(%q<pt_at>`POINTS)] now.)
         flags: [cmdsyntax]
       # +encounter/victory <name>[=<n>]: the GM gives a victory in a contest, 2 for success with style, or takes
       # one back below 0. Three wins it.
       INC`ENCOUNTER`VICTORY:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/victory <name>%[=<n>%] gives a victory in a contest: 1%, or 2 for success with style. Three wins.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`PART=name,%q<cmd_left_side>; @assert strlen(%q<part_who>); think setq(vic_add,firstof(%q<cmd_right_side>,1)); @assert cand(isint(%q<vic_add>),gte(%q<vic_add>,-2),lte(%q<vic_add>,2),neq(%q<vic_add>,0))=@pemit %#=notice(SHEET,Give 1 or 2 victories%, or -1 or -2 to take them back.,warn); think setq(vic_now,max(0,add(default({{encounters}}/%q<part_status>`VICTORIES,0),%q<vic_add>))); think attrib_set({{encounters}}/%q<part_status>`VICTORIES,if(%q<vic_now>,%q<vic_now>)); @remit %q<enc_room>=notice(SHEET,tone(strong,%q<part_name>) has %q<vic_now> victor[if(eq(%q<vic_now>,1),y,ies)][if(gte(%q<vic_now>,3),: [tone(success,%q<part_name> wins the contest)])].)
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(SHEET,+encounter/victory <name>%[=<n>%] gives a victory in a contest: 1%, or 2 for success with style. Three wins.,warn); @include/args %!/INC`NEED`ENCOUNTER=typed,; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`PART=name,%q<cmd_left_side>; @assert strlen(%q<part_who>); think setq(vic_add,firstof(%q<cmd_right_side>,1)); @assert cand(isint(%q<vic_add>),gte(%q<vic_add>,-2),lte(%q<vic_add>,2),neq(%q<vic_add>,0))=@pemit %#=notice(SHEET,Give 1 or 2 victories%, or -1 or -2 to take them back.,warn); think setq(vic_now,max(0,add(default({{encounters}}/%q<part_status>`VICTORIES,0),%q<vic_add>))); think attrib_set({{encounters}}/%q<part_status>`VICTORIES,if(%q<vic_now>,%q<vic_now>)); @include/args %!/INC`DO`ENCSAY=text,notice(SHEET,tone(strong,%q<part_name>) has %q<vic_now> victor[if(eq(%q<vic_now>,1),y,ies)][if(gte(%q<vic_now>,3),: [tone(success,%q<part_name> wins the contest)])].)
         flags: [cmdsyntax]
 
       # ---- +npc ---------------------------------------------------------------------
@@ -2359,11 +2416,14 @@ objects:
       HELP`ENCOUNTER: |-
         An encounter keeps its own copy of each player's fate points, stress and consequences, so a fight or a chase does not change your sheet unless the GM says so. A room can hold several encounters, and one can run for days.
 
-        - `+encounter` lists the encounters in the room, or shows the one there is: who is in it, their stress and consequences, the opposition, the aspects on the scene and whose turn it is. `+encounter <number>` shows one.
-        - `+encounter/start \[<title>\]` begins one. You run it as its GM.
-        - `+encounter/join \[<number>\]` takes part. The copy is taken from your sheet now.
-        - `+encounter/use <number>` picks which of your encounters your play goes to when you are in several in one room. Without it, the last one you joined is used.
+        - `+encounter` shows your active encounter, or the ones here if you have none: who is in it, their stress and consequences, the opposition, the aspects on the scene and whose turn it is. `+encounter <number>` shows one by its number.
+        - `+encounter/list` lists the encounters here and the ones you are in or run, with their numbers.
+        - `+encounter/start \[<title>\]` begins one. You run it as its GM, and it is your active encounter.
+        - `+encounter/join \[<number>\]` takes part. The copy is taken from your sheet now. It becomes your active encounter.
+        - `+encounter/use <number>` makes another encounter your active one.
         - `+encounter/leave \[<number>\]` takes you out. Your copy is dropped and your sheet is as it was.
+
+        Your active encounter is the one your commands use when you leave out the number: see `+help encounter active`.
 
         While you are in the room of an encounter you joined, `+sheet/stress`, `/consequence`, `/spend` and `/recover` change its copy, and `+sheet` shows it. Anywhere else you play on your sheet itself.
 
@@ -2374,6 +2434,29 @@ objects:
         Output: `\[SHEET\] Alice starts Warehouse brawl \(encounter 1\). +encounter/join 1 takes part with a copy of your fate points, stress and consequences.`
 
         See `+help encounter conflict` for taking turns, aspects and conceding, and `+help encounter gm` for running one.
+      HELP`ENCOUNTER`ACTIVE: |-
+        Your active encounter is the one your commands use when you leave out the number. It stays active when you walk to another room.
+
+        - Starting or joining an encounter makes it your active one.
+        - `+encounter/use` says which one is active.
+        - `+encounter/use <n>` picks another that you are in or run. Sheet keepers can pick any.
+        - `+encounter/list` shows the numbers. Sheet keepers see every encounter on the game.
+
+        When you walk into a room with an encounter you are in or run, that one is active while you are there, unless you pick another with `/use`.
+
+        To use a different encounter for one command, put its number and a slash first. Your active encounter does not change.
+
+        - `+encounter 3` shows encounter 3.
+        - `+encounter/harm 3/thug 1=2` lands a hit of 2 shifts on an NPC in it.
+        - `+sheet/stress 3/Alice/physical=1` marks a stress box on Alice's copy in it.
+
+        This works with every `+encounter` command except `/start`, and with `+sheet`, `+sheet/stress`, `/consequence` and `/recover`. In an encounter you don't run, you can change only your own copy, unless you are a sheet keeper.
+
+        For example:
+
+        `+encounter/use 4`
+
+        Output: `\[SHEET\] Done: Dockside brawl \(encounter 4\) is your active encounter.`
       HELP`ENCOUNTER`CONFLICT: |-
         A conflict goes in exchanges. In each, everyone not out of it acts once: one roll to overcome, create an advantage or attack. Defending takes no turn.
 
@@ -2391,7 +2474,7 @@ objects:
 
         Output: `\[SHEET\] Bob uses a free invoke of Crates Everywhere: jumping the crates: +2 or a reroll.`
       HELP`ENCOUNTER`GM: |-
-        Whoever starts an encounter runs it, and sheet keepers run every encounter. Without a number, these act on the one you picked with `+encounter/use`, else the one you run here:
+        Whoever starts an encounter runs it, and sheet keepers run every encounter. Without a number, these act on your active encounter:
 
         - `+encounter/add <name>\[=<number>\]` brings in someone in the room. `+encounter/remove <name>\[=<number>\]` takes a player or an NPC out.
         - `+encounter/npc <opposition>\[=<how many>\]` brings in NPCs you made with `+npc`, numbered when there are several. `+encounter/stats <npc>` shows one in full.

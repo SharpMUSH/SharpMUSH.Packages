@@ -70,7 +70,11 @@ Every sheet package answers `+sheet` and `+check`. Install one per game.
 | `+crawler/ledger` | all | Every change to the hold, the upgrade pool and the Tech Level |
 | `+crawler/rebuild` | keeper | Writes the hold, the pool and the Tech Level again from that ledger |
 | `+crawler/scrap <tech>=+<n> [<reason>]`, `/name`, `/type`, `/weapon`, `/tech`, `/sp`, `/pool`, `/upkeep`, `/upgrade` | keeper | Runs it |
-| `+encounter [<n>]`, `/start [<title>]`, `/join [<n>]`, `/leave [<n>]`, `/use <n>` | all | Encounters |
+| `+encounter [<n>]` | all | Your active encounter, or the one with that number |
+| `+encounter/list` | all | The encounters here and the ones you are in or run; every one for keepers |
+| `+encounter/start [<title>]`, `/join [<n>]`, `/leave [<n>]` | all | Start one in your room and run it, take part with a copy of your sheet, or come out |
+| `+encounter/use [<n>]` | all | Make an encounter you are in or run your active one, or say which one is |
+| `+encounter/<command> <n>/...`, `+sheet/<command> <n>/...`, `+mech/<command> <n>/...` | as the command | Use encounter `<n>` for this one command |
 | `+encounter/add`, `/remove`, `/keep <name>[=<n>]`, `/end [<n>]` | GM or keeper | Runs one |
 | `+encounter/bestiary [<group or npc>]`, `/stat <npc>` | all | The Core Book's NPCs; one in your encounter |
 | `+encounter/npc [<count>] <npc or chassis>[=<n>]`, `/fit <npc>=<part>` | GM or keeper | Adds NPCs, or an enemy mech on a chassis, and arms it |
@@ -136,11 +140,17 @@ ENC`<n>`MEMBERS                the members' objids
 ENC`<n>`C`<dbref>`<leaf>       a member's copy
 ```
 
-on the Salvage Union Store, and on the character `SALVAGE`ENCOUNTERS` (joined, in order) and
-`SALVAGE`USING` (the `/use` pick). The active copy is a joined encounter running in the
-character's room: the pick when it is one, else the last joined. Anywhere else the sheet itself
+on the Salvage Union Store, and on the character `SALVAGE`ENCOUNTERS` (joined, in order), `SALVAGE`USING` (the active encounter)
+and `SALVAGE`USINGROOM` (the room it was started, joined or picked in). Commands use the copy in an encounter running in the
+character's room: their active encounter's, or the last one joined when that is elsewhere. Anywhere else the sheet itself
 applies. `/keep` writes a copy onto the sheet, and the member's salvage with it; `/end` drops the copies. Duties and `API`CHECK`
 with `live` 1 always use the sheet.
+
+Each person has one active encounter, kept on the character: the one a command without a number uses, from any
+room. Starting or joining an encounter makes it active, and `+encounter/use <n>` picks another. When someone
+walks into a room with an encounter they are in or run, that one is active there, unless they pick another in
+that room. A number and a slash name another encounter for one command and change nobody's active encounter:
+`+encounter/hit 3/raider=2` or `+mech/sp 3/Alice=-2`. Numbers of ended encounters are not given out again.
 
 An encounter's NPCs are on the store too:
 

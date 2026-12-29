@@ -2,12 +2,14 @@ An encounter is a fight, a chase or any scene where the GM wants what happens ke
 
 ## Taking part
 
-- `+encounter` lists the encounters in the room, or shows the one there is.
+- `+encounter` shows your active encounter; `+encounter/list` lists the ones here and yours, with their numbers.
 - `+encounter/join [<number>]` takes part. The copy is taken from your sheet at that moment.
 - While you stand in that room, `+sheet/stress`, `/consequence`, `/spend` and `/recover` change the copy, and `+sheet` shows it with a warning line. Anywhere else, you play on your sheet itself.
 - `+encounter/leave [<number>]` takes you out and drops your copy.
 
-A room can hold several encounters and you can be in several. Your play goes to the one you picked with `+encounter/use <number>`, or the last one you joined. An encounter lasts until the GM ends it, so it can run over several days while you play other scenes on your sheet.
+A room can hold several encounters and you can be in several. An encounter lasts until the GM ends it, so it can run over several days while you play other scenes on your sheet.
+
+Your active encounter is the one your commands use when you leave out the number. Starting or joining an encounter makes it active, and `+encounter/use <n>` picks another. To use a different one for a single command, put its number and a slash first, such as `+encounter 3` or `+sheet/stress 3/Alice/physical=1`; your active encounter does not change. `+encounter/list` shows the numbers.
 
 ## Turns, aspects and conceding
 

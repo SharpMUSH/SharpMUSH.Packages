@@ -3,12 +3,16 @@ it stay in it, so a score that runs over several days, or two scenes at once, ne
 
 ## Taking part
 
-- `+encounter` lists the encounters in your room and the ones you are in.
+- `+encounter` shows your active encounter; `+encounter/list` lists the ones here and yours, with their numbers.
 - `+encounter/join` takes part with a copy of your sheet as it is now.
 - While you are in the encounter's room, `+check`, `+check/resist`, stress, trauma, harm and coin use your copy
   there. Anywhere else, your sheet.
-- `+encounter/use <n>` picks which copy you roll from, when you are in more than one here.
+- `+encounter/use <n>` makes another encounter your active one.
 - `+encounter/leave` comes out, and your copy is gone.
+
+Your active encounter is the one your commands use when you leave out the number. Starting or joining an
+encounter makes it active. To use a different one for a single command, put its number and a slash first, such
+as `+encounter 3` or `+foe/tick 3/guard 1=great`; your active encounter does not change.
 
 ## Running one
 
@@ -30,7 +34,7 @@ The GM adds threats from the game's list: `+foe/bestiary` lists the kinds with t
 and `+foe/add guard=2` brings in Watch guard 1 and Watch guard 2. Each has its own clock, and they all go when
 the encounter ends.
 
-- `+foe` lists the threats in the encounter; `+foe <threat>` shows one.
+- `+foe` lists the threats in your active encounter; `+foe <threat>` shows one.
 - Your effect fills a threat's clock: the GM ticks it with `+foe/tick <threat>=<effect>`, limited 1 segment,
   standard 2, great 3. A full clock overcomes the threat.
 - When a threat hurts someone, the GM marks its harm on their copy with `+foe/harm <threat>=<name>`. A full
