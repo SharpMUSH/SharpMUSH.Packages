@@ -11,7 +11,8 @@ back. Staff turn each part on or off.
 
 ## For players
 
-- `+join <name>` asks to go to somebody, and `+summon <name>` asks them to come. `/accept`, `/decline` and `/cancel` do what they say. `+meet` is the same as `+join`.
+- `+join <name>` goes to somebody. In a place on your `+port` list, or where a scene you may join is running, you arrive at once; anywhere else they are asked first. `+join <place>` goes to an open place.
+- `+summon <name>` asks somebody to come to you. `/accept`, `/decline` and `/cancel` do what they say. `+meet` is the same as `+join`.
 - `+port` lists the places open to everyone, and `+port <place or player>` goes there. `+getlost` picks one for you.
 - `+ooc` goes to the out-of-character room, and `+ic` goes back to where you were.
 - `+travel` shows whether the room is in character, where `+ic` and `+ooc` lead, and who waits for your answer.
@@ -20,7 +21,8 @@ back. Staff turn each part on or off.
 
 - Whoever has the permission `softcode.travel.staff` joins and summons without asking. The wizard and royalty roles have it.
 - `+travel/here ic|ooc|none` marks a room in or out of character, `+travel/zone` its zone, and `+travel/places` lists the marks. A room with no mark counts as its zone does, and then as the setting `unmarked` says.
-- A room is open to `+port` when it is set `JUMP_OK`, for whoever passes its teleport lock.
+- `+travel/open` puts the room you are in on the `+port` list, for whoever passes its teleport lock, and `+travel/close` takes it off. The list is every room set `JUMP_OK`.
+- While an invite-only scene is running in a room, `+port` and `+join` keep out players who were not invited, as `+scene/go` does.
 - The idle sweep is off until `+config travel/sweep=yes`. It moves people who have been idle in character for four hours to the out-of-character room, and tells them that `+ic` takes them back. `+travel/sweep` sweeps once.
 
 A room set `NO_TEL` can't be left with any of these commands.
