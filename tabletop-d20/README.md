@@ -8,16 +8,18 @@ SharpMUSH (the `tabletop` package). A bridge between the two.
   as `+foe` does. Point at a condition to read the rounds it has left.
 - **Menus.** Right-click a token to change its hit points or give it one of the fourteen conditions of the d20 rules. In
   an encounter these are `+foe/damage`, `+sheet/heal`, `+encounter/condition` and so on, so the encounter and the tabletop
-  always say the same. Without an encounter, the tabletop keeps the conditions itself.
+  always say the same. The commands name the token's encounter, as in `+foe/damage 3/Goblin 1=5`, so they change the right
+  one whichever encounter is active for you. Without an encounter, the tabletop keeps the conditions itself.
 - **Turns.** `+tabletop/turns` puts tokens in the encounter's initiative order. A token outside the encounter rolls
   1d20 plus Dexterity, or 1d20 without a sheet. After that `+tabletop/next` and `+encounter/next` pass the same turn:
-  whichever is used, the other follows, and conditions count down once.
+  whichever is used, the other follows, and conditions count down once. Tokens outside the encounter take their turns in
+  between, and when the only combatant's turn comes back, a new round begins in the encounter.
 - **Buttons.** In an encounter, a character's token has **Attack (Strength)** and **Attack (Dexterity)**, which roll
   `+check` against its target's armor class. A foe's token has **Attack**, which rolls `+foe/attack`.
   Players have buttons on their own token, and whoever runs the encounter on the foes'.
 
-A stage goes with the encounter its storyteller runs or plays in, in the room they stand in. So two storytellers of one
-tabletop can run two encounters, each on a stage of their own.
+A stage goes with its storyteller's active encounter, the one `+encounter/use` says. So two storytellers of one tabletop can
+run two encounters, each on a stage of their own. Looking at another one, as with `+encounter 5`, changes nothing here.
 
 `` DATA`ATTACKS `` on **Tabletop D20 Rules** lists the traits characters attack with, `str dex` at first.
 `` DATA`CONDITIONS `` lists the conditions of the menu, as JSON.

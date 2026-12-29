@@ -220,11 +220,13 @@ second foe added.
 
 | Attribute | Arguments | Returns |
 |---|---|---|
-| `` API`ENCOUNTER`OF `` | character | the encounter they play in now, else the one they run here |
+| `` API`ENCOUNTER`OF `` | character | their active encounter |
+| `` API`ENCOUNTER`ROLLS `` | character | the encounter whose copy of their sheet `+check` rolls from where they are now |
+| `` API`ENCOUNTER`GM `` | character, encounter | 1 when they may change its foes and turns, as its GM or a sheet keeper |
 | `` API`ENCOUNTER `` | encounter | `{"n","title","room","gm","round","turn","order","tokens"}`; `order` and `tokens` are space lists |
 | `` API`COMBATANT `` | encounter, token | `{"token","name","character","hp","hpmax","initiative","conditions"}`; a condition is `prone:2`, with the rounds left, or `prone:-` |
 | `` API`COMBATANT`FIND `` | encounter, a character or a foe's full name | its token |
-| `` API`COMBATANT`TURN `` | encounter, token | passes the turn to that token and counts its conditions down, without telling the room; returns the conditions that ran out |
+| `` API`COMBATANT`TURN `` | encounter, token, what keeps the turns outside the encounter, its round | passes the turn to that token and counts its conditions down, without telling the room; returns the conditions that ran out. When it is that token's turn already, only a later round of the same keeper is a new turn |
 
 ## What a bridge may set
 
@@ -235,4 +237,4 @@ On the **D20 Sheet** object:
 - `` ALLOW`VIEW`<name> `` (`%0` who asks, `%1` whose sheet) lets more people read a sheet.
 
 The slot `changes` runs a package's softcode after a `+sheet`, `+encounter` or `+foe` command with a switch: `%#` typed
-it, `%0` is the command, `%1` the switch and `%2` the encounter whose turn the command moved, if it moved one.
+it, `%0` is the command, `%1` the switch, `%2` the encounter whose turn the command moved, if it moved one, and `%3` the encounter it was about.
