@@ -1,0 +1,141 @@
+format: "1.28"
+package: discord-radio
+title: "Radio on Discord"
+version: 1.0.0
+authors: [SharpMUSH]
+description: "Joins a radio frequency to a Discord channel, both ways: +discord/channel <frequency>=<Discord channel id or new>. Only players who may tune in to the frequency see its Discord channel, and what they post there is said on the frequency as their character."
+license: MIT
+homepage: https://github.com/SharpMUSH/SharpMUSH.Packages
+keywords: [radio, discord, channels, feed, bridge]
+category: Community
+bridge: true
+requires_server: ">=1.4.0"
+
+# A bridge: radio keeps frequencies, their lines and who may tune in, and discord-channels keeps which Discord channel goes
+# where, and hides a Discord channel from those who may not read what it goes to. Neither knows the other. This package
+# makes frequencies a kind of thing +discord/channel can link (its sources slot). The groups-discord-radio package
+# does it for a group's own frequency.
+#
+# A line goes one way only. What comes from Discord is said on the frequency by this package's object, and the tap on the
+# radio skips lines this object sent (%<executor>).
+depends:
+  - package: radio
+    version: ">=1.16"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH.Packages
+      path: radio/
+      branch: main
+  - package: discord-channels
+    version: ">=1.5"
+    source:
+      repo: https://github.com/SharpMUSH/SharpMUSH
+      path: examples/packages/discord-channels/
+      branch: main
+
+contributes:
+  - slot: discord-channels/sources
+    object: radio_source
+    attribute: SOURCE`RADIO
+  - slot: radio/topics
+    object: radio_help_discord
+    attribute: TOPICS
+
+objects:
+  # Admin because it sends on the radio's feeds and runs a routine of the Discord Channels object.
+  - ref: radio_source
+    type: thing
+    name: Discord Radio
+    location: "{{radio/radio}}"
+    privilege: admin
+    flags: [NO_COMMAND]
+    attributes:
+      # A frequency, by its id, as the discord-channels/sources slot describes a kind of thing.
+      SOURCE`RADIO:
+        value: |-
+          Radio frequencies, as a kind of thing +discord/channel links.
+      SOURCE`RADIO`FIND:
+        value: |-
+          setq(found_frequency,u({{radio/radio}}/FUN`API`FIND,%0))[if(cand(strlen(%q<found_frequency>),cor(permission(%#,softcode.radio.admin),u({{radio/radio}}/FUN`API`CANJOIN,%q<found_frequency>,%#))),%q<found_frequency>)]
+        flags: [funsyntax]
+      SOURCE`RADIO`NAME:
+        value: |-
+          u({{radio/radio}}/FUN`API`NAME,%0)
+        flags: [funsyntax]
+      SOURCE`RADIO`MAYLINK:
+        value: |-
+          t(permission(%0,softcode.radio.admin))
+        flags: [funsyntax]
+      # The radio is heard by characters, so its Discord channel is always for those who may tune in, also when that is
+      # everyone.
+      SOURCE`RADIO`PRIVATE:
+        value: |-
+          1
+      SOURCE`RADIO`MAYREAD:
+        value: |-
+          t(u({{radio/radio}}/FUN`API`CANJOIN,%1,%0))
+        flags: [funsyntax]
+      SOURCE`RADIO`NOGUESTS:
+        value: |-
+          Only characters speak on the radio, so [u({{radio/radio}}/FUN`API`NAME,%0)]'s Discord channel can't be opened to people without a game account.
+        flags: [funsyntax]
+      # A line a Discord member posted: %<text>, said on frequency %<place> by the character %<speaker>, under their alterego
+      # there if they have one. Each style is its own @feed/send switch, and a command's switch is not evaluated, so each
+      # is named.
+      SOURCE`RADIO`SAY:
+        value: |-
+          @assert isdbref(%<speaker>); @assert u({{radio/radio}}/FUN`API`CANTALK,%<place>,%<speaker>)=@pemit %<speaker>=notice(RADIO,{You may not speak on [u({{radio/radio}}/FUN`API`NAME,%<place>)], so what you posted on Discord was not said there.},warn); think setq(longest_line,feedinfo(radio/%<place>,max_length)); @assert cor(not(%q<longest_line>),lte(strlen(%<text>),%q<longest_line>))=@pemit %<speaker>=notice(RADIO,{[u({{radio/radio}}/FUN`API`NAME,%<place>)] takes messages of up to %q<longest_line> characters, so what you posted on Discord was not said there.},warn); think setq(spoken_as,firstof(u({{radio/radio}}/FUN`API`ALTEREGO,%<place>,%<speaker>),name(%<speaker>))); @switch %<style>=pose,{@feed/send/pose/as radio/%<place>=%q<spoken_as>/%<text>},semipose,{@feed/send/semipose/as radio/%<place>=%q<spoken_as>/%<text>},{@feed/send/say/as radio/%<place>=%q<spoken_as>/%<text>}
+        flags: [cmdsyntax]
+      # A tap on the radio's feeds: each line said in the game goes to the frequency's Discord channel, if it has one.
+      TAP`RADIO:
+        value: |-
+          @break not(comp(%<executor>,objid(me))); @trigger/inline/nobreak/spoof/args {{discord-channels/links}}/INC`API`POST=source,radio,place,after(%<feed>,/),style,%<style>,name,%<name>,text,%<text>
+        flags: [cmdsyntax]
+      # Taps are stored. This puts it back after the radio kind was undefined and defined again.
+      STARTUP:
+        value: |-
+          @feed/tap radio={{radio_source}}/TAP`RADIO
+        flags: [cmdsyntax]
+      AINSTALL:
+        value: |-
+          @trigger {{radio_source}}/STARTUP
+        flags: [cmdsyntax]
+      AUPDATE:
+        value: |-
+          @trigger {{radio_source}}/STARTUP
+        flags: [cmdsyntax]
+
+  # The +help topic, listed under +help radio. Evaluated, so brackets, parentheses and percent signs are escaped.
+  - ref: radio_help_discord
+    type: thing
+    name: Discord Radio Help
+    location: "{{radio_source}}"
+    attributes:
+      TOPICS: |-
+        {{radio_help_discord}}
+      HELP: |-
+        The +help topics discord-radio adds to radio's.
+      SEE`RADIO`DISCORD: |-
+        radio|discord channels
+      HELP`RADIO`DISCORD: |-
+        A frequency can go to a Discord channel. What is said on it appears there, and what a player posts there is said on the frequency by their character.
+
+        - `+discord/channel <frequency>=new` has the bot create a Discord channel for it.
+        - `+discord/channel <frequency>=<Discord channel id>` uses a Discord channel that exists.
+        - `+discord/channel/remove <frequency>` unlinks it. Both stay.
+        - `+discord/channels` lists what goes to Discord.
+
+        Only admins can link a frequency: they need both the `softcode.radio.admin` and `discord.admin` permissions. `+config discord-channels/manage-lock` changes who may use these commands besides holders of `discord.admin`. When a game channel has the same name as the frequency, type `radio/<frequency>`.
+
+        Only players who may tune in to the frequency see its Discord channel, once their Discord account is linked to their game account by typing `/link` in the Discord server. Someone who may no longer tune in stops seeing it within five minutes.
+
+        A line you say in the game under an alterego is posted on Discord under that name. A message you type on Discord is shown there under your character's name, and heard on the frequency under your alterego.
+
+        ## Example
+
+        ```
+        > +discord/channel Police=1427000000000000001
+        \[DISCORD\] Done: Police goes to Discord channel 1427000000000000001, and what is posted there comes back.
+        \[DISCORD\] Done: Only players who may join Police will see its Discord channel. +discord/channels shows when that is done.
+        ```
+
+        Output: `+radio Police=On my way.` is posted in the Discord channel under the speaker's name.

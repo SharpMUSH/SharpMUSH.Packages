@@ -50,6 +50,7 @@ steps:
 | Key | What it does |
 |---|---|
 | `install` | Packages installed before anything else, in order. A name that is not in this repository is installed from the packages the server bundles (`chargen`, `scene`), unless the game has it already. |
+| `stand_in_plugins` | Plugins the test game lacks, such as `discord`. A bundled package that needs one installs without it, and the test's first steps add a stand-in for the plugin's commands and functions. |
 | `players` | Connected players, created after the installs. Each gets a room of its own; players naming the same `room` share one. `roles` are assigned with `@role/assign`. |
 | `unique` | Words made unique to this run, for text a step looks for. |
 | `steps` | Run in order. The test stops at the first step that does not show what it should. |
