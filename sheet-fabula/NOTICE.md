@@ -14,4 +14,4 @@ The four attributes, their die sizes and starting sets, checks, Difficulty Level
 
 ## The package's own licence
 
-The softcode and the package's own text are under the MIT licence, as `package.yaml` says. Rules and terms that belong to Need Games and Rooster Games stay theirs. Keep this notice, and the in-game `+help sheet credits` topic, when you change or share the package, and keep "Fabula" out of the title of anything you make from it.
+The softcode and the package's own text are under the MIT licence, as `package.yaml` says. Rules and terms that belong to Need Games and Rooster Games stay theirs. Keep this notice, and the in-game `+help sheet/credits` topic, when you change or share the package, and keep "Fabula" out of the title of anything you make from it.

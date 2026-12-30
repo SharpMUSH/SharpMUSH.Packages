@@ -22,7 +22,7 @@ Rulebook, the High, Techno and Natural Fantasy Atlases and the two bonus classes
 *An encounter with `+encounter`: the foes' turn, the party's gauges.*
 
 Requires the Fabula Ultima Core Rulebook. See [NOTICE.md](NOTICE.md) for the licence notice; the
-in-game `+help sheet credits` topic carries it too. The help and messages are this package's own
+in-game `+help sheet/credits` topic carries it too. The help and messages are this package's own
 wording, and the sheet keeps skills by name and level, not their text.
 
 Depends on nothing. Bridges add the rest:

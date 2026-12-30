@@ -22,7 +22,7 @@ The characteristics, characteristic rolls, skill list, base chances and categori
 Material from Basic Roleplaying: Universal Game Engine: see [NOTICE.md](NOTICE.md) for the ORC
 notice, the attribution, the Reserved Material and what this package designates as Licensed
 Material. The help and messages are this package's own wording, and the in-game
-`+help sheet credits` topic carries the attribution.
+`+help sheet/credits` topic carries the attribution.
 
 Depends on nothing. Bridges add the rest:
 

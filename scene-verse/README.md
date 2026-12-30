@@ -20,5 +20,5 @@ draws on. Players find scenes by verse, and every scene says where it belongs.
   ones.
 
 The verse follows the scene's title in `+scene`, and both show on its card and at the top of its log. The package
-fills the scene package's `scene/details` and `scene/topics` slots, so `+help scene verse` comes with it. Needs the
+fills the scene package's `scene/details` and `scene/topics` slots, so `+help scene/verse` comes with it. Needs the
 `scene` package that ships with SharpMUSH.

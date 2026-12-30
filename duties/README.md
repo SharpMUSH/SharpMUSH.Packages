@@ -61,7 +61,7 @@ the longest-standing member leads, and the duty ends when nobody is left.
 
 `+duty/create`, `/set`, `/node`, `/option`, `/link`, `/reward`, `/steps`, `/check`, `/submit`,
 `/withdraw`, `/discard`, `/delete`, `/mine`. Changing an approved duty makes a draft beside it; parties
-keep playing the approved revision until the draft is approved. `+help duty writing` has the details.
+keep playing the approved revision until the draft is approved. `+help duty/writing` has the details.
 
 ## Reviewing
 
@@ -74,14 +74,14 @@ A bridge package attaches `` PROVIDER`<NAME> `` to `{{duties/duties}}`, holding 
 answers `` FN`DUTIES`TRAITS ``, `` FN`DUTIES`CHECK ``, `` FN`DUTIES`REWARDS `` and `` ON`DUTIES`GRANT ``,
 and optionally `` FN`DUTIES`TRAINED ``, `` FN`DUTIES`CAN `` and `` FN`DUTIES`FALLBACK ``. Every call gets
 its arguments by name (`%<roller>`, `%<trait>`, `%<difficulty>`, `%<mods>`, `%<context>`, `%<reward>`).
-`+help duty systems` describes each.
+`+help duty/systems` describes each.
 
 ## Extending +duty
 
 Any other bridge attaches `` EXTENSION`<NAME> `` to `{{duties/duties}}`, holding its object, to add
 switches (`` DO`<SWITCH> ``), options of a switch (`` FLAG`<SWITCH>`<OPTION> ``, typed
 `+duty/<switch>/<option>`) and to hear what happens to a party (`` ON`DUTIES`JOIN ``, `` ON`DUTIES`LINE ``,
-`` ON`DUTIES`FINISH ``). `duties-scene` uses them to play a duty in a scene. `+help duty extensions`
+`` ON`DUTIES`FINISH ``). `duties-scene` uses them to play a duty in a scene. `+help duty/extensions`
 describes each.
 
 ## Storage

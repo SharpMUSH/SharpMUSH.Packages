@@ -15,7 +15,7 @@ storms, super skills with fate-point bids between powers, gadgets and magic item
 *A storm from the elemental magic system, shown with `+storm`.*
 
 Based on the Fate System Toolkit SRD under CC BY 3.0: see [NOTICE.md](NOTICE.md). The in-game
-`+help toolkit credits` topic carries the attribution. It is an unofficial fan package, not affiliated
+`+help toolkit/credits` topic carries the attribution. It is an unofficial fan package, not affiliated
 with or endorsed by Evil Hat Productions.
 
 Depends on [`sheet-fate`](../sheet-fate/) 1.6 or later, whose `` SOAK` `` hooks count a player's clear

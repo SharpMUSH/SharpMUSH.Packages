@@ -17,7 +17,7 @@ encounter, countdowns, and resistances and limitations on any NPC.
 
 Based on the Fate Adversary Toolkit SRD under CC BY 3.0: see [NOTICE.md](NOTICE.md). The library's
 Forward Scout, Baron von Darkness, obstacles and resistance examples are the SRD's; the other
-adversaries are this package's own. The in-game `+help adversary credits` topic carries the
+adversaries are this package's own. The in-game `+help adversary/credits` topic carries the
 attribution. It is an unofficial fan package, not affiliated with or endorsed by Evil Hat Productions.
 
 Depends on [`sheet-fate`](../sheet-fate/) 1.4 or later, whose `` AFTER`NPC` `` hooks thin a mob as its

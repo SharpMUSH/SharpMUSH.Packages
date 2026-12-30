@@ -19,7 +19,7 @@ recorded roll.
 *An action roll with `+check`, threats with clocks, and `+clock`.*
 
 Based on the Blades in the Dark SRD under CC BY 3.0: see [NOTICE.md](NOTICE.md). The help and
-messages are this package's own wording, and the in-game `+help sheet credits` topic carries the
+messages are this package's own wording, and the in-game `+help sheet/credits` topic carries the
 attribution.
 
 Depends on nothing. Bridges add the rest:

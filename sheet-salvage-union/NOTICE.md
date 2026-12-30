@@ -12,4 +12,4 @@ The commands, help and messages are this package's own wording.
 
 ## The package's own licence
 
-The softcode and the package's own text are under the MIT licence, as `package.yaml` says. The notice above travels with any copy of the package; keep it, and the in-game `+help sheet credits` topic, when you change or share it.
+The softcode and the package's own text are under the MIT licence, as `package.yaml` says. The notice above travels with any copy of the package; keep it, and the in-game `+help sheet/credits` topic, when you change or share it.

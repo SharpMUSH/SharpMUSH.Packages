@@ -17,7 +17,7 @@ sheets, so nothing that happens in one reaches the sheet or another scene unless
 *Moves rolled with `+check`, and foes in an encounter.*
 
 The rules engine is written for this package. Its example set is the Dungeon World basic and special
-moves, under CC BY 3.0: see [NOTICE.md](NOTICE.md). The in-game `+help sheet credits` topic carries the
+moves, under CC BY 3.0: see [NOTICE.md](NOTICE.md). The in-game `+help sheet/credits` topic carries the
 attribution. Two small playbooks, the Warden and the Wayfarer, are the package's own and show how a
 playbook's moves work.
 

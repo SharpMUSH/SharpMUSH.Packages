@@ -16,4 +16,4 @@ A game that has both installs this package by itself; an administrator who remov
 
 ## How it works
 
-The package attaches `EXTENSION`SCENE` to the Duties object. Duties runs `DO`SCENE` and `FLAG`START`SCENE` from it for `+duty/scene` and `+duty/start/scene`, and triggers its `ON`DUTIES`JOIN`, `ON`DUTIES`LINE` and `ON`DUTIES`FINISH` as the party plays. `+help duty extensions` describes the hooks.
+The package attaches `EXTENSION`SCENE` to the Duties object. Duties runs `DO`SCENE` and `FLAG`START`SCENE` from it for `+duty/scene` and `+duty/start/scene`, and triggers its `ON`DUTIES`JOIN`, `ON`DUTIES`LINE` and `ON`DUTIES`FINISH` as the party plays. `+help duty/extensions` describes the hooks.

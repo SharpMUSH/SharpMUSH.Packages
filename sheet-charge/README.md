@@ -26,7 +26,7 @@ keeps its stress and condition.
 
 Based on the Charge SRD under CC BY 4.0, which is based on Blades in the Dark under CC BY 3.0: see
 [NOTICE.md](NOTICE.md). The action descriptions are the SRD's; the help and messages are this
-package's own wording, and the in-game `+help sheet credits` topic carries both attributions.
+package's own wording, and the in-game `+help sheet/credits` topic carries both attributions.
 
 Depends on nothing. Bridges add the rest:
 
