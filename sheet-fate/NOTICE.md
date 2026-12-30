@@ -12,4 +12,4 @@ Fate™ is a trademark of Evil Hat Productions, LLC. This package is not affilia
 
 ## The package's own licence
 
-The softcode and the package's own text are under the MIT licence, as `package.yaml` says. The attribution above travels with any copy of the package; keep it, and the in-game `+help sheet credits` topic, when you change or share it.
+The softcode and the package's own text are under the MIT licence, as `package.yaml` says. The attribution above travels with any copy of the package; keep it, and the in-game `+help sheet/credits` topic, when you change or share it.

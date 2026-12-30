@@ -16,7 +16,7 @@ hypothesis together, and pilot machines whose scale counts in a fight.
 
 Based on the Atomic Robo RPG SRD and the Fate System Toolkit, both under CC BY 3.0: see
 [NOTICE.md](NOTICE.md). The help and messages are this package's own wording, and the in-game
-`+help mode credits` topic carries the attribution. It is an unofficial fan package, not affiliated with or endorsed by Evil Hat Productions or the creators of Atomic Robo, and uses none of the comic's characters or art.
+`+help mode/credits` topic carries the attribution. It is an unofficial fan package, not affiliated with or endorsed by Evil Hat Productions or the creators of Atomic Robo, and uses none of the comic's characters or art.
 
 Depends on [`sheet-fate`](../sheet-fate/) 1.1 or later. Bridges add the rest:
 

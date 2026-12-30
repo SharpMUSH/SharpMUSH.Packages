@@ -27,7 +27,7 @@ of who gave what and why, and players spend them with `+sheet/advance`.
 
 Based on the Fate Core, Fate Accelerated and Fate Condensed SRDs under CC BY 3.0: see
 [NOTICE.md](NOTICE.md). The help and messages are this package's own wording, and the in-game
-`+help sheet credits` topic carries the attribution.
+`+help sheet/credits` topic carries the attribution.
 
 Depends on nothing. Bridges add the rest:
 

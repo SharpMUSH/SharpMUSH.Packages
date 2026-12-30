@@ -19,7 +19,7 @@ sees and the game keeps as a recorded roll; `+vow/fulfil` makes a vow's progress
 *A move roll, vows with `+vow`, and foes tracked by progress.*
 
 Based on the Ironsworn SRD under CC BY 4.0: see [NOTICE.md](NOTICE.md). The help, the messages and
-the starting assets are this package's own wording, and the in-game `+help sheet credits` topic
+the starting assets are this package's own wording, and the in-game `+help sheet/credits` topic
 carries the attribution.
 
 Depends on nothing. Bridges add the rest:

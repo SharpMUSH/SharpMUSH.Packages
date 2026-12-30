@@ -18,7 +18,7 @@ it, and nothing is ever added to the die.
 The abilities, classes, chassis, systems, modules, equipment, crawler bays and tables are the Core
 Book's, generated from the Salvage Union (Unofficial) Foundry VTT system by
 [`tools/salvage-union/build.mjs`](../tools/salvage-union/). Unofficial, under the Salvage Union Open
-Game Licence 1.0b: see [NOTICE.md](NOTICE.md) and the in-game `+help sheet credits`.
+Game Licence 1.0b: see [NOTICE.md](NOTICE.md) and the in-game `+help sheet/credits`.
 
 Depends on nothing. Bridges add the rest:
 
