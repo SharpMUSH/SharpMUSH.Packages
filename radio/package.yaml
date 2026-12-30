@@ -1,7 +1,7 @@
 format: "1.28"
 package: radio
 title: "Radio"
-version: 1.18.0
+version: 1.19.0
 authors: [SharpMUSH]
 description: "Radio: +radio frequencies players tune in to, speak on and recall, with moderators, admins and their own locks. Built on @feed: the engine keeps each frequency's lines and listeners; this package keeps the names, lists and rules."
 license: MIT
@@ -124,6 +124,20 @@ objects:
         Frequency colour
       DATA`CONFIG`COLOR`EXAMPLE: |-
         primary
+      DATA`CONFIG`FRAME: |-
+        =<%0>=
+      DATA`CONFIG`FRAME`TYPE: |-
+        text
+      DATA`CONFIG`FRAME`DEFAULT: |-
+        =<%0>=
+      DATA`CONFIG`FRAME`CHECK: |-
+        CHECK`FRAME
+      DATA`CONFIG`FRAME`DESCRIPTION: |-
+        How a frequency's name looks at the start of every radio line. Put %0 where the name goes, typed \%0 in a command: =<%0>= shows =<Harbor Watch>=. Channels use <Public>, so pick something else.
+      DATA`CONFIG`FRAME`LABEL: |-
+        Around a frequency's name
+      DATA`CONFIG`FRAME`EXAMPLE: |-
+        <*\%0*>
       DATA`CONFIG`CREATE-LOCK: |-
         #false
       DATA`CONFIG`CREATE-LOCK`TYPE: |-
@@ -241,6 +255,8 @@ objects:
       DATA`CONFIG`ALTEREGO-LENGTH`EXAMPLE: |-
         20
       # +config's CHECK for COLOR (%0 the value): a theme colour or ansi() codes.
+      CHECK`FRAME: |-
+        if(cand(eq(strlen(edit(%0,chr(37)0,)),sub(strlen(%0),2)),lte(strlen(%0),13)),,{Write [chr(37)]0 once, where the name goes, and at most 11 other characters. In a command type it as [chr(92)][chr(37)]0: +config radio/frame==<[chr(92)][chr(37)]0>=})
       CHECK`COLOR: |-
         if(u(%!/FUN`COLOUR`VALID,%0),,{'%0' is not a colour. Use a theme colour such as info or success, or ansi%(%) codes such as hg or +red.})
 
@@ -412,7 +428,7 @@ objects:
       # ---- the line -------------------------------------------------------------
       # Named arguments: id (the line's id, when it has one), frequency (its id), speaker (objid), name (the name the
       # line is under), real (the speaker's own name, given when the line is under an alterego), style, text, and
-      # reader (who reads it). The frequency's name in the reader's colour, then the speaker with their title on it. A
+      # reader (who reads it). The frequency's name in the reader's colour inside FRAME, then the speaker with their title on it. A
       # line goes to every listener in one queue entry, so the parts that are the same for all of them (speaker,
       # frequency name and its colour) and the last painted name are kept in LINE_* registers, and each listener after
       # the first pays only for their colour.
@@ -422,7 +438,7 @@ objects:
         line_default,firstof(get({{radio}}/DATA`FREQUENCY`%<frequency>`COLOR),get({{radio}}/DATA`CONFIG`COLOR)),
         line_frequency,get({{radio}}/DATA`FREQUENCY`%<frequency>`NAME),
         line_painted_colour,#-1))[setq(line_colour,firstof(get({{radio}}/DATA`PLAYER`[edit(objid(%<reader>),#,,:,_)]`COLOR`%<frequency>),%q<line_default>))][if(comp(%q<line_painted_colour>,%q<line_colour>),setqm(line_painted_colour,%q<line_colour>,
-        line_painted,u({{radio}}/FUN`PAINT,%q<line_colour>,%q<line_frequency>)))]<%q<line_painted>> [switch(%<style>,pose,%q<line_speaker> %<text>,semipose,%q<line_speaker>%<text>,emit,%<text>,announce,%<text>,{%q<line_speaker> says, "%<text>"})]
+        line_painted,edit(get({{radio}}/DATA`CONFIG`FRAME),chr(37)0,u({{radio}}/FUN`PAINT,%q<line_colour>,%q<line_frequency>))))][%q<line_painted>] [switch(%<style>,pose,%q<line_speaker> %<text>,semipose,%q<line_speaker>%<text>,emit,%<text>,announce,%<text>,{%q<line_speaker> says, "%<text>"})]
       # %0 a frequency's id, %1 the speaker, %2 the name the line is under, %3 the speaker's own name when that is an
       # alterego: the speaker as a line shows them, title first. The own name follows in parentheses when REAL-NAMES
       # shows it.

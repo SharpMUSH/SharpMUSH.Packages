@@ -39,6 +39,8 @@ lines and listeners, and this package keeps the names, lists and rules.
   older lines, and `/length` refuses longer messages.
 - Guests may not use the radio, unless they are on a frequency's members list or `+config radio/guests=yes` lets them
   use it as players do. Closing it again takes out every guest who is not on a list.
+- Each line starts with the frequency's name as `=<Harbor Watch>=`, where a channel's is `<Public>`.
+  `+config radio/frame=<*\%0*>` writes it as `<*Harbor Watch*>` instead: `%0` is where the name goes, typed `\%0` in a command.
 - `+config radio/real-names=yes` shows the speaker's own name beside an alterego, as in `Nightowl (Mira)`.
 
 Two roles come with it: **Radio Admin** (`radio-admin`) creates frequencies and runs every one, and **Radio
