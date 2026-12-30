@@ -7,7 +7,8 @@ Two generated blocks sit between marker comments in README.md:
   when the package has one, else the first screenshot (an image under shots/) its README shows. Wikis and portal
   pages are left out of it, since the package they belong to is there.
 - packages-table: every package, grouped by the `category` and `subcategory` its package.yaml declares.
-  A bridge (`bridge: true`) is listed as an add-on of the package it joins, not as a row of its own.
+  A bridge (`bridge: true`) is listed as an add-on of the package it joins, not as a row of its own, and so is
+  a `-help-wiki` package.
 
 index.yaml is the list of packages and their versions; package.yaml gives the title, category, subcategory,
 kind and bridge flag. Add, bump or describe a package there and run this script.
@@ -48,6 +49,7 @@ UNCATEGORISED = "More packages"
 # What a bridge adds, by the end of its package id, for the add-ons column.
 ADDON_LABELS = [
 	("-help", "+help"),
+	("-help-wiki", "+help on the wiki"),
 	("-config", "+config"),
 	("-chargen", "+app"),
 	("-scene", "scenes"),
@@ -95,7 +97,7 @@ def load():
 			"category": manifest.get("category") or UNCATEGORISED,
 			"subcategory": manifest.get("subcategory"),
 			"kind": manifest.get("kind"),
-			"bridge": bool(manifest.get("bridge")),
+			"bridge": bool(manifest.get("bridge")) or entry["package"].endswith("-help-wiki"),
 			"wiki": "wiki_collection_name" in manifest,
 			"depends": [d["package"] for d in manifest.get("depends") or [] if isinstance(d, dict) and "package" in d],
 			"cover": cover(path),

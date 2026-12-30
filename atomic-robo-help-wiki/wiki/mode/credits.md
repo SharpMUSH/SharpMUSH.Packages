@@ -1,0 +1,5 @@
+Modes, mega-stunts, invention and brainstorms are based on the Atomic Robo RPG SRD. This work is based on the Atomic Robo RPG SRD (found at http://www.faterpg.com/), a product of Evil Hat Productions, LLC, developed, authored, and edited by Mike Olson, Jeremy Keller, Adam Jury, Brian Clevinger, Brian Engard, Morgan Ellis, and Fred Hicks, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (http://creativecommons.org/licenses/by/3.0/).
+
+Scale is based on the Fate System Toolkit. This work is based on the Fate System Toolkit (found at http://www.faterpg.com/), a product of Evil Hat Productions, LLC, developed, authored, and edited by Robert Donoghue, Brian Engard, Brennan Taylor, Mike Olson, Mark Diaz Truman, Fred Hicks, and Matthew Gandy, and licensed for our use under the Creative Commons Attribution 3.0 Unported license (http://creativecommons.org/licenses/by/3.0/).
+
+Fate is a trademark of Evil Hat Productions, LLC, and Atomic Robo a trademark of Brian Clevinger and Scott Wegener. This is an unofficial package: this game is not affiliated with or endorsed by Evil Hat Productions or the creators of Atomic Robo.
