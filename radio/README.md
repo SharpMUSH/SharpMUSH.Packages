@@ -36,7 +36,7 @@ lines and listeners, and this package keeps the names, lists and rules.
 - `+radio/options <frequency>/keep=<lines>` sets how many lines it keeps for recall (500 unless set), `/age` drops
   older lines, and `/length` refuses longer messages.
 - Guests may not use the radio, unless they are on a frequency's members list or `+config radio/guests=yes` lets them
-  use it as players do.
+  use it as players do. Closing it again takes out every guest who is not on a list.
 - `+config radio/real-names=yes` shows the speaker's own name beside an alterego, as in `Nightowl (Mira)`.
 
 Two roles come with it: **Radio Admin** (`radio-admin`) creates frequencies and runs every one, and **Radio

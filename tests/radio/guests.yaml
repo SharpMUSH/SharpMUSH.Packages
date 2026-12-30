@@ -52,12 +52,27 @@ steps:
   - as: staff
     run: +config/reset radio/guests
 
-  # An update takes out a guest who is where guests may not be, and leaves one who is on a list.
+  - eval: feedwho(radio/2)
+    not_sees: ${other}
+    because: closing the radio to guests takes them out at once
+  - eval: feedwho(radio/1)
+    sees: ${visitor}
+    because: a guest on the members list stays
+
+  # An update takes out a guest who is where guests may not be, and so does coming off the members list.
+  - god: "@feed/join radio/2=${other}"
   - god: "@trigger ${object:radio/radio}/AUPDATE"
   - eval: feedwho(radio/2)
     not_sees: ${other}
+  - as: admin
+    run: +radio/memrem Ops=${visitor.name}
   - eval: feedwho(radio/1)
-    sees: ${visitor}
+    not_sees: ${visitor}
+  - as: admin
+    run: +radio/memadd Ops=${visitor.name}
+  - as: visitor
+    run: +radio/join Ops
+    sees: You tune in to Ops.
 
   # The next visitor gets the same character, so a guest who disconnects leaves everything and has no title.
   - as: visitor

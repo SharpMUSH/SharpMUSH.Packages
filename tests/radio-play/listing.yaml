@@ -9,10 +9,6 @@ players:
   visitor: { roles: [guest] }
 unique: [said]
 steps:
-  - eval: first(lsearch(all,name,Radio in Play))
-    capture: play
-  - eval: first(iter(lsearch(all,name,Radio),if(hasattr(##,FUN`IDS),##)))
-    capture: radio
   - as: ann
     run: +help radio play
     sees: Browse
@@ -25,7 +21,7 @@ steps:
     run: +radio/create Vice
   - as: admin
     run: +radio/lock Vice/talk=role^radio-admin
-  - eval: strlen(u(${play}/SOURCE`RADIO,${visitor}))
+  - eval: strlen(u(${object:radio-play/radioplay}/SOURCE`RADIO,${visitor}))
     is: "0"
     because: a guest may not use the radio, so Play shows them no Radio section
   - as: owl
@@ -36,14 +32,14 @@ steps:
     run: +radio/gag Police Band
 
   - eval: json_query(u([config(event_handler)]/FUN`COMM`CHANNELS,${ann}),extract,$.sources\[0\].channels\[0\])
-    sees: ['"name":"Police Band"', '"joined":true', '"gagged":true', '"description":"Dispatch calls"']
-  - eval: u(${play}/FUN`LISTED,${ann})
+    sees: ['"name":"Police Band"', '"arg":"#1"', '"joined":true', '"gagged":true', '"description":"Dispatch calls"']
+  - eval: u(${object:radio-play/radioplay}/FUN`LISTED,${ann})
     not_sees: "2"
     because: ann may not tune in to Vice
-  - eval: words(u(${play}/FUN`LISTED,${admin}))
+  - eval: words(u(${object:radio-play/radioplay}/FUN`LISTED,${admin}))
     is: "2"
 
-  - eval: json_query(u(${play}/SOURCE`RADIO,${owl}),extract,$.channels\[0\])
+  - eval: json_query(u(${object:radio-play/radioplay}/SOURCE`RADIO,${owl}),extract,$.channels\[0\])
     sees: '"as":""'
     because: owl speaks under their own name
   - as: owl
@@ -52,7 +48,7 @@ steps:
     run: +radio Police Band=${said} plain
   - as: owl
     run: +radio/alterego Police Band=Nightowl
-  - eval: json_query(u(${play}/SOURCE`RADIO,${owl}),extract,$.channels\[0\])
+  - eval: json_query(u(${object:radio-play/radioplay}/SOURCE`RADIO,${owl}),extract,$.channels\[0\])
     sees: '"as":"Sgt Nightowl"'
     because: Play shows the name the next line goes out under
   - as: owl
@@ -61,20 +57,47 @@ steps:
     capture: plain
   - eval: last(feedrecall(radio/1,2))
     capture: masked
-  - eval: uargs(${radio}/FEED`RADIO`MESSAGE,id,${plain},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${plain},text),time,1)
+  - eval: uargs(${object:radio/radio}/FEED`RADIO`MESSAGE,id,${plain},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${plain},text),time,1)
     sees: ['"from":"Sgt ${owl.name}"', '"fromObjid"', '"feed":"radio/1"', '${said} plain']
-  - eval: uargs(${radio}/FEED`RADIO`MESSAGE,id,${masked},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${masked},text),name,Nightowl,time,1)
+  - eval: uargs(${object:radio/radio}/FEED`RADIO`MESSAGE,id,${masked},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${masked},text),name,Nightowl,time,1)
     sees: '"from":"Sgt Nightowl"'
     not_sees: ['fromObjid', '${owl.name}']
-  - eval: uargs(${radio}/FEED`RADIO`MESSAGE,id,${masked},key,1,recipient,objid(${owl}),speaker,objid(${owl}),style,say,text,feedmsg(${masked},text),name,Nightowl,time,1)
+  - eval: uargs(${object:radio/radio}/FEED`RADIO`MESSAGE,id,${masked},key,1,recipient,objid(${owl}),speaker,objid(${owl}),style,say,text,feedmsg(${masked},text),name,Nightowl,time,1)
     sees: '"fromObjid"'
     because: the speaker's own copy names them, so Play does not count it as unread
-  - eval: uargs(${radio}/FEED`RADIO`WHO,key,1,recipient,objid(${ann}))
+  - eval: uargs(${object:radio/radio}/FEED`RADIO`WHO,key,1,recipient,objid(${ann}))
     sees: ${owl}
     not_sees: ${ann}
     because: a player who gagged the frequency is not listening
 
+  - as: admin
+    run: +radio/create Rooftops
+
+  # A row sends to its own frequency when the player's short name for another is the same word.
+  - as: admin
+    run: +radio/join Rooftops
+  - as: admin
+    run: +radio/alias Rooftops=pb
+  - as: admin
+    run: +radio/rename Police Band=pb
+  - as: admin
+    run: "+radio/join #1"
+  - as: admin
+    run: "+radio #1=${said} exact"
+  - eval: feedmsg(last(feedrecall(radio/1,1)),text)
+    is: ${said} exact
+
+  # A player whom a tighter lock shuts out stays tuned in, but reads no history and sees no listeners.
+  - as: admin
+    run: "+radio/lock #1/talk=role^radio-admin"
+  - eval: uargs(${object:radio/radio}/FEED`RADIO`MESSAGE,id,${plain},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${plain},text),time,1)
+    is: ""
+  - eval: uargs(${object:radio/radio}/FEED`RADIO`WHO,key,1,recipient,objid(${ann}))
+    is: ""
+  - as: admin
+    run: "+radio/unlock #1/talk"
+
   # Where the game shows real names, a line shown in Play does too.
-  - god: "&DATA`CONFIG`REAL-NAMES ${radio}=1"
-  - eval: uargs(${radio}/FEED`RADIO`MESSAGE,id,${masked},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${masked},text),name,Nightowl,time,1)
+  - god: "&DATA`CONFIG`REAL-NAMES ${object:radio/radio}=1"
+  - eval: uargs(${object:radio/radio}/FEED`RADIO`MESSAGE,id,${masked},key,1,recipient,objid(${ann}),speaker,objid(${owl}),style,say,text,feedmsg(${masked},text),name,Nightowl,time,1)
     sees: ['"from":"Sgt Nightowl (${owl.name})"', '"fromObjid"']

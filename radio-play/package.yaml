@@ -47,12 +47,12 @@ objects:
     privilege: admin
     attributes:
       # ---- the list -------------------------------------------------------------
-      # {channel} is the frequency's name and {text} what the player typed; the portal fills them in and sends the
-      # command as if it had been typed.
+      # {channel} is the row's arg and {text} what the player typed; the portal fills them in and sends the command as if
+      # it had been typed. The arg is # and the frequency's id, so a player's short name never sends it elsewhere.
       DATA`TEMPLATE`SOURCE: |-
         {"kind":"radio","title":"Radio","icon":"radio","commands":{"send":"+radio {channel}={text}","join":"+radio/join {channel}","leave":"+radio/leave {channel}","gag":"+radio/gag {channel}","ungag":"+radio/ungag {channel}","who":"+radio/who {channel}"},"channels":null}
       DATA`TEMPLATE`ROW: |-
-        {"key":"","name":"","joined":null,"gagged":null,"description":"","as":""}
+        {"key":"","arg":"","name":"","joined":null,"gagged":null,"description":"","as":""}
       # %0 the player the list is for: the frequencies they are tuned in to or may tune in to. Nothing when
       # there are none, so Play shows no Radio section.
       SOURCE`RADIO: |-
@@ -62,12 +62,14 @@ objects:
         squish(iter(u({{radio/radio}}/FUN`IDS),if(cor(feedmember(radio/%i0,%0),u({{radio/radio}}/FUN`CAN`JOIN,%i0,%0)),%i0)))
       # %0 a frequency's id, %1 the player. "as" is the name they speak under there, when it is not simply their own.
       FUN`ROW: |-
-        json_fill(v(DATA`TEMPLATE`ROW),/key,%0,/name,u({{radio/radio}}/FUN`NAME,%0),/joined,if(feedmember(radio/%0,%1),true,false),/gagged,if(feedmember(radio/%0,%1,gag),true,false),/description,get({{radio/radio}}/DATA`FREQUENCY`%0`DESC),/as,if(comp(setr(play_as,u({{radio/radio}}/FUN`API`SPEAKS`AS,%0,%1)),name(%1)),%q<play_as>))
-      # radio/changed: %<frequency> was made or looks different (%<cause>), and %<actor> did it. The list goes again to
-      # them and to whoever is tuned in. A title or an alterego goes to its own player only. The list shows no colours and no
-      # short names, so those send nothing.
+        json_fill(v(DATA`TEMPLATE`ROW),/key,%0,/arg,#%0,/name,u({{radio/radio}}/FUN`NAME,%0),/joined,if(feedmember(radio/%0,%1),true,false),/gagged,if(feedmember(radio/%0,%1,gag),true,false),/description,get({{radio/radio}}/DATA`FREQUENCY`%0`DESC),/as,if(comp(setr(play_as,u({{radio/radio}}/FUN`API`SPEAKS`AS,%0,%1)),name(%1)),%q<play_as>))
+      # radio/changed: %<cause> happened to %<frequency>, and %<actor> did it. A title or an alterego goes to its own
+      # player only. Anything else may change which frequencies a player can see, so everyone connected gets their list
+      # again, 25 to a queue entry. The list shows no colours and no short names, so those send nothing.
       ON`CHANGED: |-
-        think if(not(member(color mycolor alias,%<cause>)),u({{$event_handler}}/FUN`API`COMM`REFRESH,if(member(title alterego,%<cause>),%<actor>,setunion(%<actor>,feedwho(radio/%<frequency>)))))
+        @break member(color mycolor alias,%<cause>); @break member(title alterego,%<cause>)={think u({{$event_handler}}/FUN`API`COMM`REFRESH,%<actor>)}; @include {{radioplay}}/INC`REFRESH`ALL
+      INC`REFRESH`ALL: |-
+        think setq(refresh_all,lwho()); @dolist lnum(1,words(%q<refresh_all>),%b,25)=think u({{$event_handler}}/FUN`API`COMM`REFRESH,extract(%q<refresh_all>,##,25))
 
       # ---- the lines ------------------------------------------------------------
       # A line as Play shows it, from named arguments: id, key (the frequency's id), speaker, style, text, name (the
@@ -95,16 +97,17 @@ objects:
         @feed/tap radio={{radioplay}}/TAP`PLAY
       # Everyone connected gets their list again, so the section appears without a reload.
       AINSTALL: |-
-        @trigger {{radioplay}}/STARTUP; think u({{$event_handler}}/FUN`API`COMM`REFRESH,lwho())
+        @trigger {{radioplay}}/STARTUP; @include {{radioplay}}/INC`REFRESH`ALL
 
-  # What the portal asks the radio kind's owner for (help @feed play): a recalled line, and who is listening.
+  # What the portal asks the radio kind's owner for (help @feed play): a recalled line, and who is listening. Both are
+  # empty for a player who may not tune in, as +radio/recall and +radio/who refuse them.
   - ref: radio_feed
     target: "{{radio/radio}}"
     attributes:
       FEED`RADIO`MESSAGE: |-
-        uargs({{radioplay}}/FUN`LINE,id,%<id>,key,%<key>,speaker,%<speaker>,style,%<style>,text,%<text>,name,%<name>,picture,%<picture>,time,%<time>,reader,%<recipient>)
+        if(u(FUN`CAN`JOIN,%<key>,%<recipient>),uargs({{radioplay}}/FUN`LINE,id,%<id>,key,%<key>,speaker,%<speaker>,style,%<style>,text,%<text>,name,%<name>,picture,%<picture>,time,%<time>,reader,%<recipient>))
       FEED`RADIO`WHO: |-
-        u(FUN`LISTENING,%<key>)
+        if(u(FUN`CAN`JOIN,%<key>,%<recipient>),u(FUN`LISTENING,%<key>))
 
   # The +help topic goes into the radio's own help. Its body is evaluated.
   - ref: radio_help_play

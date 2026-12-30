@@ -69,7 +69,7 @@ slots:
     since: 1.14.0
     object: radio
     attribute: SLOT`CHANGED
-    description: "Code to run when a frequency is made or looks different: %<frequency> is its id, %<cause> is create, rename, category, desc, color, lock or unlock, and %<actor> is who did it. A player's own colour, short name, title and alterego run it too, with the cause mycolor, alias, title or alterego, and concern only that player."
+    description: "Code to run when a frequency is made, deleted, looks different or lets other players in: %<frequency> is its id, %<cause> is create, delete, rename, category, desc, color, lock, unlock or list (someone was put on or taken off one of its lists), and %<actor> is who did it. A player's own colour, short name, title and alterego run it too, with the cause mycolor, alias, title or alterego, and concern only that player. The cause config, with no frequency, is a change to the guests or real-names setting."
 
 objects:
   # The radio: the @feed kind's owner, so its attributes are the kind's tie-ins, and the command object. Admin
@@ -333,13 +333,14 @@ objects:
       # %0 what was typed: the id of the frequency the player gave it to as a short name, or nothing.
       FUN`FIND`OWN: |-
         first(squish(iter(lattr({{radio}}/DATA`PLAYER`%q<viewer_key>`ALIAS`*),if(not(comp(lcstr(get({{radio}}/%i0)),lcstr(%0))),last(%i0,`)))))
-      # %0 what was typed, %1 the ids to look in: the id the player's short name means, else the one whose name it is,
-      # else the one name it begins, else #-2 when it begins several and #-1 when none. A short name for a frequency that
+      # %0 what was typed, %1 the ids to look in: the id after a #, which no name can hold, so other packages can say
+      # exactly which frequency they mean; else the id the player's short name means, else the one whose name it is, else
+      # the one name it begins, else #-2 when it begins several and #-1 when none. A short name for a frequency that
       # is not in the list finds none, so nothing meant for it goes to another.
       FUN`FIND: |-
         setqm(find_own,u({{radio}}/FUN`FIND`OWN,%0),
         find_exact,squish(iter(%1,if(strmatch(get({{radio}}/DATA`FREQUENCY`%i0`NAME),%0),%i0))),
-        find_prefix,squish(iter(%1,if(strmatch(get({{radio}}/DATA`FREQUENCY`%i0`NAME),%0*),%i0))))[cond(strlen(%q<find_own>),if(member(%1,%q<find_own>),%q<find_own>,#-1),eq(words(%q<find_exact>),1),%q<find_exact>,eq(words(%q<find_prefix>),1),%q<find_prefix>,words(%q<find_prefix>),#-2,#-1)]
+        find_prefix,squish(iter(%1,if(strmatch(get({{radio}}/DATA`FREQUENCY`%i0`NAME),%0*),%i0))))[cond(strmatch(%0,#*),if(member(%1,after(%0,#)),after(%0,#),#-1),strlen(%q<find_own>),if(member(%1,%q<find_own>),%q<find_own>,#-1),eq(words(%q<find_exact>),1),%q<find_exact>,eq(words(%q<find_prefix>),1),%q<find_prefix>,words(%q<find_prefix>),#-2,#-1)]
       # %0 a short alias as typed after a `.`, %1 the ids to look in: the id the player's short name means, else the one
       # whose name, without its spaces, it is, else the one such name it begins, else #-2 when it begins several and #-1
       # when none. Only letters, digits, dots and dashes are looked up, so nothing typed is read as a wildcard.
@@ -550,9 +551,9 @@ objects:
       # Named arguments: list, the list's attribute word (MEMBER, MODERATOR or ADMIN), and listword, its name
       # in a message. %q<frequency_id> and %q<cmd_right> are the frequency and the player, as the command set them.
       INC`DO`LISTADD: |-
-        @assert strlen(setr(target_player,u({{radio}}/FUN`PLAYER,%q<cmd_right>)))=@pemit %#=notice(RADIO,I don't know a player called '%q<cmd_right>'.,warn); @assert not(u({{radio}}/FUN`ON,%q<frequency_id>,%q<target_player>,%<list>))=@pemit %#=notice(RADIO,[name(%q<target_player>)] is one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)] already.,warn); think setq(list_next,squish(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`%<list>) %q<target_player>)); @assert lte(strlen(%q<list_next>),config(max_attribute_value_length))=@pemit %#=notice(RADIO,[u({{radio}}/FUN`NAME,%q<frequency_id>)] has as many %<listword> as fit in [config(max_attribute_value_length)] bytes.,warn); @assert cor(hasattr({{radio}},DATA`FREQUENCY`%q<frequency_id>`LIST`%<list>),u({{radio}}/FUN`ROOM,1))=@pemit %#=notice(RADIO,There is no room to record that: an object holds at most [config(max_attrs_per_obj)] attributes.,warn); &DATA`FREQUENCY`%q<frequency_id>`LIST`%<list> {{radio}}=%q<list_next>; @pemit %#=notice(RADIO,[name(%q<target_player>)] is one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)] now.,ok)
+        @assert strlen(setr(target_player,u({{radio}}/FUN`PLAYER,%q<cmd_right>)))=@pemit %#=notice(RADIO,I don't know a player called '%q<cmd_right>'.,warn); @assert not(u({{radio}}/FUN`ON,%q<frequency_id>,%q<target_player>,%<list>))=@pemit %#=notice(RADIO,[name(%q<target_player>)] is one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)] already.,warn); think setq(list_next,squish(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`%<list>) %q<target_player>)); @assert lte(strlen(%q<list_next>),config(max_attribute_value_length))=@pemit %#=notice(RADIO,[u({{radio}}/FUN`NAME,%q<frequency_id>)] has as many %<listword> as fit in [config(max_attribute_value_length)] bytes.,warn); @assert cor(hasattr({{radio}},DATA`FREQUENCY`%q<frequency_id>`LIST`%<list>),u({{radio}}/FUN`ROOM,1))=@pemit %#=notice(RADIO,There is no room to record that: an object holds at most [config(max_attrs_per_obj)] attributes.,warn); &DATA`FREQUENCY`%q<frequency_id>`LIST`%<list> {{radio}}=%q<list_next>; @pemit %#=notice(RADIO,[name(%q<target_player>)] is one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)] now.,ok); @include/args {{radio}}/INC`CHANGED=cause,list
       INC`DO`LISTREM: |-
-        @assert strlen(setr(target_player,u({{radio}}/FUN`PLAYER,%q<cmd_right>)))=@pemit %#=notice(RADIO,I don't know a player called '%q<cmd_right>'.,warn); @assert u({{radio}}/FUN`ON,%q<frequency_id>,%q<target_player>,%<list>)=@pemit %#=notice(RADIO,[name(%q<target_player>)] is not one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)].,warn); &DATA`FREQUENCY`%q<frequency_id>`LIST`%<list> {{radio}}=remove(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`%<list>),%q<target_player>); @pemit %#=notice(RADIO,[name(%q<target_player>)] is no longer one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)].,ok)
+        @assert strlen(setr(target_player,u({{radio}}/FUN`PLAYER,%q<cmd_right>)))=@pemit %#=notice(RADIO,I don't know a player called '%q<cmd_right>'.,warn); @assert u({{radio}}/FUN`ON,%q<frequency_id>,%q<target_player>,%<list>)=@pemit %#=notice(RADIO,[name(%q<target_player>)] is not one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)].,warn); &DATA`FREQUENCY`%q<frequency_id>`LIST`%<list> {{radio}}=remove(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`%<list>),%q<target_player>); @pemit %#=notice(RADIO,[name(%q<target_player>)] is no longer one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)].,ok); @include {{radio}}/INC`GUESTS`LEAVE; @include/args {{radio}}/INC`CHANGED=cause,list
 
       # ---- admins ---------------------------------------------------------------
       # /create <name>[=<category>]: whoever passes DATA`LOCK`ADMIN, and the creator is its first admin.
@@ -571,7 +572,7 @@ objects:
         @include {{radio}}/INC`NEED`ADMIN; &DATA`FREQUENCY`%q<frequency_id>`DESC {{radio}}=%q<cmd_right>; @pemit %#=notice(RADIO,Set the description of [u({{radio}}/FUN`NAME,%q<frequency_id>)].,ok); @include/args {{radio}}/INC`CHANGED=cause,desc
       # /delete <frequency> asks; /delete <frequency>=<its name> deletes it, its lines and everyone's settings.
       INC`DELETE: |-
-        @include {{radio}}/INC`NEED`ADMIN; think setq(frequency_name,u({{radio}}/FUN`NAME,%q<frequency_id>)); @assert strmatch(%q<cmd_right>,%q<frequency_name>)=@pemit %#=notice(RADIO,This deletes %q<frequency_name> with everything said on it. Type +radio/delete %q<frequency_name>=%q<frequency_name> to do it.,warn); @feed/delete radio/%q<frequency_id>; @wipe {{radio}}/DATA`FREQUENCY`%q<frequency_id>`**; &DATA`FREQUENCY`%q<frequency_id> {{radio}}; @dolist/inline lattr({{radio}}/DATA`PLAYER`*`*`%q<frequency_id>)=&## {{radio}}; @pemit %#=notice(RADIO,Deleted %q<frequency_name>.,ok)
+        @include {{radio}}/INC`NEED`ADMIN; think setq(frequency_name,u({{radio}}/FUN`NAME,%q<frequency_id>)); @assert strmatch(%q<cmd_right>,%q<frequency_name>)=@pemit %#=notice(RADIO,This deletes %q<frequency_name> with everything said on it. Type +radio/delete %q<frequency_name>=%q<frequency_name> to do it.,warn); @feed/delete radio/%q<frequency_id>; @wipe {{radio}}/DATA`FREQUENCY`%q<frequency_id>`**; &DATA`FREQUENCY`%q<frequency_id> {{radio}}; @dolist/inline lattr({{radio}}/DATA`PLAYER`*`*`%q<frequency_id>)=&## {{radio}}; @pemit %#=notice(RADIO,Deleted %q<frequency_name>.,ok); @include/args {{radio}}/INC`CHANGED=cause,delete
       # /lock <frequency>/<talk|moderate|admin>=<lock>; /unlock puts back the default.
       INC`LOCK: |-
         think setqm(lock_name,ucstr(after(%q<cmd_left>,/)),
@@ -588,9 +589,10 @@ objects:
         @include {{radio}}/INC`NEED`COLOUR; @assert cor(not(strlen(%q<cmd_right>)),hasattr({{radio}},DATA`FREQUENCY`%q<frequency_id>`COLOR),u({{radio}}/FUN`ROOM,1))=@pemit %#=notice(RADIO,There is no room to record that: an object holds at most [config(max_attrs_per_obj)] attributes.,warn); &DATA`FREQUENCY`%q<frequency_id>`COLOR {{radio}}=%q<cmd_right>; @pemit %#=notice(RADIO,Everyone who chose no colour of their own sees [u({{radio}}/FUN`PAINT,firstof(%q<cmd_right>,u({{radio}}/FUN`CONFIG,COLOR)),u({{radio}}/FUN`NAME,%q<frequency_id>))] like this now.,ok); @include/args {{radio}}/INC`CHANGED=cause,color
 
       # ---- for other packages ------------------------------------------------------
-      # %<cause> happened to %q<frequency_id>: runs what fills the slot radio/changed.
+      # %<cause> happened to %q<frequency_id>: runs what fills the slot radio/changed. %<actor> is who did it, when that
+      # is not the enactor.
       INC`CHANGED: |-
-        @dolist/inline v(SLOT`CHANGED)={@trigger/inline/nobreak/localize/args ##=frequency,%q<frequency_id>,cause,%<cause>,actor,%#}
+        @dolist/inline v(SLOT`CHANGED)={@trigger/inline/nobreak/localize/args ##=frequency,%q<frequency_id>,cause,%<cause>,actor,firstof(%<actor>,%#)}
       # A frequency is its id throughout.
       # u(Radio/FUN`API`COLOR,<id>,<player>): the colour the player sees the frequency's name in, for tone() or ansi():
       # their own +radio/color, else the frequency's, else the game's.
@@ -622,7 +624,13 @@ objects:
         @teleport {{radio}}=[config(master_room)]; @trigger {{radio}}/STARTUP
       # A guest who tuned in under an older version leaves where guests may not be.
       AUPDATE: |-
-        @trigger {{radio}}/STARTUP; @dolist/inline u({{radio}}/FUN`IDS)={@dolist/inline iter(feedwho(radio/##),if(u({{radio}}/FUN`GUEST,%i0),if(not(u({{radio}}/FUN`CAN`JOIN,##,%i0)),%i0)))=@feed/leave radio/%i1=%i0}
+        @trigger {{radio}}/STARTUP; @include {{radio}}/INC`GUESTS`LEAVE
+      # +config runs this after a change. Turning guests off takes them out at once.
+      ACONFIG: |-
+        @assert member(guests real-names,lcstr(%<setting>)); think setq(frequency_id,); @include {{radio}}/INC`GUESTS`LEAVE; @include/args {{radio}}/INC`CHANGED=cause,config,actor,num(%<by>)
+      # Every guest leaves the frequencies they may not be on.
+      INC`GUESTS`LEAVE: |-
+        @dolist/inline u({{radio}}/FUN`IDS)={@dolist/inline iter(feedwho(radio/##),if(u({{radio}}/FUN`GUEST,%i0),if(not(u({{radio}}/FUN`CAN`JOIN,##,%i0)),%i0)))=@feed/leave radio/%i1=%i0}
 
   # The +help topics. A plain thing, not the admin radio: the librarian cannot u() a privileged object's
   # attributes. Bodies are evaluated, so brackets, parentheses and percent signs are escaped.
