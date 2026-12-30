@@ -1,4 +1,4 @@
-`+ooc` takes you to the game's out-of-character room and remembers where you were. `+ic`, or `+return`, takes you back there.
+`+ooc` takes you to the game's out-of-character room and remembers where you were. `+ic`, or `+return`, takes you back there. `+ooc <text>` says the text out of character and moves nobody.
 
 The game may move people who are idle for a long time out of character as well. `+ic` brings them back too.
 

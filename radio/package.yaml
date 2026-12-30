@@ -1,7 +1,7 @@
 format: "1.28"
 package: radio
 title: "Radio"
-version: 1.17.1
+version: 1.18.0
 authors: [SharpMUSH]
 description: "Radio: +radio frequencies players tune in to, speak on and recall, with moderators, admins and their own locks. Built on @feed: the engine keeps each frequency's lines and listeners; this package keeps the names, lists and rules."
 license: MIT
@@ -124,6 +124,18 @@ objects:
         Frequency colour
       DATA`CONFIG`COLOR`EXAMPLE: |-
         primary
+      DATA`CONFIG`CREATE-LOCK: |-
+        #false
+      DATA`CONFIG`CREATE-LOCK`TYPE: |-
+        lock
+      DATA`CONFIG`CREATE-LOCK`DEFAULT: |-
+        #false
+      DATA`CONFIG`CREATE-LOCK`DESCRIPTION: |-
+        Who may create a frequency besides radio admins, as a lock. Whoever creates one is its first admin.
+      DATA`CONFIG`CREATE-LOCK`LABEL: |-
+        Create lock
+      DATA`CONFIG`CREATE-LOCK`EXAMPLE: |-
+        role^approved
       DATA`CONFIG`GUESTS: |-
         0
       DATA`CONFIG`GUESTS`TYPE: |-
@@ -233,7 +245,7 @@ objects:
         if(u(%!/FUN`COLOUR`VALID,%0),,{'%0' is not a colour. Use a theme colour such as info or success, or ansi%(%) codes such as hg or +red.})
 
       # ---- configuration --------------------------------------------------------
-      # Who passes the moderate and admin locks of a frequency that sets none, and who may create one: the wizard
+      # Who passes the moderate and admin locks of a frequency that sets none, and who may always create one: the wizard
       # role, and the permissions the radio roles carry.
       DATA`LOCK`MODERATE: |-
         role^wizard|perm^softcode.radio.moderate
@@ -380,9 +392,10 @@ objects:
         cand(u({{radio}}/FUN`CAN`JOIN,%0,%1),not(u({{radio}}/FUN`RESTRICTED,%0,%1)))
       FUN`RESTRICTED: |-
         setq(restrict_until,get({{radio}}/DATA`FREQUENCY`%0`RESTRICT`[u({{radio}}/FUN`KEY,%1)]))[cand(isint(%q<restrict_until>),cor(eq(%q<restrict_until>,0),gt(%q<restrict_until>,secs())))]
-      # Who may create frequencies.
+      # Who may create frequencies: radio admins, and whoever passes the setting create-lock. Never a
+      # guest: the next visitor on that character would run the frequency.
       FUN`CAN`CREATE: |-
-        t(testlock(get({{radio}}/DATA`LOCK`ADMIN),%0))
+        cor(testlock(get({{radio}}/DATA`LOCK`ADMIN),%0),cand(not(u({{radio}}/FUN`GUEST,%0)),testlock(firstof(get({{radio}}/DATA`CONFIG`CREATE-LOCK),#false),%0)))
       # %0 id, %1 player: on, gagged, or - when not tuned in.
       FUN`STATE: |-
         if(feedmember(radio/%0,%1),if(feedmember(radio/%0,%1,gag),gagged,on),-)
@@ -558,9 +571,9 @@ objects:
         @assert strlen(setr(target_player,u({{radio}}/FUN`PLAYER,%q<cmd_right>)))=@pemit %#=notice(RADIO,I don't know a player called '%q<cmd_right>'.,warn); @assert u({{radio}}/FUN`ON,%q<frequency_id>,%q<target_player>,%<list>)=@pemit %#=notice(RADIO,[name(%q<target_player>)] is not one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)].,warn); &DATA`FREQUENCY`%q<frequency_id>`LIST`%<list> {{radio}}=remove(get({{radio}}/DATA`FREQUENCY`%q<frequency_id>`LIST`%<list>),%q<target_player>); @pemit %#=notice(RADIO,[name(%q<target_player>)] is no longer one of the %<listword> of [u({{radio}}/FUN`NAME,%q<frequency_id>)].,ok); @if cand(feedmember(radio/%q<frequency_id>,%q<target_player>),not(u({{radio}}/FUN`CAN`JOIN,%q<frequency_id>,%q<target_player>)))={@feed/leave radio/%q<frequency_id>=%q<target_player>; @pemit %q<target_player>=notice(RADIO,You are tuned out of [u({{radio}}/FUN`NAME,%q<frequency_id>)]: [name(%#)] took you off its %<listword>.)}; @include/args {{radio}}/INC`CHANGED=cause,list
 
       # ---- admins ---------------------------------------------------------------
-      # /create <name>[=<category>]: whoever passes DATA`LOCK`ADMIN, and the creator is its first admin.
+      # /create <name>[=<category>]: whoever passes FUN`CAN`CREATE, and the creator is its first admin.
       INC`CREATE: |-
-        @assert u({{radio}}/FUN`CAN`CREATE,%#)=@pemit %#=notice(RADIO,Only a radio admin can create frequencies.,error); @include {{radio}}/INC`NEED`FREENAME; think setq(frequency_id,inc(get({{radio}}/DATA`COUNTER))); &DATA`COUNTER {{radio}}=%q<frequency_id>; &DATA`FREQUENCY`%q<frequency_id>`NAME {{radio}}=%q<cmd_left>; &DATA`FREQUENCY`%q<frequency_id>`CATEGORY {{radio}}=%q<cmd_right>; &DATA`FREQUENCY`%q<frequency_id>`LIST`ADMIN {{radio}}=objid(%#); @pemit %#=notice(RADIO,Created %q<cmd_left>. +radio/join %q<cmd_left> tunes in.,ok); @include/args {{radio}}/INC`CHANGED=cause,create
+        @assert u({{radio}}/FUN`CAN`CREATE,%#)=@pemit %#=notice(RADIO,Permission denied. You may not create frequencies.,error); @include {{radio}}/INC`NEED`FREENAME; @assert u({{radio}}/FUN`ROOM,5)=@pemit %#=notice(RADIO,There is no room to record that: an object holds at most [config(max_attrs_per_obj)] attributes.,warn); think setq(frequency_id,inc(get({{radio}}/DATA`COUNTER))); &DATA`COUNTER {{radio}}=%q<frequency_id>; &DATA`FREQUENCY`%q<frequency_id>`NAME {{radio}}=%q<cmd_left>; &DATA`FREQUENCY`%q<frequency_id>`CATEGORY {{radio}}=%q<cmd_right>; &DATA`FREQUENCY`%q<frequency_id>`LIST`ADMIN {{radio}}=objid(%#); @pemit %#=notice(RADIO,Created %q<cmd_left>. +radio/join %q<cmd_left> tunes in.,ok); @include/args {{radio}}/INC`CHANGED=cause,create
       # %q<cmd_left> as a new name.
       INC`NEED`FREENAME: |-
         think setq(name_error,u({{radio}}/FUN`CHECK`NAME,%q<cmd_left>)); @assert not(strlen(%q<name_error>))=@pemit %#=notice(RADIO,%q<name_error>,warn)
@@ -742,7 +755,7 @@ objects:
       HELP`RADIO`ADMINS: |-
         A frequency's admins run it. A radio admin, the `radio-admin` role, runs every frequency and creates new ones.
 
-        - `+radio/create <name>\[=<category>\]` creates a frequency, with you as its first admin. A name is up to 30 letters, digits, spaces, dots and dashes, or as many as the `name-length` setting allows.
+        - `+radio/create <name>\[=<category>\]` creates a frequency, with you as its first admin. A name is up to 30 letters, digits, spaces, dots and dashes, or as many as the `name-length` setting allows. Radio admins may, and whoever else the `create-lock` setting lets.
         - `+radio/rename <frequency>=<name>`, `+radio/category <frequency>=<category>` and `+radio/desc <frequency>=<text>` change how it is listed. Renaming keeps everything said on it.
         - `+radio/delete <frequency>` deletes it, with everything said on it, once you confirm by typing its name after `=`.
         - `+radio/modadd`, `+radio/modrem`, `+radio/admadd` and `+radio/admrem <frequency>=<player>` change who moderates and runs it.
@@ -764,6 +777,7 @@ objects:
         Staff change how the radio works with `+config radio`, which lists its settings. `+config radio/<setting>=<value>` changes one, and `+config/reset radio/<setting>` puts back its default.
 
         - `color`: the colour of the name of a frequency that has none of its own, for a listener who chose none. `info` unless set.
+        - `create-lock`: who may create a frequency besides radio admins, as a lock such as `role^approved`. Nobody unless set, and never a guest.
         - `guests`: whether guests may use the radio as players do. Off unless set.
         - `real-names`: whether every listener sees the speaker's own name beside an alterego, as in `Nightowl \(Mira\)`. Off unless set. It counts for lines already said too, so a recall shows who spoke them.
         - `recall`: how many lines `+radio/recall` shows when no number is given, 50 unless set.

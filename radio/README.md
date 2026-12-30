@@ -25,7 +25,9 @@ lines and listeners, and this package keeps the names, lists and rules.
 
 ## For the people who run it
 
-- A frequency's admins run it: `+radio/create`, `/rename`, `/category`, `/desc`, `/delete`, and who moderates and
+- Radio admins create frequencies with `+radio/create`. `+config radio/create-lock=role^approved` lets every approved
+  player do it too. Whoever creates one is its first admin.
+- A frequency's admins run it: `/rename`, `/category`, `/desc`, `/delete`, and who moderates and
   runs it with `/modadd`, `/modrem`, `/admadd` and `/admrem`.
 - Moderators keep order: `+radio/restrict <frequency>=<player>/<duration>` stops someone speaking, and
   `/memadd` puts a player on a frequency's members list.
