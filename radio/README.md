@@ -48,5 +48,6 @@ Moderator** (`radio-moderator`) moderates every one. Wizards can do both.
 |---|---|
 | [`radio-help`](../radio-help/) | the `+help radio` topics |
 | [`radio-config`](../radio-config/) | the settings in `+config radio` |
+| [`groups-radio`](../groups-radio/) | `+group/frequency`, which gives a group from the `groups` package a frequency of its own |
 | [`radio-play`](../radio-play/) | the frequencies in the web portal's Play page, beside the channels |
 | [`radio-scene`](../radio-scene/) | `+radio/log`, which puts what a player hears on a frequency into the scene they are in |
