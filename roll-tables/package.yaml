@@ -1,7 +1,7 @@
 format: "1.28"
 package: roll-tables
 title: Roll Tables
-version: 1.5.0
+version: 1.5.1
 authors: [SharpMUSH]
 description: "Roll tables: weather, encounters and names kept as softcode data, shown with +table, rolled in the room with +table/roll, and published to the wiki."
 license: MIT
@@ -110,7 +110,7 @@ objects:
         @assert words(u({{table_functions}}/FN`TABLE`ROWS,%q<table_key>))=@pemit %#=notice(TABLES,u({{table_functions}}/FN`TABLE`TITLE,%q<table_key>) has no rows yet.,warn)
       # A die for /create and /die: none, weight, or a formula roll() can read with a lowest and highest total.
       INC`NEED`DIE: |-
-        @assert strlen(%q<cmd_rhs>)=@pemit %#=notice(TABLES,Give the die: a formula such as d20 or 2d6%, weight%, or none.,warn); @assert u({{table_functions}}/FN`DIE`VALID,%q<cmd_rhs>)=@pemit %#=notice(TABLES,%q<cmd_rhs> is not a die. Use a formula such as d20 or 2d6%, weight%, or none.,warn)
+        @assert strlen(%q<cmd_rhs>)=@pemit %#=notice(TABLES,{Give the die: a formula such as d20 or 2d6, weight, or none.},warn); @assert u({{table_functions}}/FN`DIE`VALID,%q<cmd_rhs>)=@pemit %#=notice(TABLES,{%q<cmd_rhs> is not a die. Use a formula such as d20 or 2d6, weight, or none.},warn)
 
       # ---- reading ---------------------------------------------------------------------------
       INC`TABLE`LIST: |-
@@ -124,7 +124,7 @@ objects:
 
       # ---- keeping ---------------------------------------------------------------------------
       INC`TABLE`CREATE: |-
-        @include me/INC`NEED`STAFF; @assert strlen(setr(table_key,u({{table_functions}}/FN`TABLE`KEY,%q<cmd_lhs>)))=@pemit %#=notice(TABLES,A table name is one word of letters%, digits%, - and _.,warn); @assert not(u({{table_functions}}/FN`TABLE`EXISTS,%q<table_key>))=@pemit %#=notice(TABLES,There is a table called [lcstr(%q<table_key>)] already.,warn); @include me/INC`NEED`DIE; &TABLE`%q<table_key>`DIE {{table_data}}=u({{table_functions}}/FN`DIE`CLEAN,%q<cmd_rhs>); &TABLE`%q<table_key>`TITLE {{table_data}}=capstr(lcstr(edit(%q<table_key>,_,%b,-,%b))); @pemit %#=notice(TABLES,Table [lcstr(%q<table_key>)] is made. Add rows with +table/row [lcstr(%q<table_key>)]=<key>|<result>.,ok)
+        @include me/INC`NEED`STAFF; @assert strlen(setr(table_key,u({{table_functions}}/FN`TABLE`KEY,%q<cmd_lhs>)))=@pemit %#=notice(TABLES,{A table name is one word of letters, digits, - and _.},warn); @assert not(u({{table_functions}}/FN`TABLE`EXISTS,%q<table_key>))=@pemit %#=notice(TABLES,There is a table called [lcstr(%q<table_key>)] already.,warn); @include me/INC`NEED`DIE; &TABLE`%q<table_key>`DIE {{table_data}}=u({{table_functions}}/FN`DIE`CLEAN,%q<cmd_rhs>); &TABLE`%q<table_key>`TITLE {{table_data}}=capstr(lcstr(edit(%q<table_key>,_,%b,-,%b))); @pemit %#=notice(TABLES,Table [lcstr(%q<table_key>)] is made. Add rows with +table/row [lcstr(%q<table_key>)]=<key>|<result>.,ok)
       # /row <table>=<key>|<result> adds a row; /row <table>/<n>=<key>|<result> replaces row n.
       INC`TABLE`ROW: |-
         @include me/INC`NEED`STAFF; think setqm(row_table,before(%q<cmd_lhs>,/),row_number,after(%q<cmd_lhs>,/),row_key,if(pos(|,%q<cmd_rhs>),trim(before(%q<cmd_rhs>,|))),row_text,trim(if(pos(|,%q<cmd_rhs>),after(%q<cmd_rhs>,|),%q<cmd_rhs>))); @assert strlen(setr(table_key,u({{table_functions}}/FN`TABLE`FIND,%q<row_table>,%#)))=@pemit %#=notice(TABLES,There is no table called %q<row_table>.,warn); @assert cor(not(strlen(%q<row_number>)),cand(isint(%q<row_number>),hasattr({{table_data}},TABLE`%q<table_key>`ROW`%q<row_number>)))=@pemit %#=notice(TABLES,u({{table_functions}}/FN`TABLE`TITLE,%q<table_key>) has no row %q<row_number>.,warn); @assert strlen(%q<row_text>)=@pemit %#=notice(TABLES,+table/row [lcstr(%q<table_key>)]=<key>|<result>,warn); @break strlen(setr(row_problem,u({{table_functions}}/FN`KEY`PROBLEM,%q<table_key>,%q<row_key>,%q<row_number>)))=@pemit %#=notice(TABLES,%q<row_problem>,warn); think setqm(row_number,firstof(%q<row_number>,inc(firstof(last(u({{table_functions}}/FN`TABLE`ROWS,%q<table_key>)),0))),row_key,firstof(%q<row_key>,%q<row_number>)); &TABLE`%q<table_key>`ROW`%q<row_number> {{table_data}}=%q<row_text>; &TABLE`%q<table_key>`ROW`%q<row_number>`KEY {{table_data}}=%q<row_key>; @pemit %#=notice(TABLES,Row %q<row_number> of [u({{table_functions}}/FN`TABLE`TITLE,%q<table_key>)] is %q<row_key>: %q<row_text>,ok)
@@ -263,7 +263,7 @@ objects:
       # ---- rows ------------------------------------------------------------------------------
       # A row as the table shows it: a call that rolls another table reads (roll on <name>).
       FN`ROW`SHOWN: |-
-        edit(%0,%[u%(FN`TABLE`ROLL%,,%(roll on%b,%)%],%))
+        edit(%0,{%[u%(FN`TABLE`ROLL,},%(roll on%b,%)%],%))
       FN`ROW`LABEL: |-
         default({{table_data}}/TABLE`%0`ROW`%1`KEY,%1)
       # A row's result, evaluated. Rows may roll other tables, at most five deep.
@@ -304,11 +304,11 @@ objects:
       FN`KEY`SHAPE: |-
         switch(u(FN`DIE`KIND,%<die>),
           none,,
-          weight,if(cand(isint(%<key>),gt(%<key>,0)),,A weight is a whole number above 0%, not %<key>.),
+          weight,if(cand(isint(%<key>),gt(%<key>,0)),,{A weight is a whole number above 0, not %<key>.}),
           cond(
-            not(u(FN`RANGE`VALID,%<key>)),Give a number or a range such as 11-16%, not %<key>.,
-            lt(u(FN`RANGE`LOW,%<key>),%<least>),%<key> goes below %<least>%, the least %<die> can roll.,
-            gt(u(FN`RANGE`HIGH,%<key>),%<most>),%<key> goes above %<most>%, the most %<die> can roll.))
+            not(u(FN`RANGE`VALID,%<key>)),{Give a number or a range such as 11-16, not %<key>.},
+            lt(u(FN`RANGE`LOW,%<key>),%<least>),{%<key> goes below %<least>, the least %<die> can roll.},
+            gt(u(FN`RANGE`HIGH,%<key>),%<most>),{%<key> goes above %<most>, the most %<die> can roll.}))
       # %0 a table, %1 a row key, %2 the row it replaces: why it cannot be written, or nothing.
       FN`KEY`PROBLEM: |-
         firstof(if(cand(not(strlen(%1)),not(strmatch(u(FN`TABLE`KIND,%0),none))),Give the row's key before a |: +table/row [lcstr(%0)]=<key>|<result>.),uargs(me/FN`KEY`SHAPE,die,get({{table_data}}/TABLE`%0`DIE),key,%1,least,roll(get({{table_data}}/TABLE`%0`DIE),,min),most,roll(get({{table_data}}/TABLE`%0`DIE),,max)),if(strmatch(u(FN`TABLE`KIND,%0),die),uargs(me/FN`KEY`CLASH,table,%0,range,%1,except,%2,faces,u(FN`TABLE`FACES,%0))))
@@ -317,7 +317,7 @@ objects:
       FN`KEY`CLASH: |-
         u(FN`KEY`CLASHROW,%<table>,%<range>,first(setdiff(iter(lnum(u(FN`RANGE`LOW,%<range>),u(FN`RANGE`HIGH,%<range>)),u(FN`FACE`ROW,%<faces>,%i0)),%<except>)))
       FN`KEY`CLASHROW: |-
-        if(strlen(%2),%1 overlaps row %2%, [get({{table_data}}/TABLE`%0`ROW`%2`KEY)].)
+        if(strlen(%2),{%1 overlaps row %2, [get({{table_data}}/TABLE`%0`ROW`%2`KEY)].})
       # 1 when two of a table's ranges overlap: some number is in its faces twice.
       FN`KEY`OVERLAP: |-
         u(FN`KEY`TWICE,regeditall(u(FN`TABLE`FACES,%0),:%[0-9%]+,))

@@ -1,7 +1,7 @@
 format: "1.28"
 package: sheet-ironsworn
 title: "Ironsworn sheet"
-version: 2.5.0
+version: 2.5.1
 authors: [SharpMUSH]
 description: "An Ironsworn character sheet: five stats and assets built from a ledger, health, spirit, supply and momentum, experience spent on new assets and their abilities, with its own audited ledger, companion health, iron vows with progress tracks, and encounters that play from copies of the sheets. +check makes an action roll, a six-sided die plus a stat against two ten-sided challenge dice, for the room; +vow swears, marks and fulfils vows. Based on the Ironsworn SRD under CC BY 4.0."
 license: MIT
@@ -317,11 +317,11 @@ objects:
       DATA`CONFIG`ASSETS`FIELD`ORDER`DESCRIPTION: |-
         Where it comes in the list: lower first, then by name.
       CHECK`ADDS: |-
-        if(cand(eq(words(%0),5),every(%!/FUN`IS`ADD,%0)),,Give five numbers from -5 to 5%, trivial to extreme.)
+        if(cand(eq(words(%0),5),every(%!/FUN`IS`ADD,%0)),,{Give five numbers from -5 to 5, trivial to extreme.})
       CHECK`ARRAY: |-
-        if(cand(words(%0),every(%!/FUN`IS`STAT,%0)),,Give whole numbers from 1 to 5%, one for each stat.)
+        if(cand(words(%0),every(%!/FUN`IS`STAT,%0)),,{Give whole numbers from 1 to 5, one for each stat.})
       CHECK`ASSETTYPE: |-
-        if(member(companion path talent ritual,lcstr(%0)),,An asset is a companion%, path%, talent or ritual.)
+        if(member(companion path talent ritual,lcstr(%0)),,{An asset is a companion, path, talent or ritual.})
       FUN`IS`ADD: |-
         cand(isint(%0),gte(%0,-5),lte(%0,5))
       FUN`IS`STAT: |-
@@ -632,7 +632,7 @@ objects:
       # character plays from.
       INC`NEED`PLAY:
         value: |-
-          think setq(play_runs,u(%!/FUN`PERM`RUNS,%#,%q<sheet_who>)); @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)),%q<play_runs>)=@pemit %#=notice(SHEET,Only sheet keepers%, and the GM of an encounter [name(%q<sheet_who>)] plays in%, change [poss(%q<sheet_who>)] sheet.,error)
+          think setq(play_runs,u(%!/FUN`PERM`RUNS,%#,%q<sheet_who>)); @assert cor(%q<viewer_keeper>,not(comp(%q<sheet_who>,%q<viewer_objid>)),%q<play_runs>)=@pemit %#=notice(SHEET,{Only sheet keepers, and the GM of an encounter [name(%q<sheet_who>)] plays in, change [poss(%q<sheet_who>)] sheet.},error)
         flags: [cmdsyntax]
       # A player making their own character: not stopped by a bridge's GATE`EDIT.
       INC`NEED`GATE:
@@ -643,7 +643,7 @@ objects:
       # (phase chargen). sheet_phase, and sheet_rows, the ledger's entries in force.
       INC`NEED`BUILD:
         value: |-
-          @include %!/INC`NEED`OWNSHEET; @assert cor(%q<viewer_keeper>,not(isapproved(%#)))=@pemit %#=notice(SHEET,Your character is approved%, so staff change your stats now. +sheet/asset and +sheet/upgrade spend experience.,error); @include %!/INC`NEED`GATE; @include %!/INC`NEED`ROOM; think setqm(sheet_phase,if(%q<viewer_keeper>,staff,chargen),sheet_rows,u(%!/FUN`LEDGER`MERGED,%q<sheet_who>))
+          @include %!/INC`NEED`OWNSHEET; @assert cor(%q<viewer_keeper>,not(isapproved(%#)))=@pemit %#=notice(SHEET,{Your character is approved, so staff change your stats now. +sheet/asset and +sheet/upgrade spend experience.},error); @include %!/INC`NEED`GATE; @include %!/INC`NEED`ROOM; think setqm(sheet_phase,if(%q<viewer_keeper>,staff,chargen),sheet_rows,u(%!/FUN`LEDGER`MERGED,%q<sheet_who>))
         flags: [cmdsyntax]
       INC`NEED`ROOM:
         value: |-
@@ -678,13 +678,13 @@ objects:
       # stat from 1 to 5. Empty leaves it unassigned, which counts as 1.
       INC`SHEET`SET:
         value: |-
-          @assert %q<cmd_has_equals>=@pemit %#=notice(SHEET,+sheet/set <stat>=<value>%, such as +sheet/set [lcstr(first(u(%!/FUN`LIST`ALL,STAT)))]=3.,warn); @include %!/INC`NEED`WHO; @include %!/INC`NEED`BUILD; @include/args %!/INC`NEED`STAT=key,%q<sheet_what>; @include %!/INC`SHEET`SET`CHECK; @include/args %!/INC`DO`ENTRY=who,%q<sheet_who>,kind,stat,key,%q<trait_key>,value,%q<set_value>,phase,%q<sheet_phase>; @pemit %#=notice(SHEET,[u(%!/FUN`LIST`LABEL,STAT,%q<trait_key>)] is [firstof(%q<set_value>,unassigned)] on [name(%q<sheet_who>)]'s sheet.[u(%!/FUN`CHARGEN`AFTER,%q<sheet_who>)],ok)
+          @assert %q<cmd_has_equals>=@pemit %#=notice(SHEET,{+sheet/set <stat>=<value>, such as +sheet/set [lcstr(first(u(%!/FUN`LIST`ALL,STAT)))]=3.},warn); @include %!/INC`NEED`WHO; @include %!/INC`NEED`BUILD; @include/args %!/INC`NEED`STAT=key,%q<sheet_what>; @include %!/INC`SHEET`SET`CHECK; @include/args %!/INC`DO`ENTRY=who,%q<sheet_who>,kind,stat,key,%q<trait_key>,value,%q<set_value>,phase,%q<sheet_phase>; @pemit %#=notice(SHEET,[u(%!/FUN`LIST`LABEL,STAT,%q<trait_key>)] is [firstof(%q<set_value>,unassigned)] on [name(%q<sheet_who>)]'s sheet.[u(%!/FUN`CHARGEN`AFTER,%q<sheet_who>)],ok)
         flags: [cmdsyntax]
       # Reads the stat and the other stats set, and refuses a value out of range or one that does not fit the stat
       # array.
       INC`SHEET`SET`CHECK:
         value: |-
-          think setqm(set_value,%q<cmd_right_side>,set_stats,u(%!/FUN`STATS`ROWS,%q<sheet_rows>),set_top,if(%q<viewer_keeper>,5,lmax(get(%!/DATA`CONFIG`ARRAY)))); think setq(set_others,squish(iter(%q<set_stats>,if(comp(before(%i0,=),%q<trait_key>),after(%i0,=))))); @assert cor(not(strlen(%q<set_value>)),cand(isint(%q<set_value>),gte(%q<set_value>,1),lte(%q<set_value>,%q<set_top>)))=@pemit %#=notice(SHEET,A stat is a whole number from 1 to %q<set_top>.,warn); @assert cor(%q<viewer_keeper>,not(strlen(%q<set_value>)),u(%!/FUN`FITS,%q<set_others> %q<set_value>,get(%!/DATA`CONFIG`ARRAY)))=@pemit %#=notice(SHEET,Your stats take [itemize(get(%!/DATA`CONFIG`ARRAY))]%, one value each. [u(%!/FUN`DISPLAY`ARRAYLEFT,%q<set_others>)],warn)
+          think setqm(set_value,%q<cmd_right_side>,set_stats,u(%!/FUN`STATS`ROWS,%q<sheet_rows>),set_top,if(%q<viewer_keeper>,5,lmax(get(%!/DATA`CONFIG`ARRAY)))); think setq(set_others,squish(iter(%q<set_stats>,if(comp(before(%i0,=),%q<trait_key>),after(%i0,=))))); @assert cor(not(strlen(%q<set_value>)),cand(isint(%q<set_value>),gte(%q<set_value>,1),lte(%q<set_value>,%q<set_top>)))=@pemit %#=notice(SHEET,A stat is a whole number from 1 to %q<set_top>.,warn); @assert cor(%q<viewer_keeper>,not(strlen(%q<set_value>)),u(%!/FUN`FITS,%q<set_others> %q<set_value>,get(%!/DATA`CONFIG`ARRAY)))=@pemit %#=notice(SHEET,{Your stats take [itemize(get(%!/DATA`CONFIG`ARRAY))], one value each. [u(%!/FUN`DISPLAY`ARRAYLEFT,%q<set_others>)]},warn)
         flags: [cmdsyntax]
       # +sheet/chargen [<name>]: the steps of making a character and how far they are.
       INC`SHEET`CHARGEN:
@@ -696,7 +696,7 @@ objects:
       # A new asset comes with its first ability marked.
       INC`SHEET`ASSET:
         value: |-
-          @include %!/INC`NEED`WHO; @include %!/INC`NEED`OWNSHEET; @assert strlen(%q<sheet_what>)=@pemit %#=notice(SHEET,+sheet/asset <asset> takes an asset%, such as +sheet/asset [lcstr(first(u(%!/FUN`LIST`ALL,ASSET)))]. +sheet/assets lists them.,warn); @assert cor(not(%q<cmd_has_equals>),strmatch(%q<cmd_right_side>,remove))=@pemit %#=notice(SHEET,+sheet/asset <asset>=remove gives an asset back.,warn); @include %!/INC`NEED`ROOM; @include/args %!/INC`NEED`ASSET=key,%q<sheet_what>; think setqm(asset_phase,if(%q<viewer_keeper>,staff,if(isapproved(%#),play,chargen)),asset_held,u(%!/FUN`R`ASSET,u(%!/FUN`ASSETS`LIVE,%q<sheet_who>),%q<asset_key>),asset_label,u(%!/FUN`LIST`LABEL,ASSET,%q<asset_key>)); @if strmatch(%q<asset_phase>,chargen)={@include %!/INC`NEED`GATE}; @break %q<cmd_has_equals>={@include %!/INC`SHEET`ASSET`REMOVE}; @include %!/INC`SHEET`ASSET`CHECK; @include/args %!/INC`DO`ENTRY=who,%q<sheet_who>,kind,asset,key,%q<asset_key>,value,1,phase,%q<asset_phase>; @if %q<asset_cost>={think u(%!/FUN`XP`ADD,%q<sheet_who>,-%q<asset_cost>,New asset: %q<asset_label>)}; @pemit %#=notice(SHEET,[name(%q<sheet_who>)] takes %q<asset_label>[if(%q<asset_cost>,%b%(%q<asset_cost> experience spent%))]: [get({{store}}/ASSET`%q<asset_key>`FIRST)][u(%!/FUN`CHARGEN`AFTER,%q<sheet_who>)],ok)
+          @include %!/INC`NEED`WHO; @include %!/INC`NEED`OWNSHEET; @assert strlen(%q<sheet_what>)=@pemit %#=notice(SHEET,{+sheet/asset <asset> takes an asset, such as +sheet/asset [lcstr(first(u(%!/FUN`LIST`ALL,ASSET)))]. +sheet/assets lists them.},warn); @assert cor(not(%q<cmd_has_equals>),strmatch(%q<cmd_right_side>,remove))=@pemit %#=notice(SHEET,+sheet/asset <asset>=remove gives an asset back.,warn); @include %!/INC`NEED`ROOM; @include/args %!/INC`NEED`ASSET=key,%q<sheet_what>; think setqm(asset_phase,if(%q<viewer_keeper>,staff,if(isapproved(%#),play,chargen)),asset_held,u(%!/FUN`R`ASSET,u(%!/FUN`ASSETS`LIVE,%q<sheet_who>),%q<asset_key>),asset_label,u(%!/FUN`LIST`LABEL,ASSET,%q<asset_key>)); @if strmatch(%q<asset_phase>,chargen)={@include %!/INC`NEED`GATE}; @break %q<cmd_has_equals>={@include %!/INC`SHEET`ASSET`REMOVE}; @include %!/INC`SHEET`ASSET`CHECK; @include/args %!/INC`DO`ENTRY=who,%q<sheet_who>,kind,asset,key,%q<asset_key>,value,1,phase,%q<asset_phase>; @if %q<asset_cost>={think u(%!/FUN`XP`ADD,%q<sheet_who>,-%q<asset_cost>,New asset: %q<asset_label>)}; @pemit %#=notice(SHEET,[name(%q<sheet_who>)] takes %q<asset_label>[if(%q<asset_cost>,%b%(%q<asset_cost> experience spent%))]: [get({{store}}/ASSET`%q<asset_key>`FIRST)][u(%!/FUN`CHARGEN`AFTER,%q<sheet_who>)],ok)
         flags: [cmdsyntax]
       # +sheet/asset <asset>=remove: takes the asset off. After approval, keepers only.
       INC`SHEET`ASSET`REMOVE:
@@ -707,7 +707,7 @@ objects:
       # assets in chargen, or one without the experience.
       INC`SHEET`ASSET`CHECK:
         value: |-
-          @assert not(%q<asset_held>)=@pemit %#=notice(SHEET,[name(%q<sheet_who>)] has %q<asset_label> already. +sheet/upgrade %q<asset_label> marks its next ability.,warn); think setqm(asset_cost,if(strmatch(%q<asset_phase>,play),get(%!/DATA`CONFIG`NEWASSET),0),asset_xp,u(%!/API`XP,%q<sheet_who>),asset_count,words(u(%!/FUN`ASSETS`LIVE,%q<sheet_who>))); @assert cor(comp(%q<asset_phase>,chargen),lt(%q<asset_count>,get(%!/DATA`CONFIG`STARTING)))=@pemit %#=notice(SHEET,You have your [get(%!/DATA`CONFIG`STARTING)] starting assets. +sheet/asset <asset>=remove gives one back.,warn); @assert gte(%q<asset_xp>,%q<asset_cost>)=@pemit %#=notice(SHEET,A new asset costs %q<asset_cost> experience%, and [name(%q<sheet_who>)] has %q<asset_xp>.,warn)
+          @assert not(%q<asset_held>)=@pemit %#=notice(SHEET,[name(%q<sheet_who>)] has %q<asset_label> already. +sheet/upgrade %q<asset_label> marks its next ability.,warn); think setqm(asset_cost,if(strmatch(%q<asset_phase>,play),get(%!/DATA`CONFIG`NEWASSET),0),asset_xp,u(%!/API`XP,%q<sheet_who>),asset_count,words(u(%!/FUN`ASSETS`LIVE,%q<sheet_who>))); @assert cor(comp(%q<asset_phase>,chargen),lt(%q<asset_count>,get(%!/DATA`CONFIG`STARTING)))=@pemit %#=notice(SHEET,You have your [get(%!/DATA`CONFIG`STARTING)] starting assets. +sheet/asset <asset>=remove gives one back.,warn); @assert gte(%q<asset_xp>,%q<asset_cost>)=@pemit %#=notice(SHEET,{A new asset costs %q<asset_cost> experience, and [name(%q<sheet_who>)] has %q<asset_xp>.},warn)
         flags: [cmdsyntax]
       # +sheet/upgrade [<name>/]<asset>: marks the asset's next ability. An approved player spends experience; a
       # keeper marks it free.
@@ -719,7 +719,7 @@ objects:
       # every ability marked, or one without the experience.
       INC`SHEET`UPGRADE`CHECK:
         value: |-
-          think setqm(up_label,u(%!/FUN`LIST`LABEL,ASSET,%q<asset_key>),up_now,u(%!/FUN`R`ASSET,u(%!/FUN`ASSETS`LIVE,%q<sheet_who>),%q<asset_key>),up_cost,if(%q<viewer_keeper>,0,get(%!/DATA`CONFIG`UPGRADE)),up_xp,u(%!/API`XP,%q<sheet_who>)); @assert %q<up_now>=@pemit %#=notice(SHEET,[name(%q<sheet_who>)] does not have %q<up_label>. +sheet/asset %q<up_label> takes it.,warn); @assert lt(%q<up_now>,3)=@pemit %#=notice(SHEET,Every ability of %q<up_label> is marked.,warn); @assert gte(%q<up_xp>,%q<up_cost>)=@pemit %#=notice(SHEET,An ability costs %q<up_cost> experience%, and [name(%q<sheet_who>)] has %q<up_xp>.,warn)
+          think setqm(up_label,u(%!/FUN`LIST`LABEL,ASSET,%q<asset_key>),up_now,u(%!/FUN`R`ASSET,u(%!/FUN`ASSETS`LIVE,%q<sheet_who>),%q<asset_key>),up_cost,if(%q<viewer_keeper>,0,get(%!/DATA`CONFIG`UPGRADE)),up_xp,u(%!/API`XP,%q<sheet_who>)); @assert %q<up_now>=@pemit %#=notice(SHEET,[name(%q<sheet_who>)] does not have %q<up_label>. +sheet/asset %q<up_label> takes it.,warn); @assert lt(%q<up_now>,3)=@pemit %#=notice(SHEET,Every ability of %q<up_label> is marked.,warn); @assert gte(%q<up_xp>,%q<up_cost>)=@pemit %#=notice(SHEET,{An ability costs %q<up_cost> experience, and [name(%q<sheet_who>)] has %q<up_xp>.},warn)
         flags: [cmdsyntax]
       # +sheet/assets [<asset>]: the assets there are, or one asset's abilities.
       INC`SHEET`ASSETS:
@@ -729,7 +729,7 @@ objects:
       # +sheet/xp <name>=<n> [<reason>] sets their experience; +<n> or -<n> gives or takes. Each change is an experience ledger entry.
       INC`SHEET`XP:
         value: |-
-          @include %!/INC`NEED`KEEPER; @assert %q<cmd_has_equals>=@pemit %#=notice(SHEET,+sheet/xp <name>=+<n> %[<reason>%] gives experience%, -<n> takes and <n> sets: +sheet/xp Alice=+2 Fulfilled a sworn oath.,warn); @include/args %!/INC`NEED`TARGET=name,%q<cmd_left_side>; think setqm(xp_typed,first(%q<cmd_right_side>),xp_reason,rest(%q<cmd_right_side>),xp_old,u(%!/API`XP,%q<sheet_who>)); think setq(set_value,if(member(+ -,left(%q<xp_typed>,1)),add(%q<xp_old>,edit(%q<xp_typed>,+,)),%q<xp_typed>)); @assert cand(isint(%q<set_value>),gte(%q<set_value>,0),lte(%q<set_value>,999))=@pemit %#=notice(SHEET,Experience is a whole number from 0 to 999.,warn); think u(%!/FUN`XP`ADD,%q<sheet_who>,sub(%q<set_value>,%q<xp_old>),%q<xp_reason>); @pemit %#=notice(SHEET,[name(%q<sheet_who>)] has %q<set_value> experience.,ok); @pemit %q<sheet_who>=notice(SHEET,[name(%#)] [if(lt(%q<set_value>,%q<xp_old>),takes [sub(%q<xp_old>,%q<set_value>)] experience from you,gives you [sub(%q<set_value>,%q<xp_old>)] experience)][if(strlen(%q<xp_reason>),: %q<xp_reason>)]. You have %q<set_value>.)
+          @include %!/INC`NEED`KEEPER; @assert %q<cmd_has_equals>=@pemit %#=notice(SHEET,{+sheet/xp <name>=+<n> %[<reason>%] gives experience, -<n> takes and <n> sets: +sheet/xp Alice=+2 Fulfilled a sworn oath.},warn); @include/args %!/INC`NEED`TARGET=name,%q<cmd_left_side>; think setqm(xp_typed,first(%q<cmd_right_side>),xp_reason,rest(%q<cmd_right_side>),xp_old,u(%!/API`XP,%q<sheet_who>)); think setq(set_value,if(member(+ -,left(%q<xp_typed>,1)),add(%q<xp_old>,edit(%q<xp_typed>,+,)),%q<xp_typed>)); @assert cand(isint(%q<set_value>),gte(%q<set_value>,0),lte(%q<set_value>,999))=@pemit %#=notice(SHEET,Experience is a whole number from 0 to 999.,warn); think u(%!/FUN`XP`ADD,%q<sheet_who>,sub(%q<set_value>,%q<xp_old>),%q<xp_reason>); @pemit %#=notice(SHEET,[name(%q<sheet_who>)] has %q<set_value> experience.,ok); @pemit %q<sheet_who>=notice(SHEET,[name(%#)] [if(lt(%q<set_value>,%q<xp_old>),takes [sub(%q<xp_old>,%q<set_value>)] experience from you,gives you [sub(%q<set_value>,%q<xp_old>)] experience)][if(strlen(%q<xp_reason>),: %q<xp_reason>)]. You have %q<set_value>.)
         flags: [cmdsyntax]
       # +sheet/ledger [<name>]: every entry the sheet is built from, oldest first.
       INC`SHEET`LEDGER:
@@ -769,17 +769,17 @@ objects:
       # reset puts it back to its start: momentum to +2, the others to their most.
       INC`SHEET`METER:
         value: |-
-          think setqm(meter_key,ucstr(%q<cmd_switch>),meter_label,lcstr(v(DATA`METER`[ucstr(%q<cmd_switch>)])),meter_range,v(DATA`METER`[ucstr(%q<cmd_switch>)]`RANGE)); @assert strlen(%q<cmd_argument>)=@pemit %#=notice(SHEET,+sheet/%q<cmd_switch> +<n> adds%, -<n> takes away%, <n> sets it and reset puts it back to [last(%q<meter_range>)]. [capstr(%q<meter_label>)] runs from [first(%q<meter_range>)] to [extract(%q<meter_range>,2,1)].,warn); @include %!/INC`NEED`WHOVALUE; @include %!/INC`NEED`PLAY; @include %!/INC`SHEET`METER`READ; think setq(meter_new,u(%!/FUN`METER`SET,%q<sheet_who>,%q<meter_key>,%q<meter_to>,)); @pemit %#=notice(SHEET,u(%!/FUN`DISPLAY`METER,%q<sheet_who>,%q<meter_key>,%q<meter_new>)[if(neq(%q<meter_new>,%q<meter_to>),%b%(it runs from [first(%q<meter_range>)] to [extract(%q<meter_range>,2,1)]%))][u(%!/FUN`DISPLAY`WHERE,%q<sheet_who>)].,ok)
+          think setqm(meter_key,ucstr(%q<cmd_switch>),meter_label,lcstr(v(DATA`METER`[ucstr(%q<cmd_switch>)])),meter_range,v(DATA`METER`[ucstr(%q<cmd_switch>)]`RANGE)); @assert strlen(%q<cmd_argument>)=@pemit %#=notice(SHEET,{+sheet/%q<cmd_switch> +<n> adds, -<n> takes away, <n> sets it and reset puts it back to [last(%q<meter_range>)]. [capstr(%q<meter_label>)] runs from [first(%q<meter_range>)] to [extract(%q<meter_range>,2,1)].},warn); @include %!/INC`NEED`WHOVALUE; @include %!/INC`NEED`PLAY; @include %!/INC`SHEET`METER`READ; think setq(meter_new,u(%!/FUN`METER`SET,%q<sheet_who>,%q<meter_key>,%q<meter_to>,)); @pemit %#=notice(SHEET,u(%!/FUN`DISPLAY`METER,%q<sheet_who>,%q<meter_key>,%q<meter_new>)[if(neq(%q<meter_new>,%q<meter_to>),%b%(it runs from [first(%q<meter_range>)] to [extract(%q<meter_range>,2,1)]%))][u(%!/FUN`DISPLAY`WHERE,%q<sheet_who>)].,ok)
         flags: [cmdsyntax]
       # Reads meter_to, the value asked for: +<n>, -<n>, <n> or reset.
       INC`SHEET`METER`READ:
         value: |-
-          think setqm(meter_now,u(%!/FUN`METER`NOW,%q<sheet_who>,%q<meter_key>,),meter_typed,%q<sheet_value>); think setq(meter_to,cond(strmatch(%q<meter_typed>,reset),last(%q<meter_range>),strmatch(%q<meter_typed>,+*),add(%q<meter_now>,rest(%q<meter_typed>,+)),strmatch(%q<meter_typed>,-*),add(%q<meter_now>,%q<meter_typed>),%q<meter_typed>)); @assert isint(%q<meter_to>)=@pemit %#=notice(SHEET,'%q<meter_typed>' is not a number. Give +<n>%, -<n>%, <n> or reset.,warn)
+          think setqm(meter_now,u(%!/FUN`METER`NOW,%q<sheet_who>,%q<meter_key>,),meter_typed,%q<sheet_value>); think setq(meter_to,cond(strmatch(%q<meter_typed>,reset),last(%q<meter_range>),strmatch(%q<meter_typed>,+*),add(%q<meter_now>,rest(%q<meter_typed>,+)),strmatch(%q<meter_typed>,-*),add(%q<meter_now>,%q<meter_typed>),%q<meter_typed>)); @assert isint(%q<meter_to>)=@pemit %#=notice(SHEET,{'%q<meter_typed>' is not a number. Give +<n>, -<n>, <n> or reset.},warn)
         flags: [cmdsyntax]
       # +sheet/companion [<name>/]<asset>=+<n>|-<n>|<n>|reset: a companion's health, 0 up to its most.
       INC`SHEET`COMPANION:
         value: |-
-          @assert %q<cmd_has_equals>=@pemit %#=notice(SHEET,+sheet/companion <asset>=-<n> hurts a companion%, +<n> heals it%, <n> sets its health and reset puts it back to its most.,warn); @include %!/INC`NEED`WHO; @include %!/INC`NEED`PLAY; @include/args %!/INC`NEED`ASSET=key,%q<sheet_what>; @include %!/INC`SHEET`COMPANION`CHECK; @include %!/INC`SHEET`COMPANION`READ; think u(%!/FUN`PSET,%q<sheet_who>,COMPANION`%q<asset_key>,if(neq(%q<comp_new>,%q<comp_max>),%q<comp_new>),); @pemit %#=notice(SHEET,[name(%q<sheet_who>)]'s %q<comp_label> has %q<comp_new> of %q<comp_max> health[u(%!/FUN`DISPLAY`WHERE,%q<sheet_who>)].[if(not(%q<comp_new>),%bIt is out of action.)],ok)
+          @assert %q<cmd_has_equals>=@pemit %#=notice(SHEET,{+sheet/companion <asset>=-<n> hurts a companion, +<n> heals it, <n> sets its health and reset puts it back to its most.},warn); @include %!/INC`NEED`WHO; @include %!/INC`NEED`PLAY; @include/args %!/INC`NEED`ASSET=key,%q<sheet_what>; @include %!/INC`SHEET`COMPANION`CHECK; @include %!/INC`SHEET`COMPANION`READ; think u(%!/FUN`PSET,%q<sheet_who>,COMPANION`%q<asset_key>,if(neq(%q<comp_new>,%q<comp_max>),%q<comp_new>),); @pemit %#=notice(SHEET,[name(%q<sheet_who>)]'s %q<comp_label> has %q<comp_new> of %q<comp_max> health[u(%!/FUN`DISPLAY`WHERE,%q<sheet_who>)].[if(not(%q<comp_new>),%bIt is out of action.)],ok)
         flags: [cmdsyntax]
       # Reads the companion's label and health, and refuses an asset with no health of its own or one not held.
       INC`SHEET`COMPANION`CHECK:
@@ -789,13 +789,13 @@ objects:
       # Reads comp_new, the health asked for: +<n>, -<n>, <n> or reset, kept between 0 and the most.
       INC`SHEET`COMPANION`READ:
         value: |-
-          think setqm(comp_now,u(%!/FUN`COMPANION`NOW,%q<sheet_who>,%q<asset_key>,),comp_typed,%q<cmd_right_side>); think setq(comp_to,cond(strmatch(%q<comp_typed>,reset),%q<comp_max>,strmatch(%q<comp_typed>,+*),add(%q<comp_now>,rest(%q<comp_typed>,+)),strmatch(%q<comp_typed>,-*),add(%q<comp_now>,%q<comp_typed>),%q<comp_typed>)); @assert isint(%q<comp_to>)=@pemit %#=notice(SHEET,'%q<comp_typed>' is not a number. Give +<n>%, -<n>%, <n> or reset.,warn); think setq(comp_new,bound(%q<comp_to>,0,%q<comp_max>))
+          think setqm(comp_now,u(%!/FUN`COMPANION`NOW,%q<sheet_who>,%q<asset_key>,),comp_typed,%q<cmd_right_side>); think setq(comp_to,cond(strmatch(%q<comp_typed>,reset),%q<comp_max>,strmatch(%q<comp_typed>,+*),add(%q<comp_now>,rest(%q<comp_typed>,+)),strmatch(%q<comp_typed>,-*),add(%q<comp_now>,%q<comp_typed>),%q<comp_typed>)); @assert isint(%q<comp_to>)=@pemit %#=notice(SHEET,{'%q<comp_typed>' is not a number. Give +<n>, -<n>, <n> or reset.},warn); think setq(comp_new,bound(%q<comp_to>,0,%q<comp_max>))
         flags: [cmdsyntax]
 
       # ---- +check -----------------------------------------------------------------
       INC`CHECK`USAGE:
         value: |-
-          @pemit %#=notice(SHEET,+check <stat>%[=<difficulty>%]%, such as +check iron or +check wits=hard. +<n> or -<n> after the stat adds or takes from the action die. /private rolls where only you see it.,warn)
+          @pemit %#=notice(SHEET,{+check <stat>%[=<difficulty>%], such as +check iron or +check wits=hard. +<n> or -<n> after the stat adds or takes from the action die. /private rolls where only you see it.},warn)
         flags: [cmdsyntax]
       # +check[/private] <stat>[+<n>|-<n>][=<difficulty>]: an action roll for the room. In an encounter the copy's
       # stats roll.
@@ -822,7 +822,7 @@ objects:
       # +vow/swear [<name>/]<vow>=<rank>.
       INC`VOW`SWEAR:
         value: |-
-          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_left_side>))=@pemit %#=notice(VOW,+vow/swear <vow>=<rank>%, the rank [itemize(v(DATA`RANKS),,or)].,warn); @include %!/INC`NEED`WHO; @include %!/INC`NEED`OWNSHEET; @include %!/INC`VOW`SWEAR`CHECK; think [u(%!/FUN`API`ROOT,%q<sheet_who>)][attrib_set(%q<sheet_who>/IRONSWORN`VOW`%q<vow_key>,%q<sheet_what>)][attrib_set(%q<sheet_who>/IRONSWORN`VOW`%q<vow_key>`RANK,lcstr(%q<cmd_right_side>))]; @remit %l=notice(VOW,tone(strong,name(%q<sheet_who>)) swears an iron vow: %q<sheet_what> %([lcstr(%q<cmd_right_side>)]%).[u(%!/FUN`CHARGEN`AFTER,%q<sheet_who>)])
+          @assert cand(%q<cmd_has_equals>,strlen(%q<cmd_left_side>))=@pemit %#=notice(VOW,{+vow/swear <vow>=<rank>, the rank [itemize(v(DATA`RANKS),,or)].},warn); @include %!/INC`NEED`WHO; @include %!/INC`NEED`OWNSHEET; @include %!/INC`VOW`SWEAR`CHECK; think [u(%!/FUN`API`ROOT,%q<sheet_who>)][attrib_set(%q<sheet_who>/IRONSWORN`VOW`%q<vow_key>,%q<sheet_what>)][attrib_set(%q<sheet_who>/IRONSWORN`VOW`%q<vow_key>`RANK,lcstr(%q<cmd_right_side>))]; @remit %l=notice(VOW,tone(strong,name(%q<sheet_who>)) swears an iron vow: %q<sheet_what> %([lcstr(%q<cmd_right_side>)]%).[u(%!/FUN`CHARGEN`AFTER,%q<sheet_who>)])
         flags: [cmdsyntax]
       # Refuses a bad vow name, an unknown rank, or a vow sworn already, and sets vow_key.
       INC`VOW`SWEAR`CHECK:
@@ -832,7 +832,7 @@ objects:
       # +vow/mark [<name>/]<vow>[=<n>]: marks progress n times (1 when none), by the vow's rank; below 0 takes it off.
       INC`VOW`MARK:
         value: |-
-          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(VOW,+vow/mark <vow> marks progress%, +vow/mark <vow>=<n> marks it n times.,warn); @include %!/INC`NEED`WHO; @include %!/INC`NEED`OWNSHEET; @include/args %!/INC`NEED`VOW=name,%q<sheet_what>; think setq(mark_times,if(strlen(%q<cmd_right_side>),%q<cmd_right_side>,1)); @assert cand(isint(%q<mark_times>),neq(%q<mark_times>,0))=@pemit %#=notice(VOW,Mark a whole number of times%, not 0.,warn); think setq(mark_ticks,bound(add(u(%!/FUN`VOW`TICKS,%q<sheet_who>,%q<vow_key>),mul(%q<mark_times>,v(DATA`RANK`[ucstr(get(%q<sheet_who>/IRONSWORN`VOW`%q<vow_key>`RANK))]))),0,40)); think u(%!/FUN`SETLEAF,%q<sheet_who>/IRONSWORN`VOW`%q<vow_key>`TICKS,if(%q<mark_ticks>,%q<mark_ticks>)); @pemit %#=notice(VOW,u(%!/FUN`DISPLAY`VOW,%q<sheet_who>,%q<vow_key>),ok)
+          @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(VOW,{+vow/mark <vow> marks progress, +vow/mark <vow>=<n> marks it n times.},warn); @include %!/INC`NEED`WHO; @include %!/INC`NEED`OWNSHEET; @include/args %!/INC`NEED`VOW=name,%q<sheet_what>; think setq(mark_times,if(strlen(%q<cmd_right_side>),%q<cmd_right_side>,1)); @assert cand(isint(%q<mark_times>),neq(%q<mark_times>,0))=@pemit %#=notice(VOW,{Mark a whole number of times, not 0.},warn); think setq(mark_ticks,bound(add(u(%!/FUN`VOW`TICKS,%q<sheet_who>,%q<vow_key>),mul(%q<mark_times>,v(DATA`RANK`[ucstr(get(%q<sheet_who>/IRONSWORN`VOW`%q<vow_key>`RANK))]))),0,40)); think u(%!/FUN`SETLEAF,%q<sheet_who>/IRONSWORN`VOW`%q<vow_key>`TICKS,if(%q<mark_ticks>,%q<mark_ticks>)); @pemit %#=notice(VOW,u(%!/FUN`DISPLAY`VOW,%q<sheet_who>,%q<vow_key>),ok)
         flags: [cmdsyntax]
       # +vow/fulfil [<name>/]<vow>: the progress roll. A hit fulfils it and marks experience by its rank (one less
       # on a weak hit), an experience ledger entry; a miss leaves it sworn.
@@ -860,7 +860,7 @@ objects:
       # +encounter [<n>]: one encounter, or the ones here and yours.
       INC`ENCOUNTER`SHOW:
         value: |-
-          think setqm(enc_here,u(%!/FUN`ENC`HERE,%#),enc_joined,u(%!/FUN`ENC`JOINED,%#)); @assert cor(strlen(%q<cmd_argument>),words(setunion(%q<enc_here>,%q<enc_joined>)))=@pemit %#=notice(ENCOUNTER,There is no encounter here%, and you are in none. +encounter/start begins one.,warn); @assert cor(strlen(%q<cmd_argument>),gt(words(setunion(%q<enc_here>,%q<enc_joined>)),1))=@pemit %#=u(%!/FUN`SCREEN`ENCOUNTER,setunion(%q<enc_here>,%q<enc_joined>),%#); @assert strlen(%q<cmd_argument>)=@pemit %#=u(%!/FUN`SCREEN`ENCOUNTERS,%q<enc_here>,%q<enc_joined>,%#); @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>,from,,verb,; @pemit %#=u(%!/FUN`SCREEN`ENCOUNTER,%q<enc_n>,%#)
+          think setqm(enc_here,u(%!/FUN`ENC`HERE,%#),enc_joined,u(%!/FUN`ENC`JOINED,%#)); @assert cor(strlen(%q<cmd_argument>),words(setunion(%q<enc_here>,%q<enc_joined>)))=@pemit %#=notice(ENCOUNTER,{There is no encounter here, and you are in none. +encounter/start begins one.},warn); @assert cor(strlen(%q<cmd_argument>),gt(words(setunion(%q<enc_here>,%q<enc_joined>)),1))=@pemit %#=u(%!/FUN`SCREEN`ENCOUNTER,setunion(%q<enc_here>,%q<enc_joined>),%#); @assert strlen(%q<cmd_argument>)=@pemit %#=u(%!/FUN`SCREEN`ENCOUNTERS,%q<enc_here>,%q<enc_joined>,%#); @include/args %!/INC`NEED`ENCOUNTER=typed,%q<cmd_argument>,from,,verb,; @pemit %#=u(%!/FUN`SCREEN`ENCOUNTER,%q<enc_n>,%#)
         flags: [cmdsyntax]
       # +encounter/start [<title>]: a new encounter in the room you are in.
       INC`ENCOUNTER`START:
@@ -911,7 +911,7 @@ objects:
         flags: [cmdsyntax]
       INC`NEED`GM:
         value: |-
-          @assert u(%!/FUN`ENC`GM,%#,%q<enc_n>)=@pemit %#=notice(ENCOUNTER,Only [name(get({{encounters}}/ENC`%q<enc_n>`GM))]%, who runs [u(%!/FUN`ENC`NAME,%q<enc_n>)]%, and sheet keepers do that.,error)
+          @assert u(%!/FUN`ENC`GM,%#,%q<enc_n>)=@pemit %#=notice(ENCOUNTER,{Only [name(get({{encounters}}/ENC`%q<enc_n>`GM))], who runs [u(%!/FUN`ENC`NAME,%q<enc_n>)], and sheet keepers do that.},error)
         flags: [cmdsyntax]
       INC`NEED`MEMBER:
         value: |-
@@ -944,7 +944,7 @@ objects:
       # +foe/add <kind>[=<count>]: the GM adds foes from the bestiary.
       INC`FOE`ADD:
         value: |-
-          @include %!/INC`NEED`FOEENC; @include %!/INC`NEED`GM; @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(FOE,+foe/add <kind>%[=<count>%]%, such as +foe/add wolf=2. +foe/bestiary lists the kinds.,warn); think setqm(add_kind,u(%!/FUN`FOE`KIND,%q<cmd_left_side>),add_count,if(strlen(%q<cmd_right_side>),%q<cmd_right_side>,1)); @assert strlen(%q<add_kind>)=@pemit %#=notice(FOE,There is no '%q<cmd_left_side>' in the bestiary. +foe/bestiary lists it.,warn); @assert cand(isint(%q<add_count>),gte(%q<add_count>,1),lte(%q<add_count>,20))=@pemit %#=notice(FOE,Add 1 to 20 foes at a time.,warn); @assert lte(add(words(u(%!/FUN`FOE`NUMS,%q<enc_n>)),%q<add_count>),get(%!/DATA`FOE`MAX))=@pemit %#=notice(FOE,An encounter holds at most [get(%!/DATA`FOE`MAX)] foes.,warn); think setq(add_made,iter(lnum(%q<add_count>),u(%!/FUN`FOE`MAKE,%q<enc_n>,%q<add_kind>))); @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,tone(strong,name(%#)) adds [itemize(iter(%q<add_made>,u(%!/FUN`FOE`LABEL,%q<enc_n>,%i0),%b,|),|)] to [u(%!/FUN`ENC`NAME,%q<enc_n>)].)
+          @include %!/INC`NEED`FOEENC; @include %!/INC`NEED`GM; @assert strlen(%q<cmd_left_side>)=@pemit %#=notice(FOE,{+foe/add <kind>%[=<count>%], such as +foe/add wolf=2. +foe/bestiary lists the kinds.},warn); think setqm(add_kind,u(%!/FUN`FOE`KIND,%q<cmd_left_side>),add_count,if(strlen(%q<cmd_right_side>),%q<cmd_right_side>,1)); @assert strlen(%q<add_kind>)=@pemit %#=notice(FOE,There is no '%q<cmd_left_side>' in the bestiary. +foe/bestiary lists it.,warn); @assert cand(isint(%q<add_count>),gte(%q<add_count>,1),lte(%q<add_count>,20))=@pemit %#=notice(FOE,Add 1 to 20 foes at a time.,warn); @assert lte(add(words(u(%!/FUN`FOE`NUMS,%q<enc_n>)),%q<add_count>),get(%!/DATA`FOE`MAX))=@pemit %#=notice(FOE,An encounter holds at most [get(%!/DATA`FOE`MAX)] foes.,warn); think setq(add_made,iter(lnum(%q<add_count>),u(%!/FUN`FOE`MAKE,%q<enc_n>,%q<add_kind>))); @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,tone(strong,name(%#)) adds [itemize(iter(%q<add_made>,u(%!/FUN`FOE`LABEL,%q<enc_n>,%i0),%b,|),|)] to [u(%!/FUN`ENC`NAME,%q<enc_n>)].)
         flags: [cmdsyntax]
       # +foe/remove <foe>: the GM takes one out.
       INC`FOE`REMOVE:
@@ -955,19 +955,19 @@ objects:
       # below 0 takes it back.
       INC`FOE`MARK:
         value: |-
-          @include %!/INC`NEED`FOEENC; @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_n>),u(%!/FUN`ENC`MEMBER,%#,%q<enc_n>))=@pemit %#=notice(FOE,Only the members of [u(%!/FUN`ENC`NAME,%q<enc_n>)]%, its GM and sheet keepers mark progress there.,error); @include/args %!/INC`NEED`FOE=typed,%q<cmd_left_side>; @assert not(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,beaten))=@pemit %#=notice(FOE,[u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)] is beaten.,warn); think setq(mark_times,if(strlen(%q<cmd_right_side>),%q<cmd_right_side>,1)); @assert cand(isint(%q<mark_times>),neq(%q<mark_times>,0),lte(abs(%q<mark_times>),10))=@pemit %#=notice(FOE,Mark a whole number of times from -10 to 10%, not 0.,warn); think u(%!/FUN`FOE`SET,%q<enc_n>,%q<foe_k>,ticks,bound(add(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,ticks),mul(%q<mark_times>,v(DATA`RANK`[ucstr(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,rank))]))),0,40)); @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,tone(strong,name(%#)) [if(gt(%q<mark_times>,0),marks progress,takes progress back)] against [u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)]: [u(%!/FUN`FOE`STATE,%q<enc_n>,%q<foe_k>)].)
+          @include %!/INC`NEED`FOEENC; @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_n>),u(%!/FUN`ENC`MEMBER,%#,%q<enc_n>))=@pemit %#=notice(FOE,{Only the members of [u(%!/FUN`ENC`NAME,%q<enc_n>)], its GM and sheet keepers mark progress there.},error); @include/args %!/INC`NEED`FOE=typed,%q<cmd_left_side>; @assert not(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,beaten))=@pemit %#=notice(FOE,[u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)] is beaten.,warn); think setq(mark_times,if(strlen(%q<cmd_right_side>),%q<cmd_right_side>,1)); @assert cand(isint(%q<mark_times>),neq(%q<mark_times>,0),lte(abs(%q<mark_times>),10))=@pemit %#=notice(FOE,{Mark a whole number of times from -10 to 10, not 0.},warn); think u(%!/FUN`FOE`SET,%q<enc_n>,%q<foe_k>,ticks,bound(add(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,ticks),mul(%q<mark_times>,v(DATA`RANK`[ucstr(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,rank))]))),0,40)); @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,tone(strong,name(%#)) [if(gt(%q<mark_times>,0),marks progress,takes progress back)] against [u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)]: [u(%!/FUN`FOE`STATE,%q<enc_n>,%q<foe_k>)].)
         flags: [cmdsyntax]
       # +foe/end <foe>: a member, or the GM, ends the fight with a progress roll. A strong hit beats the foe; a weak hit
       # beats it at a cost the GM names; a miss leaves it standing, and the fight turns.
       INC`FOE`END:
         value: |-
-          @include %!/INC`NEED`FOEENC; @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_n>),u(%!/FUN`ENC`MEMBER,%#,%q<enc_n>))=@pemit %#=notice(FOE,Only the members of [u(%!/FUN`ENC`NAME,%q<enc_n>)]%, its GM and sheet keepers end a fight there.,error); @include/args %!/INC`NEED`FOE=typed,%q<cmd_argument>; @assert not(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,beaten))=@pemit %#=notice(FOE,[u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)] is beaten.,warn); think setq(end_rolled,u(%!/FUN`ROLL`PROGRESS,floor(fdiv(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,ticks),4)))); think setq(end_tier,json_query(%q<end_rolled>,extract,$.tier)); think if(not(strmatch(%q<end_tier>,*fail)),u(%!/FUN`FOE`SET,%q<enc_n>,%q<foe_k>,beaten,1)); @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,tone(strong,name(%#)) ends the fight with [u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)]: [json_query(%q<end_rolled>,extract,$.text)]: [tone(u(%!/FUN`DISPLAY`TIERTONE,%q<end_tier>),u(%!/FUN`DISPLAY`TIER,%q<end_tier>))]. [switch(%q<end_tier>,*success,It is beaten.,partial,It is beaten%, at a cost the GM names.,The fight turns against them.)] [tone(muted,%(roll [json_query(%q<end_rolled>,extract,$.roll)]%))])
+          @include %!/INC`NEED`FOEENC; @assert cor(u(%!/FUN`ENC`GM,%#,%q<enc_n>),u(%!/FUN`ENC`MEMBER,%#,%q<enc_n>))=@pemit %#=notice(FOE,{Only the members of [u(%!/FUN`ENC`NAME,%q<enc_n>)], its GM and sheet keepers end a fight there.},error); @include/args %!/INC`NEED`FOE=typed,%q<cmd_argument>; @assert not(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,beaten))=@pemit %#=notice(FOE,[u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)] is beaten.,warn); think setq(end_rolled,u(%!/FUN`ROLL`PROGRESS,floor(fdiv(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,ticks),4)))); think setq(end_tier,json_query(%q<end_rolled>,extract,$.tier)); think if(not(strmatch(%q<end_tier>,*fail)),u(%!/FUN`FOE`SET,%q<enc_n>,%q<foe_k>,beaten,1)); @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,tone(strong,name(%#)) ends the fight with [u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)]: [json_query(%q<end_rolled>,extract,$.text)]: [tone(u(%!/FUN`DISPLAY`TIERTONE,%q<end_tier>),u(%!/FUN`DISPLAY`TIER,%q<end_tier>))]. [switch(%q<end_tier>,*success,It is beaten.,partial,{It is beaten, at a cost the GM names.},The fight turns against them.)] [tone(muted,%(roll [json_query(%q<end_rolled>,extract,$.roll)]%))])
         flags: [cmdsyntax]
       # +foe/harm <foe>=<name>[/<harm>]: the GM takes the foe's harm, by its rank or as given, off a member's health on
       # their copy.
       INC`FOE`HARM:
         value: |-
-          @include %!/INC`NEED`FOEENC; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`FOE=typed,%q<cmd_left_side>; @assert not(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,beaten))=@pemit %#=notice(FOE,[u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)] is beaten.,warn); @assert strlen(%q<cmd_right_side>)=@pemit %#=notice(FOE,+foe/harm <foe>=<name>%[/<harm>%]%, such as +foe/harm wolf 1=Alice.,warn); @include %!/INC`FOE`HARM`TARGET; @include %!/INC`FOE`HARM`APPLY; @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,[u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)] deals [name(%q<sheet_who>)] %q<fh_harm> harm: [u(%!/FUN`DISPLAY`METER,%q<sheet_who>,HEALTH,%q<fh_health>)][if(eq(%q<fh_health>,0),%, and [subj(%q<sheet_who>)] must face death or a lasting wound)]. Endure harm with +check.)
+          @include %!/INC`NEED`FOEENC; @include %!/INC`NEED`GM; @include/args %!/INC`NEED`FOE=typed,%q<cmd_left_side>; @assert not(u(%!/FUN`FOE`GET,%q<enc_n>,%q<foe_k>,beaten))=@pemit %#=notice(FOE,[u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)] is beaten.,warn); @assert strlen(%q<cmd_right_side>)=@pemit %#=notice(FOE,{+foe/harm <foe>=<name>%[/<harm>%], such as +foe/harm wolf 1=Alice.},warn); @include %!/INC`FOE`HARM`TARGET; @include %!/INC`FOE`HARM`APPLY; @remit get({{encounters}}/ENC`%q<enc_n>`ROOM)=notice(ENCOUNTER,[u(%!/FUN`FOE`LABEL,%q<enc_n>,%q<foe_k>)] deals [name(%q<sheet_who>)] %q<fh_harm> harm: [u(%!/FUN`DISPLAY`METER,%q<sheet_who>,HEALTH,%q<fh_health>)][if(eq(%q<fh_health>,0),{, and [subj(%q<sheet_who>)] must face death or a lasting wound})]. Endure harm with +check.)
         flags: [cmdsyntax]
       # Reads the member and harm, and finds the member in the encounter.
       INC`FOE`HARM`TARGET:
@@ -1228,7 +1228,7 @@ objects:
         flags: [funsyntax]
       FUN`CHARGEN`NEXT:
         value: |-
-          switch(u(%!/FUN`CHARGEN`STEP,%0),stats,Next: +sheet/set <stat>=<value>. [u(%!/FUN`DISPLAY`ARRAYLEFT,iter(%q<chargen_stats>,after(%i0,=)))],assets,Next: +sheet/asset <asset>%, [sub(get(%!/DATA`CONFIG`STARTING),words(%q<chargen_assets>))] more. +sheet/assets lists them.,vow,Next: swear a background vow%, +vow/swear <vow>=epic.,Your sheet is complete.[u(%!/FUN`HINT,CHARGEN)])
+          switch(u(%!/FUN`CHARGEN`STEP,%0),stats,Next: +sheet/set <stat>=<value>. [u(%!/FUN`DISPLAY`ARRAYLEFT,iter(%q<chargen_stats>,after(%i0,=)))],assets,{Next: +sheet/asset <asset>, [sub(get(%!/DATA`CONFIG`STARTING),words(%q<chargen_assets>))] more. +sheet/assets lists them.},vow,{Next: swear a background vow, +vow/swear <vow>=epic.},Your sheet is complete.[u(%!/FUN`HINT,CHARGEN)])
         flags: [funsyntax]
 
       # ---- who may do what ----------------------------------------------------------
@@ -1425,7 +1425,7 @@ objects:
       # %0 the character: the latest 30 XP ledger entries, oldest first.
       FUN`SCREEN`LOG:
         value: |-
-          box([u(%!/FUN`SCREEN`BOOK,%0,XP,Experience,XP,30)]%r[rule()]%r[tone(muted,Every change to experience%, with who made it.)],Ledger: [name(%0)])
+          box([u(%!/FUN`SCREEN`BOOK,%0,XP,Experience,XP,30)]%r[rule()]%r[tone(muted,{Every change to experience, with who made it.})],Ledger: [name(%0)])
         flags: [funsyntax]
       FUN`API`ROOT:
         value: |-
@@ -1484,7 +1484,7 @@ objects:
       # {"tier","action","challenge","match","text","roll","formula"}, the action score no more than 10.
       FUN`ROLL`ACTION:
         value: |-
-          setqm(rolled,roll([chr(123)]1d6[if(gte(%0,0),+%0,%0)]%,1d10%,1d10[chr(125)],,record),
+          setqm(rolled,roll({[chr(123)]1d6[if(gte(%0,0),+%0,%0)],1d10,1d10[chr(125)]},,record),
           rolled_die,json_query(%q<rolled>,extract,$.dice%[0%].total),
           rolled_action,min(10,add(%q<rolled_die>,%0)),
           rolled_c1,json_query(%q<rolled>,extract,$.dice%[1%].total),
@@ -1583,7 +1583,7 @@ objects:
         flags: [funsyntax]
       FUN`SCREEN`VOWS:
         value: |-
-          box(u(%!/FUN`SCREEN`VOWLIST,%0)%r[rule()]%r[tone(muted,+vow/swear <vow>=<rank> swears one%, +vow/mark <vow> marks progress%, +vow/fulfil <vow> makes the progress roll.)],[name(%0)]'s vows)
+          box(u(%!/FUN`SCREEN`VOWLIST,%0)%r[rule()]%r[tone(muted,{+vow/swear <vow>=<rank> swears one, +vow/mark <vow> marks progress, +vow/fulfil <vow> makes the progress roll.})],[name(%0)]'s vows)
         flags: [funsyntax]
       # %0 the character, %1 who reads it: what they can do next.
       FUN`DISPLAY`FOOTER:
@@ -1593,7 +1593,7 @@ objects:
       # %0 the character, %1 who reads it: the steps of making a character.
       FUN`SCREEN`CHARGEN:
         value: |-
-          setq(chargen_now,u(%!/FUN`CHARGEN`STEP,%0))[setq(chargen_vows,u(%!/FUN`VOW`ALL,%0))][box([u(%!/FUN`DISPLAY`STEP,1,Stats,not(match(stats,%q<chargen_now>)),[words(%q<chargen_stats>)] of [words(u(%!/FUN`LIST`ALL,STAT))] given[if(words(%q<chargen_stats>),: [itemize(iter(%q<chargen_stats>,[u(%!/FUN`LIST`LABEL,STAT,before(%i0,=))] [after(%i0,=)],%b,|),|)])]. [u(%!/FUN`DISPLAY`ARRAYLEFT,iter(%q<chargen_stats>,after(%i0,=)))])]%r[u(%!/FUN`DISPLAY`STEP,2,Assets,gte(words(%q<chargen_assets>),get(%!/DATA`CONFIG`STARTING)),[words(%q<chargen_assets>)] of [get(%!/DATA`CONFIG`STARTING)] taken[if(words(%q<chargen_assets>),: [itemize(iter(%q<chargen_assets>,u(%!/FUN`LIST`LABEL,ASSET,before(%i0,=)),%b,|),|)])].)]%r[u(%!/FUN`DISPLAY`STEP,3,Background vow,words(%q<chargen_vows>),if(words(%q<chargen_vows>),[words(%q<chargen_vows>)] sworn.,An extreme or epic vow that drives the character.))]%r[rule()]%r[tone(muted,if(strlen(%q<chargen_now>),u(%!/FUN`CHARGEN`NEXT,%0),Complete. New assets and abilities come after approval%, with experience.[if(not(isapproved(%0)),u(%!/FUN`HINT,CHARGEN))]))],Making [name(%0)])]
+          setq(chargen_now,u(%!/FUN`CHARGEN`STEP,%0))[setq(chargen_vows,u(%!/FUN`VOW`ALL,%0))][box([u(%!/FUN`DISPLAY`STEP,1,Stats,not(match(stats,%q<chargen_now>)),[words(%q<chargen_stats>)] of [words(u(%!/FUN`LIST`ALL,STAT))] given[if(words(%q<chargen_stats>),: [itemize(iter(%q<chargen_stats>,[u(%!/FUN`LIST`LABEL,STAT,before(%i0,=))] [after(%i0,=)],%b,|),|)])]. [u(%!/FUN`DISPLAY`ARRAYLEFT,iter(%q<chargen_stats>,after(%i0,=)))])]%r[u(%!/FUN`DISPLAY`STEP,2,Assets,gte(words(%q<chargen_assets>),get(%!/DATA`CONFIG`STARTING)),[words(%q<chargen_assets>)] of [get(%!/DATA`CONFIG`STARTING)] taken[if(words(%q<chargen_assets>),: [itemize(iter(%q<chargen_assets>,u(%!/FUN`LIST`LABEL,ASSET,before(%i0,=)),%b,|),|)])].)]%r[u(%!/FUN`DISPLAY`STEP,3,Background vow,words(%q<chargen_vows>),if(words(%q<chargen_vows>),[words(%q<chargen_vows>)] sworn.,An extreme or epic vow that drives the character.))]%r[rule()]%r[tone(muted,if(strlen(%q<chargen_now>),u(%!/FUN`CHARGEN`NEXT,%0),{Complete. New assets and abilities come after approval, with experience.[if(not(isapproved(%0)),u(%!/FUN`HINT,CHARGEN))]}))],Making [name(%0)])]
         flags: [funsyntax]
       # %0 the number, %1 the step, %2 1 when done, %3 what it says.
       FUN`DISPLAY`STEP:
@@ -1621,7 +1621,7 @@ objects:
       # %0 an encounter, %1 who reads it.
       FUN`SCREEN`ENCOUNTER:
         value: |-
-          setq(enc_members,u(%!/FUN`ENC`MEMBERS,%0))[box(Run by [name(get({{encounters}}/ENC`%0`GM))] in [name(get({{encounters}}/ENC`%0`ROOM))].%r[rule()]%r[if(words(%q<enc_members>),ldatatable(lit({"nowrap":"1|2|3|4|5|7","grow":"|||||1"}),Name|>Health|>Spirit|>Supply|>Momentum|Companions|Initiative,iter(%q<enc_members>,u(%!/FUN`DISPLAY`ENCROW,%i0,%0),%b,%*<^>),%*<^>),Nobody has joined yet.)][if(words(u(%!/FUN`FOE`NUMS,%0)),%r[rule(Foes)]%r[itemize(iter(u(%!/FUN`FOE`NUMS,%0),[u(%!/FUN`FOE`LABEL,%0,%i0)] [u(%!/FUN`FOE`STATE,%0,%i0)],%b,|),|)])]%r[rule()]%r[tone(muted,if(u(%!/FUN`ENC`GM,%1,%0),/add%, /remove and /keep <name>=%0%, and /end %0 run it. +foe/add brings in foes.,if(u(%!/FUN`ENC`MEMBER,%1,%0),You roll from your copy while you are in its room. /leave %0 comes out.,+encounter/join %0 takes part with a copy of your sheet.)))],Encounter [u(%!/FUN`ENC`NAME,%0)])]
+          setq(enc_members,u(%!/FUN`ENC`MEMBERS,%0))[box(Run by [name(get({{encounters}}/ENC`%0`GM))] in [name(get({{encounters}}/ENC`%0`ROOM))].%r[rule()]%r[if(words(%q<enc_members>),ldatatable(lit({"nowrap":"1|2|3|4|5|7","grow":"|||||1"}),Name|>Health|>Spirit|>Supply|>Momentum|Companions|Initiative,iter(%q<enc_members>,u(%!/FUN`DISPLAY`ENCROW,%i0,%0),%b,%*<^>),%*<^>),Nobody has joined yet.)][if(words(u(%!/FUN`FOE`NUMS,%0)),%r[rule(Foes)]%r[itemize(iter(u(%!/FUN`FOE`NUMS,%0),[u(%!/FUN`FOE`LABEL,%0,%i0)] [u(%!/FUN`FOE`STATE,%0,%i0)],%b,|),|)])]%r[rule()]%r[tone(muted,if(u(%!/FUN`ENC`GM,%1,%0),{/add, /remove and /keep <name>=%0, and /end %0 run it. +foe/add brings in foes.},if(u(%!/FUN`ENC`MEMBER,%1,%0),You roll from your copy while you are in its room. /leave %0 comes out.,+encounter/join %0 takes part with a copy of your sheet.)))],Encounter [u(%!/FUN`ENC`NAME,%0)])]
         flags: [funsyntax]
       # %0 the encounters here, %1 the ones %2 is in.
       FUN`SCREEN`ENCOUNTERS:
@@ -1656,7 +1656,7 @@ objects:
       # %0 an encounter, %1 who reads it.
       FUN`SCREEN`FOES:
         value: |-
-          setq(sf_nums,u(%!/FUN`FOE`NUMS,%0))[box(if(words(%q<sf_nums>),ldatatable(lit({"nowrap":"1|3|4","grow":"|1"}),#|Foe|Rank|Progress,iter(%q<sf_nums>,%i0|[u(%!/FUN`FOE`LABEL,%0,%i0)]|[u(%!/FUN`FOE`GET,%0,%i0,rank)]|[u(%!/FUN`FOE`STATE,%0,%i0)],%b,%*<^>),%*<^>),No foes yet.)%r[rule()]%r[tone(muted,if(u(%!/FUN`ENC`GM,%1,%0),+foe/add <kind>%[=<count>%] adds more. +foe/harm hurts a member%, +foe/mark and +foe/end fight them.,+foe/mark <foe> marks progress against it%, +foe/end <foe> ends the fight with a progress roll.))],Foes: [u(%!/FUN`ENC`NAME,%0)])]
+          setq(sf_nums,u(%!/FUN`FOE`NUMS,%0))[box(if(words(%q<sf_nums>),ldatatable(lit({"nowrap":"1|3|4","grow":"|1"}),#|Foe|Rank|Progress,iter(%q<sf_nums>,%i0|[u(%!/FUN`FOE`LABEL,%0,%i0)]|[u(%!/FUN`FOE`GET,%0,%i0,rank)]|[u(%!/FUN`FOE`STATE,%0,%i0)],%b,%*<^>),%*<^>),No foes yet.)%r[rule()]%r[tone(muted,if(u(%!/FUN`ENC`GM,%1,%0),{+foe/add <kind>%[=<count>%] adds more. +foe/harm hurts a member, +foe/mark and +foe/end fight them.},{+foe/mark <foe> marks progress against it, +foe/end <foe> ends the fight with a progress roll.}))],Foes: [u(%!/FUN`ENC`NAME,%0)])]
         flags: [funsyntax]
       # %0 an encounter, %1 a foe, %2 who reads it.
       FUN`SCREEN`FOE:
