@@ -1,4 +1,4 @@
-# The slot radio/changed runs when a frequency is made or looks different, and for a player's own colour and short name.
+# The slot radio/changed runs when a frequency is made or looks different, and for a player's own settings.
 install: [radio, radio-help, radio-config]
 cleanup: ["@feed/undefine radio"]
 players:
@@ -28,8 +28,31 @@ steps:
   - as: admin
     run: +radio/unlock Mast/talk
     sees: heard:unlock:1:${admin}
+  - as: admin
+    run: +radio/memadd Mast=${ann.name}
+    sees: heard:list:1:${admin}
+  - as: admin
+    run: +radio/memrem Mast=${ann.name}
+    sees: heard:list:1:${admin}
+  - as: admin
+    run: +radio/create Shed
+  - as: admin
+    run: +radio/delete Shed=Shed
+    sees: heard:delete:2:${admin}
+  - god: "@permission/allow ${admin}=config.admin"
+  - as: admin
+    run: +config radio/guests=yes
+    sees: "heard:config::${admin}"
+  - as: admin
+    run: +config/reset radio/guests
+
+  # A # and a frequency's id is that frequency, whatever short names a player has.
   - as: ann
-    run: +radio/join Mast
+    run: "+radio/join #1"
+    sees: You tune in to Mast.
+  - as: ann
+    run: "+radio/join #9"
+    sees: There is no frequency called '#9'.
   - as: ann
     run: +radio/color Mast=warning
   - as: ann
@@ -37,9 +60,13 @@ steps:
   - as: ann
     run: +radio/alias Mast=
   - as: ann
+    run: +radio/title Mast=Sgt
+  - as: ann
+    run: +radio/alterego Mast=Nightowl
+  - as: ann
     run: +radio/color Mast=sparkly
   - heard: admin
     containing: ":${ann}"
-    lines: ["heard:mycolor:1:${ann}", "heard:alias:1:${ann}", "heard:alias:1:${ann}"]
+    lines: ["heard:mycolor:1:${ann}", "heard:alias:1:${ann}", "heard:alias:1:${ann}", "heard:title:1:${ann}", "heard:alterego:1:${ann}"]
     because: a refused colour changes nothing
   - god: "&SLOT`CHANGED ${object:radio/radio}"
