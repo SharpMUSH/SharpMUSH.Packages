@@ -3,7 +3,7 @@ The radio is a set of **frequencies**. Tune in to one and you hear everything sa
 - `+radio` lists the frequencies you can tune in to, a screen at a time: `+radio/2` is the second page.
 - `+radio/join <frequency>` tunes in, and `+radio/leave <frequency>` tunes out. `/on` and `/off` do the same.
 - `+radio <frequency>=<message>` speaks. Start the message with `:` to pose or `;` to pose without a space.
-- `+radio/recall <frequency>[=<lines>]` shows what was said last, 50 lines unless you ask for another number. A long recall comes a screen at a time, the newest first: `+radio/recall/2 <frequency>` shows the lines before.
+- `+radio/recall <frequency>[=<lines>]` shows what was said last and when, 50 lines unless you ask for another number. A long recall comes a screen at a time, the newest first: `+radio/recall/2 <frequency>` shows the lines before.
 - `+radio/who <frequency>` names the players listening to it.
 - `+radio/examine <frequency>` shows a frequency, who is listening, and your settings on it.
 
