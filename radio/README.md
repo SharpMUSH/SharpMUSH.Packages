@@ -19,7 +19,7 @@ lines and listeners, and this package keeps the names, lists and rules.
   In the short form, leave out the spaces in its name: `.HarborWatch hello`.
 - `+radio/alias <frequency>=<name>` gives a frequency a short name of your own: after `+radio/alias Harbor Watch=hw`,
   `.hw hello` speaks on Harbor Watch.
-- `+radio/recall <frequency>[=<lines>]` shows what was said last, 50 lines unless you ask for another number.
+- `+radio/recall <frequency>[=<lines>]` shows what was said last and when, 50 lines unless you ask for another number.
 - `+radio/gag`, `+radio/title`, `+radio/alterego` and `+radio/color` set how a frequency looks and sounds to you,
   and the name you speak under there.
 

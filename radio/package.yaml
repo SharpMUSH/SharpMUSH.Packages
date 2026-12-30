@@ -1,7 +1,7 @@
 format: "1.28"
 package: radio
 title: "Radio"
-version: 1.19.0
+version: 1.20.0
 authors: [SharpMUSH]
 description: "Radio: +radio frequencies players tune in to, speak on and recall, with moderators, admins and their own locks. Built on @feed: the engine keeps each frequency's lines and listeners; this package keeps the names, lists and rules."
 license: MIT
@@ -428,7 +428,7 @@ objects:
       # ---- the line -------------------------------------------------------------
       # Named arguments: id (the line's id, when it has one), frequency (its id), speaker (objid), name (the name the
       # line is under), real (the speaker's own name, given when the line is under an alterego), style, text, and
-      # reader (who reads it). The frequency's name in the reader's colour inside FRAME, then the speaker with their title on it. A
+      # reader (who reads it), and stamp (what a recall puts in place of the frequency's name). The frequency's name in the reader's colour inside FRAME, then the speaker with their title on it. A
       # line goes to every listener in one queue entry, so the parts that are the same for all of them (speaker,
       # frequency name and its colour) and the last painted name are kept in LINE_* registers, and each listener after
       # the first pays only for their colour.
@@ -438,7 +438,7 @@ objects:
         line_default,firstof(get({{radio}}/DATA`FREQUENCY`%<frequency>`COLOR),get({{radio}}/DATA`CONFIG`COLOR)),
         line_frequency,get({{radio}}/DATA`FREQUENCY`%<frequency>`NAME),
         line_painted_colour,#-1))[setq(line_colour,firstof(get({{radio}}/DATA`PLAYER`[edit(objid(%<reader>),#,,:,_)]`COLOR`%<frequency>),%q<line_default>))][if(comp(%q<line_painted_colour>,%q<line_colour>),setqm(line_painted_colour,%q<line_colour>,
-        line_painted,edit(get({{radio}}/DATA`CONFIG`FRAME),chr(37)0,u({{radio}}/FUN`PAINT,%q<line_colour>,%q<line_frequency>))))][%q<line_painted>] [switch(%<style>,pose,%q<line_speaker> %<text>,semipose,%q<line_speaker>%<text>,emit,%<text>,announce,%<text>,{%q<line_speaker> says, "%<text>"})]
+        line_painted,edit(get({{radio}}/DATA`CONFIG`FRAME),chr(37)0,u({{radio}}/FUN`PAINT,%q<line_colour>,%q<line_frequency>))))][firstof(%<stamp>,%q<line_painted>)] [switch(%<style>,pose,%q<line_speaker> %<text>,semipose,%q<line_speaker>%<text>,emit,%<text>,announce,%<text>,{%q<line_speaker> says, "%<text>"})]
       # %0 a frequency's id, %1 the speaker, %2 the name the line is under, %3 the speaker's own name when that is an
       # alterego: the speaker as a line shows them, title first. The own name follows in parentheses when REAL-NAMES
       # shows it.
@@ -553,10 +553,14 @@ objects:
       INC`RECALL: |-
         @include {{radio}}/INC`NEED`ANY; @assert u({{radio}}/FUN`CAN`JOIN,%q<frequency_id>,%#)=@pemit %#=notice(RADIO,You may not tune in to [u({{radio}}/FUN`NAME,%q<frequency_id>)].,error); think setqm(recall_count,firstof(%q<cmd_right>,u({{radio}}/FUN`CONFIG,RECALL)),
         recall_most,u({{radio}}/FUN`CONFIG,RECALL-MAX)); @assert cand(isint(%q<recall_count>),gt(%q<recall_count>,0),lte(%q<recall_count>,%q<recall_most>))=@pemit %#=notice(RADIO,Recall takes a number of lines from 1 to %q<recall_most>.,warn); think setq(recall_ids,feedrecall(radio/%q<frequency_id>,%q<recall_count>)); @assert words(%q<recall_ids>)=@pemit %#=notice(RADIO,Nothing has been said on [u({{radio}}/FUN`NAME,%q<frequency_id>)].); @include/args {{radio}}/INC`PAGE=count,words(%q<recall_ids>),frame,3; @pemit %#=u({{radio}}/FUN`SCREEN`RECALL)
+      # %0 when something was said, in seconds: that day and time, for the player typing, in their own time zone when
+      # they have set one.
+      FUN`STAMP: |-
+        setq(stamp_zone,timezone(%#))[tone(muted,%[[if(cand(strlen(%q<stamp_zone>),not(strmatch(timefmt($Z,0,%q<stamp_zone>),#-1*))),timefmt($b $d $H:$M,%0,%q<stamp_zone>),timefmt($b $d $H:$M,%0))]%])]
       # One page of %q<recall_ids>: page 1 is the newest lines, each later page the lines before.
       FUN`SCREEN`RECALL: |-
         setqm(recall_last,sub(words(%q<recall_ids>),mul(dec(%q<page_number>),%q<page_size>)),
-        recall_first,max(1,sub(%q<recall_last>,dec(%q<page_size>))))[rule(Recall: [u({{radio}}/FUN`NAME,%q<frequency_id>)])]%r[iter(extract(%q<recall_ids>,%q<recall_first>,inc(sub(%q<recall_last>,%q<recall_first>))),uargs({{radio}}/FUN`LINE,id,%i0,frequency,%q<frequency_id>,speaker,feedmsg(%i0,speaker),name,firstof(feedmsg(%i0,display),feedmsg(%i0,name)),real,if(strlen(feedmsg(%i0,display)),feedmsg(%i0,name)),style,feedmsg(%i0,style),text,feedmsg(%i0,text),reader,%#),%b,%r)]%r[rule(End of recall[u({{radio}}/FUN`PAGE`FOOTER,+radio/recall/[inc(%q<page_number>)] %q<cmd_left>[if(strlen(%q<cmd_right>),=%q<cmd_right>)] for the lines before)])]
+        recall_first,max(1,sub(%q<recall_last>,dec(%q<page_size>))))[rule(Recall: [u({{radio}}/FUN`NAME,%q<frequency_id>)])]%r[iter(extract(%q<recall_ids>,%q<recall_first>,inc(sub(%q<recall_last>,%q<recall_first>))),uargs({{radio}}/FUN`LINE,id,%i0,frequency,%q<frequency_id>,speaker,feedmsg(%i0,speaker),name,firstof(feedmsg(%i0,display),feedmsg(%i0,name)),real,if(strlen(feedmsg(%i0,display)),feedmsg(%i0,name)),style,feedmsg(%i0,style),text,feedmsg(%i0,text),reader,%#,stamp,u({{radio}}/FUN`STAMP,feedmsg(%i0,time))),%b,%r)]%r[rule(End of recall[u({{radio}}/FUN`PAGE`FOOTER,+radio/recall/[inc(%q<page_number>)] %q<cmd_left>[if(strlen(%q<cmd_right>),=%q<cmd_right>)] for the lines before)])]
 
       # ---- moderators -----------------------------------------------------------
       # /restrict <frequency>=<player>[/<duration>]: no speaking until it ends, or until /unrestrict.
@@ -731,7 +735,7 @@ objects:
         - `+radio` lists the frequencies you can tune in to, a screen at a time: `+radio/2` is the second page.
         - `+radio/join <frequency>` tunes in, and `+radio/leave <frequency>` tunes out. `/on` and `/off` do the same.
         - `+radio <frequency>=<message>` speaks. Start the message with `:` to pose or `;` to pose without a space.
-        - `+radio/recall <frequency>\[=<lines>\]` shows what was said last, 50 lines unless you ask for another number. A long recall comes a screen at a time, the newest first: `+radio/recall/2 <frequency>` shows the lines before.
+        - `+radio/recall <frequency>\[=<lines>\]` shows what was said last and when, 50 lines unless you ask for another number. A long recall comes a screen at a time, the newest first: `+radio/recall/2 <frequency>` shows the lines before.
         - `+radio/who <frequency>` names the players listening to it.
         - `+radio/examine <frequency>` shows a frequency, who is listening, and your settings on it.
 
