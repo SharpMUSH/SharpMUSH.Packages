@@ -1,0 +1,118 @@
+# With groups-radio, a group's frequency is only for its members: joining the group tunes them in, leaving tunes them
+# out, whoever has the moderate permission moderates it, and deleting the group leaves it to radio staff.
+install: [groups, radio, groups-radio]
+cleanup: ["@feed/undefine radio"]
+players:
+  staff: { roles: [groups-admin, radio-admin] }
+  lead:
+  tom:
+  ann:
+unique: [said, after, guest]
+steps:
+  - as: staff
+    run: "+group/create Harbour Watch=${lead.name}"
+    sees: is a group now
+  - god: "&SLOT`CHANGED ${object:radio/radio}=${object:radio/radio}/TEST`HEARD"
+  - god: "&TEST`HEARD ${object:radio/radio}=@pemit ${staff}=heard:%<cause>:[u(${object:radio/radio}/FUN`API`NAME,%<frequency>)]:%<actor>"
+  - as: staff
+    run: "+group/frequency Harbour Watch=Watch Room"
+    sees: "Watch Room is a new radio frequency, only for members of Harbour Watch. They are tuned in, and those with"
+  - heard: staff
+    containing: "heard:"
+    lines: ["heard:create:Watch Room:${staff}", "heard:lock:Watch Room:${staff}"]
+    because: other packages are told of a frequency made or locked for a group too
+  - god: "&SLOT`CHANGED ${object:radio/radio}"
+  - as: staff
+    run: "+group/frequency Harbour Watch=Watch*"
+    sees: "A frequency's name is up to"
+    because: a * in a name is not a wildcard, so this is a name for a new frequency, and not an allowed one
+  - as: lead
+    run: "+group harbourwatch"
+    sees: "Watch Room"
+    because: the group's screen lists its frequency
+  - as: ann
+    run: "+radio/join Watch Room"
+    sees: You may not tune in
+  - as: staff
+    run: "+group/add harbourwatch/${tom.name}"
+    sees: You added
+  - as: tom
+    run: "+radio Watch Room=${said}"
+  - heard: lead
+    containing: ${said}
+    count: 1
+    because: the leader was tuned in when the frequency was made
+  - heard: ann
+    containing: ${said}
+    lines: []
+    because: ann is not in the group
+  - as: tom
+    run: "+radio/restrict Watch Room=${lead.name}/5m"
+    sees: Only a moderator
+  - as: lead
+    run: "+radio/restrict Watch Room=${tom.name}/5m"
+    sees: may not speak on
+    because: the leader has the moderate permission
+  - as: lead
+    run: "+group/allow Harbour Watch/${ann.name}=Watch Room"
+    sees: may use Watch Room now
+    because: a moderator can let one player in without the group's role
+  - heard: ann
+    containing: gave you access to Watch Room
+    count: 1
+  - as: ann
+    run: "+radio Watch Room=${guest}"
+  - heard: lead
+    containing: ${guest}
+    count: 1
+  - as: lead
+    run: "+group/disallow Harbour Watch/${ann.name}=Watch Room"
+    sees: may no longer use Watch Room
+  - as: tom
+    run: "+group/leave Harbour Watch"
+    sees: You left
+  - as: lead
+    run: "+radio Watch Room=${after}"
+  - heard: tom
+    containing: ${after}
+    lines: []
+    because: leaving the group tuned tom out
+  - heard: ann
+    containing: ${after}
+    lines: []
+    because: with the access taken away, ann is tuned out
+  - as: staff
+    run: "+group/create Harbour Office=${ann.name}"
+    sees: is a group now
+  - as: staff
+    run: "+group/set harbourwatch/parent=harbouroffice"
+    sees: parent is Harbour Office now
+  - as: ann
+    run: "+radio/join Watch Room"
+    sees: You tune in to Watch Room
+    because: ann is a head of the group now, since she leads the group above it
+  - as: staff
+    run: "+group/set harbourwatch/independent=yes"
+    sees: independent is yes now
+  - as: ann
+    run: "+radio/join Watch Room"
+    sees: You may not tune in
+    because: the heads of the group above have no say in an independent group
+  - as: staff
+    run: "+group/frequency Harbour Watch=Spare Room"
+    sees: Spare Room is a new radio frequency
+  - as: staff
+    run: "+group/nofrequency Harbour Watch=Spare Room"
+    sees: "Spare Room is no longer a frequency of Harbour Watch. Its members are tuned out, and only radio staff"
+  - as: lead
+    run: "+radio/join Spare Room"
+    sees: You may not tune in
+    because: a frequency taken away from its group is for radio staff
+  - as: staff
+    run: "+group/delete Harbour Watch=confirm"
+  - as: staff
+    run: "+group/delete Harbour Office=confirm"
+  - as: lead
+    run: "+radio/join Watch Room"
+    sees: You may not tune in
+    because: the frequency stays, for radio staff only
