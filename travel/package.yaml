@@ -1,7 +1,7 @@
 format: "1.28"
 package: travel
 title: "Travel"
-version: 1.3.0
+version: 1.4.0
 authors: [SharpMUSH]
 description: "+join and +summon bring two players together once both agree, +port goes to open places, +ooc and +ic leave the game world and come back, and an idle sweep clears the grid. Staff turn each part on or off."
 license: MIT
@@ -246,6 +246,10 @@ objects:
         CLOSE
       DATA`SWITCH`TRAVEL`SWEEP: |-
         SWEEP
+      DATA`ELSEWHERE: |-
+        Elsewhere
+      DATA`TEMPLATE`PORTGRID: |-
+        {"across":true}
       DATA`TEMPLATE`PORTS: |-
         {"rule":"","delim":""}
 
@@ -341,7 +345,7 @@ objects:
         value: |-
           think setqm(port_list,u(%!/FUN`PORTS,%#),
           port_to,,
-          port_hits,u(%!/FUN`PORT`MATCH,%<name>)); @assert words(%q<port_hits>)=@pemit %#=notice(TRAVEL,u(%!/FUN`PORT`MISSING,%<name>),warn); @assert eq(words(%q<port_hits>),1)=@pemit %#=notice(TRAVEL,Which one: [itemize(iter(%q<port_hits>,[name(%i0)] %([num(%i0)]%),%b,|),|,or)]?,warn); think setq(port_to,%q<port_hits>)
+          port_hits,u(%!/FUN`PORT`MATCH,%<name>)); @assert words(%q<port_hits>)=@pemit %#=notice(TRAVEL,u(%!/FUN`PORT`MISSING,%<name>),warn); @assert eq(words(%q<port_hits>),1)=@pemit %#=notice(TRAVEL,Which one: [itemize(iter(%q<port_hits>,u(%!/FUN`PORT`WHICH,%i0),%b,|),|,or)]?,warn); think setq(port_to,%q<port_hits>)
         flags: [cmdsyntax]
       INC`PORT`GO:
         value: |-
@@ -379,10 +383,22 @@ objects:
         value: |-
           setq(port_free,cor(u(%!/FUN`APPROVED,%0),permission(%0,softcode.travel.staff)))[squish(iter(lsearch(all,type,room,lflags,JUMP_OK),if(cand(elock(%i0/teleport,%0),cor(%q<port_free>,strmatch(u(%!/FUN`PLACE,%i0),OOC))),objid(%i0))))]
         flags: [funsyntax]
-      # %0 a number, a room's name, a character or the start of a room's name: the rooms of port_list it fits.
+      # %0 a room: its name as a link that goes there, with its area while two places in port_hits share the name, and its
+      # number for staff.
+      FUN`PORT`WHICH:
+        value: |-
+          cmdlink(name(%0),+port [num(%0)],Go there)[if(gt(words(iter(%q<port_hits>,if(strmatch(name(%i0),name(%0)),1))),1),{ in [u(%!/FUN`PORT`AREA,%0)]})][if(u(%!/FUN`PORT`NUMBERS),%b%([num(%0)]%))]
+        flags: [funsyntax]
+      # 1 when the player sees the rooms' numbers.
+      FUN`PORT`NUMBERS:
+        value: |-
+          cor(orflags(%#,Wr),permission(%#,softcode.travel.staff))
+        flags: [funsyntax]
+      # %0 a number, a room's name, a character, or the start of a room's name or of any word in it: the rooms of port_list
+      # it fits.
       FUN`PORT`MATCH:
         value: |-
-          firstof(if(regmatch(%0,^#?%[0-9%]+$),setinter(%q<port_list>,objid(#[edit(%0,#,)]))),u(%!/FUN`PORT`NAMED,%0),if(isdbref(setr(port_player,pmatch(%0))),if(cand(u(%!/FUN`ONLINE,objid(%q<port_player>)),findable(%#,%q<port_player>)),setinter(%q<port_list>,objid(loc(%q<port_player>))))),u(%!/FUN`PORT`NAMED,%0*))
+          firstof(if(regmatch(%0,^#?%[0-9%]+$),setinter(%q<port_list>,objid(#[edit(%0,#,)]))),u(%!/FUN`PORT`NAMED,%0),if(isdbref(setr(port_player,pmatch(%0))),if(cand(u(%!/FUN`ONLINE,objid(%q<port_player>)),findable(%#,%q<port_player>)),setinter(%q<port_list>,objid(loc(%q<port_player>))))),u(%!/FUN`PORT`NAMED,%0*),u(%!/FUN`PORT`NAMED,*%b%0*))
         flags: [funsyntax]
       FUN`PORT`NAMED:
         value: |-
@@ -627,14 +643,34 @@ objects:
         value: |-
           firstof(iter(%0,[name(%i0)] [if(strmatch(u(%!/FUN`ASK,%:,%i0),join),wants to join you,wants you to come)]: [u(%!/FUN`LINK,+join/accept,%i0)],%b,%r),tone(muted,nobody))
         flags: [funsyntax]
-      # %0 part of a name, or nothing: the places +port goes, by area.
+      # %0 part of a name, or nothing: the places +port goes, under a heading for each area.
       FUN`SCREEN`PORTS:
         value: |-
-          setq(ports_found,sortkey(%!/FUN`PORT`SORT,squish(iter(u(%!/FUN`PORTS,%#),if(strmatch(name(%i0),*%0*),%i0)))))[card(if(words(%q<ports_found>),datacolumns(json_fill(v(DATA`TEMPLATE`PORTS),/delim,%r),tone(strong,Place)%r[iter(%q<ports_found>,cmdlink(name(%i0),+port [num(%i0)]),%b,%r)],tone(strong,Area)%r[iter(%q<ports_found>,firstof(name(zone(%i0)),-),%b,%r)],tone(strong,Number)%r[iter(%q<ports_found>,num(%i0),%b,%r)]),tone(muted,if(strlen(%0),No place has '%0' in its name.,No place is open to +port yet.))),if(strlen(%0),Places with '%0',Places),tone(muted,+port <place or player> goes there · +port/list <name> looks for one))]
+          setqm(ports_found,sortkey(%!/FUN`PORT`SORT,squish(iter(u(%!/FUN`PORTS,%#),if(strmatch(name(%i0),*%0*),%i0)))),
+          ports_areas,iter(%q<ports_found>,u(%!/FUN`PORT`AREA,%i0),%b,|),
+          ports_width,if(u(%!/FUN`PORT`NUMBERS),add(1,lmax(iter(%q<ports_found>,strlen(num(%i0)))))))[card(
+          if(words(%q<ports_found>),
+            iter(setunion(%q<ports_areas>,,|),u(%!/FUN`SCREEN`PORTS`AREA,%i0),|,%r),
+            tone(muted,if(strlen(%0),No place has '%0' in its name.,No place is open to +port yet.)))%r[rule()]%r[
+          tone(muted,Click a place to go there%, or type +port and any word of its name)],
+          if(strlen(%0),Places with '%0',Places))]
+        flags: [funsyntax]
+      # %0 an area: its heading, and its places in ports_found, each a link that goes there, after its
+      # number for staff. No heading when no place is in a region.
+      FUN`SCREEN`PORTS`AREA:
+        value: |-
+          if(comp(setunion(%q<ports_areas>,,|),v(DATA`ELSEWHERE)),rule(%0)%r)[grid(squish(iter(%q<ports_found>,
+            if(not(comp(extract(%q<ports_areas>,inum(0),1,|),%0)),
+              [if(%q<ports_width>,tone(muted,ljust(num(%i0),%q<ports_width>)))][cmdlink(name(%i0),+port [num(%i0)],Go to [name(%i0)])]),%b,|),|),|,v(DATA`TEMPLATE`PORTGRID))]
+        flags: [funsyntax]
+      # %0 a room: its area, which is the regions it is in, the largest first.
+      FUN`PORT`AREA:
+        value: |-
+          firstof(unique(iter(lzone(%0),name(%i0),%b,|),,|,%b-%b),v(DATA`ELSEWHERE))
         flags: [funsyntax]
       FUN`PORT`SORT:
         value: |-
-          [name(zone(%0))]|[name(%0)]
+          [u(%!/FUN`PORT`AREA,%0)]|[name(%0)]
         flags: [funsyntax]
       FUN`SCREEN`PLACES:
         value: |-
@@ -698,8 +734,8 @@ objects:
       HELP`PORT: |-
         `+port` takes you straight to a place that is open to everyone.
 
-        - `+port` lists the places, and `+port/list <name>` those with that in their name.
-        - `+port <place>` goes there. Give its name, the start of its name, or its number.
+        - `+port` lists the places under the area each is in, and `+port/list <name>` those with that in their name. Click a place to go there.
+        - `+port <place>` goes there. Any word of the place's name is enough, or the start of one: `+port square` goes to Harbor Square. When several places fit, it lists them to pick from.
         - `+port <player>` goes to where they are, when that is a place on your list and they can be found.
         - `+getlost` picks a place for you.
 
@@ -707,7 +743,7 @@ objects:
 
         Example:
 
-        `+port Harbor Square`
+        `+port square`
 
         Output: you leave the room you are in and arrive at Harbor Square.
       SEE`GETLOST: |-
