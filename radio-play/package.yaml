@@ -1,7 +1,7 @@
 format: "1.28"
 package: radio-play
 title: "Radio in Play"
-version: 1.0.0
+version: 1.0.1
 authors: [SharpMUSH]
 description: "Radio in Play: lists the +radio frequencies in the web portal's Play page, in a section beside the channels, with unread counts, history, who is listening and a box to talk in."
 license: MIT
@@ -65,11 +65,16 @@ objects:
         json_fill(v(DATA`TEMPLATE`ROW),/key,%0,/arg,#%0,/name,u({{radio/radio}}/FUN`NAME,%0),/joined,if(feedmember(radio/%0,%1),true,false),/gagged,if(feedmember(radio/%0,%1,gag),true,false),/description,get({{radio/radio}}/DATA`FREQUENCY`%0`DESC),/as,if(comp(setr(play_as,u({{radio/radio}}/FUN`API`SPEAKS`AS,%0,%1)),name(%1)),%q<play_as>))
       # radio/changed: %<cause> happened to %<frequency>, and %<actor> did it. A title or an alterego goes to its own
       # player only. Anything else may change which frequencies a player can see, so everyone connected gets their list
-      # again, 25 to a queue entry. The list shows no colours and no short names, so those send nothing.
+      # again. The list shows no colours and no short names, so those send nothing.
       ON`CHANGED: |-
         @break member(color mycolor alias,%<cause>); @break member(title alterego,%<cause>)={think u({{$event_handler}}/FUN`API`COMM`REFRESH,%<actor>)}; @include {{radioplay}}/INC`REFRESH`ALL
       INC`REFRESH`ALL: |-
-        think setq(refresh_all,lwho()); @dolist lnum(1,words(%q<refresh_all>),%b,25)=think u({{$event_handler}}/FUN`API`COMM`REFRESH,extract(%q<refresh_all>,##,25))
+        @trigger {{radioplay}}/TRIG`REFRESH=lwho()
+      # %0 the players still to send to. Each is a queue entry of its own, because one player's list takes a row for every
+      # channel and several together can pass the limits on one entry. The next is queued only from the one before, so
+      # with a thousand online the queue stays free for other commands, and first, so a list that fails stops no other.
+      TRIG`REFRESH: |-
+        @assert words(%0); @trigger {{radioplay}}/TRIG`REFRESH=rest(%0); think u({{$event_handler}}/FUN`API`COMM`REFRESH,first(%0))
 
       # ---- the lines ------------------------------------------------------------
       # A line as Play shows it, from named arguments: id, key (the frequency's id), speaker, style, text, name (the
