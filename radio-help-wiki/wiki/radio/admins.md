@@ -1,6 +1,6 @@
 A frequency's admins run it. A radio admin, the `radio-admin` role, runs every frequency and creates new ones.
 
-- `+radio/create <name>[=<category>]` creates a frequency, with you as its first admin. A name is up to 30 letters, digits, spaces, dots and dashes, or as many as the `name-length` setting allows.
+- `+radio/create <name>[=<category>]` creates a frequency, with you as its first admin. A name is up to 30 letters, digits, spaces, dots and dashes, or as many as the `name-length` setting allows. Radio admins may, and whoever else the `create-lock` setting lets.
 - `+radio/rename <frequency>=<name>`, `+radio/category <frequency>=<category>` and `+radio/desc <frequency>=<text>` change how it is listed. Renaming keeps everything said on it.
 - `+radio/delete <frequency>` deletes it, with everything said on it, once you confirm by typing its name after `=`.
 - `+radio/modadd`, `+radio/modrem`, `+radio/admadd` and `+radio/admrem <frequency>=<player>` change who moderates and runs it.

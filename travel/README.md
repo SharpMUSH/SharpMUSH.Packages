@@ -14,7 +14,7 @@ back. Staff turn each part on or off.
 - `+join <name>` goes to somebody. In a place on your `+port` list, or where a scene you may join is running, you arrive at once; anywhere else they are asked first. `+join <place>` goes to an open place.
 - `+summon <name>` asks somebody to come to you. `/accept`, `/decline` and `/cancel` do what they say. `+meet` is the same as `+join`.
 - `+port` lists the places open to everyone, and `+port <place or player>` goes there. `+getlost` picks one for you.
-- `+ooc` goes to the out-of-character room, and `+ic` goes back to where you were.
+- `+ooc` goes to the out-of-character room, and `+ic` goes back to where you were. `+ooc <text>` says something out of character, as `ooc <text>` does.
 - `+travel` shows whether the room is in character, where `+ic` and `+ooc` lead, and who waits for your answer.
 
 ## For staff
